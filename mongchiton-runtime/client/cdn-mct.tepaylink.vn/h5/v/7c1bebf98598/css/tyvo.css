@@ -1,0 +1,1 @@
+.tyvo-hud{position:absolute;left:4px;top:100px;z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}html:not(.vl-touch) .tyvo-hud{top:var(--vl-team-below, 100px)}html.vl-touch .tyvo-hud{left:72px;top:100px}.tyvo-hud-btn{pointer-events:auto}.tyvo-hud.hidden{display:none}html.mk-hud.vl-tyvo .mkh-nvu{visibility:hidden;pointer-events:none}

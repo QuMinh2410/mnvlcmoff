@@ -1,0 +1,1 @@
+{"bgSound":"3360","h":32,"id":20021,"name":"Phòng Khách","npcs":[{"id":1240,"name":"Hoàng Dược Sư","nickname":"","sceneId":20021,"x":16,"y":21,"model":237,"type":2,"direction":0,"talk":"Thiếu hiệp tìm lão phu có việc gì không?","icon":2181}],"pathName":"minzhaikefang","permitPvp":true,"trans":[{"id":380,"x":34,"y":24,"target":20004,"targetName":"Ngưu Gia Thôn"}],"w":48}

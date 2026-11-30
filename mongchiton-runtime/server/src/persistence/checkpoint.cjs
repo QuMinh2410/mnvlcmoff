@@ -1,0 +1,31 @@
+const fs = require('node:fs/promises');
+const path = require('node:path');
+// Single writer: captured revisions cannot overtake one another.
+class Checkpoint {
+  constructor(file, snapshot, { intervalMs = 1000, onError = () => {}, write = null } = {}) {
+    this.write = write; this.file = file; this.snapshot = snapshot; this.onError = onError;
+    this.revision = 0; this.saved = 0; this.running = null; this.lastError = null;
+    this.timer = setInterval(() => { if (!this.running) this.flush().catch(onError); }, intervalMs);
+    this.timer.unref();
+  }
+  dirty() { this.revision++; }
+  async flush() {
+    if (this.running) { await this.running; if (this.saved < this.revision) return this.flush(); return; }
+    if (this.saved === this.revision) return;
+    const revision = this.revision, payload = JSON.stringify(this.snapshot());
+    this.running = (async () => {
+      if (this.write) { await this.write(JSON.parse(payload)); this.saved = revision; this.lastError = null; return; }
+      await fs.mkdir(path.dirname(this.file), { recursive: true });
+      const handle = await fs.open(this.file + '.tmp', 'w', 0o600);
+      try { await handle.writeFile(payload); await handle.sync(); } finally { await handle.close(); }
+      await fs.rename(this.file + '.tmp', this.file);
+      const directory = await fs.open(path.dirname(this.file),'r');
+      try { await directory.sync(); } finally { await directory.close(); }
+      this.saved = revision; this.lastError = null;
+    })();
+    try { await this.running; } catch (error) { this.lastError = error.code || 'save_failed'; throw error; }
+    finally { this.running = null; }
+  }
+  async close() { clearInterval(this.timer); await this.flush(); }
+}
+module.exports = { Checkpoint };

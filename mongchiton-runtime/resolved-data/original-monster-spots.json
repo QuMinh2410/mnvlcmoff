@@ -1,0 +1,451 @@
+{
+  "source": "Original S13 S.TroChienTrain catalog, build 7c1bebf98598",
+  "maps": [
+    {
+      "sceneID": 20001,
+      "name": "Chung Nam Sơn 2",
+      "levelLimit": 0
+    },
+    {
+      "sceneID": 20029,
+      "name": "Động",
+      "levelLimit": 0
+    },
+    {
+      "sceneID": 20160,
+      "name": "Xích Doan",
+      "levelLimit": 0
+    },
+    {
+      "sceneID": 20164,
+      "name": "Bí Cảnh",
+      "levelLimit": 0
+    },
+    {
+      "sceneID": 20165,
+      "name": "Thủy Lao",
+      "levelLimit": 0
+    },
+    {
+      "sceneID": 20166,
+      "name": "Ngưu Gia Thôn",
+      "levelLimit": 0
+    },
+    {
+      "sceneID": 20173,
+      "name": "Phỉ Địa",
+      "levelLimit": 0
+    },
+    {
+      "sceneID": 20003,
+      "name": "Đại Thắng Quan",
+      "levelLimit": 10
+    },
+    {
+      "sceneID": 20004,
+      "name": "Ngưu Gia Thôn",
+      "levelLimit": 10
+    },
+    {
+      "sceneID": 20005,
+      "name": "Tuyệt Tình Cốc",
+      "levelLimit": 10
+    },
+    {
+      "sceneID": 20006,
+      "name": "Ngư Thôn",
+      "levelLimit": 10
+    },
+    {
+      "sceneID": 20007,
+      "name": "Tuyệt Tình Thác",
+      "levelLimit": 10
+    }
+  ],
+  "spots": [
+    {
+      "sceneID": 20001,
+      "monsterID": 1000,
+      "monsterName": "Cáo Trắng",
+      "level": 2,
+      "count": 22,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20001,
+      "monsterID": 1010,
+      "monsterName": "Heo Rừng",
+      "level": 4,
+      "count": 31,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20001,
+      "monsterID": 1020,
+      "monsterName": "Sơn Tặc",
+      "level": 8,
+      "count": 30,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20001,
+      "monsterID": 1030,
+      "monsterName": "Hươu",
+      "level": 6,
+      "count": 29,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20001,
+      "monsterID": 1040,
+      "monsterName": "Từ Mãnh",
+      "level": 15,
+      "count": 2,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20001,
+      "monsterID": 5001,
+      "monsterName": "Chuột",
+      "level": 5,
+      "count": 5,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1050,
+      "monsterName": "Lưu Khấu",
+      "level": 12,
+      "count": 37,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1060,
+      "monsterName": "Cường Đạo",
+      "level": 14,
+      "count": 32,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1070,
+      "monsterName": "Xích Mông Cổ",
+      "level": 16,
+      "count": 21,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1080,
+      "monsterName": "Cáo Đỏ",
+      "level": 18,
+      "count": 25,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1081,
+      "monsterName": "Lưu Khấu Tinh Anh",
+      "level": 12,
+      "count": 22,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1090,
+      "monsterName": "Hoắc Đô",
+      "level": 25,
+      "count": 1,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1100,
+      "monsterName": "Triệu Chí Kính",
+      "level": 22,
+      "count": 1,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 1105,
+      "monsterName": "Liễu Vô Biến",
+      "level": 14,
+      "count": 2,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20003,
+      "monsterID": 5002,
+      "monsterName": "Chuột",
+      "level": 15,
+      "count": 5,
+      "isSuggested": true
+    },
+    {
+      "sceneID": 20004,
+      "monsterID": 1110,
+      "monsterName": "Sói",
+      "level": 22,
+      "count": 28,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20004,
+      "monsterID": 1120,
+      "monsterName": "Thổ Phỉ",
+      "level": 24,
+      "count": 19,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20004,
+      "monsterID": 1130,
+      "monsterName": "Kẻ Trộm",
+      "level": 26,
+      "count": 20,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20004,
+      "monsterID": 1140,
+      "monsterName": "Thảo Khấu",
+      "level": 28,
+      "count": 21,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20004,
+      "monsterID": 1150,
+      "monsterName": "Hồng Lăng Ba",
+      "level": 25,
+      "count": 1,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20004,
+      "monsterID": 5003,
+      "monsterName": "Chuột",
+      "level": 25,
+      "count": 5,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20005,
+      "monsterID": 1240,
+      "monsterName": "Gấu Xám",
+      "level": 32,
+      "count": 28,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20005,
+      "monsterID": 1250,
+      "monsterName": "Gấu Vàng",
+      "level": 34,
+      "count": 21,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20005,
+      "monsterID": 1260,
+      "monsterName": "Cá Sấu",
+      "level": 36,
+      "count": 17,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20005,
+      "monsterID": 1270,
+      "monsterName": "Dã Nhân",
+      "level": 38,
+      "count": 17,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20005,
+      "monsterID": 5004,
+      "monsterName": "Chuột",
+      "level": 35,
+      "count": 5,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20006,
+      "monsterID": 1160,
+      "monsterName": "Hải Tặc",
+      "level": 32,
+      "count": 25,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20006,
+      "monsterID": 1170,
+      "monsterName": "Hải Đạo",
+      "level": 34,
+      "count": 19,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20006,
+      "monsterID": 1180,
+      "monsterName": "Ác Bá",
+      "level": 36,
+      "count": 22,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20006,
+      "monsterID": 1190,
+      "monsterName": "Lưu Manh",
+      "level": 38,
+      "count": 16,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20006,
+      "monsterID": 5005,
+      "monsterName": "Chuột",
+      "level": 35,
+      "count": 5,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20007,
+      "monsterID": 1160,
+      "monsterName": "Hải Tặc",
+      "level": 32,
+      "count": 2,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20007,
+      "monsterID": 1320,
+      "monsterName": "Vượn Trắng",
+      "level": 42,
+      "count": 18,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20007,
+      "monsterID": 1330,
+      "monsterName": "Thợ Săn",
+      "level": 44,
+      "count": 22,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20007,
+      "monsterID": 1340,
+      "monsterName": "Phi Tặc",
+      "level": 46,
+      "count": 11,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20007,
+      "monsterID": 1350,
+      "monsterName": "Báo",
+      "level": 48,
+      "count": 13,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20007,
+      "monsterID": 3030,
+      "monsterName": "Đồ Thiên Phu",
+      "level": 46,
+      "count": 1,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20007,
+      "monsterID": 5006,
+      "monsterName": "Chuột",
+      "level": 45,
+      "count": 5,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20029,
+      "monsterID": 1010,
+      "monsterName": "Heo Rừng",
+      "level": 4,
+      "count": 15,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20160,
+      "monsterID": 1070,
+      "monsterName": "Xích Mông Cổ",
+      "level": 16,
+      "count": 7,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20164,
+      "monsterID": 1240,
+      "monsterName": "Gấu Xám",
+      "level": 32,
+      "count": 5,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20164,
+      "monsterID": 1250,
+      "monsterName": "Gấu Vàng",
+      "level": 34,
+      "count": 3,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20165,
+      "monsterID": 1320,
+      "monsterName": "Vượn Trắng",
+      "level": 42,
+      "count": 3,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20165,
+      "monsterID": 1350,
+      "monsterName": "Báo",
+      "level": 48,
+      "count": 3,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20166,
+      "monsterID": 1110,
+      "monsterName": "Sói",
+      "level": 22,
+      "count": 7,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20173,
+      "monsterID": 1160,
+      "monsterName": "Hải Tặc",
+      "level": 32,
+      "count": 2,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20173,
+      "monsterID": 1180,
+      "monsterName": "Ác Bá",
+      "level": 36,
+      "count": 1,
+      "isSuggested": false
+    },
+    {
+      "sceneID": 20173,
+      "monsterID": 1190,
+      "monsterName": "Lưu Manh",
+      "level": 38,
+      "count": 3,
+      "isSuggested": false
+    }
+  ]
+}

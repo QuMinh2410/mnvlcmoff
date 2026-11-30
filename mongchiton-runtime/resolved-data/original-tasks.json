@@ -1,0 +1,85 @@
+{
+  "source": "https://h5.mongchiton.vn",
+  "build": "7c1bebf98598",
+  "capturedAt": "2026-11-21T19:53:41.897Z",
+  "scope": "Tasks visible to Rogue77 level 10 on S13",
+  "tasks": [
+    {
+      "id": 4010,
+      "type": 1,
+      "name": "Tỉnh Mộng",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": false,
+      "premise": 0,
+      "acceptNpc": {
+        "id": 1000,
+        "name": "Khúc Linh Lung",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 85,
+        "y": 92
+      },
+      "endNpc": {
+        "id": 1000,
+        "name": "Khúc Linh Lung",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 85,
+        "y": 92
+      },
+      "exp": 50,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1000,
+          "need": 1,
+          "name": "Khúc Linh Lung",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 85,
+          "y": 92
+        }
+      ],
+      "publishDes": "Ngươi từ thế giới tương lai đến với một thôn nhỏ của cuối thời Nam Tống loạn lạc--Chung Nam Sơn 2, lúc này {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link} đang đợi ngươi, mau giúp cô ấy tìm hiểu tình hình ở đây.",
+      "unEndDes": "Ngươi mơ thấy ác mộng tỉnh dậy, cô gái ở trước mặt trông rất quen, hãy nói chuyện với {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link}, có lẽ cô ấy biết trong lúc ngươi hôn mê đã xảy ra những chuyện gì.",
+      "endDes": "Ánh mắt của cô gái này rất thân thiết, lai lịch của ngươi rất mơ hồ, xem ra không nên nói về thân thế để tránh làm cô ấy phải lo lắng. Xem {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link} có cần giúp đỡ không, để bày tỏ lòng biết ơn của mình.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 2,
+          "npcId": 1000,
+          "pages": [
+            {
+              "speakerId": 1000,
+              "speakerName": "Khúc Linh Lung",
+              "speakerIcon": 2084,
+              "text": "Ngươi lại gặp ác mộng à?",
+              "reply": "Không sao, cảm ơn Khúc cô nương đã lo lắng. (Gần đây ngày nào cũng gặp giấc mơ này, không biết có có liên quan gì đến lai lịch của ta không?)"
+            },
+            {
+              "speakerId": 1000,
+              "speakerName": "Khúc Linh Lung",
+              "speakerIcon": 2084,
+              "text": "Trông ngươi mồ hôi đầy mình chắc là rất hoảng sợ. Nếu không có gì thì hãy về nghỉ ngơi.",
+              "reply": "Được, đa tạ Khúc cô nương. (Trông cô ấy rất lo lắng, lai lịch của ta rất lạ thường, hay là không nên nói cho cô ấy biết.)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "state": [
+    {
+      "id": 4010,
+      "state": 1,
+      "counts": [
+        0
+      ],
+      "seq": 1
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- MMO-307: ô «?» của quà bị che (gói Code Live chưa ai nhập đúng mã). Tự vẽ, viết tay; nguồn: SOURCES.json. -->
+<defs>
+<radialGradient id="n" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#7040b0"/><stop offset=".6" stop-color="#3a1c66"/><stop offset="1" stop-color="#180a2a"/></radialGradient>
+<linearGradient id="v" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#e88a12"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="60" height="60" rx="9" fill="url(#n)" stroke="#e8b84a" stroke-width="2.5"/>
+<rect x="6" y="6" width="52" height="52" rx="6" fill="none" stroke="#ffe9a0" stroke-opacity=".25" stroke-width="1"/>
+<g fill="#fff3c0">
+<path d="M12 13l1.3 3.2 3.2 1.3-3.2 1.3L12 22l-1.3-3.2-3.2-1.3 3.2-1.3z"/>
+<path d="M51 40l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>
+<path d="M50 10l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill-opacity=".8"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M23.5 23.5C23.5 17.5 27.4 13.8 32.3 13.8C37.6 13.8 41.2 17.2 41.2 22.2C41.2 28.4 33.2 29.2 33.2 35.6V37.6" stroke="#2a1000" stroke-width="10"/>
+<path d="M23.5 23.5C23.5 17.5 27.4 13.8 32.3 13.8C37.6 13.8 41.2 17.2 41.2 22.2C41.2 28.4 33.2 29.2 33.2 35.6V37.6" stroke="url(#v)" stroke-width="6"/>
+</g>
+<circle cx="33.2" cy="47" r="5.2" fill="#2a1000"/>
+<circle cx="33.2" cy="47" r="3.4" fill="#ffc22e"/>
+<circle cx="32.2" cy="45.9" r="1.1" fill="#fff6b8"/>
+</svg>

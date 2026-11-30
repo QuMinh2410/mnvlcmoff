@@ -1,0 +1,4190 @@
+{
+  "20001": {
+    "id": 20001,
+    "name": "Chung Nam Sơn 2",
+    "pathName": "zhongnanshanxia",
+    "minimapScale": 0.1,
+    "bgSound": 3356,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": false,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1402,
+        "gridX": 145,
+        "gridY": 14,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1401,
+        "gridX": 5,
+        "gridY": 86,
+        "targetSceneId": 20030,
+        "enable": true
+      },
+      {
+        "id": 1400,
+        "gridX": 70,
+        "gridY": 16,
+        "targetSceneId": 20029,
+        "enable": true
+      }
+    ]
+  },
+  "20002": {
+    "id": 20002,
+    "name": "Tương Dương",
+    "pathName": "xiangyangcheng",
+    "minimapScale": 0.1,
+    "bgSound": 3374,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": false,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 2059,
+        "gridX": 11,
+        "gridY": 80,
+        "targetSceneId": 20001,
+        "enable": true
+      },
+      {
+        "id": 2058,
+        "gridX": 6,
+        "gridY": 21,
+        "targetSceneId": 20010,
+        "enable": true
+      },
+      {
+        "id": 2057,
+        "gridX": 141,
+        "gridY": 122,
+        "targetSceneId": 20006,
+        "enable": true
+      },
+      {
+        "id": 2056,
+        "gridX": 16,
+        "gridY": 131,
+        "targetSceneId": 20003,
+        "enable": true
+      },
+      {
+        "id": 2055,
+        "gridX": 147,
+        "gridY": 15,
+        "targetSceneId": 20028,
+        "enable": true
+      }
+    ]
+  },
+  "20003": {
+    "id": 20003,
+    "name": "Đại Thắng Quan",
+    "pathName": "dashengguan",
+    "minimapScale": 0.1,
+    "bgSound": 3359,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 10-20",
+    "portals": [
+      {
+        "id": 1507,
+        "gridX": 7,
+        "gridY": 30,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1299,
+        "gridX": 21,
+        "gridY": 146,
+        "targetSceneId": 20160,
+        "enable": true
+      },
+      {
+        "id": 1298,
+        "gridX": 139,
+        "gridY": 14,
+        "targetSceneId": 20020,
+        "enable": true
+      },
+      {
+        "id": 1297,
+        "gridX": 148,
+        "gridY": 155,
+        "targetSceneId": 20004,
+        "enable": true
+      }
+    ]
+  },
+  "20004": {
+    "id": 20004,
+    "name": "Ngưu Gia Thôn",
+    "pathName": "niujiacun",
+    "minimapScale": 0.1,
+    "bgSound": 3360,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 20-30",
+    "portals": [
+      {
+        "id": 1158,
+        "gridX": 143,
+        "gridY": 153,
+        "targetSceneId": 20005,
+        "enable": true
+      },
+      {
+        "id": 1157,
+        "gridX": 12,
+        "gridY": 46,
+        "targetSceneId": 20003,
+        "enable": true
+      },
+      {
+        "id": 1156,
+        "gridX": 144,
+        "gridY": 28,
+        "targetSceneId": 20023,
+        "enable": true
+      },
+      {
+        "id": 1155,
+        "gridX": 125,
+        "gridY": 32,
+        "targetSceneId": 20022,
+        "enable": true
+      },
+      {
+        "id": 1154,
+        "gridX": 113,
+        "gridY": 35,
+        "targetSceneId": 20021,
+        "enable": true
+      },
+      {
+        "id": 1159,
+        "gridX": 14,
+        "gridY": 106,
+        "targetSceneId": 20166,
+        "enable": true
+      }
+    ]
+  },
+  "20005": {
+    "id": 20005,
+    "name": "Tuyệt Tình Cốc",
+    "pathName": "jueqinggu",
+    "minimapScale": 0.1,
+    "bgSound": 3363,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 30-40",
+    "portals": [
+      {
+        "id": 1162,
+        "gridX": 150,
+        "gridY": 148,
+        "targetSceneId": 20007,
+        "enable": true
+      },
+      {
+        "id": 1161,
+        "gridX": 16,
+        "gridY": 17,
+        "targetSceneId": 20004,
+        "enable": true
+      },
+      {
+        "id": 1160,
+        "gridX": 148,
+        "gridY": 26,
+        "targetSceneId": 20019,
+        "enable": true
+      },
+      {
+        "id": 1163,
+        "gridX": 63,
+        "gridY": 104,
+        "targetSceneId": 20164,
+        "enable": true
+      }
+    ]
+  },
+  "20006": {
+    "id": 20006,
+    "name": "Ngư Thôn",
+    "pathName": "yucun",
+    "minimapScale": 0.1,
+    "bgSound": 3361,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 30-40",
+    "portals": [
+      {
+        "id": 1217,
+        "gridX": 10,
+        "gridY": 73,
+        "targetSceneId": 20173,
+        "enable": true
+      },
+      {
+        "id": 1216,
+        "gridX": 145,
+        "gridY": 154,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1215,
+        "gridX": 31,
+        "gridY": 17,
+        "targetSceneId": 20009,
+        "enable": true
+      }
+    ]
+  },
+  "20007": {
+    "id": 20007,
+    "name": "Tuyệt Tình Thác",
+    "pathName": "jueqingshenjian",
+    "minimapScale": 0.1,
+    "bgSound": 3364,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 40-50",
+    "portals": [
+      {
+        "id": 1165,
+        "gridX": 12,
+        "gridY": 17,
+        "targetSceneId": 20005,
+        "enable": true
+      },
+      {
+        "id": 1164,
+        "gridX": 14,
+        "gridY": 130,
+        "targetSceneId": 20008,
+        "enable": true
+      },
+      {
+        "id": 1166,
+        "gridX": 139,
+        "gridY": 24,
+        "targetSceneId": 20165,
+        "enable": true
+      }
+    ]
+  },
+  "20008": {
+    "id": 20008,
+    "name": "Tuyệt Tình Động",
+    "pathName": "jueqingdidong",
+    "minimapScale": 0.1,
+    "bgSound": 3364,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 40-50",
+    "portals": [
+      {
+        "id": 1167,
+        "gridX": 109,
+        "gridY": 108,
+        "targetSceneId": 20007,
+        "enable": true
+      },
+      {
+        "id": 1168,
+        "gridX": 29,
+        "gridY": 103,
+        "targetSceneId": 20163,
+        "enable": true
+      }
+    ]
+  },
+  "20009": {
+    "id": 20009,
+    "name": "Đào Hoa",
+    "pathName": "taohuadao",
+    "minimapScale": 0.1,
+    "bgSound": 3362,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 34-44",
+    "portals": [
+      {
+        "id": 1207,
+        "gridX": 97,
+        "gridY": 74,
+        "targetSceneId": 20006,
+        "enable": true
+      },
+      {
+        "id": 1208,
+        "gridX": 13,
+        "gridY": 34,
+        "targetSceneId": 20172,
+        "enable": true
+      }
+    ]
+  },
+  "20010": {
+    "id": 20010,
+    "name": "Chiến Trường",
+    "pathName": "xiangyangzhanchang",
+    "minimapScale": 0.1,
+    "bgSound": 3365,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 50-60",
+    "portals": [
+      {
+        "id": 2070,
+        "gridX": 141,
+        "gridY": 42,
+        "targetSceneId": 20168,
+        "enable": true
+      },
+      {
+        "id": 2069,
+        "gridX": 11,
+        "gridY": 33,
+        "targetSceneId": 20012,
+        "enable": true
+      },
+      {
+        "id": 2068,
+        "gridX": 73,
+        "gridY": 17,
+        "targetSceneId": 20011,
+        "enable": true
+      },
+      {
+        "id": 2067,
+        "gridX": 40,
+        "gridY": 153,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20011": {
+    "id": 20011,
+    "name": "Thần Điêu Cốc",
+    "pathName": "shendiaogu",
+    "minimapScale": 0.1,
+    "bgSound": 3366,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 60-70",
+    "portals": [
+      {
+        "id": 1174,
+        "gridX": 121,
+        "gridY": 19,
+        "targetSceneId": 20015,
+        "enable": true
+      },
+      {
+        "id": 1173,
+        "gridX": 42,
+        "gridY": 154,
+        "targetSceneId": 20010,
+        "enable": true
+      },
+      {
+        "id": 1175,
+        "gridX": 25,
+        "gridY": 20,
+        "targetSceneId": 20167,
+        "enable": true
+      }
+    ]
+  },
+  "20012": {
+    "id": 20012,
+    "name": "Chung Nam Sơn",
+    "pathName": "zhongnanshan",
+    "minimapScale": 0.1,
+    "bgSound": 3367,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 70-80",
+    "portals": [
+      {
+        "id": 1288,
+        "gridX": 35,
+        "gridY": 13,
+        "targetSceneId": 20169,
+        "enable": true
+      },
+      {
+        "id": 1287,
+        "gridX": 144,
+        "gridY": 156,
+        "targetSceneId": 20010,
+        "enable": true
+      },
+      {
+        "id": 1286,
+        "gridX": 150,
+        "gridY": 19,
+        "targetSceneId": 20013,
+        "enable": true
+      },
+      {
+        "id": 1285,
+        "gridX": 28,
+        "gridY": 51,
+        "targetSceneId": 20026,
+        "enable": true
+      }
+    ]
+  },
+  "20013": {
+    "id": 20013,
+    "name": "Chung Nam Sơn 1",
+    "pathName": "zhongnanhoushan",
+    "minimapScale": 0.1,
+    "bgSound": 3367,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 74-84",
+    "portals": [
+      {
+        "id": 1319,
+        "gridX": 150,
+        "gridY": 81,
+        "targetSceneId": 20014,
+        "enable": true
+      },
+      {
+        "id": 1318,
+        "gridX": 13,
+        "gridY": 133,
+        "targetSceneId": 20012,
+        "enable": true
+      },
+      {
+        "id": 1317,
+        "gridX": 141,
+        "gridY": 15,
+        "targetSceneId": 20174,
+        "enable": true
+      }
+    ]
+  },
+  "20014": {
+    "id": 20014,
+    "name": "Cổ Mộ",
+    "pathName": "gumu",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 80-90",
+    "portals": [
+      {
+        "id": 1181,
+        "gridX": 84,
+        "gridY": 104,
+        "targetSceneId": 20018,
+        "enable": true
+      },
+      {
+        "id": 1180,
+        "gridX": 12,
+        "gridY": 42,
+        "targetSceneId": 20013,
+        "enable": true
+      },
+      {
+        "id": 1182,
+        "gridX": 36,
+        "gridY": 106,
+        "targetSceneId": 20161,
+        "enable": true
+      }
+    ]
+  },
+  "20015": {
+    "id": 20015,
+    "name": "Hoa Sơn",
+    "pathName": "huashan",
+    "minimapScale": 0.1,
+    "bgSound": 3369,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 90-100",
+    "portals": [
+      {
+        "id": 1186,
+        "gridX": 133,
+        "gridY": 23,
+        "targetSceneId": 20162,
+        "enable": true
+      },
+      {
+        "id": 1185,
+        "gridX": 11,
+        "gridY": 154,
+        "targetSceneId": 20011,
+        "enable": true
+      },
+      {
+        "id": 1187,
+        "gridX": 143,
+        "gridY": 153,
+        "targetSceneId": 20171,
+        "enable": true
+      }
+    ]
+  },
+  "20016": {
+    "id": 20016,
+    "name": "Bạch Hổ Đường",
+    "pathName": "baihutang",
+    "minimapScale": 0.1,
+    "bgSound": 3358,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 614,
+        "gridX": 16,
+        "gridY": 39,
+        "targetSceneId": 20028,
+        "enable": true
+      }
+    ]
+  },
+  "20017": {
+    "id": 20017,
+    "name": "Binh Khí Phòng",
+    "pathName": "bingqifang",
+    "minimapScale": 0.1,
+    "bgSound": 3358,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 659,
+        "gridX": 34,
+        "gridY": 24,
+        "targetSceneId": 20028,
+        "enable": true
+      }
+    ]
+  },
+  "20018": {
+    "id": 20018,
+    "name": "Cổ Mộ Thất",
+    "pathName": "gumushinei",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 661,
+        "gridX": 30,
+        "gridY": 88,
+        "targetSceneId": 20014,
+        "enable": true
+      }
+    ]
+  },
+  "20019": {
+    "id": 20019,
+    "name": "Tuyệt Tình Cốc-Điện",
+    "pathName": "jueqinggudadian",
+    "minimapScale": 0.1,
+    "bgSound": 3363,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 618,
+        "gridX": 17,
+        "gridY": 41,
+        "targetSceneId": 20005,
+        "enable": true
+      }
+    ]
+  },
+  "20020": {
+    "id": 20020,
+    "name": "Lục Gia Trang-Phòng",
+    "pathName": "lujiazhuangdatang",
+    "minimapScale": 0.1,
+    "bgSound": 3359,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 619,
+        "gridX": 11,
+        "gridY": 30,
+        "targetSceneId": 20003,
+        "enable": true
+      }
+    ]
+  },
+  "20021": {
+    "id": 20021,
+    "name": "Phòng Khách",
+    "pathName": "minzhaikefang",
+    "minimapScale": 0.1,
+    "bgSound": 3360,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 380,
+        "gridX": 34,
+        "gridY": 24,
+        "targetSceneId": 20004,
+        "enable": true
+      }
+    ]
+  },
+  "20022": {
+    "id": 20022,
+    "name": "Hiên Nhà",
+    "pathName": "minzhaixiangfang",
+    "minimapScale": 0.1,
+    "bgSound": 3360,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 620,
+        "gridX": 24,
+        "gridY": 27,
+        "targetSceneId": 20004,
+        "enable": true
+      }
+    ]
+  },
+  "20023": {
+    "id": 20023,
+    "name": "Sảnh Chính",
+    "pathName": "minzhaizhengting",
+    "minimapScale": 0.1,
+    "bgSound": 3360,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 621,
+        "gridX": 16,
+        "gridY": 23,
+        "targetSceneId": 20004,
+        "enable": true
+      }
+    ]
+  },
+  "20024": {
+    "id": 20024,
+    "name": "Phòng Khách",
+    "pathName": "xiangyangfukefang",
+    "minimapScale": 0.1,
+    "bgSound": 3358,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 622,
+        "gridX": 11,
+        "gridY": 25,
+        "targetSceneId": 20028,
+        "enable": true
+      }
+    ]
+  },
+  "20025": {
+    "id": 20025,
+    "name": "Tửu Quán",
+    "pathName": "xiangyangjiuguan",
+    "minimapScale": 0.1,
+    "bgSound": 3357,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20026": {
+    "id": 20026,
+    "name": "Trùng Dương Cung-Điện",
+    "pathName": "chongyanggongdadian",
+    "minimapScale": 0.1,
+    "bgSound": 3367,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 623,
+        "gridX": 71,
+        "gridY": 61,
+        "targetSceneId": 20012,
+        "enable": true
+      }
+    ]
+  },
+  "20027": {
+    "id": 20027,
+    "name": "Phòng Sổ Sách",
+    "pathName": "zhubufang",
+    "minimapScale": 0.1,
+    "bgSound": 3358,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 624,
+        "gridX": 15,
+        "gridY": 23,
+        "targetSceneId": 20028,
+        "enable": true
+      }
+    ]
+  },
+  "20028": {
+    "id": 20028,
+    "name": "Tương Dương Phủ",
+    "pathName": "xiangyangfu",
+    "minimapScale": 0.1,
+    "bgSound": 3358,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 685,
+        "gridX": 10,
+        "gridY": 27,
+        "targetSceneId": 20017,
+        "enable": true
+      },
+      {
+        "id": 684,
+        "gridX": 63,
+        "gridY": 39,
+        "targetSceneId": 20016,
+        "enable": true
+      },
+      {
+        "id": 683,
+        "gridX": 7,
+        "gridY": 71,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 682,
+        "gridX": 110,
+        "gridY": 16,
+        "targetSceneId": 20024,
+        "enable": true
+      },
+      {
+        "id": 681,
+        "gridX": 86,
+        "gridY": 69,
+        "targetSceneId": 20027,
+        "enable": true
+      }
+    ]
+  },
+  "20029": {
+    "id": 20029,
+    "name": "Động",
+    "pathName": "shandong",
+    "minimapScale": 0.1,
+    "bgSound": 3356,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": false,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1373,
+        "gridX": 6,
+        "gridY": 71,
+        "targetSceneId": 20001,
+        "enable": true
+      }
+    ]
+  },
+  "20030": {
+    "id": 20030,
+    "name": "Trại Ngựa",
+    "pathName": "machang",
+    "minimapScale": 0.1,
+    "bgSound": 3356,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": false,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1399,
+        "gridX": 75,
+        "gridY": 66,
+        "targetSceneId": 20001,
+        "enable": true
+      }
+    ]
+  },
+  "20032": {
+    "id": 20032,
+    "name": "Khu Liên Trảm",
+    "pathName": "lianzhan",
+    "minimapScale": 0.1,
+    "bgSound": 3359,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 806,
+        "gridX": 133,
+        "gridY": 17,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20033": {
+    "id": 20033,
+    "name": "Mê Cung 1",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1232,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1233,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20177,
+        "enable": false
+      },
+      {
+        "id": 1234,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20177,
+        "enable": false
+      }
+    ]
+  },
+  "20034": {
+    "id": 20034,
+    "name": "Thiên Quan",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20037": {
+    "id": 20037,
+    "name": "Tàng Long Đàm",
+    "pathName": "hushuitiaoyue",
+    "minimapScale": 0.1,
+    "bgSound": 3201,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1220,
+        "gridX": 129,
+        "gridY": 147,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20038": {
+    "id": 20038,
+    "name": "Thiên Quan 1",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 821,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20039,
+        "enable": false
+      },
+      {
+        "id": 822,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20039": {
+    "id": 20039,
+    "name": "Thiên Quan 2",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 823,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20040,
+        "enable": false
+      },
+      {
+        "id": 824,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20040": {
+    "id": 20040,
+    "name": "Thiên Quan 3",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 825,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20041,
+        "enable": false
+      },
+      {
+        "id": 826,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20041": {
+    "id": 20041,
+    "name": "Thiên Quan 4",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 827,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20042,
+        "enable": false
+      },
+      {
+        "id": 828,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20042": {
+    "id": 20042,
+    "name": "Thiên Quan 5",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 829,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20043,
+        "enable": false
+      },
+      {
+        "id": 830,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20043": {
+    "id": 20043,
+    "name": "Thiên Quan 6",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 831,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20044,
+        "enable": false
+      },
+      {
+        "id": 832,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20044": {
+    "id": 20044,
+    "name": "Thiên Quan 7",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 833,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20045,
+        "enable": false
+      },
+      {
+        "id": 834,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20045": {
+    "id": 20045,
+    "name": "Thiên Quan 8",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 835,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20046,
+        "enable": false
+      },
+      {
+        "id": 836,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20046": {
+    "id": 20046,
+    "name": "Thiên Quan 9",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 837,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20047,
+        "enable": false
+      },
+      {
+        "id": 838,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20047": {
+    "id": 20047,
+    "name": "Thiên Quan 10",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 839,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20048,
+        "enable": false
+      },
+      {
+        "id": 840,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20048": {
+    "id": 20048,
+    "name": "Thiên Quan 11",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 841,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20049,
+        "enable": false
+      },
+      {
+        "id": 842,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20049": {
+    "id": 20049,
+    "name": "Thiên Quan 12",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 843,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20050,
+        "enable": false
+      },
+      {
+        "id": 844,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20050": {
+    "id": 20050,
+    "name": "Thiên Quan 13",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 845,
+        "gridX": 16,
+        "gridY": 15,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 846,
+        "gridX": 90,
+        "gridY": 68,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20051": {
+    "id": 20051,
+    "name": "Thiên Quan 14",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20052": {
+    "id": 20052,
+    "name": "Thiên Quan 15",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20053": {
+    "id": 20053,
+    "name": "Thiên Quan 16",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20054": {
+    "id": 20054,
+    "name": "Thiên Quan 17",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20055": {
+    "id": 20055,
+    "name": "Thiên Quan 18",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20056": {
+    "id": 20056,
+    "name": "Thiên Quan 19",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20057": {
+    "id": 20057,
+    "name": "Thiên Quan 20",
+    "pathName": "tianguan",
+    "minimapScale": 0.1,
+    "bgSound": 3213,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20058": {
+    "id": 20058,
+    "name": "Doanh Trại 1",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20059": {
+    "id": 20059,
+    "name": "Doanh Trại 2",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20060": {
+    "id": 20060,
+    "name": "Doanh Trại 1",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1051,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1050,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20110,
+        "enable": false
+      }
+    ]
+  },
+  "20061": {
+    "id": 20061,
+    "name": "Doanh Trại 3",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1053,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1052,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20111,
+        "enable": false
+      }
+    ]
+  },
+  "20062": {
+    "id": 20062,
+    "name": "Doanh Trại 5",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1055,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1054,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20112,
+        "enable": false
+      }
+    ]
+  },
+  "20063": {
+    "id": 20063,
+    "name": "Doanh Trại 7",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1057,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1056,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20113,
+        "enable": false
+      }
+    ]
+  },
+  "20064": {
+    "id": 20064,
+    "name": "Doanh Trại 9",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1059,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1058,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20114,
+        "enable": false
+      }
+    ]
+  },
+  "20065": {
+    "id": 20065,
+    "name": "Doanh Trại 11",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1061,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1060,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20115,
+        "enable": false
+      }
+    ]
+  },
+  "20066": {
+    "id": 20066,
+    "name": "Doanh Trại 13",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1063,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1062,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20116,
+        "enable": false
+      }
+    ]
+  },
+  "20067": {
+    "id": 20067,
+    "name": "Doanh Trại 15",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1065,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1064,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20117,
+        "enable": false
+      }
+    ]
+  },
+  "20068": {
+    "id": 20068,
+    "name": "Doanh Trại 17",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1067,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1066,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20118,
+        "enable": false
+      }
+    ]
+  },
+  "20069": {
+    "id": 20069,
+    "name": "Doanh Trại 19",
+    "pathName": "babaililianying1",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1069,
+        "gridX": 6,
+        "gridY": 27,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1068,
+        "gridX": 86,
+        "gridY": 29,
+        "targetSceneId": 20119,
+        "enable": false
+      }
+    ]
+  },
+  "20110": {
+    "id": 20110,
+    "name": "Doanh Trại 2",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 861,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20061,
+        "enable": false
+      },
+      {
+        "id": 862,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20111": {
+    "id": 20111,
+    "name": "Doanh Trại 4",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 863,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20062,
+        "enable": false
+      },
+      {
+        "id": 864,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20112": {
+    "id": 20112,
+    "name": "Doanh Trại 6",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 865,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20063,
+        "enable": false
+      },
+      {
+        "id": 866,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20113": {
+    "id": 20113,
+    "name": "Doanh Trại 8",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 867,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20064,
+        "enable": false
+      },
+      {
+        "id": 868,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20114": {
+    "id": 20114,
+    "name": "Doanh Trại 10",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 877,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20065,
+        "enable": false
+      },
+      {
+        "id": 878,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20115": {
+    "id": 20115,
+    "name": "Doanh Trại 12",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 879,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 880,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20066,
+        "enable": false
+      }
+    ]
+  },
+  "20116": {
+    "id": 20116,
+    "name": "Doanh Trại 14",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 881,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20067,
+        "enable": false
+      },
+      {
+        "id": 882,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20117": {
+    "id": 20117,
+    "name": "Doanh Trại 16",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 883,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20068,
+        "enable": false
+      },
+      {
+        "id": 884,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20118": {
+    "id": 20118,
+    "name": "Doanh Trại 18",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 885,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20069,
+        "enable": false
+      },
+      {
+        "id": 886,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20119": {
+    "id": 20119,
+    "name": "Doanh Trại 20",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1231,
+        "gridX": 79,
+        "gridY": 46,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1230,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20142": {
+    "id": 20142,
+    "name": "Doanh Trại 18",
+    "pathName": "babaililianying2",
+    "minimapScale": 0.1,
+    "bgSound": 3355,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1015,
+        "gridX": 8,
+        "gridY": 8,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20160": {
+    "id": 20160,
+    "name": "Xích Doan",
+    "pathName": "BossFubenDashengguan",
+    "minimapScale": 0.1,
+    "bgSound": 3359,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1300,
+        "gridX": 9,
+        "gridY": 40,
+        "targetSceneId": 20003,
+        "enable": true
+      }
+    ]
+  },
+  "20161": {
+    "id": 20161,
+    "name": "Cổ Mộ Thất",
+    "pathName": "BossFubenGumu",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1189,
+        "gridX": 64,
+        "gridY": 21,
+        "targetSceneId": 20014,
+        "enable": true
+      }
+    ]
+  },
+  "20162": {
+    "id": 20162,
+    "name": "Hang Tuyết Hổ",
+    "pathName": "BossFubenHuashan",
+    "minimapScale": 0.1,
+    "bgSound": 3369,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1190,
+        "gridX": 32,
+        "gridY": 42,
+        "targetSceneId": 20015,
+        "enable": true
+      }
+    ]
+  },
+  "20163": {
+    "id": 20163,
+    "name": "Độc Quật",
+    "pathName": "BossFubenJueqingdidong",
+    "minimapScale": 0.1,
+    "bgSound": 3364,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1191,
+        "gridX": 47,
+        "gridY": 42,
+        "targetSceneId": 20008,
+        "enable": true
+      }
+    ]
+  },
+  "20164": {
+    "id": 20164,
+    "name": "Bí Cảnh",
+    "pathName": "BossFubenJueqinggu",
+    "minimapScale": 0.1,
+    "bgSound": 3363,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1192,
+        "gridX": 16,
+        "gridY": 44,
+        "targetSceneId": 20005,
+        "enable": true
+      }
+    ]
+  },
+  "20165": {
+    "id": 20165,
+    "name": "Thủy Lao",
+    "pathName": "BossFubenJueqingshenjian",
+    "minimapScale": 0.1,
+    "bgSound": 3364,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1193,
+        "gridX": 65,
+        "gridY": 43,
+        "targetSceneId": 20007,
+        "enable": true
+      }
+    ]
+  },
+  "20166": {
+    "id": 20166,
+    "name": "Ngưu Gia Thôn",
+    "pathName": "BossFubenNiujiacun",
+    "minimapScale": 0.1,
+    "bgSound": 3360,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1194,
+        "gridX": 66,
+        "gridY": 14,
+        "targetSceneId": 20004,
+        "enable": true
+      }
+    ]
+  },
+  "20167": {
+    "id": 20167,
+    "name": "Hang Thần Điêu",
+    "pathName": "BossFubenShendiaogu",
+    "minimapScale": 0.1,
+    "bgSound": 3366,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1195,
+        "gridX": 68,
+        "gridY": 17,
+        "targetSceneId": 20011,
+        "enable": true
+      }
+    ]
+  },
+  "20168": {
+    "id": 20168,
+    "name": "Soái Trướng",
+    "pathName": "BossFubenXiangyangzhanchang",
+    "minimapScale": 0.1,
+    "bgSound": 3365,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1196,
+        "gridX": 26,
+        "gridY": 46,
+        "targetSceneId": 20010,
+        "enable": true
+      }
+    ]
+  },
+  "20169": {
+    "id": 20169,
+    "name": "Chung Nam Lâm",
+    "pathName": "BossFubenZhongnanshan",
+    "minimapScale": 0.1,
+    "bgSound": 3367,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1197,
+        "gridX": 67,
+        "gridY": 36,
+        "targetSceneId": 20012,
+        "enable": true
+      }
+    ]
+  },
+  "20170": {
+    "id": 20170,
+    "name": "Chung Nam 2 BOSS Phó Bản",
+    "pathName": "BossFubenZhongnanshanxia",
+    "minimapScale": 0.1,
+    "bgSound": 3356,
+    "permitJump": false,
+    "permitRide": false,
+    "permitPvp": false,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20171": {
+    "id": 20171,
+    "name": "Hoa Sơn Lâm",
+    "pathName": "BossFubenHuashan",
+    "minimapScale": 0.1,
+    "bgSound": 3369,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1198,
+        "gridX": 32,
+        "gridY": 42,
+        "targetSceneId": 20015,
+        "enable": true
+      }
+    ]
+  },
+  "20172": {
+    "id": 20172,
+    "name": "Đào Hoa U Cảnh",
+    "pathName": "BossFubenTaohuadao",
+    "minimapScale": 0.1,
+    "bgSound": 3362,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1203,
+        "gridX": 68,
+        "gridY": 25,
+        "targetSceneId": 20009,
+        "enable": true
+      }
+    ]
+  },
+  "20173": {
+    "id": 20173,
+    "name": "Phỉ Địa",
+    "pathName": "BossFubenYucun",
+    "minimapScale": 0.1,
+    "bgSound": 3361,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1202,
+        "gridX": 68,
+        "gridY": 18,
+        "targetSceneId": 20006,
+        "enable": true
+      }
+    ]
+  },
+  "20174": {
+    "id": 20174,
+    "name": "Tịnh Địa",
+    "pathName": "BossFubenZhongnanhoushan",
+    "minimapScale": 0.1,
+    "bgSound": 3367,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1201,
+        "gridX": 63,
+        "gridY": 29,
+        "targetSceneId": 20013,
+        "enable": true
+      }
+    ]
+  },
+  "20175": {
+    "id": 20175,
+    "name": "Phu Tử Trận",
+    "pathName": "fuzi",
+    "minimapScale": 0.1,
+    "bgSound": 3361,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1222,
+        "gridX": 78,
+        "gridY": 53,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20176": {
+    "id": 20176,
+    "name": "Lưỡng Nghi Trận",
+    "pathName": "liangyizhen",
+    "minimapScale": 0.1,
+    "bgSound": 3354,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1223,
+        "gridX": 45,
+        "gridY": 111,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20177": {
+    "id": 20177,
+    "name": "Mê Cung 2",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1235,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1236,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20178,
+        "enable": false
+      },
+      {
+        "id": 1237,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20178,
+        "enable": false
+      }
+    ]
+  },
+  "20178": {
+    "id": 20178,
+    "name": "Mê Cung 3",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1238,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1239,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20179,
+        "enable": false
+      },
+      {
+        "id": 1240,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20179,
+        "enable": false
+      }
+    ]
+  },
+  "20179": {
+    "id": 20179,
+    "name": "Mê Cung 4",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1241,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1242,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20180,
+        "enable": false
+      },
+      {
+        "id": 1243,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20180,
+        "enable": false
+      }
+    ]
+  },
+  "20180": {
+    "id": 20180,
+    "name": "Mê Cung 5",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1244,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1245,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20181,
+        "enable": false
+      },
+      {
+        "id": 1246,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20181,
+        "enable": false
+      }
+    ]
+  },
+  "20181": {
+    "id": 20181,
+    "name": "Mê Cung 6",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1247,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1248,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20182,
+        "enable": false
+      },
+      {
+        "id": 1249,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20182,
+        "enable": false
+      }
+    ]
+  },
+  "20182": {
+    "id": 20182,
+    "name": "Mê Cung 7",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1250,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1251,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20183,
+        "enable": false
+      },
+      {
+        "id": 1252,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20183,
+        "enable": false
+      }
+    ]
+  },
+  "20183": {
+    "id": 20183,
+    "name": "Mê Cung 8",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1253,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1254,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20184,
+        "enable": false
+      },
+      {
+        "id": 1255,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20184,
+        "enable": false
+      }
+    ]
+  },
+  "20184": {
+    "id": 20184,
+    "name": "Mê Cung 9",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1256,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1257,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20185,
+        "enable": false
+      },
+      {
+        "id": 1258,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20185,
+        "enable": false
+      }
+    ]
+  },
+  "20185": {
+    "id": 20185,
+    "name": "Mê Cung 10",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1259,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1260,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20186,
+        "enable": false
+      },
+      {
+        "id": 1261,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20186,
+        "enable": false
+      }
+    ]
+  },
+  "20186": {
+    "id": 20186,
+    "name": "Mê Cung 11",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1262,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1263,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20187,
+        "enable": false
+      },
+      {
+        "id": 1264,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20187,
+        "enable": false
+      }
+    ]
+  },
+  "20187": {
+    "id": 20187,
+    "name": "Mê Cung 12",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1265,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1266,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20188,
+        "enable": false
+      },
+      {
+        "id": 1267,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20188,
+        "enable": false
+      }
+    ]
+  },
+  "20188": {
+    "id": 20188,
+    "name": "Mê Cung 13",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1268,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1269,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20189,
+        "enable": false
+      },
+      {
+        "id": 1270,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20189,
+        "enable": false
+      }
+    ]
+  },
+  "20189": {
+    "id": 20189,
+    "name": "Mê Cung 14",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1271,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1272,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20190,
+        "enable": false
+      },
+      {
+        "id": 1273,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20190,
+        "enable": false
+      }
+    ]
+  },
+  "20190": {
+    "id": 20190,
+    "name": "Mê Cung 15",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1274,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1275,
+        "gridX": 40,
+        "gridY": 26,
+        "targetSceneId": 20191,
+        "enable": false
+      },
+      {
+        "id": 1276,
+        "gridX": 116,
+        "gridY": 28,
+        "targetSceneId": 20191,
+        "enable": false
+      }
+    ]
+  },
+  "20191": {
+    "id": 20191,
+    "name": "Mê Cung 16",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1277,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20192": {
+    "id": 20192,
+    "name": "Mê Cung Thần Bí 1",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1278,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20185,
+        "enable": false
+      }
+    ]
+  },
+  "20193": {
+    "id": 20193,
+    "name": "Mê Cung Thần Bí 2",
+    "pathName": "migong",
+    "minimapScale": 0.1,
+    "bgSound": 3204,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1279,
+        "gridX": 78,
+        "gridY": 80,
+        "targetSceneId": 20185,
+        "enable": false
+      }
+    ]
+  },
+  "20194": {
+    "id": 20194,
+    "name": "Thánh Thú Phong Ấn Trận",
+    "pathName": "sishengshou",
+    "minimapScale": 0.1,
+    "bgSound": 3211,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": false,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1292,
+        "gridX": 65,
+        "gridY": 11,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20195": {
+    "id": 20195,
+    "name": "Vạn thú tập kích",
+    "pathName": "wanshoushanzhuang",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1323,
+        "gridX": 42,
+        "gridY": 30,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20196": {
+    "id": 20196,
+    "name": "Luận Kiếm Đài",
+    "pathName": "lunjiantai",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1295,
+        "gridX": 80,
+        "gridY": 125,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20198": {
+    "id": 20198,
+    "name": "Xích Doanh (Phó bản)",
+    "pathName": "BossFubenDashengguan",
+    "minimapScale": 0.1,
+    "bgSound": 3359,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1302,
+        "gridX": 9,
+        "gridY": 40,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20199": {
+    "id": 20199,
+    "name": "Ngưu Gia Thôn (Ngoài) (Phó bản)",
+    "pathName": "BossFubenNiujiacun",
+    "minimapScale": 0.1,
+    "bgSound": 3360,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1303,
+        "gridX": 66,
+        "gridY": 14,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20200": {
+    "id": 20200,
+    "name": "Bí Cảnh (Phó bản)",
+    "pathName": "BossFubenJueqinggu",
+    "minimapScale": 0.1,
+    "bgSound": 3363,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1304,
+        "gridX": 16,
+        "gridY": 44,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20201": {
+    "id": 20201,
+    "name": "Thủy Lao (Phó bản)",
+    "pathName": "BossFubenJueqingshenjian",
+    "minimapScale": 0.1,
+    "bgSound": 3364,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1305,
+        "gridX": 65,
+        "gridY": 43,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20202": {
+    "id": 20202,
+    "name": "Độc Quật (Phó bản)",
+    "pathName": "BossFubenJueqingdidong",
+    "minimapScale": 0.1,
+    "bgSound": 3364,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1306,
+        "gridX": 47,
+        "gridY": 42,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20203": {
+    "id": 20203,
+    "name": "Phỉ Địa (Phó bản)",
+    "pathName": "BossFubenYucun",
+    "minimapScale": 0.1,
+    "bgSound": 3361,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1307,
+        "gridX": 68,
+        "gridY": 18,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20204": {
+    "id": 20204,
+    "name": "Đào Hoa U Cảnh (Phó bản)",
+    "pathName": "BossFubenTaohuadao",
+    "minimapScale": 0.1,
+    "bgSound": 3362,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1308,
+        "gridX": 68,
+        "gridY": 25,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20205": {
+    "id": 20205,
+    "name": "Soái Trướng (Phó bản)",
+    "pathName": "BossFubenXiangyangzhanchang",
+    "minimapScale": 0.1,
+    "bgSound": 3365,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1309,
+        "gridX": 26,
+        "gridY": 46,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20206": {
+    "id": 20206,
+    "name": "Hang Thần Điêu (Phó bản)",
+    "pathName": "BossFubenShendiaogu",
+    "minimapScale": 0.1,
+    "bgSound": 3366,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1310,
+        "gridX": 68,
+        "gridY": 17,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20207": {
+    "id": 20207,
+    "name": "Chung Nam Lâm (Phó bản)",
+    "pathName": "BossFubenZhongnanshan",
+    "minimapScale": 0.1,
+    "bgSound": 3367,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1311,
+        "gridX": 67,
+        "gridY": 36,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20208": {
+    "id": 20208,
+    "name": "Tịnh Địa (Phó bản)",
+    "pathName": "BossFubenZhongnanhoushan",
+    "minimapScale": 0.1,
+    "bgSound": 3367,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1312,
+        "gridX": 63,
+        "gridY": 29,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20209": {
+    "id": 20209,
+    "name": "Cổ Mộ Thất (Phó bản)",
+    "pathName": "BossFubenGumu",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1313,
+        "gridX": 64,
+        "gridY": 21,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20210": {
+    "id": 20210,
+    "name": "Hang Tuyết Hổ (Phó bản)",
+    "pathName": "BossFubenHuashan",
+    "minimapScale": 0.1,
+    "bgSound": 3369,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1315,
+        "gridX": 32,
+        "gridY": 42,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20211": {
+    "id": 20211,
+    "name": "Hoa Sơn Lâm (Phó bản)",
+    "pathName": "BossFubenHuashan",
+    "minimapScale": 0.1,
+    "bgSound": 3369,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1314,
+        "gridX": 32,
+        "gridY": 42,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20212": {
+    "id": 20212,
+    "name": "Viên Nguyệt",
+    "pathName": "yuanyueshanzhuangdiyiceng",
+    "minimapScale": 0.1,
+    "bgSound": 3440,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 95-107",
+    "portals": [
+      {
+        "id": 1347,
+        "gridX": 40,
+        "gridY": 19,
+        "targetSceneId": 20213,
+        "enable": true
+      }
+    ]
+  },
+  "20213": {
+    "id": 20213,
+    "name": "Viên Nguyệt 2",
+    "pathName": "yuanyueshanzhuangdierceng",
+    "minimapScale": 0.1,
+    "bgSound": 3440,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 100-117",
+    "portals": [
+      {
+        "id": 1331,
+        "gridX": 28,
+        "gridY": 94,
+        "targetSceneId": 20212,
+        "enable": true
+      },
+      {
+        "id": 1332,
+        "gridX": 127,
+        "gridY": 24,
+        "targetSceneId": 20214,
+        "enable": true
+      }
+    ]
+  },
+  "20214": {
+    "id": 20214,
+    "name": "Viên Nguyệt 3",
+    "pathName": "yuanyueshanzhuangdisanceng",
+    "minimapScale": 0.1,
+    "bgSound": 3440,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "Cấp 110-120",
+    "portals": [
+      {
+        "id": 1333,
+        "gridX": 13,
+        "gridY": 133,
+        "targetSceneId": 20213,
+        "enable": true
+      }
+    ]
+  },
+  "20215": {
+    "id": 20215,
+    "name": "Vân Đài Trận",
+    "pathName": "yuntaizhen",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20217": {
+    "id": 20217,
+    "name": "Cổ Mộ Mật Thất 1",
+    "pathName": "gumuzhen",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1324,
+        "gridX": 147,
+        "gridY": 16,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20218": {
+    "id": 20218,
+    "name": "Cổ Mộ Mật Thất 2",
+    "pathName": "gumuzhen",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1325,
+        "gridX": 147,
+        "gridY": 16,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20219": {
+    "id": 20219,
+    "name": "Cổ Mộ Mật Thất 3",
+    "pathName": "gumuzhen",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1326,
+        "gridX": 147,
+        "gridY": 16,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20220": {
+    "id": 20220,
+    "name": "Cổ Mộ Mật Thất 4",
+    "pathName": "gumuzhen",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1477,
+        "gridX": 147,
+        "gridY": 16,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20221": {
+    "id": 20221,
+    "name": "Cổ Mộ Mật Thất 5",
+    "pathName": "gumuzhen",
+    "minimapScale": 0.1,
+    "bgSound": 3368,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 2024,
+        "gridX": 147,
+        "gridY": 16,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20222": {
+    "id": 20222,
+    "name": "Thập Tự Trận",
+    "pathName": "shizizhen",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20227": {
+    "id": 20227,
+    "name": "Viên Nguyệt",
+    "pathName": "biwuleitai01",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20230": {
+    "id": 20230,
+    "name": "Vạn Bảo Các",
+    "pathName": "cangbaoge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": false,
+    "isFuben": false,
+    "fubenType": 0,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1403,
+        "gridX": 77,
+        "gridY": 19,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20231": {
+    "id": 20231,
+    "name": "Tàng Kinh Các 1",
+    "pathName": "cangjingge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1446,
+        "gridX": 75,
+        "gridY": 31,
+        "targetSceneId": 20232,
+        "enable": false
+      },
+      {
+        "id": 1445,
+        "gridX": 20,
+        "gridY": 59,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20232": {
+    "id": 20232,
+    "name": "Tàng Kinh Các 2",
+    "pathName": "cangjingge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1448,
+        "gridX": 75,
+        "gridY": 31,
+        "targetSceneId": 20233,
+        "enable": false
+      },
+      {
+        "id": 1447,
+        "gridX": 20,
+        "gridY": 59,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20233": {
+    "id": 20233,
+    "name": "Tàng Kinh Các 3",
+    "pathName": "cangjingge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1450,
+        "gridX": 75,
+        "gridY": 31,
+        "targetSceneId": 20234,
+        "enable": false
+      },
+      {
+        "id": 1449,
+        "gridX": 20,
+        "gridY": 59,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20234": {
+    "id": 20234,
+    "name": "Tàng Kinh Các 4",
+    "pathName": "cangjingge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1460,
+        "gridX": 20,
+        "gridY": 59,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1459,
+        "gridX": 75,
+        "gridY": 31,
+        "targetSceneId": 20235,
+        "enable": false
+      }
+    ]
+  },
+  "20235": {
+    "id": 20235,
+    "name": "Tàng Kinh Các 5",
+    "pathName": "cangjingge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1462,
+        "gridX": 75,
+        "gridY": 31,
+        "targetSceneId": 20236,
+        "enable": false
+      },
+      {
+        "id": 1461,
+        "gridX": 20,
+        "gridY": 59,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20236": {
+    "id": 20236,
+    "name": "Tàng Kinh Các 6",
+    "pathName": "cangjingge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1456,
+        "gridX": 75,
+        "gridY": 31,
+        "targetSceneId": 20237,
+        "enable": false
+      },
+      {
+        "id": 1455,
+        "gridX": 20,
+        "gridY": 59,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20237": {
+    "id": 20237,
+    "name": "Tàng Kinh Các 7",
+    "pathName": "cangjingge",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1458,
+        "gridX": 75,
+        "gridY": 31,
+        "targetSceneId": 20238,
+        "enable": false
+      },
+      {
+        "id": 1457,
+        "gridX": 20,
+        "gridY": 59,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20238": {
+    "id": 20238,
+    "name": "Tàng Kinh Các 8",
+    "pathName": "cangjinggeshangceng",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1464,
+        "gridX": 100,
+        "gridY": 36,
+        "targetSceneId": 20239,
+        "enable": false
+      },
+      {
+        "id": 1463,
+        "gridX": 19,
+        "gridY": 78,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20239": {
+    "id": 20239,
+    "name": "Tàng Kinh Các 9",
+    "pathName": "cangjinggeshangceng",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1466,
+        "gridX": 19,
+        "gridY": 78,
+        "targetSceneId": 20002,
+        "enable": true
+      },
+      {
+        "id": 1465,
+        "gridX": 100,
+        "gridY": 36,
+        "targetSceneId": 20240,
+        "enable": false
+      }
+    ]
+  },
+  "20240": {
+    "id": 20240,
+    "name": "Tàng Kinh Các 10",
+    "pathName": "cangjinggeshangceng",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": [
+      {
+        "id": 1467,
+        "gridX": 19,
+        "gridY": 78,
+        "targetSceneId": 20002,
+        "enable": true
+      }
+    ]
+  },
+  "20245": {
+    "id": 20245,
+    "name": "Viên Nguyệt",
+    "pathName": "biwuleitai01",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20246": {
+    "id": 20246,
+    "name": "Hoa Sơn",
+    "pathName": "huashanzhidian",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20248": {
+    "id": 20248,
+    "name": "Hoa Sơn",
+    "pathName": "huashanzhidian",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": true,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": true,
+    "exerciseDesc": "",
+    "portals": []
+  },
+  "20268": {
+    "id": 20268,
+    "name": "Huyết Thành",
+    "pathName": "xuesechengbao",
+    "minimapScale": 0.1,
+    "bgSound": 0,
+    "permitJump": true,
+    "permitRide": true,
+    "permitPvp": false,
+    "isFuben": true,
+    "fubenType": 1,
+    "clearPkProtect": false,
+    "exerciseDesc": "",
+    "portals": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "before": {
+    "attr": {
+      "level": 13,
+      "exp": 4418.40630905266,
+      "expNeed": 4483,
+      "hp": 393,
+      "maxHp": 393,
+      "atk": 85,
+      "def": 58,
+      "copper": 0
+    },
+    "speed": 160
+  },
+  "after": {
+    "attr": {
+      "level": 13,
+      "exp": 4418.40630905266,
+      "expNeed": 4483,
+      "hp": 393,
+      "maxHp": 393,
+      "atk": 85,
+      "def": 58,
+      "copper": 0
+    },
+    "speed": 160
+  },
+  "packets": []
+}

@@ -1,0 +1,292 @@
+// Wire layout follows the original client ItemStore (chunk-LTSCT4IL).
+const MAX_PAGES = 10;
+const originalMall = require('../../../resolved-data/original-mall.json');
+const gear = [
+  {id:2001,name:'Kiếm Tân Thủ (local)',position:1,attack:20,icon:3138,buyPrice:1000},
+  {id:2002,name:'Áo Tân Thủ (local)',position:3,defence:12,icon:3312,buyPrice:800},
+  {id:2003,name:'Nhẫn Tân Thủ (local)',position:9,hp:150,icon:4000,buyPrice:600},
+  {id:2011,name:'Kiếm Tinh Luyện (local)',position:1,attack:40,icon:3138,mallPrice:100},
+  {id:2012,name:'Áo Tinh Luyện (local)',position:3,defence:25,icon:3312,mallPrice:80},
+].map(d=>({...d,kind:2,stack:1,drugType:0,value:0,salePrice:100,shopType:d.position===1?1:3}));
+const localDefs = [...gear,
+ ...[[900021,21,'Yên Ngựa'],[900022,22,'Giáp Ngựa'],[900023,23,'Móng Ngựa'],[900024,24,'Dây Cương']].map(([id,position,name])=>({id,position,name:name+' (local)',icon:4003,kind:2,stack:1,attack:position===21?10:0,defence:position===22?10:0,hp:position===24?50:0,moveSpeed:position===23?5:0,drugType:0,value:0})),
+  {id:900025,name:'Sữa Ngựa (local)',icon:4003,kind:1,stack:99,drugType:16,value:300},
+  {id:900020,name:'Cỏ Thú Cưỡi (local)',icon:4003,kind:1,stack:99,buyPrice:100,shopType:6,drugType:0,value:100},
+  ...require('../../data/meridian.json').items.map(item=>({...item,drugType:0,value:0})),
+  { id: 900013, name: 'Bùa Mở Rương (local miễn phí)', icon: 4003, drugType: 0, value: 0 },
+  { id: 900001, name: 'Kim Sang Dược (local)', icon: 4003, drugType: 16, value: 300, buyPrice: 100, salePrice: 20 },
+  { id: 900002, name: 'Nội Lực Đan (local)', icon: 4003, drugType: 17, value: 150, buyPrice: 80, salePrice: 16 },
+];
+const originalIds = new Set(originalMall.items.map(d=>d.id));
+const mountItems=require('../../../resolved-data/mount-items.json');
+const defs = [...localDefs.filter(d=>!originalIds.has(d.id)),...originalMall.items,...mountItems.filter(d=>!originalIds.has(d.id)&&!localDefs.some(v=>v.id===d.id))];
+module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources }) {
+  const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
+  function init(r) {
+    if (r.inventory && !r.inventory.originalCatalogVersion) {
+      for(const it of r.inventory.slots) if([1001,1002,1013].includes(it.id)) it.id=({1001:900001,1002:900002,1013:900013})[it.id];
+      r.inventory.originalCatalogVersion=1;
+    }
+    r.wallet ??= {gold:1000,locked:0};
+    r.inventory ??= { pages: 1, slots: [ { slot: 100, id: 900001, count: 20 }, { slot: 101, id: 900002, count: 20 } ], cooldown: 0, originalCatalogVersion:1 };
+  }
+  function definitions(ws) {
+    send(ws, 240, w => {
+      w.u16(defs.length);
+      for (const d of defs) {
+        w.i32(d.id).u8(d.kind ?? 1).u16(d.limitGrade ?? 1).str(d.name).u8(d.party || 0).i32(d.position || 0);
+        for (const key of ['attack','defence','crit','dodge']) w.f64(d[key] || 0);
+        w.i32(d.attackSpeed||0).i32(d.moveSpeed||0).f64(d.hp||0).f64(d.mp||0).i32(d.sp||0)
+          .i32(d.icon).i32(d.iconBig??d.icon).i32(d.model||0).i32(d.coolingTime??1000)
+          .u8(d.publicType??1).i32(d.publicTime??1000).i32(d.stack||99).i32(d.buyPrice||0).i32(d.salePrice||0)
+          .u8(d.flags??(d.salePrice?3:0)).i32(d.durability||0).u16(d.drugType||0).i32(d.drugValue??d.value??0);
+        for(let i=0;i<7;i++) w.i32(d.optMax?.[i]||0);
+      }
+    });
+  }
+  function menus(ws) {
+    send(ws,1660,w=>{w.u16(originalMall.items.length);for(const d of originalMall.items)w.i32(d.id).u16(d.menu||0);});
+  }
+  function snapshot(ws) {
+    init(ws.role);
+    const inv = ws.role.inventory;
+    send(ws, 241, w => {
+      w.u8(2).u8(inv.pages).u16(inv.slots.filter(it=>it.slot>=100).length);
+      for(const it of inv.slots.filter(it=>it.slot>=100)) w.i16(it.slot).i32(it.id).i32(it.count).u8(0).u8(1).i32(it.dur||0)
+        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);
+    });
+  }
+  function body(ws) {
+    const worn=ws.role.inventory.slots.filter(it=>it.slot<100);
+    send(ws,241,w=>{
+      w.u8(1).u8(1).u16(worn.length);
+      for(const it of worn) w.i16(it.slot).i32(it.id).i32(1).u8(0).u8(1).i32(it.dur||0)
+        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);
+    });
+  }
+  function bonuses(r) {
+    const result={atk:0,def:0,hp:0,weaponAtk:0,armorDef:0};
+    for(const it of r.inventory.slots.filter(it=>it.slot<100)) {
+      const d=defs.find(d=>d.id===it.id);
+      if(d?.position===it.slot) {result.atk+=d.attack||0;result.def+=d.defence||0;result.hp+=d.hp||0;if(d.position===1)result.weaponAtk+=d.attack||0;else result.armorDef+=d.defence||0;}
+    }
+    return result;
+  }
+  function add(r,d,count) {
+    const inv=r.inventory,limit=d.stack||99,bag=inv.slots.filter(it=>it.slot>=100);
+    const stacks=bag.filter(it=>it.id===d.id);
+    if(stacks.reduce((n,it)=>n+limit-it.count,0)+(inv.pages*30-bag.length)*limit<count)return false;
+    let left=count;
+    for(const it of stacks){const n=Math.min(limit-it.count,left);it.count+=n;left-=n;}
+    for(let slot=100;left>0;slot++)if(!inv.slots.some(it=>it.slot===slot)){
+      const n=Math.min(limit,left);inv.slots.push({slot,id:d.id,count:n});left-=n;
+    }
+    return true;
+  }
+  function wallet(ws) {send(ws,850,w=>w.f64(ws.role.wallet.gold).f64(ws.role.wallet.locked).f64(0));}
+  const mallRows=originalMall.tabs.flatMap(t=>t.rows.map(row=>({...row,tab:t.tab})));
+  const mallLimits=new Map((originalMall.limits||[]).flatMap(t=>t.rows.map(row=>[row.id,row.limit])));
+  const description=id=>mallRows.find(row=>row.itemId===id)?.desc || '';
+  function limitState(r) {
+    const day=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+    if(r.mallPurchases?.day!==day)r.mallPurchases={day,rows:{}};
+    return r.mallPurchases.rows;
+  }
+  function limitStateDay(r) { limitState(r);return r.mallPurchases.day; }
+  function limits(ws,tab) {
+    const purchases=limitState(ws.role),rows=mallRows.filter(row=>row.tab===tab&&mallLimits.has(row.id));
+    send(ws,855,w=>{w.u8(tab).u32(Math.max(1,Math.ceil((Date.parse(limitStateDay(ws.role))+86400000-7*3600000-Date.now())/1000))).u16(rows.length);for(const row of rows)w.i32(row.id).i32(mallLimits.get(row.id)).i32(purchases[row.id]||0);});
+  }
+  function mall(ws,id,b) {
+    const sizes={840:5,841:8,842:5,843:4,844:0};
+    if(b.length!==sizes[id])throw Error('mall packet length');
+    if(id===843) { send(ws,112,w=>w.u8(1).str('TPoint local dùng thử, không hỗ trợ rút/nạp tiền thật.'));return true; }
+    if(id===844){send(ws,854,w=>w.f64(0).f64(0).u8(0).i32(0));return true;}
+    if(id===840) {
+      const tab=b[0],captured=originalMall.tabs.find(t=>t.tab===tab),rows=captured?.rows||[];
+      send(ws,851,w=>{w.u8(tab).u32(captured?.hash||1).u8(1).u16(rows.length);for(const row of rows)w.i32(row.id).i32(row.itemId).i32(row.price).i32(row.origin).u8(+row.hot).u8(+row.off).str(row.name).i32(row.iconBig).str(row.effect).str(row.desc);});
+      limits(ws,tab);
+      wallet(ws);return true;
+    }
+    const row=mallRows.find(row=>(id===841?row.id:row.itemId)===b.readInt32BE());
+    if(!row)return true;
+    const d=defs.find(d=>d.id===row.itemId);
+    if(id===842){send(ws,853,w=>w.i32(row.id).i32(d.id).i32(row.price).i32(mallLimits.has(row.id)?Math.max(0,mallLimits.get(row.id)-(limitState(ws.role)[row.id]||0)):-1).u8(row.tab).str(row.name).i32(row.iconBig).str(row.effect));return true;}
+    const count=b.readInt32BE(4),cost=count*row.price,key=row.tab===5?'locked':'gold',purchases=limitState(ws.role);
+    if(mallLimits.has(row.id)&&(purchases[row.id]||0)+count>mallLimits.get(row.id)){send(ws,112,w=>w.u8(1).str('Đã vượt giới hạn mua hôm nay.'));return true;}
+    if(count<1||count>9999||cost>ws.role.wallet[key]||!add(ws.role,d,count)){
+      send(ws,112,w=>w.u8(1).str('Không đủ TPoint hoặc chỗ trống trong túi.'));return true;
+    }
+    ws.role.wallet[key]-=cost;purchases[row.id]=(purchases[row.id]||0)+count;save();wallet(ws);snapshot(ws);limits(ws,row.tab);
+    send(ws,852,w=>w.i32(d.id).u8(1).u8(key==='locked'?2:1).i32(count));return true;
+  }
+  function login(ws) {
+    init(ws.role); definitions(ws);menus(ws);
+    // Keep expansion free on the local server, including the original paid tiers.
+    send(ws, 1441, w => {
+      w.u8(MAX_PAGES - 1);
+      for (let page = 2; page <= MAX_PAGES; page++) w.u8(page).i32(900013).i32(0);
+    });
+    snapshot(ws);body(ws);wallet(ws);
+  }
+  const scenes = new Map();
+  function merchant(r, id) {
+    if (!scenes.has(r.scene)) {
+      try { scenes.set(r.scene, require('../../../resolved-data/scene/' + r.scene + '.json')); }
+      catch { return null; }
+    }
+    return scenes.get(r.scene).npcs?.find(n => n.id === id && n.type === 3 &&
+      ['Thuốc', 'Tạp Hóa', 'Thợ Rèn', 'Gấm Vóc', 'Trang Sức', 'Luyện Ngựa', 'Thú Cưỡi'].includes(n.nickname) && Math.max(Math.abs(n.x-r.x),Math.abs(n.y-r.y)) <= 8);
+  }
+  function shop(ws,id,b) {
+    const sizes={300:4,266:4,267:12,268:14};
+    if(b.length!==sizes[id]) throw Error('shop packet length');
+    const r=ws.role, npc=merchant(r,b.readInt32BE());
+    const notice=text=>send(ws,112,w=>w.u8(1).str(text));
+    if(!npc) { notice('Hãy đến gần tiệm Thuốc hoặc Tạp Hóa để mua bán.'); return true; }
+    const type=({'Thuốc':4,'Tạp Hóa':5,'Thợ Rèn':1,'Gấm Vóc':3,'Trang Sức':3,'Luyện Ngựa':6,'Thú Cưỡi':6})[npc.nickname];
+    const petIds=new Set([900020,900021,900022,900023,900024,1007,1008,1009,1011,1227,1230,1218,1224,9120]);
+    const goods=type===6?defs.filter(d=>petIds.has(d.id)).map(d=>({...d,buyPrice:d.id===900020?100:1000})):defs.filter(d=>!originalIds.has(d.id) && d.buyPrice && (d.shopType || 4)===(type===5?4:type) && (npc.nickname!=='Gấm Vóc'||d.position===3) && (npc.nickname!=='Trang Sức'||d.position===9));
+    if(id===300) {
+      send(ws,320,w=>w.i32(npc.id).i32(npc.icon).i32(type)
+        .u8(1).i32(1).str('Mua bán vật phẩm').u8(1).u8(0).u8(0).u8(1).u8(0));
+      return true;
+    }
+    if(id===266) {
+      ws.itemShop={npcId:npc.id,scene:r.scene};
+      send(ws,246,w=>{w.i32(npc.id).u8(type).u16(goods.length);for(const d of goods)w.i32(d.id).i32(d.buyPrice);});
+      return true;
+    }
+    if(ws.itemShop?.npcId!==npc.id || ws.itemShop.scene!==r.scene) return true;
+    const itemId=b.readInt32BE(4), count=b.readInt32BE(8),d=defs.find(d=>d.id===itemId);
+    if(!d || count<1 || count>9999) return true;
+    const inv=r.inventory;
+    let amount;
+    if(id===267) {
+      if(type!==6&&!d.buyPrice) return true;
+      amount=(type===6?(d.id===900020?100:1000):d.buyPrice)*count;
+      if(r.copper<amount) {notice('Không đủ đồng.');return true;}
+      if(!goods.some(g=>g.id===itemId)||!add(r,d,count)){notice('Túi đồ không đủ chỗ hoặc tiệm không bán vật phẩm này.');return true;}
+      r.copper-=amount;
+    } else {
+      const it=inv.slots.find(it=>it.slot===b.readInt16BE(12));
+      if(!d.salePrice || !it || it.id!==itemId || it.count<count || !valid(r,it.slot)) return true;
+      // Inventory instances are bound in this local protocol; match client half-price calculation.
+      amount=Math.floor(d.salePrice*count*0.5);
+      if(!Number.isSafeInteger(r.copper+amount)) return true;
+      it.count-=count;inv.slots=inv.slots.filter(it=>it.count>0);r.copper+=amount;
+    }
+    save();snapshot(ws);self(ws);sheet(ws);
+    send(ws,247,w=>w.u8(id===267?1:2).i32(itemId).i32(count).f64(amount));
+    return true;
+  }
+  function handle(ws,id,b) {
+    if (![260,261,262,263,264,265,266,267,268,269,300,840,841,842,843,844,1663].includes(id)) return false;
+    const r=ws.role; init(r);
+    if([840,841,842,843,844].includes(id)) return mall(ws,id,b);
+    if([266,267,268,300].includes(id)) return shop(ws,id,b);
+    const inv=r.inventory, slots=inv.slots;
+    const notice = text => send(ws,112,w=>w.u8(1).str(text));
+    if(id===1663) { if(!b.length || b.length!==1+b[0]*4) throw Error('item definitions length'); definitions(ws);menus(ws); return true; }
+    if(id===269) { if(b.length!==4) throw Error('item desc length'); const itemId=b.readInt32BE();send(ws,249,w=>w.i32(itemId).str(description(itemId))); return true; }
+    const sizes={260:10,261:5,262:2,263:6,264:0,265:0};
+    if(b.length!==sizes[id]) throw Error('inventory packet length');
+    if(id===265) {
+      if(inv.pages >= MAX_PAGES) { notice('Rương đã mở tối đa 300 ô.'); return true; }
+      inv.pages++;
+      save();
+      send(ws,248,w=>w.u8(inv.pages));
+      snapshot(ws);
+      notice('Đã mở rộng rương: ' + inv.pages * 30 + ' ô (miễn phí trên server local).');
+      return true;
+    }
+    const slot = id===260?b.readInt16BE(4):b.length?b.readInt16BE(0):0;
+    const item=slots.find(it=>it.slot===slot);
+    const empty=()=>{for(let s=100;s<100+inv.pages*30;s++) if(!slots.some(it=>it.slot===s)) return s; return null;};
+    if(id===261 && item) {
+      const d=defs.find(d=>d.id===item.id);
+      if(b[2]===1 && valid(r,slot) && d?.kind===2 && d.position<21 && (r.level||1)>=1) {
+        const old=slots.find(it=>it.slot===d.position);
+        if(old)old.slot=slot;item.slot=d.position;
+        save();snapshot(ws);body(ws);self(ws);sheet(ws);return true;
+      }
+      if(slot<100 && b[2]===2) {
+        let target=b.readInt16BE(3);if(target===0)target=empty();
+        if(valid(r,target)&&!slots.some(it=>it.slot===target)){
+          item.slot=target;save();snapshot(ws);body(ws);self(ws);sheet(ws);
+        }
+        return true;
+      }
+    }
+    if(id===264) {
+      const worn=slots.filter(it=>it.slot<100);
+      const bag=slots.filter(it=>it.slot>=100).sort((a,b)=>a.id-b.id||a.slot-b.slot);
+      const merged=[];
+      for(const it of bag) { let left=it.count;const limit=defs.find(d=>d.id===it.id)?.stack||99; for(const old of merged) if(old.id===it.id && old.count<limit) { const n=Math.min(limit-old.count,left);old.count+=n;left-=n; } if(left) merged.push({...it,count:left}); }
+      inv.slots=[...worn,...merged.map((it,i)=>({...it,slot:100+i}))];
+    } else if(!item || !valid(r,slot)) return true;
+    else if(id===262) slots.splice(slots.indexOf(item),1);
+    else if(id===263) {
+      const count=b.readInt32BE(2), target=empty();
+      if(count<=0 || count>=item.count || target===null) return true;
+      item.count-=count;slots.push({...item,slot:target,count});
+    } else if(id===261) {
+      let target=b.readInt16BE(3);
+      if(b[2]!==2) { notice('Vật phẩm này không phải trang bị.'); return true; }
+      if(target===0) target=empty();
+      if(!valid(r,target)||target===slot) return true;
+      const other=slots.find(it=>it.slot===target);
+      if(other?.id===item.id) { const n=Math.min((defs.find(d=>d.id===item.id)?.stack||99)-other.count,item.count);other.count+=n;item.count-=n; }
+      else { if(other) other.slot=slot; item.slot=target; }
+    } else if(id===260) {
+      const d=defs.find(d=>d.id===item.id), count=b.readInt32BE(6);
+      if(!d || b.readInt32BE(0)!==item.id || count<1 || count>item.count) return true;
+      if(useMount?.(ws,item)){inv.slots=inv.slots.filter(it=>it.count>0);snapshot(ws);return true;}
+      if(useBuff?.(ws,item,d,description(item.id),count,notice)){
+        inv.slots=inv.slots.filter(it=>it.count>0);snapshot(ws);return true;
+      }
+      if([1013,9249,1018,1019].includes(item.id)) {
+        if(!ws.ready || !ws.entity || count!==1)return true;
+        if(item.id===1013||item.id===9249){
+          const next=inv.pages+1;
+          if((item.id===1013&&next>5)||(item.id===9249&&(next<6||next>7))){notice('Bùa thường mở trang 2–5; bùa Cao mở trang 6–7.');return true;}
+          inv.pages++;send(ws,248,w=>w.u8(inv.pages));
+        } else if(item.id===1018){
+          const worn=slots.filter(it=>it.slot<100&&it.durMax>0&&it.dur<it.durMax);
+          if(!worn.length){notice('Trang bị không có độ bền cần hồi phục.');return true;}
+          for(const it of worn)it.dur=it.durMax;body(ws);
+        } else {
+          if((r.combat?.pvpUntil||0)>Date.now() || Math.max(r.combat?.castUntil||0,r.combat?.inCombatUntil||0)>Date.now() || (r.combat?.hp??stats(r).hp)<=0){notice('Không thể hồi thành khi đang chiến đấu hoặc đã tử vong.');return true;}
+          if(!transfer?.(ws,20002)){notice('Chưa tìm được điểm hồi thành hợp lệ.');return true;}
+        }
+        item.count--;inv.slots=slots.filter(it=>it.count>0);save();snapshot(ws);return true;
+      }
+      if(originalIds.has(item.id)){notice('Vật phẩm gốc đã có trong túi; hiệu ứng sử dụng này chưa được triển khai trên server local.');return true;}
+      if(!d || ![900001,900002].includes(d.id) || !d.drugType || b.readInt32BE(0)!==item.id || count<1 || count>item.count) return true;
+      if(inv.cooldown>Date.now()) return true;
+      const max=stats(r), key=d.drugType===16?'hp':'mp';
+      const current=key==='mp'?mana(ws):Math.min(max.hp,r.combat.hp??max.hp);
+      if(current>=max[key]) { notice('Sinh lực/nội lực đã đầy.'); return true; }
+      const used=Math.min(count,Math.ceil((max[key]-current)/d.value));
+      r.combat[key]=Math.min(max[key],current+d.value*used);item.count-=used;inv.cooldown=Date.now()+1000;
+      send(ws,245,w=>w.u8(2).i32(900001).i32(1000).i32(900002).i32(1000));
+      self(ws);sheet(ws);resources?.(ws);
+    }
+    inv.slots=inv.slots.filter(it=>it.count>0);
+    save();snapshot(ws);return true;
+  }
+  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(0).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);}
+  function mountGear(ws,m,slot,equip){
+    const r=ws.role;init(r);const inv=r.inventory;
+    if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defs.find(v=>v.id===it?.id);
+      if(!it||it.count!==1||d?.kind!==2||d.position<21||d.position>31)return 'Cần chọn đúng trang bị thú cưỡi trong túi.';
+      if((d.limitGrade||1)>(r.level||1))return 'Chưa đủ cấp mặc trang bị.';
+      const old=m.gear.find(v=>v.slot===d.position);m.gear=m.gear.filter(v=>v!==old);inv.slots=inv.slots.filter(v=>v!==it);m.gear.push({...it,slot:d.position});if(old)inv.slots.push({...old,slot});
+    }else{const it=m.gear.find(v=>v.slot===slot);if(!it)return 'Không tìm thấy trang bị thú.';let target;for(let i=100;i<100+inv.pages*30;i++)if(!inv.slots.some(v=>v.slot===i)){target=i;break;}if(target===undefined)return 'Túi đồ đã đầy.';m.gear=m.gear.filter(v=>v!==it);inv.slots.push({...it,slot:target});}
+    return null;
+  }
+  function mountBonuses(m){const out=Array(9).fill(0);for(const it of m.gear||[]){const d=defs.find(v=>v.id===it.id);if(!d)continue;for(const [i,key]of [[0,'hp'],[1,'mp'],[2,'sp'],[3,'attack'],[4,'defence'],[5,'crit'],[6,'dodge'],[8,'moveSpeed'],[7,'attackSpeed']])out[i]+=d[key]||0;}return out;}
+  return {init,login,handle,snapshot,bonuses,writeItem,mountGear,mountBonuses,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
+};
+
+module.exports.itemDefinitions=defs;

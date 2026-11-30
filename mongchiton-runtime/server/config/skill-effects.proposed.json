@@ -1,0 +1,930 @@
+{
+  "status": "PROPOSED_NOT_ENABLED",
+  "scope": "All 71 shipped skill definitions; parameters pending owner approval",
+  "global": {
+    "chance_base": 0,
+    "chance_formula": "clamp(chanceSlope*attackerLevel - resistanceSlope*defenderLevel,0,1)",
+    "max_stacks_per_skill_per_target": 1,
+    "refresh": "refresh duration, never add duplicate timers or DoT streams",
+    "on_death": "remove temporary negative effects",
+    "on_reconnect": "restore remaining duration; never grant full duration again",
+    "target_validation": "same instance, valid enemy/ally, range, PK/party rules",
+    "damage_ownership": "server only; cap drain to HP actually removed",
+    "nested_procs": "extra hits and redirected/periodic damage do not recursively proc"
+  },
+  "skills": [
+    {
+      "id": 6001,
+      "name": "Phong Vũ Đồng Chu",
+      "mode": 2,
+      "effect": "spouse_exp_bonus",
+      "parameters": {
+        "exp_multiplier": 1.3,
+        "same_party": true,
+        "same_scene": true
+      },
+      "basis": "client",
+      "dependency": "Marriage/party/EXP owner"
+    },
+    {
+      "id": 6002,
+      "name": "Hòa Hợp Song Tu",
+      "mode": 2,
+      "effect": "spouse_meditation_bonus",
+      "parameters": {
+        "exp_multiplier": 1.2,
+        "zhenqi_multiplier": 1.2
+      },
+      "basis": "proposed",
+      "dependency": "Marriage + paired meditation + EXP ledger"
+    },
+    {
+      "id": 6003,
+      "name": "Thủ Hộ",
+      "mode": 3,
+      "effect": "spouse_guard",
+      "parameters": {
+        "duration_ms": 1800000,
+        "consume_on_spouse_death": true,
+        "free_revive": true,
+        "invulnerable_after_revive_ms": 3000,
+        "range_tiles": 10,
+        "defense_bonus": 0
+      },
+      "basis": "duration/revive client; range proposed",
+      "dependency": "Marriage + revive owner; guard must not fake self defense"
+    },
+    {
+      "id": 6004,
+      "name": "Hợp Bích",
+      "mode": 3,
+      "effect": "spouse_blink_burst",
+      "parameters": {
+        "destination": "validated walkable cell next to spouse",
+        "radius_tiles": 3,
+        "max_targets": 8,
+        "damage_multiplier": 1.5
+      },
+      "basis": "proposed",
+      "dependency": "Marriage + teleport validation + enemy selection"
+    },
+    {
+      "id": 50000,
+      "name": "Đánh Thường",
+      "mode": 1,
+      "effect": "basic_attack",
+      "parameters": {
+        "status": null
+      },
+      "basis": "client"
+    },
+    {
+      "id": 50001,
+      "name": "Khinh Công",
+      "mode": 3,
+      "effect": "jump",
+      "parameters": {
+        "invulnerable_while_airborne": false
+      },
+      "basis": "proposed",
+      "dependency": "Jump packet, collision/path validation"
+    },
+    {
+      "id": 50002,
+      "name": "Ngồi Thiền",
+      "mode": 3,
+      "effect": "meditate",
+      "parameters": {
+        "hp_regen_max_per_second": 0.01,
+        "mp_regen_max_per_second": 0.01,
+        "interrupt_on_movement_or_hit": true
+      },
+      "basis": "proposed",
+      "dependency": "Meditation state + EXP rules; no EXP invented"
+    },
+    {
+      "id": 50003,
+      "name": "Nhặt Vật Phẩm",
+      "mode": 3,
+      "effect": "pickup",
+      "parameters": {
+        "status": null
+      },
+      "basis": "client",
+      "dependency": "Authoritative loot ownership"
+    },
+    {
+      "id": 50004,
+      "name": "Cưỡi Ngựa",
+      "mode": 3,
+      "effect": "mount",
+      "parameters": {
+        "status": null
+      },
+      "basis": "client",
+      "dependency": "Mount configuration and protocol"
+    },
+    {
+      "id": 50005,
+      "name": "Tấn Công",
+      "mode": 3,
+      "effect": "pvp_attack",
+      "parameters": {
+        "status": null
+      },
+      "basis": "client",
+      "dependency": "PK permissions and target ownership"
+    },
+    {
+      "id": 50006,
+      "name": "Tự Đánh",
+      "mode": 3,
+      "effect": "auto_controls",
+      "parameters": {
+        "status": null
+      },
+      "basis": "client"
+    },
+    {
+      "id": 50007,
+      "name": "Chỉnh Tự Đánh",
+      "mode": 3,
+      "effect": "auto_controls",
+      "parameters": {
+        "status": null
+      },
+      "basis": "client"
+    },
+    {
+      "id": 51011,
+      "name": "Vi Đà Côn Pháp",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.013,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51012,
+      "name": "Canh Phong Tảo Diệp",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.01,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51013,
+      "name": "Chiến Thiên Phục Ma",
+      "mode": 0,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.007,
+        "area_targets": "client maxTargets"
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51021,
+      "name": "Thuần Dương Kiếm Quyết",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.013,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51022,
+      "name": "Thái Ất Kiếm Quyết",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.01,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51023,
+      "name": "Lưỡng Nghi Vạn Tượng",
+      "mode": 0,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.007,
+        "area_targets": "client maxTargets"
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51031,
+      "name": "Phi Yến Hàn Quyết",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.013,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51032,
+      "name": "Phong Lôi Thiểm Kích",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.01,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51033,
+      "name": "Thiên Âm Chấn Hồn",
+      "mode": 0,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.007,
+        "area_targets": "client maxTargets"
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51041,
+      "name": "Phân Hoa Phất Liễu",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.013,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51042,
+      "name": "Song Phụng Xuyên Vân",
+      "mode": 1,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.01,
+        "area_targets": 1
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 51043,
+      "name": "Bích Hải Triều Thanh",
+      "mode": 0,
+      "effect": "faction_attack",
+      "parameters": {
+        "damage_increment_per_level": 0.007,
+        "area_targets": "client maxTargets"
+      },
+      "basis": "client",
+      "dependency": "AoE target selection for order 3"
+    },
+    {
+      "id": 52001,
+      "name": "Hấp Tinh Đại Pháp",
+      "mode": 1,
+      "effect": "life_drain",
+      "parameters": {
+        "ratio_per_level": 0.05,
+        "resist_id": 53016,
+        "resist_per_level": 0.015,
+        "max_ratio": 1,
+        "base": "actual removed HP"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 52002,
+      "name": "Hóa Công Đại Pháp",
+      "mode": 1,
+      "effect": "silence",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53014,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 52003,
+      "name": "Miên Cốt Đại Pháp",
+      "mode": 1,
+      "effect": "no_jump",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53015,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 52004,
+      "name": "Thoát Bào Liệt Giáp",
+      "mode": 1,
+      "effect": "disable_armor",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53017,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false,
+        "affected_equipment_contribution_multiplier": 0
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 52005,
+      "name": "Bạch Thủ Cách Nhẫn",
+      "mode": 1,
+      "effect": "disable_weapon",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53018,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false,
+        "affected_equipment_contribution_multiplier": 0
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 52006,
+      "name": "Cách Không Độ Khí",
+      "mode": 0,
+      "effect": "heal_single",
+      "parameters": {
+        "max_hp_ratio_per_level": 0.01,
+        "cap_ratio": 1
+      },
+      "basis": "client"
+    },
+    {
+      "id": 52007,
+      "name": "Từ Hàng Phổ Độ",
+      "mode": 0,
+      "effect": "heal_area",
+      "parameters": {
+        "max_hp_ratio_per_level": 0.003,
+        "cap_ratio": 1,
+        "radius_tiles": 3,
+        "max_targets": "client maxTargets",
+        "targets": "self + verified allies"
+      },
+      "basis": "client healing slope; radius proposed"
+    },
+    {
+      "id": 52008,
+      "name": "Chiến Ý Kích Ngang",
+      "mode": 0,
+      "effect": "attack_or_defense_up",
+      "parameters": {
+        "stat_multiplier_per_level": 0.01,
+        "cap_bonus": 1,
+        "duration_per_level_ms": 1000,
+        "max_duration_ms": 120000
+      },
+      "basis": "duration slope client; magnitude/caps proposed"
+    },
+    {
+      "id": 52009,
+      "name": "Võ Thần Lâm Thể",
+      "mode": 0,
+      "effect": "attack_or_defense_up",
+      "parameters": {
+        "stat_multiplier_per_level": 0.01,
+        "cap_bonus": 1,
+        "duration_per_level_ms": 1000,
+        "max_duration_ms": 120000
+      },
+      "basis": "duration slope client; magnitude/caps proposed"
+    },
+    {
+      "id": 53001,
+      "name": "Đan Điền Thổ Nạp",
+      "mode": 2,
+      "effect": "passive_stat",
+      "parameters": {
+        "stat": "max_hp",
+        "add_per_level": 12
+      },
+      "basis": "client"
+    },
+    {
+      "id": 53002,
+      "name": "Huyền Môn Thổ Nạp",
+      "mode": 2,
+      "effect": "passive_stat",
+      "parameters": {
+        "stat": "max_mp",
+        "add_per_level": 6
+      },
+      "basis": "client"
+    },
+    {
+      "id": 53003,
+      "name": "Kim Lí Hàn",
+      "mode": 2,
+      "effect": "passive_stat",
+      "parameters": {
+        "stat": "max_stamina",
+        "add_per_level": 1
+      },
+      "basis": "client"
+    },
+    {
+      "id": 53004,
+      "name": "Huyền Nguyên Công",
+      "mode": 2,
+      "effect": "passive_stat",
+      "parameters": {
+        "stat": "attack",
+        "add_per_level": 4
+      },
+      "basis": "client"
+    },
+    {
+      "id": 53005,
+      "name": "Tiểu Vô Tướng Công",
+      "mode": 2,
+      "effect": "passive_stat",
+      "parameters": {
+        "stat": "defense",
+        "add_per_level": 2.8
+      },
+      "basis": "client"
+    },
+    {
+      "id": 53006,
+      "name": "Địa Linh Chân Kinh",
+      "mode": 2,
+      "effect": "passive_stat",
+      "parameters": {
+        "stat": "dodge",
+        "add_per_level": 4
+      },
+      "basis": "client"
+    },
+    {
+      "id": 53007,
+      "name": "Chiến Khí Tâm Quyết",
+      "mode": 2,
+      "effect": "passive_stat",
+      "parameters": {
+        "stat": "crit",
+        "add_per_level": 1.2
+      },
+      "basis": "client"
+    },
+    {
+      "id": 53008,
+      "name": "Đại Kim Cang Lực",
+      "mode": 2,
+      "effect": "knockback_crit",
+      "parameters": {
+        "trigger": "faction skill 1",
+        "chance_per_level": 0.02,
+        "resist_id": 53009,
+        "resist_per_level": 0.02,
+        "distance_tiles": 1,
+        "damage_multiplier": 2,
+        "collision_check": true
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 53009,
+      "name": "Tu Di Sơn Lực",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.02,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53010,
+      "name": "Điểm Huyệt Tiệt Mạch",
+      "mode": 2,
+      "effect": "acupoint",
+      "parameters": {
+        "trigger": "faction skill 2",
+        "chance_per_level": 0.02,
+        "resist_id": 53011,
+        "resist_per_level": 0.02,
+        "duration_per_level_ms": 20,
+        "max_duration_ms": 3000
+      },
+      "basis": "zero base approved; duration cap proposed"
+    },
+    {
+      "id": 53011,
+      "name": "Bế Quan Phong Huyệt",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.02,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53012,
+      "name": "Ngũ Độc Kỳ Kinh",
+      "mode": 2,
+      "effect": "poison",
+      "parameters": {
+        "trigger": "faction skill 3",
+        "chance_per_level": 0.02,
+        "resist_id": 53013,
+        "resist_per_level": 0.02,
+        "duration_per_level_ms": 200,
+        "max_duration_ms": 10000,
+        "max_hp_damage_per_second": 0.002,
+        "tick_interval_ms": 1000,
+        "prorate_final_tick": true
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 53013,
+      "name": "Đường Môn Dược Ký",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.02,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53014,
+      "name": "Li Hợp Quyết",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53015,
+      "name": "Lưỡng Nghi Quyết",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53016,
+      "name": "Cố Bản Bồi Nguyên",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53017,
+      "name": "Giáp Cốt Công",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53018,
+      "name": "Ôn Nhẫn Quyết",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53019,
+      "name": "Thác Cốt Phân Cân",
+      "mode": 1,
+      "effect": "attack_slow",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53020,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false,
+        "attack_interval_multiplier": 1.3
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 53020,
+      "name": "Cự Linh Tâm Quyết",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53021,
+      "name": "Sư Tử Hống",
+      "mode": 0,
+      "effect": "movement_slow",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53022,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false,
+        "movement_speed_multiplier": 0.7
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 53022,
+      "name": "Như Phong Tự Bế",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53023,
+      "name": "Thiên Hoan Chưởng",
+      "mode": 0,
+      "effect": "accuracy_dodge_down",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53024,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false,
+        "affected_stat_multiplier": 0.8
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 53024,
+      "name": "Thính Thanh Biện Vị",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 53025,
+      "name": "Sát Chưởng",
+      "mode": 1,
+      "effect": "crit_critresist_down",
+      "parameters": {
+        "chance_per_level": 0.015,
+        "resist_id": 53026,
+        "resist_per_level": 0.015,
+        "duration_ms": 3000,
+        "direct_hp_damage": false,
+        "affected_stat_multiplier": 0.8
+      },
+      "basis": "proposed"
+    },
+    {
+      "id": 53026,
+      "name": "Chiến Quyết",
+      "mode": 2,
+      "effect": "passive_resistance",
+      "parameters": {
+        "chance_reduction_per_level": 0.015,
+        "formula": "subtract level contributions; clamp 0..1"
+      },
+      "basis": "client increments; subtraction reconstruction"
+    },
+    {
+      "id": 58001,
+      "name": "Phá Huyết Cuồng Sát",
+      "mode": 0,
+      "effect": "berserk",
+      "parameters": {
+        "attack_multiplier": 1.5,
+        "defense_multiplier": 0.75,
+        "duration_ms": 120000,
+        "cooldown_ms": 600000,
+        "mp_cost": 1000
+      },
+      "basis": "duration/cost/cooldown client; stat multipliers proposed"
+    },
+    {
+      "id": 58002,
+      "name": "Ngưng Huyết Ly Hồn",
+      "mode": 0,
+      "effect": "vitality",
+      "parameters": {
+        "max_hp_multiplier": 1.25,
+        "dodge_multiplier": 0.75,
+        "duration_ms": 180000,
+        "heal_on_gain": false
+      },
+      "basis": "duration client; stat multipliers proposed"
+    },
+    {
+      "id": 58003,
+      "name": "Tả Hữu Hỗ Bác",
+      "mode": 2,
+      "effect": "double_strike",
+      "parameters": {
+        "chance": 0.08,
+        "repeat_count": 1,
+        "extra_mp_cost": 0,
+        "can_trigger_procs_recursively": false
+      },
+      "basis": "chance client; chain rules proposed"
+    },
+    {
+      "id": 58004,
+      "name": "Đạn Chỉ Thần Thông",
+      "mode": 2,
+      "effect": "meridian_suppression",
+      "parameters": {
+        "chance": 0.08,
+        "duration_ms": 8000,
+        "cooldown_ms": 60000,
+        "remove_only_meridian_contributions": true
+      },
+      "basis": "chance/cooldown client; duration proposed",
+      "dependency": "Separate meridian stat source"
+    },
+    {
+      "id": 58005,
+      "name": "Càn Khôn Đại Nã Di",
+      "mode": 2,
+      "effect": "damage_redirect",
+      "parameters": {
+        "chance": 0.01,
+        "radius_tiles": 10,
+        "max_targets": 1,
+        "redirect_fraction": 1,
+        "no_recursive_redirect": true
+      },
+      "basis": "chance/radius client; transfer fraction proposed",
+      "dependency": "Valid enemy selection + PvP rules"
+    },
+    {
+      "id": 58006,
+      "name": "Ám Nhiên Tiêu Hồn Chưởng",
+      "mode": 2,
+      "effect": "blind",
+      "parameters": {
+        "chance": 0.08,
+        "duration_ms": 8000,
+        "cooldown_ms": 60000,
+        "client_status": 5
+      },
+      "basis": "client",
+      "dependency": "Proc on valid enemy hit"
+    },
+    {
+      "id": 58007,
+      "name": "Lăng Ba Vi Bộ",
+      "mode": 2,
+      "effect": "double_jump",
+      "parameters": {
+        "extra_jumps": 1,
+        "same_airborne_window": true
+      },
+      "basis": "client",
+      "dependency": "Jump protocol + server trajectory"
+    },
+    {
+      "id": 58008,
+      "name": "Long Tượng Bát Nhã Công",
+      "mode": 2,
+      "effect": "special_resistance",
+      "parameters": {
+        "chance": 0.05,
+        "against": [
+          58004,
+          58005,
+          58006
+        ],
+        "result": "cancel this application"
+      },
+      "basis": "chance client; full cancel proposed"
+    },
+    {
+      "id": 88001,
+      "name": "Giáng Long Thập Bát Chưởng",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 88002,
+      "name": "Giáng Long Thập Bát Chưởng",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 88003,
+      "name": "Giáng Long Thập Bát Chưởng",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 90001,
+      "name": "Dịch Cân Hoạt Huyết",
+      "mode": 0,
+      "effect": "cleanse_no_jump",
+      "parameters": {
+        "remove_effect": 52003,
+        "immunity_to": 52003,
+        "duration_by_training_stance_ms": {
+          "6": 1000,
+          "7": 2000,
+          "8": 3000,
+          "9": 4000,
+          "10": 5000,
+          "11": 6000,
+          "12": 8000
+        }
+      },
+      "basis": "client except stance10 inferred from typo; requires confirmation",
+      "dependency": "Actual Dich Can Kinh training stance, not skill level"
+    }
+  ]
+}

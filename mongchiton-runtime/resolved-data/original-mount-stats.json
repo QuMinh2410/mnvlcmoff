@@ -1,0 +1,280 @@
+{
+  "source": "https://h5.mongchiton.vn",
+  "capturedAt": "2026-11-22T04:28:53.430Z",
+  "list": [
+    {
+      "id": 1,
+      "horseId": 12111,
+      "name": "Hắc Mã (Thường)",
+      "avatar": 243,
+      "icon": 2279,
+      "quality": 1,
+      "grade": 1,
+      "useLevel": 10,
+      "speed": 7,
+      "attack": 3,
+      "defence": 3,
+      "crit": 7,
+      "dodge": 3,
+      "hp": 9,
+      "canRelease": true,
+      "end": 0,
+      "bank": 0
+    },
+    {
+      "id": 2,
+      "horseId": 12101,
+      "name": "Hoàng Mã (Thường)",
+      "avatar": 352,
+      "icon": 2865,
+      "quality": 1,
+      "grade": 1,
+      "useLevel": 1,
+      "speed": 7,
+      "attack": 3,
+      "defence": 3,
+      "crit": 7,
+      "dodge": 3,
+      "hp": 14,
+      "canRelease": true,
+      "end": 0,
+      "bank": 0
+    },
+    {
+      "id": 3,
+      "horseId": 12111,
+      "name": "Hắc Mã (Thường)",
+      "avatar": 243,
+      "icon": 2279,
+      "quality": 1,
+      "grade": 1,
+      "useLevel": 10,
+      "speed": 7,
+      "attack": 4,
+      "defence": 4,
+      "crit": 8,
+      "dodge": 4,
+      "hp": 9,
+      "canRelease": true,
+      "end": 0,
+      "bank": 0
+    }
+  ],
+  "details": {
+    "1": {
+      "id": 1,
+      "horseId": 12111,
+      "name": "Hắc Mã (Thường)",
+      "avatar": 243,
+      "icon": 2279,
+      "status": 0,
+      "quality": 1,
+      "grade": 1,
+      "savvy": 27,
+      "cost": 3786,
+      "expNow": 0,
+      "expMax": 13,
+      "fightNow": 0,
+      "fightMax": 0,
+      "pots": [
+        {
+          "now": 90,
+          "max": 112,
+          "extra": 0
+        },
+        {
+          "now": 100,
+          "max": 112,
+          "extra": 0
+        },
+        {
+          "now": 102,
+          "max": 112,
+          "extra": 0
+        },
+        {
+          "now": 96,
+          "max": 112,
+          "extra": 0
+        }
+      ],
+      "skills": [
+        55001,
+        55002
+      ],
+      "adds": [
+        7,
+        3,
+        2,
+        3,
+        3,
+        6,
+        3,
+        15,
+        5
+      ],
+      "dreams": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        5,
+        2
+      ],
+      "dream": 32,
+      "dreamSavvy": 2,
+      "dreamSkill": 2,
+      "dreamPot": 28,
+      "dreamPills": 0,
+      "canRelease": true,
+      "superType": 0,
+      "supers": []
+    },
+    "2": {
+      "id": 2,
+      "horseId": 12101,
+      "name": "Hoàng Mã (Thường)",
+      "avatar": 352,
+      "icon": 2865,
+      "status": 0,
+      "quality": 1,
+      "grade": 1,
+      "savvy": 24,
+      "cost": 3152,
+      "expNow": 0,
+      "expMax": 13,
+      "fightNow": 0,
+      "fightMax": 0,
+      "pots": [
+        {
+          "now": 71,
+          "max": 80,
+          "extra": 0
+        },
+        {
+          "now": 69,
+          "max": 80,
+          "extra": 0
+        },
+        {
+          "now": 71,
+          "max": 80,
+          "extra": 0
+        },
+        {
+          "now": 60,
+          "max": 80,
+          "extra": 0
+        }
+      ],
+      "skills": [
+        55001
+      ],
+      "adds": [
+        11,
+        6,
+        2,
+        3,
+        3,
+        6,
+        3,
+        15,
+        5
+      ],
+      "dreams": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        2
+      ],
+      "dream": 30,
+      "dreamSavvy": 2,
+      "dreamSkill": 1,
+      "dreamPot": 27,
+      "dreamPills": 0,
+      "canRelease": true,
+      "superType": 0,
+      "supers": []
+    },
+    "3": {
+      "id": 3,
+      "horseId": 12111,
+      "name": "Hắc Mã (Thường)",
+      "avatar": 243,
+      "icon": 2279,
+      "status": 0,
+      "quality": 1,
+      "grade": 1,
+      "savvy": 82,
+      "cost": 9300,
+      "expNow": 0,
+      "expMax": 13,
+      "fightNow": 0,
+      "fightMax": 0,
+      "pots": [
+        {
+          "now": 85,
+          "max": 112,
+          "extra": 0
+        },
+        {
+          "now": 96,
+          "max": 112,
+          "extra": 0
+        },
+        {
+          "now": 103,
+          "max": 112,
+          "extra": 0
+        },
+        {
+          "now": 111,
+          "max": 112,
+          "extra": 0
+        }
+      ],
+      "skills": [
+        55001,
+        55002
+      ],
+      "adds": [
+        7,
+        3,
+        2,
+        3,
+        3,
+        6,
+        3,
+        15,
+        5
+      ],
+      "dreams": [
+        2,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        6,
+        2
+      ],
+      "dream": 39,
+      "dreamSavvy": 8,
+      "dreamSkill": 2,
+      "dreamPot": 29,
+      "dreamPills": 0,
+      "canRelease": true,
+      "superType": 0,
+      "supers": []
+    }
+  }
+}

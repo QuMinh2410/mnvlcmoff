@@ -1,0 +1,38 @@
+{
+  "source": "Client-confirmed material identities; local balance for amounts, costs and success rates. Slot expansion is free on this local server.",
+  "maxSlots": 10,
+  "slotItem": 0,
+  "slotCount": 0,
+  "actionDelayMs": 500,
+  "maxGrade": 100,
+  "expPerGrade": 100,
+  "killExp": 10,
+  "practiceCopper": 1000,
+  "maxSavvy": 100,
+  "maxPot": 1000,
+  "maxDream": 100,
+  "materials": {
+    "1": 1007,
+    "2": 1007,
+    "3": 1007,
+    "4": 1007,
+    "5": 1007,
+    "6": 1007,
+    "7": 1008,
+    "9": 1230
+  },
+  "advances": [
+    12111,
+    12211,
+    12311,
+    12411,
+    12511,
+    12611,
+    12612
+  ],
+  "spiritStep": 5,
+  "spiritCraftItem": 2022,
+  "spiritCraftMs": 86400000,
+  "advanceCharm": 1009,
+  "luckyItem": 1011
+}

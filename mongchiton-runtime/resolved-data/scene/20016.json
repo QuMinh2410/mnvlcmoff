@@ -1,0 +1,1 @@
+{"bgSound":"3358","h":48,"id":20016,"name":"Bạch Hổ Đường","npcs":[{"id":1370,"name":"Hoàng Dung","nickname":"","sceneId":20016,"x":54,"y":20,"model":302,"type":2,"direction":0,"talk":"Có phải thiếu hiệp là bạn của Dương Quá không?","icon":2182}],"pathName":"baihutang","permitPvp":true,"trans":[{"id":614,"x":16,"y":39,"target":20028,"targetName":"Tương Dương Phủ"}],"w":80}

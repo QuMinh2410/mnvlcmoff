@@ -1,0 +1,7017 @@
+{
+  "nodes": [
+    {
+      "id": 101,
+      "tier": 0,
+      "branch": 1,
+      "name": "Phần thưởng thông mạch Dương Duy",
+      "add": [
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 102,
+      "tier": 0,
+      "branch": 1,
+      "name": "Kim Môn",
+      "add": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 103,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Giao",
+      "add": [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 104,
+      "tier": 0,
+      "branch": 1,
+      "name": "Nao Du",
+      "add": [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 105,
+      "tier": 0,
+      "branch": 1,
+      "name": "Thiên Liêu",
+      "add": [
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 106,
+      "tier": 0,
+      "branch": 1,
+      "name": "Kiên Tỉnh",
+      "add": [
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 107,
+      "tier": 0,
+      "branch": 1,
+      "name": "Đầu Duy",
+      "add": [
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 108,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Bản",
+      "add": [
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 109,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Bạch",
+      "add": [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 110,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Lâm",
+      "add": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 111,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Mục",
+      "add": [
+        21,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 112,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Chính",
+      "add": [
+        23,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 113,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Thừa",
+      "add": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 114,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Não",
+      "add": [
+        26,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 115,
+      "tier": 0,
+      "branch": 1,
+      "name": "Dương Phong",
+      "add": [
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 116,
+      "tier": 0,
+      "branch": 1,
+      "name": "Phong Phủ",
+      "add": [
+        29,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 117,
+      "tier": 0,
+      "branch": 1,
+      "name": "Á Môn",
+      "add": [
+        31,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 118,
+      "tier": 0,
+      "branch": 1,
+      "name": "Vân Môn",
+      "add": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 119,
+      "tier": 0,
+      "branch": 1,
+      "name": "Xích Trạch",
+      "add": [
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 120,
+      "tier": 0,
+      "branch": 1,
+      "name": "Khổng Tối",
+      "add": [
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 121,
+      "tier": 0,
+      "branch": 1,
+      "name": "Liệt Khuyết",
+      "add": [
+        37,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 122,
+      "tier": 0,
+      "branch": 1,
+      "name": "Kinh Cừ",
+      "add": [
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 123,
+      "tier": 0,
+      "branch": 1,
+      "name": "Thái Uyên",
+      "add": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 124,
+      "tier": 0,
+      "branch": 1,
+      "name": "Ngư Tế",
+      "add": [
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 125,
+      "tier": 0,
+      "branch": 1,
+      "name": "Thiếu Thương",
+      "add": [
+        44,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 201,
+      "tier": 0,
+      "branch": 2,
+      "name": "Phần thưởng thông mạch Âm Duy",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 202,
+      "tier": 0,
+      "branch": 2,
+      "name": "Phủ Xá",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 203,
+      "tier": 0,
+      "branch": 2,
+      "name": "Đại Hoành",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        21,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 204,
+      "tier": 0,
+      "branch": 2,
+      "name": "Âm Dương",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        24,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 205,
+      "tier": 0,
+      "branch": 2,
+      "name": "Phúc Ai",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 206,
+      "tier": 0,
+      "branch": 2,
+      "name": "Kỳ Môn",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        26,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 207,
+      "tier": 0,
+      "branch": 2,
+      "name": "Liêm Tuyền",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 208,
+      "tier": 0,
+      "branch": 2,
+      "name": "Cục Tuyền",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        34,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 209,
+      "tier": 0,
+      "branch": 2,
+      "name": "Thanh Linh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 210,
+      "tier": 0,
+      "branch": 2,
+      "name": "Thiếu Hải",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        42,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 211,
+      "tier": 0,
+      "branch": 2,
+      "name": "Linh Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 212,
+      "tier": 0,
+      "branch": 2,
+      "name": "Thông Lý",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        50,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 213,
+      "tier": 0,
+      "branch": 2,
+      "name": "Âm Khích",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 214,
+      "tier": 0,
+      "branch": 2,
+      "name": "Thần Môn",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        80,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 215,
+      "tier": 0,
+      "branch": 2,
+      "name": "Thiếu Phủ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 216,
+      "tier": 0,
+      "branch": 2,
+      "name": "Thiếu Xung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        101,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 217,
+      "tier": 0,
+      "branch": 2,
+      "name": "Trúc Tân",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        71,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 301,
+      "tier": 0,
+      "branch": 3,
+      "name": "Phần thưởng thông mạch Dương Nghiêu",
+      "add": [
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 302,
+      "tier": 0,
+      "branch": 3,
+      "name": "Thân Mạch",
+      "add": [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 303,
+      "tier": 0,
+      "branch": 3,
+      "name": "Bộc Sâm",
+      "add": [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 304,
+      "tier": 0,
+      "branch": 3,
+      "name": "Phu Dương",
+      "add": [
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 305,
+      "tier": 0,
+      "branch": 3,
+      "name": "Cư Liêu",
+      "add": [
+        13,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 306,
+      "tier": 0,
+      "branch": 3,
+      "name": "Đại Nao",
+      "add": [
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 307,
+      "tier": 0,
+      "branch": 3,
+      "name": "Kiên Ngung",
+      "add": [
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 308,
+      "tier": 0,
+      "branch": 3,
+      "name": "Cự Cốt",
+      "add": [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 309,
+      "tier": 0,
+      "branch": 3,
+      "name": "Địa Thương",
+      "add": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 310,
+      "tier": 0,
+      "branch": 3,
+      "name": "Cự Liêu",
+      "add": [
+        21,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 311,
+      "tier": 0,
+      "branch": 3,
+      "name": "Thừa Khắp",
+      "add": [
+        23,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 312,
+      "tier": 0,
+      "branch": 3,
+      "name": "Ngư Phong",
+      "add": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 313,
+      "tier": 0,
+      "branch": 3,
+      "name": "Toản Trúc",
+      "add": [
+        26,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 314,
+      "tier": 0,
+      "branch": 3,
+      "name": "Kiên Xung",
+      "add": [
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 315,
+      "tier": 0,
+      "branch": 3,
+      "name": "Khúc Sai",
+      "add": [
+        29,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 316,
+      "tier": 0,
+      "branch": 3,
+      "name": "Ngũ Xứ",
+      "add": [
+        31,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 317,
+      "tier": 0,
+      "branch": 3,
+      "name": "Thừa Quang",
+      "add": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 318,
+      "tier": 0,
+      "branch": 3,
+      "name": "Thiên Thông",
+      "add": [
+        34,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 319,
+      "tier": 0,
+      "branch": 3,
+      "name": "Lạc Khước",
+      "add": [
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 320,
+      "tier": 0,
+      "branch": 3,
+      "name": "Ngọc Chẩm",
+      "add": [
+        37,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 321,
+      "tier": 0,
+      "branch": 3,
+      "name": "Thiên Trụ",
+      "add": [
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 322,
+      "tier": 0,
+      "branch": 3,
+      "name": "Thừa Sơn",
+      "add": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 323,
+      "tier": 0,
+      "branch": 3,
+      "name": "Phi Dương",
+      "add": [
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 324,
+      "tier": 0,
+      "branch": 3,
+      "name": "Côn Luân",
+      "add": [
+        44,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 401,
+      "tier": 0,
+      "branch": 4,
+      "name": "Phần thưởng thông mạch Âm Nghiêu",
+      "add": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 402,
+      "tier": 0,
+      "branch": 4,
+      "name": "Nhiên Cốc",
+      "add": [
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 403,
+      "tier": 0,
+      "branch": 4,
+      "name": "Chiếu Hải",
+      "add": [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 404,
+      "tier": 0,
+      "branch": 4,
+      "name": "Giao Tín",
+      "add": [
+        0,
+        0,
+        0,
+        12,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 405,
+      "tier": 0,
+      "branch": 4,
+      "name": "Âm Cốc",
+      "add": [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 406,
+      "tier": 0,
+      "branch": 4,
+      "name": "Hoành Cốc",
+      "add": [
+        0,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 407,
+      "tier": 0,
+      "branch": 4,
+      "name": "Âm Khí",
+      "add": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 408,
+      "tier": 0,
+      "branch": 4,
+      "name": "Nhũ Căn",
+      "add": [
+        0,
+        0,
+        0,
+        21,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 409,
+      "tier": 0,
+      "branch": 4,
+      "name": "Bồn Khuyết",
+      "add": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 410,
+      "tier": 0,
+      "branch": 4,
+      "name": "Nhân Nghi",
+      "add": [
+        0,
+        0,
+        0,
+        26,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 411,
+      "tier": 0,
+      "branch": 4,
+      "name": "Tinh Minh",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 412,
+      "tier": 0,
+      "branch": 4,
+      "name": "Bất Dung",
+      "add": [
+        0,
+        0,
+        0,
+        31,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 413,
+      "tier": 0,
+      "branch": 4,
+      "name": "Lương Môn",
+      "add": [
+        0,
+        0,
+        0,
+        34,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 414,
+      "tier": 0,
+      "branch": 4,
+      "name": "Hoành Tị",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 415,
+      "tier": 0,
+      "branch": 4,
+      "name": "Túc Tam",
+      "add": [
+        0,
+        0,
+        0,
+        39,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 416,
+      "tier": 0,
+      "branch": 4,
+      "name": "Phong Long",
+      "add": [
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 417,
+      "tier": 0,
+      "branch": 4,
+      "name": "Giải Khê",
+      "add": [
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 418,
+      "tier": 0,
+      "branch": 4,
+      "name": "Xung Dương",
+      "add": [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 419,
+      "tier": 0,
+      "branch": 4,
+      "name": "Thuộc Đoài",
+      "add": [
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 501,
+      "tier": 0,
+      "branch": 5,
+      "name": "Phần thưởng thông Đới Mạch",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        160,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 502,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Huyệt",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 503,
+      "tier": 0,
+      "branch": 5,
+      "name": "Ngũ Xu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        15,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 504,
+      "tier": 0,
+      "branch": 5,
+      "name": "Duy Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        24,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 505,
+      "tier": 0,
+      "branch": 5,
+      "name": "Thiên Xung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        29,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 506,
+      "tier": 0,
+      "branch": 5,
+      "name": "Phù Bạch",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        23,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 507,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đầu Khiếu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        37,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 508,
+      "tier": 0,
+      "branch": 5,
+      "name": "Hoàn Cốt",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 509,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Bản",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 510,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Dương",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        39,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 511,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Lâm",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        53,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 512,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Mục",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        56,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 513,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Chính",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        61,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 514,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Thừa",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        55,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 515,
+      "tier": 0,
+      "branch": 5,
+      "name": "Đới Não",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        69,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 516,
+      "tier": 0,
+      "branch": 5,
+      "name": "Ngoại Khâu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        72,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 517,
+      "tier": 0,
+      "branch": 5,
+      "name": "Quang Minh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        77,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 518,
+      "tier": 0,
+      "branch": 5,
+      "name": "Dương Phụ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        80,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 519,
+      "tier": 0,
+      "branch": 5,
+      "name": "Huyền Trung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        85,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 520,
+      "tier": 0,
+      "branch": 5,
+      "name": "Khâu Hư",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        88,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 601,
+      "tier": 0,
+      "branch": 6,
+      "name": "Phần thưởng thông Xung Mạch",
+      "add": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 602,
+      "tier": 0,
+      "branch": 6,
+      "name": "Hội Âm",
+      "add": [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 603,
+      "tier": 0,
+      "branch": 6,
+      "name": "Âm Giao",
+      "add": [
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 604,
+      "tier": 0,
+      "branch": 6,
+      "name": "Khí Xung",
+      "add": [
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 605,
+      "tier": 0,
+      "branch": 6,
+      "name": "Hoành Cốt",
+      "add": [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 606,
+      "tier": 0,
+      "branch": 6,
+      "name": "Xung Đại",
+      "add": [
+        0,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 607,
+      "tier": 0,
+      "branch": 6,
+      "name": "Khí Huyệt",
+      "add": [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 608,
+      "tier": 0,
+      "branch": 6,
+      "name": "Tứ Mãn",
+      "add": [
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 609,
+      "tier": 0,
+      "branch": 6,
+      "name": "Xung Chú",
+      "add": [
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 610,
+      "tier": 0,
+      "branch": 6,
+      "name": "Mang Du",
+      "add": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 611,
+      "tier": 0,
+      "branch": 6,
+      "name": "Thương Khúc",
+      "add": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 612,
+      "tier": 0,
+      "branch": 6,
+      "name": "Thạch Qua",
+      "add": [
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 613,
+      "tier": 0,
+      "branch": 6,
+      "name": "Âm Đô",
+      "add": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 614,
+      "tier": 0,
+      "branch": 6,
+      "name": "Thông Cốc",
+      "add": [
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 615,
+      "tier": 0,
+      "branch": 6,
+      "name": "U Môn",
+      "add": [
+        0,
+        0,
+        0,
+        29,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 616,
+      "tier": 0,
+      "branch": 6,
+      "name": "Quan Môn",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 617,
+      "tier": 0,
+      "branch": 6,
+      "name": "Thái Ất",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 618,
+      "tier": 0,
+      "branch": 6,
+      "name": "Thiên Xu",
+      "add": [
+        0,
+        0,
+        0,
+        36,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 619,
+      "tier": 0,
+      "branch": 6,
+      "name": "Đại Cự",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 620,
+      "tier": 0,
+      "branch": 6,
+      "name": "Quy Lai",
+      "add": [
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 621,
+      "tier": 0,
+      "branch": 6,
+      "name": "Hoạt Nhục",
+      "add": [
+        0,
+        0,
+        0,
+        44,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 622,
+      "tier": 0,
+      "branch": 6,
+      "name": "Ngoại Lăng",
+      "add": [
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 623,
+      "tier": 0,
+      "branch": 6,
+      "name": "Thủy Đạo",
+      "add": [
+        0,
+        0,
+        12,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 624,
+      "tier": 0,
+      "branch": 6,
+      "name": "Thủy Đột",
+      "add": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 625,
+      "tier": 0,
+      "branch": 6,
+      "name": "Khí Xá",
+      "add": [
+        0,
+        0,
+        13,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 701,
+      "tier": 0,
+      "branch": 7,
+      "name": "Phần thưởng thông Nhâm Mạch",
+      "add": [
+        0,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 702,
+      "tier": 0,
+      "branch": 7,
+      "name": "Khúc Cốt",
+      "add": [
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 703,
+      "tier": 0,
+      "branch": 7,
+      "name": "Trung Cực",
+      "add": [
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 704,
+      "tier": 0,
+      "branch": 7,
+      "name": "Quan Nguyên",
+      "add": [
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 705,
+      "tier": 0,
+      "branch": 7,
+      "name": "Hạ Quản",
+      "add": [
+        0,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 706,
+      "tier": 0,
+      "branch": 7,
+      "name": "Trung Quản",
+      "add": [
+        0,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 707,
+      "tier": 0,
+      "branch": 7,
+      "name": "Thượng Quản",
+      "add": [
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 708,
+      "tier": 0,
+      "branch": 7,
+      "name": "Thiên Đột",
+      "add": [
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 709,
+      "tier": 0,
+      "branch": 7,
+      "name": "Nhâm Liêm",
+      "add": [
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 710,
+      "tier": 0,
+      "branch": 7,
+      "name": "Thừa Tương",
+      "add": [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 711,
+      "tier": 0,
+      "branch": 7,
+      "name": "Đại Trung",
+      "add": [
+        0,
+        21,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 712,
+      "tier": 0,
+      "branch": 7,
+      "name": "Thủy Tuyền",
+      "add": [
+        0,
+        23,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 713,
+      "tier": 0,
+      "branch": 7,
+      "name": "Nhâm Đại",
+      "add": [
+        0,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 714,
+      "tier": 0,
+      "branch": 7,
+      "name": "Linh Hư",
+      "add": [
+        0,
+        26,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 715,
+      "tier": 0,
+      "branch": 7,
+      "name": "Cơ Môn",
+      "add": [
+        0,
+        28,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 716,
+      "tier": 0,
+      "branch": 7,
+      "name": "Thông Tuyền",
+      "add": [
+        0,
+        29,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 717,
+      "tier": 0,
+      "branch": 7,
+      "name": "Thần Phong",
+      "add": [
+        0,
+        31,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 718,
+      "tier": 0,
+      "branch": 7,
+      "name": "Địa Cơ",
+      "add": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 719,
+      "tier": 0,
+      "branch": 7,
+      "name": "Huyết Hải",
+      "add": [
+        0,
+        34,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 720,
+      "tier": 0,
+      "branch": 7,
+      "name": "Phục Thông",
+      "add": [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 721,
+      "tier": 0,
+      "branch": 7,
+      "name": "Bộ Lang",
+      "add": [
+        0,
+        37,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 722,
+      "tier": 0,
+      "branch": 7,
+      "name": "Thần Tàng",
+      "add": [
+        0,
+        39,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 723,
+      "tier": 0,
+      "branch": 7,
+      "name": "Du Phủ",
+      "add": [
+        0,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 724,
+      "tier": 0,
+      "branch": 7,
+      "name": "Phúc Lưu",
+      "add": [
+        0,
+        42,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 725,
+      "tier": 0,
+      "branch": 7,
+      "name": "Âm Lăng",
+      "add": [
+        0,
+        44,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 801,
+      "tier": 0,
+      "branch": 8,
+      "name": "Phần thưởng thông Đốc Mạch",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        192,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 802,
+      "tier": 0,
+      "branch": 8,
+      "name": "Trường Ca",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        16,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 803,
+      "tier": 0,
+      "branch": 8,
+      "name": "Yên Du",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        21,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 804,
+      "tier": 0,
+      "branch": 8,
+      "name": "Nhập Mệnh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 805,
+      "tier": 0,
+      "branch": 8,
+      "name": "Huyền Xu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        29,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 806,
+      "tier": 0,
+      "branch": 8,
+      "name": "Tích Trung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 807,
+      "tier": 0,
+      "branch": 8,
+      "name": "Chí Trung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        37,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 808,
+      "tier": 0,
+      "branch": 8,
+      "name": "Cân Thúc",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        31,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 809,
+      "tier": 0,
+      "branch": 8,
+      "name": "Quy Linh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 810,
+      "tier": 0,
+      "branch": 8,
+      "name": "Thần Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 811,
+      "tier": 0,
+      "branch": 8,
+      "name": "Thân Trụ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        53,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 812,
+      "tier": 0,
+      "branch": 8,
+      "name": "Đào Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        56,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 813,
+      "tier": 0,
+      "branch": 8,
+      "name": "Đại Chủy",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        47,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 814,
+      "tier": 0,
+      "branch": 8,
+      "name": "Liên Phong",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 815,
+      "tier": 0,
+      "branch": 8,
+      "name": "Não Hộ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        69,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 816,
+      "tier": 0,
+      "branch": 8,
+      "name": "Cường Gián",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        72,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 817,
+      "tier": 0,
+      "branch": 8,
+      "name": "Hậu Đỉnh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        77,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 818,
+      "tier": 0,
+      "branch": 8,
+      "name": "Bách Hội",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        58,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 819,
+      "tier": 0,
+      "branch": 8,
+      "name": "Thông Tín",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        85,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 820,
+      "tier": 0,
+      "branch": 8,
+      "name": "Thượng Ti",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        88,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 821,
+      "tier": 0,
+      "branch": 8,
+      "name": "Thần Đình",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        93,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 822,
+      "tier": 0,
+      "branch": 8,
+      "name": "Tố Tâm",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        96,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 823,
+      "tier": 0,
+      "branch": 8,
+      "name": "Thủy Câu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        66,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 824,
+      "tier": 0,
+      "branch": 8,
+      "name": "Đoái Đoan",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        104,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 825,
+      "tier": 0,
+      "branch": 8,
+      "name": "Ngân Giao",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        109,
+        0,
+        0
+      ],
+      "zhenqi": 500,
+      "odds": 1000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 101,
+      "tier": 1,
+      "branch": 1,
+      "name": "Thông mạch Dương Duy-Chân Long",
+      "add": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 102,
+      "tier": 1,
+      "branch": 1,
+      "name": "Kim Môn",
+      "add": [
+        14,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 103,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Giao",
+      "add": [
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 104,
+      "tier": 1,
+      "branch": 1,
+      "name": "Nao Du",
+      "add": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 105,
+      "tier": 1,
+      "branch": 1,
+      "name": "Thiên Liêu",
+      "add": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 106,
+      "tier": 1,
+      "branch": 1,
+      "name": "Kiên Tỉnh",
+      "add": [
+        26,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 107,
+      "tier": 1,
+      "branch": 1,
+      "name": "Đầu Duy",
+      "add": [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 108,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Bản",
+      "add": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 109,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Bạch",
+      "add": [
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 110,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Lâm",
+      "add": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 111,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Mục",
+      "add": [
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 112,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Chính",
+      "add": [
+        46,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 113,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Thừa",
+      "add": [
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 114,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Não",
+      "add": [
+        52,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 115,
+      "tier": 1,
+      "branch": 1,
+      "name": "Dương Phong",
+      "add": [
+        56,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 116,
+      "tier": 1,
+      "branch": 1,
+      "name": "Phong Phủ",
+      "add": [
+        58,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 117,
+      "tier": 1,
+      "branch": 1,
+      "name": "Á Môn",
+      "add": [
+        62,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 118,
+      "tier": 1,
+      "branch": 1,
+      "name": "Vân Môn",
+      "add": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 119,
+      "tier": 1,
+      "branch": 1,
+      "name": "Xích Trạch",
+      "add": [
+        68,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 120,
+      "tier": 1,
+      "branch": 1,
+      "name": "Khổng Tối",
+      "add": [
+        72,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 121,
+      "tier": 1,
+      "branch": 1,
+      "name": "Liệt Khuyết",
+      "add": [
+        74,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 122,
+      "tier": 1,
+      "branch": 1,
+      "name": "Kinh Cừ",
+      "add": [
+        78,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 123,
+      "tier": 1,
+      "branch": 1,
+      "name": "Thái Uyên",
+      "add": [
+        80,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 124,
+      "tier": 1,
+      "branch": 1,
+      "name": "Ngư Tế",
+      "add": [
+        84,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 125,
+      "tier": 1,
+      "branch": 1,
+      "name": "Thiếu Thương",
+      "add": [
+        88,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 201,
+      "tier": 1,
+      "branch": 2,
+      "name": "Thông mạch Dương Duy-Chân Long",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        128,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 202,
+      "tier": 1,
+      "branch": 2,
+      "name": "Phủ Xá",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        26,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 203,
+      "tier": 1,
+      "branch": 2,
+      "name": "Đại Hoành",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        42,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 204,
+      "tier": 1,
+      "branch": 2,
+      "name": "Âm Dương",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 205,
+      "tier": 1,
+      "branch": 2,
+      "name": "Phúc Ai",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 206,
+      "tier": 1,
+      "branch": 2,
+      "name": "Kỳ Môn",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        52,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 207,
+      "tier": 1,
+      "branch": 2,
+      "name": "Liêm Tuyền",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        80,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 208,
+      "tier": 1,
+      "branch": 2,
+      "name": "Cục Tuyền",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        68,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 209,
+      "tier": 1,
+      "branch": 2,
+      "name": "Thanh Linh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        96,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 210,
+      "tier": 1,
+      "branch": 2,
+      "name": "Thiếu Hải",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        84,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 211,
+      "tier": 1,
+      "branch": 2,
+      "name": "Linh Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        122,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 212,
+      "tier": 1,
+      "branch": 2,
+      "name": "Thông Lý",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 213,
+      "tier": 1,
+      "branch": 2,
+      "name": "Âm Khích",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        128,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 214,
+      "tier": 1,
+      "branch": 2,
+      "name": "Thần Môn",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        160,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 215,
+      "tier": 1,
+      "branch": 2,
+      "name": "Thiếu Phủ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        126,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 216,
+      "tier": 1,
+      "branch": 2,
+      "name": "Thiếu Xung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        202,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 217,
+      "tier": 1,
+      "branch": 2,
+      "name": "Trúc Tân",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        142,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 301,
+      "tier": 1,
+      "branch": 3,
+      "name": "Thông mạch Dương Nghiêu-Chân Long",
+      "add": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 302,
+      "tier": 1,
+      "branch": 3,
+      "name": "Thân Mạch",
+      "add": [
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 303,
+      "tier": 1,
+      "branch": 3,
+      "name": "Bộc Sâm",
+      "add": [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 304,
+      "tier": 1,
+      "branch": 3,
+      "name": "Phu Dương",
+      "add": [
+        24,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 305,
+      "tier": 1,
+      "branch": 3,
+      "name": "Cư Liêu",
+      "add": [
+        26,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 306,
+      "tier": 1,
+      "branch": 3,
+      "name": "Đại Nao",
+      "add": [
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 307,
+      "tier": 1,
+      "branch": 3,
+      "name": "Kiên Ngung",
+      "add": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 308,
+      "tier": 1,
+      "branch": 3,
+      "name": "Cự Cốt",
+      "add": [
+        36,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 309,
+      "tier": 1,
+      "branch": 3,
+      "name": "Địa Thương",
+      "add": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 310,
+      "tier": 1,
+      "branch": 3,
+      "name": "Cự Liêu",
+      "add": [
+        42,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 311,
+      "tier": 1,
+      "branch": 3,
+      "name": "Thừa Khắp",
+      "add": [
+        46,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 312,
+      "tier": 1,
+      "branch": 3,
+      "name": "Ngư Phong",
+      "add": [
+        48,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 313,
+      "tier": 1,
+      "branch": 3,
+      "name": "Toản Trúc",
+      "add": [
+        52,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 314,
+      "tier": 1,
+      "branch": 3,
+      "name": "Kiên Xung",
+      "add": [
+        56,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 315,
+      "tier": 1,
+      "branch": 3,
+      "name": "Khúc Sai",
+      "add": [
+        58,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 316,
+      "tier": 1,
+      "branch": 3,
+      "name": "Ngũ Xứ",
+      "add": [
+        62,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 317,
+      "tier": 1,
+      "branch": 3,
+      "name": "Thừa Quang",
+      "add": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 318,
+      "tier": 1,
+      "branch": 3,
+      "name": "Thiên Thông",
+      "add": [
+        68,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 319,
+      "tier": 1,
+      "branch": 3,
+      "name": "Lạc Khước",
+      "add": [
+        72,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 320,
+      "tier": 1,
+      "branch": 3,
+      "name": "Ngọc Chẩm",
+      "add": [
+        74,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 321,
+      "tier": 1,
+      "branch": 3,
+      "name": "Thiên Trụ",
+      "add": [
+        78,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 322,
+      "tier": 1,
+      "branch": 3,
+      "name": "Thừa Sơn",
+      "add": [
+        80,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 323,
+      "tier": 1,
+      "branch": 3,
+      "name": "Phi Dương",
+      "add": [
+        84,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 324,
+      "tier": 1,
+      "branch": 3,
+      "name": "Côn Luân",
+      "add": [
+        88,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 401,
+      "tier": 1,
+      "branch": 4,
+      "name": "Thông mạch Âm Nghiêu-Chân Long",
+      "add": [
+        0,
+        0,
+        0,
+        96,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 402,
+      "tier": 1,
+      "branch": 4,
+      "name": "Nhiên Cốc",
+      "add": [
+        0,
+        0,
+        0,
+        14,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 403,
+      "tier": 1,
+      "branch": 4,
+      "name": "Chiếu Hải",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 404,
+      "tier": 1,
+      "branch": 4,
+      "name": "Giao Tín",
+      "add": [
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 405,
+      "tier": 1,
+      "branch": 4,
+      "name": "Âm Cốc",
+      "add": [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 406,
+      "tier": 1,
+      "branch": 4,
+      "name": "Hoành Cốc",
+      "add": [
+        0,
+        0,
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 407,
+      "tier": 1,
+      "branch": 4,
+      "name": "Âm Khí",
+      "add": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 408,
+      "tier": 1,
+      "branch": 4,
+      "name": "Nhũ Căn",
+      "add": [
+        0,
+        0,
+        0,
+        42,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 409,
+      "tier": 1,
+      "branch": 4,
+      "name": "Bồn Khuyết",
+      "add": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 410,
+      "tier": 1,
+      "branch": 4,
+      "name": "Nhân Nghi",
+      "add": [
+        0,
+        0,
+        0,
+        52,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 411,
+      "tier": 1,
+      "branch": 4,
+      "name": "Tinh Minh",
+      "add": [
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 412,
+      "tier": 1,
+      "branch": 4,
+      "name": "Bất Dung",
+      "add": [
+        0,
+        0,
+        0,
+        62,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 413,
+      "tier": 1,
+      "branch": 4,
+      "name": "Lương Môn",
+      "add": [
+        0,
+        0,
+        0,
+        68,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 414,
+      "tier": 1,
+      "branch": 4,
+      "name": "Hoành Tị",
+      "add": [
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 415,
+      "tier": 1,
+      "branch": 4,
+      "name": "Túc Tam",
+      "add": [
+        0,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 416,
+      "tier": 1,
+      "branch": 4,
+      "name": "Phong Long",
+      "add": [
+        0,
+        0,
+        0,
+        80,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 417,
+      "tier": 1,
+      "branch": 4,
+      "name": "Giải Khê",
+      "add": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 418,
+      "tier": 1,
+      "branch": 4,
+      "name": "Xung Dương",
+      "add": [
+        0,
+        0,
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 419,
+      "tier": 1,
+      "branch": 4,
+      "name": "Thuộc Đoài",
+      "add": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 501,
+      "tier": 1,
+      "branch": 5,
+      "name": "Thông Đới Mạch-Chân Long",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        320,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 502,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Huyệt",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 503,
+      "tier": 1,
+      "branch": 5,
+      "name": "Ngũ Xu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        30,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 504,
+      "tier": 1,
+      "branch": 5,
+      "name": "Duy Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 505,
+      "tier": 1,
+      "branch": 5,
+      "name": "Thiên Xung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        58,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 506,
+      "tier": 1,
+      "branch": 5,
+      "name": "Phù Bạch",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        46,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 507,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đầu Khiếu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        74,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 508,
+      "tier": 1,
+      "branch": 5,
+      "name": "Hoàn Cốt",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        80,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 509,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Bản",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        90,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 510,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Dương",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        78,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 511,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Lâm",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        106,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 512,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Mục",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        112,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 513,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Chính",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        122,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 514,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Thừa",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        110,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 515,
+      "tier": 1,
+      "branch": 5,
+      "name": "Đới Não",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        138,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 516,
+      "tier": 1,
+      "branch": 5,
+      "name": "Ngoại Khâu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        144,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 517,
+      "tier": 1,
+      "branch": 5,
+      "name": "Quang Minh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        154,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 518,
+      "tier": 1,
+      "branch": 5,
+      "name": "Dương Phụ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        160,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 519,
+      "tier": 1,
+      "branch": 5,
+      "name": "Huyền Trung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        170,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 520,
+      "tier": 1,
+      "branch": 5,
+      "name": "Khâu Hư",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 601,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thông Xung Mạch-Chân Long",
+      "add": [
+        0,
+        0,
+        32,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 602,
+      "tier": 1,
+      "branch": 6,
+      "name": "Hội Âm",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 603,
+      "tier": 1,
+      "branch": 6,
+      "name": "Âm Giao",
+      "add": [
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 604,
+      "tier": 1,
+      "branch": 6,
+      "name": "Khí Xung",
+      "add": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 605,
+      "tier": 1,
+      "branch": 6,
+      "name": "Hoành Cốt",
+      "add": [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 606,
+      "tier": 1,
+      "branch": 6,
+      "name": "Xung Đại",
+      "add": [
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 607,
+      "tier": 1,
+      "branch": 6,
+      "name": "Khí Huyệt",
+      "add": [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 608,
+      "tier": 1,
+      "branch": 6,
+      "name": "Tứ Mãn",
+      "add": [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 609,
+      "tier": 1,
+      "branch": 6,
+      "name": "Xung Chú",
+      "add": [
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 610,
+      "tier": 1,
+      "branch": 6,
+      "name": "Mang Du",
+      "add": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 611,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thương Khúc",
+      "add": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 612,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thạch Qua",
+      "add": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 613,
+      "tier": 1,
+      "branch": 6,
+      "name": "Âm Đô",
+      "add": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 614,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thông Cốc",
+      "add": [
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 615,
+      "tier": 1,
+      "branch": 6,
+      "name": "U Môn",
+      "add": [
+        0,
+        0,
+        0,
+        58,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 616,
+      "tier": 1,
+      "branch": 6,
+      "name": "Quan Môn",
+      "add": [
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 617,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thái Ất",
+      "add": [
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 618,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thiên Xu",
+      "add": [
+        0,
+        0,
+        0,
+        72,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 619,
+      "tier": 1,
+      "branch": 6,
+      "name": "Đại Cự",
+      "add": [
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 620,
+      "tier": 1,
+      "branch": 6,
+      "name": "Quy Lai",
+      "add": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 621,
+      "tier": 1,
+      "branch": 6,
+      "name": "Hoạt Nhục",
+      "add": [
+        0,
+        0,
+        0,
+        88,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 622,
+      "tier": 1,
+      "branch": 6,
+      "name": "Ngoại Lăng",
+      "add": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 623,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thủy Đạo",
+      "add": [
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 624,
+      "tier": 1,
+      "branch": 6,
+      "name": "Thủy Đột",
+      "add": [
+        0,
+        0,
+        0,
+        96,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 625,
+      "tier": 1,
+      "branch": 6,
+      "name": "Khí Xá",
+      "add": [
+        0,
+        0,
+        26,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 701,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thông Nhâm Mạch-Chân Long",
+      "add": [
+        0,
+        96,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 702,
+      "tier": 1,
+      "branch": 7,
+      "name": "Khúc Cốt",
+      "add": [
+        0,
+        14,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 703,
+      "tier": 1,
+      "branch": 7,
+      "name": "Trung Cực",
+      "add": [
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 704,
+      "tier": 1,
+      "branch": 7,
+      "name": "Quan Nguyên",
+      "add": [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 705,
+      "tier": 1,
+      "branch": 7,
+      "name": "Hạ Quản",
+      "add": [
+        0,
+        24,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 706,
+      "tier": 1,
+      "branch": 7,
+      "name": "Trung Quản",
+      "add": [
+        0,
+        26,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 707,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thượng Quản",
+      "add": [
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 708,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thiên Đột",
+      "add": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 709,
+      "tier": 1,
+      "branch": 7,
+      "name": "Nhâm Liêm",
+      "add": [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 710,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thừa Tương",
+      "add": [
+        0,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 711,
+      "tier": 1,
+      "branch": 7,
+      "name": "Đại Trung",
+      "add": [
+        0,
+        42,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 712,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thủy Tuyền",
+      "add": [
+        0,
+        46,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 713,
+      "tier": 1,
+      "branch": 7,
+      "name": "Nhâm Đại",
+      "add": [
+        0,
+        48,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 714,
+      "tier": 1,
+      "branch": 7,
+      "name": "Linh Hư",
+      "add": [
+        0,
+        52,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 715,
+      "tier": 1,
+      "branch": 7,
+      "name": "Cơ Môn",
+      "add": [
+        0,
+        56,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 716,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thông Tuyền",
+      "add": [
+        0,
+        58,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 717,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thần Phong",
+      "add": [
+        0,
+        62,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 718,
+      "tier": 1,
+      "branch": 7,
+      "name": "Địa Cơ",
+      "add": [
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 719,
+      "tier": 1,
+      "branch": 7,
+      "name": "Huyết Hải",
+      "add": [
+        0,
+        68,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 720,
+      "tier": 1,
+      "branch": 7,
+      "name": "Phục Thông",
+      "add": [
+        0,
+        72,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 721,
+      "tier": 1,
+      "branch": 7,
+      "name": "Bộ Lang",
+      "add": [
+        0,
+        74,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 722,
+      "tier": 1,
+      "branch": 7,
+      "name": "Thần Tàng",
+      "add": [
+        0,
+        78,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 723,
+      "tier": 1,
+      "branch": 7,
+      "name": "Du Phủ",
+      "add": [
+        0,
+        80,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 724,
+      "tier": 1,
+      "branch": 7,
+      "name": "Phúc Lưu",
+      "add": [
+        0,
+        84,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 725,
+      "tier": 1,
+      "branch": 7,
+      "name": "Âm Lăng",
+      "add": [
+        0,
+        88,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 801,
+      "tier": 1,
+      "branch": 8,
+      "name": "Thông Đốc Mạch-Chân Long",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        384,
+        0,
+        0
+      ],
+      "zhenqi": 0,
+      "odds": 0,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 802,
+      "tier": 1,
+      "branch": 8,
+      "name": "Trường Ca",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 10000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 803,
+      "tier": 1,
+      "branch": 8,
+      "name": "Yên Du",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        42,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 9000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 804,
+      "tier": 1,
+      "branch": 8,
+      "name": "Nhập Mệnh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        36,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 8000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 805,
+      "tier": 1,
+      "branch": 8,
+      "name": "Huyền Xu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        58,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 7000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 806,
+      "tier": 1,
+      "branch": 8,
+      "name": "Tích Trung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        64,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 6000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 807,
+      "tier": 1,
+      "branch": 8,
+      "name": "Chí Trung",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        74,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 5000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 808,
+      "tier": 1,
+      "branch": 8,
+      "name": "Cân Thúc",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        62,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 4000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 809,
+      "tier": 1,
+      "branch": 8,
+      "name": "Quy Linh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        90,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 3000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 810,
+      "tier": 1,
+      "branch": 8,
+      "name": "Thần Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        96,
+        0,
+        0
+      ],
+      "zhenqi": 2000,
+      "odds": 2000,
+      "itemId": 0,
+      "itemCount": 0
+    },
+    {
+      "id": 811,
+      "tier": 1,
+      "branch": 8,
+      "name": "Thân Trụ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        106,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 812,
+      "tier": 1,
+      "branch": 8,
+      "name": "Đào Đạo",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        112,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 813,
+      "tier": 1,
+      "branch": 8,
+      "name": "Đại Chủy",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        94,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 814,
+      "tier": 1,
+      "branch": 8,
+      "name": "Liên Phong",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        128,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 815,
+      "tier": 1,
+      "branch": 8,
+      "name": "Não Hộ",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        138,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 816,
+      "tier": 1,
+      "branch": 8,
+      "name": "Cường Gián",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        144,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 817,
+      "tier": 1,
+      "branch": 8,
+      "name": "Hậu Đỉnh",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        154,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 818,
+      "tier": 1,
+      "branch": 8,
+      "name": "Bách Hội",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        116,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 819,
+      "tier": 1,
+      "branch": 8,
+      "name": "Thông Tín",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        170,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 820,
+      "tier": 1,
+      "branch": 8,
+      "name": "Thượng Ti",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 821,
+      "tier": 1,
+      "branch": 8,
+      "name": "Thần Đình",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        186,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 822,
+      "tier": 1,
+      "branch": 8,
+      "name": "Tố Tâm",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        192,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 823,
+      "tier": 1,
+      "branch": 8,
+      "name": "Thủy Câu",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        132,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 824,
+      "tier": 1,
+      "branch": 8,
+      "name": "Đoái Đoan",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        208,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    },
+    {
+      "id": 825,
+      "tier": 1,
+      "branch": 8,
+      "name": "Ngân Giao",
+      "add": [
+        0,
+        0,
+        0,
+        0,
+        218,
+        0,
+        0
+      ],
+      "zhenqi": 200,
+      "odds": 1000,
+      "itemId": 1215,
+      "itemCount": 3
+    }
+  ],
+  "qihai": [
+    {
+      "id": 1,
+      "name": "Dương Duy Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    },
+    {
+      "id": 2,
+      "name": "Âm Duy Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    },
+    {
+      "id": 3,
+      "name": "Dương Khiêu Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    },
+    {
+      "id": 4,
+      "name": "Âm Khiêu Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    },
+    {
+      "id": 5,
+      "name": "Đái Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    },
+    {
+      "id": 6,
+      "name": "Xung Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    },
+    {
+      "id": 7,
+      "name": "Nhâm Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    },
+    {
+      "id": 8,
+      "name": "Đốc Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxZhufu": 500,
+      "zhenqi": 5000,
+      "copper": 2500000,
+      "probShow": 500
+    }
+  ],
+  "luckStoneMax": 9,
+  "itemLuck": 1010,
+  "itemLuckDragon": 1215,
+  "itemLongChau": 1213,
+  "itemHoThe": 9736,
+  "breakZhenqi": 10000,
+  "breakLongChau": 8,
+  "longChauMax": 100,
+  "longChauAdd": [
+    256,
+    128,
+    2000,
+    2,
+    2
+  ],
+  "items": [
+    {
+      "id": 1010,
+      "name": "Kinh Mạch Đồng Nhân",
+      "icon": 2235
+    },
+    {
+      "id": 1015,
+      "name": "Bùa Bế Quan",
+      "icon": 2940
+    },
+    {
+      "id": 1213,
+      "name": "Long Châu",
+      "icon": 3910
+    },
+    {
+      "id": 1215,
+      "name": "Chân Long Đồng Nhân",
+      "icon": 3929
+    },
+    {
+      "id": 9101,
+      "name": "Búp Bê Chân Khí (Trống)",
+      "icon": 3749
+    },
+    {
+      "id": 9102,
+      "name": "Búp Bê Chân Khí (Đầy)",
+      "icon": 3748
+    },
+    {
+      "id": 9103,
+      "name": "Cổ Thụ Phách",
+      "icon": 3750
+    },
+    {
+      "id": 9115,
+      "name": "Cổ Thụ Phách (Siêu)",
+      "icon": 4850
+    },
+    {
+      "id": 9736,
+      "name": "Khí Chân Long Hộ Thể",
+      "icon": 7278
+    },
+    {
+      "id": 30403,
+      "name": "Hắc Ngọc Đoạn Tục Cao",
+      "icon": 4742
+    }
+  ]
+}

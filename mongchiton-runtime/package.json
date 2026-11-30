@@ -1,0 +1,23 @@
+{
+  "name": "mongchiton",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server/index.cjs",
+    "test": "node --test server/tests/*.test.cjs",
+    "db:migrate": "node server/scripts/migrate.cjs",
+    "db:import": "node server/scripts/import-state.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "acorn": "^8.19.0",
+    "mysql2": "^3.24.6",
+    "playwright": "^1.65.1",
+    "redis": "^6.3.1",
+    "ws": "^8.23.0"
+  }
+}

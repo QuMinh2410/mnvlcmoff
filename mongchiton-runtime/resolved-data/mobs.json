@@ -1,0 +1,1598 @@
+{
+  "types": {
+    "2": [
+      1232,
+      1280,
+      1290,
+      1300,
+      1310,
+      1360,
+      1370,
+      1380,
+      1390,
+      1391,
+      1480,
+      1490,
+      1500,
+      1510,
+      1520,
+      1562,
+      1563,
+      1564,
+      1565,
+      1566,
+      1567,
+      1568,
+      1570,
+      1580,
+      1590,
+      1600,
+      1601,
+      1602,
+      1642,
+      1643,
+      1644,
+      1645,
+      1646,
+      1647,
+      1650,
+      1660,
+      1670,
+      1671,
+      1672,
+      1673,
+      1674,
+      1720,
+      1721,
+      1722,
+      1723,
+      1724,
+      1725,
+      1726,
+      1727,
+      1728,
+      1729,
+      1770,
+      1780,
+      1781,
+      1782,
+      1783,
+      1784,
+      1785,
+      1786,
+      1787,
+      1788,
+      1789,
+      1790,
+      1791,
+      1792,
+      1800,
+      1850,
+      1851,
+      1852,
+      1853,
+      1854,
+      1855,
+      1856,
+      1857,
+      1860,
+      1870,
+      1880,
+      1881,
+      7304,
+      7307,
+      7311,
+      7312,
+      7316,
+      7318,
+      7319,
+      7327,
+      7333,
+      7337,
+      7339,
+      7340,
+      7345,
+      11001,
+      12001
+    ],
+    "3": [
+      1082,
+      1141,
+      1191,
+      1231,
+      1271,
+      1351,
+      1431,
+      1471,
+      1561,
+      1641,
+      1711,
+      1761,
+      1841,
+      1842,
+      2040,
+      6001,
+      6002,
+      6003,
+      6004,
+      6005,
+      6006,
+      6007,
+      6008,
+      6009,
+      6010,
+      6011,
+      6012,
+      6013,
+      6014,
+      6015,
+      6016,
+      6017,
+      6018,
+      6019,
+      6020,
+      6021,
+      6022,
+      6023,
+      6024,
+      6025,
+      6026,
+      6027,
+      6028,
+      6029,
+      6030,
+      6031,
+      6032,
+      6033,
+      6034,
+      6035,
+      6036,
+      6037,
+      6038,
+      6039,
+      6040,
+      6041,
+      6042,
+      6043,
+      6044,
+      6045,
+      6046,
+      6047,
+      6048,
+      6049,
+      6050,
+      6051,
+      6052,
+      6053,
+      6054,
+      6055,
+      6056,
+      6057,
+      6058,
+      6059,
+      6060,
+      6061,
+      6062,
+      6063,
+      6064,
+      6065,
+      6066,
+      6067,
+      6068,
+      6069,
+      6070,
+      6071,
+      6072,
+      6073,
+      6074,
+      6075,
+      6076,
+      6077,
+      6078,
+      6079,
+      6080,
+      6081,
+      6082,
+      6083,
+      6084,
+      6085,
+      6086,
+      6087,
+      6088,
+      6089,
+      6090,
+      6091,
+      6092,
+      6093,
+      6094,
+      6095,
+      6096,
+      6097,
+      6098,
+      6099,
+      6100,
+      6101,
+      6102,
+      6103,
+      6104,
+      6105,
+      6106,
+      6107,
+      6108,
+      6109,
+      6110,
+      6111,
+      6112,
+      6113,
+      6114,
+      6115,
+      6116,
+      6117,
+      6118,
+      6119,
+      6120,
+      6121,
+      6122,
+      6123,
+      6124,
+      6125,
+      6126,
+      6127,
+      6128,
+      6129,
+      6130,
+      6131,
+      6132,
+      6133,
+      6134,
+      6135,
+      6136,
+      6137,
+      6138,
+      6139,
+      6140,
+      6141,
+      6142,
+      6143,
+      6144,
+      6145,
+      6146,
+      6147,
+      6148,
+      6149,
+      6150,
+      6151,
+      6152,
+      6153,
+      6154,
+      6155,
+      6156,
+      6157,
+      6158,
+      6159,
+      6160,
+      6161,
+      6162,
+      6163,
+      6164,
+      6165,
+      6166,
+      6167,
+      6168,
+      6169,
+      6170,
+      6171,
+      6172,
+      6173,
+      6174,
+      6175,
+      6176,
+      6177,
+      6178,
+      6179,
+      6180,
+      6181,
+      6182,
+      6183,
+      6184,
+      6185,
+      6186,
+      6187,
+      6188,
+      6189,
+      6190,
+      6191,
+      7201,
+      7202,
+      7203,
+      7204,
+      7205,
+      7206,
+      7207,
+      7208,
+      7209,
+      7210,
+      7211,
+      7212,
+      7213,
+      7752,
+      7753,
+      7754,
+      7755,
+      7756,
+      7757,
+      7758,
+      7759,
+      7760,
+      7761,
+      7762,
+      7763,
+      7764,
+      7765,
+      7766,
+      7767,
+      7768,
+      7769,
+      7770,
+      7771,
+      7772,
+      7773,
+      7774,
+      7775,
+      7776,
+      7777,
+      7778,
+      7779,
+      7780,
+      7781,
+      7782,
+      7783,
+      7784,
+      7785,
+      7786,
+      7787,
+      7788,
+      7789,
+      7790,
+      7791,
+      7792,
+      7793,
+      7794,
+      7795,
+      7796,
+      7797,
+      7798,
+      7799,
+      7800,
+      7801,
+      7802,
+      8200,
+      8201,
+      8202,
+      8203,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208,
+      8209,
+      8210,
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218,
+      8219,
+      8220,
+      8221,
+      8222,
+      8223,
+      8224,
+      8225,
+      8226,
+      8227,
+      8228,
+      8229,
+      8230,
+      8231,
+      8232,
+      8233,
+      8234,
+      8235,
+      8236,
+      8237,
+      8238,
+      8239,
+      8240,
+      8241,
+      8242,
+      8243,
+      8244,
+      8245,
+      8246,
+      8247,
+      8248,
+      8249,
+      8250,
+      61386,
+      61387,
+      61388,
+      61389,
+      61390,
+      61391,
+      61392,
+      61393,
+      61394,
+      61395,
+      61396,
+      61397,
+      61398,
+      61399,
+      61400,
+      61401,
+      61402,
+      61403,
+      61404,
+      61405,
+      61406,
+      61407,
+      61408,
+      61409,
+      61410,
+      61411,
+      61412,
+      61413,
+      61414,
+      61415,
+      61416,
+      61417,
+      61418,
+      61419,
+      61420,
+      61421,
+      61422,
+      61423,
+      61424,
+      61425,
+      61426,
+      61427,
+      61428,
+      61429,
+      61430,
+      61431,
+      61432,
+      61433,
+      61434,
+      61435,
+      61436,
+      61437,
+      61438,
+      61439,
+      61440,
+      61441,
+      61442,
+      61443,
+      61444,
+      61445,
+      61446,
+      61447,
+      61448,
+      61449,
+      61450,
+      61451,
+      61452,
+      61453,
+      61454,
+      61455,
+      61456,
+      61457,
+      61458,
+      61459,
+      61460,
+      61461,
+      61462,
+      61463,
+      61464,
+      61465,
+      61466,
+      61467,
+      61468,
+      61469,
+      61471,
+      61472,
+      61473,
+      61474,
+      61475,
+      61476,
+      61477,
+      61478,
+      61479,
+      61480,
+      61481,
+      61482,
+      61483,
+      61484,
+      61485,
+      61486,
+      61487,
+      61488,
+      61489,
+      61490,
+      61491,
+      61492,
+      61493,
+      61494,
+      61495,
+      61496,
+      61497,
+      61498,
+      61499,
+      61500,
+      61501,
+      61502,
+      61503,
+      61504,
+      61505,
+      61506,
+      61507,
+      61508,
+      61509,
+      61510,
+      61511,
+      61512,
+      61513,
+      61514,
+      61515,
+      61516,
+      61517,
+      61518,
+      61519,
+      61520,
+      61521,
+      61522,
+      61523,
+      61524,
+      61525,
+      61526,
+      61527,
+      61528,
+      61529,
+      61530,
+      61531,
+      61532,
+      61533,
+      70006,
+      70007,
+      70008
+    ],
+    "4": [
+      4000,
+      4010,
+      4020,
+      4030,
+      4040,
+      4050,
+      4060,
+      4070,
+      4080,
+      4090,
+      4100,
+      4110,
+      4120,
+      4130,
+      4140,
+      4150,
+      4160,
+      4170,
+      4180,
+      4190,
+      4200,
+      4210,
+      4220,
+      4230,
+      4240,
+      4250,
+      4260,
+      4270,
+      4280,
+      4290,
+      4300,
+      4310,
+      4320,
+      4330,
+      4340,
+      4350,
+      4360,
+      4370,
+      4380,
+      4390,
+      4400
+    ],
+    "5": [
+      20011,
+      20012,
+      20013,
+      20014,
+      20021,
+      20022,
+      20023,
+      20024,
+      20031,
+      20032,
+      20033,
+      20034,
+      20041,
+      20042,
+      20043,
+      20044,
+      20051,
+      20052,
+      20053,
+      20054
+    ],
+    "10": [
+      15001,
+      15002,
+      15003,
+      15004,
+      23003,
+      23004,
+      23005,
+      23006
+    ]
+  },
+  "says": [
+    "Lẽ nào người cùng phe với cáo trắng, đến đây để uy hiếp chúng ta?.",
+    " Tức nước vỡ bờ đấy.",
+    "",
+    "Ha ha, lại là 1 tên không biết chết là gì",
+    " Hôm nay ngươi sẽ chết dưới tay ta",
+    " Giao hết tiền cho ta may ra còn được sống",
+    "Cuối cùng ta cũng có cái để ăn.",
+    " Loài người thật đáng ghét, ta sẽ nuốt chửng ngươi.",
+    "Trọng địa cốc đâu phải là nơi để ngươi giở thói ngang ngược?",
+    "Ta chết cũng không giao linh chi cho ngươi.",
+    " Cần Linh Chi à? Tự hái đi.",
+    " Ta không có Linh Chi đâu.",
+    "Ngươi dám đấu với ta 300 hiệp?",
+    "Sự khiêm tốn của ta là muốn để cả thế giới đều biết.",
+    "Đừng ép ta, kẻo ta nổi giận thì đừng mong cản được.",
+    "Bọn phản nghịch, hãy chết đi!",
+    "Cũng có những kẻ không biết chết là gì!",
+    "Chuột à chuột ơi, thóc vàng đầy bụng!",
+    " Lăng Ba là cô ta, có gì cứ nói.",
+    "Tên tiểu tặc kia, không muốn sống nữa à.",
+    " Ngươi thích lo chuyện bao đồng thì ta sẽ không khách khí với ngươi.",
+    "Không biết bao nhiêu oan hồn đã chết dưới kim luân của ta.",
+    " Và ngươi cũng không ngoại lệ.",
+    "Tìm được ta chứng tỏ bản lĩnh của ngươi không nhỏ, có lấy được bảo vật của ta hay không thì còn dựa vào vận may của ngươi.",
+    "10 năm đèn sách cuối cùng không có duyên thi trạng nguyên!",
+    " Hừm, tên lùn kia, ngươi có thể vượt qua ải này không?",
+    "Ngươi muốn ta tiễn ngươi đến tây thiên? Vậy ta không khách sáo.",
+    " Chớ xem thường bổn vương, ta sẽ cho ngươi nếm mùi đau khổ.",
+    " Bọn man tử ở bên trong, e rằng không có mấy kẻ là anh hùng chân chính.",
+    "Dám nhìn chằm chằm vào ta à? Coi chừng ta móc mắt của ngươi đấy",
+    " Chưa thấy cô nương xinh đẹp như vậy bao giờ à?",
+    "Ngươi chán sống rồi à.",
+    " Nếu thế thì ta sẽ cho ngươi toại nguyện.",
+    "Kiếm của bổn cô nương không giết kẻ hèn nhát vô danh.",
+    " Ngươi giống như quả bí đao yếu ớt.",
+    "Tên tiểu tử này không biết chết là gì à, chớ trách ta không nể mặt.",
+    "Xem ta trói ngươi nè.",
+    " Ta không có Đoạn Trường Thảo.",
+    " Tên đáng ghét này......",
+    "Thiên Quan này là nơi chôn ngươi.",
+    "Rõ ràng là chúng vô liêm sỉ, nhưng lại khiến ta không nói được gì.",
+    "Xem ta đối phó với ngươi đây.",
+    " Bọn man tử thật không biết điều, đại hán ban cho là đã nể mặt các ngươi.",
+    "Chỉ hận vì ta không giết hết những kẻ vô tình trên thế gian này!",
+    "Hỡi các con, hãy mau giết những kẻ thối tha này đi.",
+    "Hãy nếm mùi lợi hại của thiết chưởng.",
+    " Ngươi mà cũng đến đối phó ta sao.",
+    "Ai cho phép ngươi xông vào nhà của lão bà.",
+    " Ngươi chán sống hả.",
+    "Cuộc sống thăng trầm khó tránh lỗi lầm",
+    " Đánh bại ta sẽ nhận được vô số tiền!",
+    " Từ Mãnh là chú ta, có gì cứ nói",
+    ".",
+    " Hoắc Đô là chú ta, có gì cứ nói",
+    " Cốc chủ là chú ta, có gì cứ nói.",
+    " Tiêu Tương là chú ta, có gì cứ nói.",
+    " Nhất Ông là chú ta, có gì cứ nói.",
+    " Đại tướng là chú ta, có gì cứ nói.",
+    " Ni Ma Tinh là chú ta, có gì cứ nói.",
+    " Lão Triệu là chú ta, có gì cứ nói.",
+    " Lực sĩ là chú ta, có gì cứ nói.",
+    " Đạo cô là cô ta, có gì cứ nói.",
+    "Là một thích khách, ta chỉ ước có thể đánh bại một cao thủ.\n",
+    " Hổ Vương là chú ta, có gì cứ nói.",
+    "Ngươi thật gan dạ, dám để ta nhìn thấy bộ mặt thật của ngươi.",
+    "Cứ đến mùa hè, ta lại muốn ăn tươi nuốt sống ông mặt trời.",
+    "Hôm nay ta mới biết từ lâu mình đã trở nên vô dụng.\n",
+    "Mùa đông thích hợp để ngủ.",
+    "Ta buồn không phải ta là đao khách mà vì ta chỉ có một cây đao.",
+    "Năm xưa ta cũng là hạt giống si tình, nhưng kết quả sau cơn mưa đã bị ung mất.",
+    "Cây muốn lặng mà gió chẳng ngừng, ta muốn yêu mà cô ấy ở nơi đâu.\n",
+    " Quách Phù là cô ta, có gì cứ nói.",
+    "Gặm đứt cây dâu này là ta có thể thưởng thức món nhộng tằm.",
+    " Cáo đỏ còn bị ta đuổi lẽ nào ta sợ ngươi?",
+    " Ngươi thử qua song tu chưa? Ngồi xuống sẽ nhìn thấy phím song tu.",
+    " Nhấp phím khoảng trắng để nhặt vật phẩm.",
+    " Nhấp phím X ngồi hồi phục sinh lực/nội lực",
+    "Nhấp phím X ngồi hồi phục sinh lực/nội lực/thể lực, còn có thể nhận kinh nghiệm và chân khí.",
+    " Xem nanh vuốt của ta có đáng sợ không.",
+    " Ta mà sợ tên tiểu nhân vô tri như ngươi ư?",
+    " Ngươi thử song tu chưa? Ngồi xuống ",
+    " Ha ha, cướp thêm vài vụ nữa thì hôm nay ta đã kiếm được kha khá.",
+    " Đường này do ta mở, cây kia do ta trồng, muốn qua thì phải giao lộ phí.",
+    " Nhấp phím khoảng trắng",
+    "Ngươi thử song tu chưa? Ngồi xuống sẽ thấy phím song tu.",
+    " Bọn hươu bị ta đánh tan tác lẽ nào người cũng muốn?",
+    " Ngươi tưởng trên đầu ta là nhánh cây sao? Dám chạm vào không?",
+    " Nhấp phím X ngồi hồi phục sinh lực/nội lực/thể lực, còn có thể nhận kinh nghiệm v",
+    "Các huynh đệ đánh được vào làng thì ta sẽ thưởng khoai tây.",
+    " Hãy đến đây nhận một nhát đao của ta đi, xem mạng ai lớn.",
+    "Cướp...., muốn sống hay chết.",
+    " Còn nhìn nữa ta sẽ cho ngươi một nhát.",
+    "Nghe nói bọn sơn tặc sắp đánh vào làng, mọi người cũng nên góp sức!",
+    " Ta mài gươm để phục kẻ qua đường.",
+    "Đứng lại, ngươi có phải mật thám của man tử không?",
+    " Trông ngươi cường tráng hơn ta, chắc chắn là trinh thám quân Tống.",
+    " Kẻ nào? Cả gan dám chặn đường quan gia.",
+    "Ta là một tên trộm......",
+    " Ta ước mình có thể trộm Đào Hoa Đảo mang về nhà...",
+    "Cầm rìu trong tay, bọn giặc nhát gan không dám đến gần.",
+    "Nhiều lúc ta cũng không biết mình là cường đạo hay là tên trộm.",
+    "Ta khôi ngô như vậy sao gọi là tu la?",
+    " Thực ra trước đây ta là thầy giáo, không ngờ phải không.",
+    "Xung phong, không thể buông tha!",
+    "Ngươi chê lão này sống quá lâu hay là sợ ngươi chết hơi chậm?",
+    "Đại ca xuống ngựa đi, làm hỏng hoa trước cửa nhà ta đấy.\n\n",
+    "Thời niên thiếu không càn quấy, về già lấy gì mà hồi tưởng.\n",
+    "Nhân lúc loạn lạc, cướp đoạt một ít cũng hay.",
+    "Cho phép ngươi vào địa bàn của ta nhưng không cho ngươi đi lại trong đó.",
+    "Năm xưa ta cũng có vòng sắc màu, sau đó ta đã làm mất nó.\n\n",
+    "Nghe nói người chỉ có 2 lựa chọn, chết hoặc sống, nhưng ta muốn có lựa chọn thứ 3 là ngồi chờ chết.",
+    "Đừng tưởng là đánh bại được mấy tên lưu khấu thì có thể xem thường tinh anh.",
+    " Bọn ta là lưu khấu tinh anh.",
+    "Chớ xem thường bổn vương, ta sẽ cho ngươi nếm mùi đau khổ.",
+    " Ngươi muốn ta tiễn ngươi đến tây thiên? Vậy ta không khách sáo.",
+    "Chữ \"tín\" đối với ta vô nghĩa, ta chỉ biết chữ \"tử\" thôi.",
+    " Đến đây rồi thì ngươi đừng hòng trở về doanh trại quân Tống.",
+    " Đừng tưởng ngươi có chút võ công thì xem thường bổn vương.",
+    "Cả đời này ta hận nhất là Dương Quá, hai là Doãn Chí Bình",
+    " Tên Dương Quá này quả nhiên cùng với sư phụ của hắn thành thân, giới giang hồ không dễ bỏ qua việc trái với lẽ thường này",
+    " Cả đời này ta hận nhất là Dương Quá, hai là Doãn Chí Bình",
+    " Dương Quá nể t",
+    "Đến đây nhận nhát đao của ta đi, xem đao ta cứng hay mạng ngươi lớn.",
+    " Ta chính là Liễu Vô Biến, ngươi làm gì được ta nào.",
+    "Đúng lúc không có thịt ăn thì hắn gởi đến.",
+    " Hãy xem ta xử lý ngươi đây.",
+    " Ta sẽ cắn đứt cổ và uống sạch máu của ngươi.",
+    "Vừa mới đuổi một tên què, lại có 1 tên khác đến.",
+    " Hãy xem ta ra tay đây.",
+    " Gặp phải ta còn không biết bỏ chạy.",
+    "Lão già này xem ra còn có trợ thủ, nên mới đuổi nhanh thế.",
+    " Xin tha mạng, trả lại chùy này cho người, kẻ hèn mọn này chỉ mượn để chặt mấy cây hạnh đào.",
+    "Thật là ngứa mắt, muốn sống hay muốn chết?",
+    "Thời buổi loạn lạc, muốn làm hải tặc cũng khó!",
+    " Mấy tháng nay ngay cả một chiếc thuyền cũng không có.",
+    " Xem ra ngươi đến thật đúng lúc",
+    "Mấy ngày nay không thấy con mồi nào.",
+    " Hôm nay gặp bọn ta coi như ngươi xui rồi.",
+    " Ha ha, lát nữa sẽ đem ngươi làm mồi cho cá.",
+    "Không biết đây là địa bàn của ai à.",
+    " Dám đến đây thì đừng nghĩ đến việc sống sót.",
+    "Đưa tiền thì ta sẽ cho qua, có muốn động thủ không?",
+    " Thân thích nhà ta là người của quan phủ đấy.",
+    " Không biết điều thì đừng trách ta không khách sáo.",
+    "Thêm 1 hồn ma dưới tay ta.",
+    "Ta sẽ chặt ngươi thành trăm mảnh.",
+    "Chờ ta ra tay thì ngươi có hối cũng không kịp.",
+    "Cướp bóc trên đảo này xem ra có vẻ phát đạt.",
+    " Lại thêm 1 tên không biết chết là gì, còn xấu xí hơn cả ta.",
+    "Gặp ta là ngươi xui rồi.",
+    " Không phải ta muốn giết ngươi mà người bạn này của ta không muốn cho ngươi sống.",
+    "A món khoái khẩu của ta.",
+    " Chờ ta uống hết máu này, ta sẽ hút cả tủy của ngươi.",
+    "Tên Dương Quá dám cướp muội muội của ta, hôm nay ta sẽ giết hắn cho hả giận",
+    " Tên này thật không biết phải trái, cha mẹ ta đều tốt với hắn, nhưng hắn lại hại người",
+    "Đứng yên cho ta ngồi lên.",
+    " Ngươi không ngon như mật ong lại không đẹp như ta.",
+    " Dám phá giấc ngủ của ta, ngươi không muốn sống nữa ư?",
+    " Ngươi nói xem, ta đẹp hay gấu xám đẹp?",
+    "Ta muốn ăn thịt ngươi, ngay cả xương cũng không chừa.",
+    " Loài người đáng ghét",
+    " Ta muốn cắn đứt đầu ngươi.",
+    "Ôi, quái vật gì đây?",
+    " Sao ngươi kỳ dị thế?",
+    " Sao không có lông?",
+    "Tuyệt Tình Cốc ta không phải là nơi muốn đến là đến muốn đi là đi.",
+    "Hãy nếm mùi lợi hại của ta.",
+    " Ở đây không đến lượt ngươi giở thói ngang ngược.",
+    "Ta sẽ bóp nát xương sọ và hút óc của ngươi.",
+    " Loài người vô tri.",
+    "Hôm nay ngươi sẽ trở thành con mồi của ta.",
+    " Kẻ khác săn thú còn ta chỉ săn người.",
+    "Biệt hiệu của ta là \"Phi Tặc\", là vì ta nhanh nhẹn.",
+    " Ta có thể bay vun vút như tên.",
+    "Một bữa tiệc ngon.",
+    " Tên tiểu tử, gặp ta coi như ngươi xui rồi, đừng mong sống sót.",
+    "Ai dám thất lễ với cốc chủ thì sẽ biết tay ta.",
+    "Tên tiểu tặc, chạy đâu cho thoát!",
+    "Hãy nếm mùi bị tơ giăng đi.",
+    " Đến đây thì đừng nghĩ chuyện sống sót rời khỏi.",
+    "Nọc độc của ta sẽ tiêu diệt hết tất cả.",
+    " Nơi này sẽ là nơi vùi thây ngươi.",
+    " Chưa kẻ nào có thể thoát khỏi tay ta.",
+    "Bọn người không biết sống chết là gì.",
+    " Oa oa......oa oa......",
+    " Cục cục......cục cục......",
+    "Thiên đường không đến lại muốn đến địa ngục",
+    " Ngày này năm sau là ngày giỗ của ngươi đấy",
+    " Hãy xem sự lợi hại của ta!",
+    "Cho ngươi biết sự lợi hại của chiến mã ta.",
+    " Ta muốn bóp nát ngươi.",
+    "Lại một kẻ chết dưới tay ta.",
+    " Chán sống rồi à, dám cướp đồ của ta.",
+    "Trọng địa vương trướng mà dám đến làm loạn à.",
+    " Nơi này không phải muốn đến là đến muốn đi là đi.",
+    "Bọn man tử kia, dám đến đây thì đừng hòng thoát thân.",
+    " Ngươi đã tới số rồi.",
+    "Đừng mong sống sót dưới tay ta.",
+    "Doãn sư đệ, là ngươi đã ép ta nói ra thôi.",
+    "Không cần người lo!",
+    "Ăn thịt ngươi ta sẽ no cái bụng.",
+    " Gừ gừ......gừ gừ......",
+    " Thật không biết lượng sức.",
+    "Xem ta giẫm nát ngươi đây.",
+    " Lo chuyện bao đồng thì đừng trách ta.",
+    "Kẻ mà ta đã nhắm thì khó lòng sống sót.",
+    "Lần này không dễ dàng như trước đâu.",
+    "Đừng ra vẻ ta đây trước mặt ta.",
+    " Nể tình ngươi còn trẻ tha cho ngươi đó.",
+    "Chuyện của huynh đệ bọn ta thì liên quan gì tới ngươi hả?",
+    "Để bọn ta giết ngươi trước rồi mới tính.",
+    "Ta tên là Như Thạch, là vì mạng ta cứng như đá.",
+    " Muốn thử không.",
+    "Hãy chịu làm mồi cho ta đi",
+    " Đã đến đây thì đừng hòng sống sót",
+    "Lại thêm một tên tiểu tặc trộm mật ong.",
+    "Hãy xem ta động thủ đây!",
+    "Thật xui cho ngươi.",
+    " Đã rơi vào tay ta, xem như chết chắc.",
+    "Những kẻ xem thường bần đạo đều nhận cái chết.",
+    "Bọn ta chỉ nghe lời chưởng giáo chân nhân, hãy tiếp chiêu.",
+    "Kẹt kẹt, kẹt kẹt!",
+    "Này nhóc, đến trộm mật của ta à?",
+    "Lưỡi kiếm của ta đang khát máu.",
+    "E là lại thêm 1 người phải bỏ mạng dưới lưỡi kiếm của ta.",
+    "Chỉ trách số ngươi đã tận, để ta tiễn ngươi 1 đoạn.",
+    "Biết ta đang làm gì không? Lấy mạng của ngươi đấy.",
+    " Ta muốn ngươi chết thì ngươi phải chết.",
+    "Toàn Chân giáo đâu phải là nơi ngươi muốn đến thì đến muốn đi thì đi.",
+    "Két két, két két!",
+    "Ta đang đói đây....máu của ngươi thật thơm!",
+    "Hôm nay ngươi phải chết",
+    " Để ta tiễn ngươi xuống mồ",
+    "Nộp mạng cho ta!",
+    " Kẹt kẹt......kẹt kẹt......",
+    " Két két......két két......",
+    "Muốn lấy Hàn Ngọc Sàng của ta à.",
+    " Hãy tiếp chiêu.",
+    "Loài người vô tri.",
+    " Ta sẽ nuốt chửng ngươi.",
+    " Nhai đầu ngươi.",
+    "Hôm nay ngươi phải chết dưới tay ta.",
+    " Muốn đấu với ta à, ngươi chán sống rồi sao.",
+    "Hôm nay ngươi phải chết.",
+    "Ha ha, ngươi đến làm mồi cho ta à....",
+    "Gặp phải ta, xem như ngươi xui xẻo.",
+    "Gừ......Gừ......",
+    " Ta sẽ ăn thịt ngươi.",
+    "Ha ha! Lại thêm một tên đến nộp mạng.",
+    " Xem như ta tìm đúng chỗ."
+  ],
+  "talks": {
+    "1000": [
+      72,
+      73,
+      74,
+      75,
+      76
+    ],
+    "1010": [
+      77,
+      78,
+      79,
+      75,
+      80
+    ],
+    "1020": [
+      77,
+      81,
+      82,
+      83
+    ],
+    "1030": [
+      84,
+      85,
+      86,
+      87
+    ],
+    "1040": [
+      88,
+      89,
+      2
+    ],
+    "1050": [
+      90,
+      91,
+      2
+    ],
+    "1060": [
+      92,
+      93,
+      2
+    ],
+    "1070": [
+      94,
+      95,
+      96,
+      2
+    ],
+    "1080": [
+      0,
+      1,
+      2
+    ],
+    "1081": [
+      111,
+      112,
+      2
+    ],
+    "1082": [
+      113,
+      28,
+      114,
+      2
+    ],
+    "1090": [
+      115,
+      116,
+      117,
+      2
+    ],
+    "1100": [
+      118,
+      119,
+      120,
+      121
+    ],
+    "1101": [
+      40
+    ],
+    "1105": [
+      122,
+      123,
+      2
+    ],
+    "1110": [
+      124,
+      125,
+      126,
+      2
+    ],
+    "1120": [
+      127,
+      128,
+      129,
+      2
+    ],
+    "1130": [
+      130,
+      131,
+      2
+    ],
+    "1140": [
+      3,
+      4,
+      5,
+      2
+    ],
+    "1141": [
+      29,
+      30,
+      2
+    ],
+    "1150": [
+      132
+    ],
+    "1160": [
+      133,
+      134,
+      135,
+      2
+    ],
+    "1170": [
+      136,
+      137,
+      138,
+      2
+    ],
+    "1180": [
+      139,
+      140,
+      2
+    ],
+    "1190": [
+      141,
+      142,
+      143,
+      2
+    ],
+    "1191": [
+      146
+    ],
+    "1200": [
+      6,
+      7,
+      2
+    ],
+    "1210": [
+      147,
+      148,
+      2
+    ],
+    "1220": [
+      149,
+      150,
+      2
+    ],
+    "1230": [
+      151,
+      152,
+      2
+    ],
+    "1231": [
+      153,
+      154,
+      2
+    ],
+    "1240": [
+      155,
+      156,
+      157,
+      2
+    ],
+    "1250": [
+      155,
+      158,
+      2
+    ],
+    "1260": [
+      159,
+      160,
+      161,
+      2
+    ],
+    "1270": [
+      162,
+      163,
+      164,
+      2
+    ],
+    "1271": [
+      165
+    ],
+    "1280": [
+      8
+    ],
+    "1290": [
+      166,
+      167,
+      2
+    ],
+    "1300": [
+      8
+    ],
+    "1310": [
+      19,
+      20,
+      2
+    ],
+    "1320": [
+      168,
+      169,
+      2
+    ],
+    "1330": [
+      170,
+      171,
+      2
+    ],
+    "1340": [
+      172,
+      173,
+      2
+    ],
+    "1350": [
+      174,
+      175,
+      2
+    ],
+    "1351": [
+      176
+    ],
+    "1360": [
+      177
+    ],
+    "1370": [
+      35
+    ],
+    "1380": [
+      9,
+      10,
+      11,
+      2
+    ],
+    "1390": [
+      36,
+      37,
+      38,
+      2
+    ],
+    "1400": [
+      178,
+      179,
+      2
+    ],
+    "1410": [
+      180,
+      181,
+      2
+    ],
+    "1420": [
+      166,
+      182,
+      2
+    ],
+    "1430": [
+      183,
+      184,
+      185
+    ],
+    "1431": [
+      186,
+      187,
+      2
+    ],
+    "1440": [
+      144,
+      188,
+      2
+    ],
+    "1450": [
+      189,
+      190,
+      2
+    ],
+    "1460": [
+      191,
+      192,
+      2
+    ],
+    "1470": [
+      193,
+      194,
+      2
+    ],
+    "1471": [
+      12
+    ],
+    "1480": [
+      195,
+      196,
+      2
+    ],
+    "1490": [
+      31,
+      32,
+      2
+    ],
+    "1500": [
+      197
+    ],
+    "1510": [
+      198
+    ],
+    "1520": [
+      199
+    ],
+    "1530": [
+      200,
+      201,
+      2
+    ],
+    "1540": [
+      144,
+      202,
+      2
+    ],
+    "1550": [
+      203,
+      204,
+      2
+    ],
+    "1560": [
+      144,
+      145,
+      2
+    ],
+    "1561": [
+      205
+    ],
+    "1568": [
+      13
+    ],
+    "1570": [
+      206
+    ],
+    "1580": [
+      207,
+      208,
+      2
+    ],
+    "1590": [
+      209
+    ],
+    "1600": [
+      210
+    ],
+    "1601": [
+      211,
+      212,
+      2
+    ],
+    "1610": [
+      213,
+      214,
+      2
+    ],
+    "1620": [
+      215
+    ],
+    "1630": [
+      216
+    ],
+    "1640": [
+      217,
+      218
+    ],
+    "1641": [
+      219
+    ],
+    "1642": [
+      14
+    ],
+    "1650": [
+      220
+    ],
+    "1660": [
+      41,
+      42
+    ],
+    "1670": [
+      222
+    ],
+    "1680": [
+      223
+    ],
+    "1690": [
+      224
+    ],
+    "1700": [
+      225
+    ],
+    "1710": [
+      226,
+      227,
+      2
+    ],
+    "1711": [
+      15
+    ],
+    "1720": [
+      228
+    ],
+    "1730": [
+      221
+    ],
+    "1740": [
+      229
+    ],
+    "1750": [
+      230
+    ],
+    "1760": [
+      231,
+      232,
+      2
+    ],
+    "1761": [
+      43
+    ],
+    "1770": [
+      233,
+      234
+    ],
+    "1780": [
+      233,
+      235
+    ],
+    "1790": [
+      16
+    ],
+    "1800": [
+      236,
+      237,
+      2
+    ],
+    "1810": [
+      238,
+      239,
+      240,
+      2
+    ],
+    "1820": [
+      241,
+      242,
+      2
+    ],
+    "1830": [
+      243,
+      227,
+      2
+    ],
+    "1840": [
+      244,
+      2
+    ],
+    "1841": [
+      245
+    ],
+    "1842": [
+      246,
+      247,
+      2
+    ],
+    "1850": [
+      248,
+      249,
+      2
+    ],
+    "1860": [
+      45,
+      46,
+      2
+    ],
+    "1870": [
+      47,
+      48,
+      2
+    ],
+    "1880": [
+      21,
+      22,
+      2
+    ],
+    "1881": [
+      49
+    ],
+    "3010": [
+      97,
+      98,
+      2
+    ],
+    "3020": [
+      99,
+      2
+    ],
+    "3030": [
+      100,
+      2
+    ],
+    "3040": [
+      101,
+      102,
+      2
+    ],
+    "3050": [
+      103
+    ],
+    "3060": [
+      103
+    ],
+    "3070": [
+      104
+    ],
+    "3080": [
+      105
+    ],
+    "3090": [
+      106
+    ],
+    "3100": [
+      107
+    ],
+    "3110": [
+      108
+    ],
+    "3120": [
+      109
+    ],
+    "3130": [
+      110
+    ],
+    "3140": [
+      62
+    ],
+    "3150": [
+      64
+    ],
+    "3160": [
+      65
+    ],
+    "3170": [
+      66
+    ],
+    "3180": [
+      67
+    ],
+    "3190": [
+      68
+    ],
+    "3200": [
+      69
+    ],
+    "3210": [
+      70
+    ],
+    "5001": [
+      17,
+      50,
+      51,
+      52
+    ],
+    "5002": [
+      17,
+      53,
+      52
+    ],
+    "5003": [
+      17,
+      18,
+      2
+    ],
+    "5004": [
+      17,
+      54,
+      2
+    ],
+    "5005": [
+      17,
+      55,
+      2
+    ],
+    "5006": [
+      17,
+      56,
+      2
+    ],
+    "5007": [
+      17,
+      57,
+      2
+    ],
+    "5008": [
+      17,
+      58,
+      2
+    ],
+    "5009": [
+      17,
+      59,
+      2
+    ],
+    "5010": [
+      17,
+      60,
+      2
+    ],
+    "5011": [
+      17,
+      61,
+      2
+    ],
+    "5012": [
+      17,
+      63,
+      2
+    ],
+    "5013": [
+      17,
+      71,
+      2
+    ],
+    "7201": [
+      26,
+      27,
+      28,
+      2
+    ],
+    "7202": [
+      29,
+      30,
+      2
+    ],
+    "7203": [
+      31,
+      32,
+      2
+    ],
+    "7204": [
+      33,
+      34,
+      2
+    ],
+    "7205": [
+      19,
+      20,
+      2
+    ],
+    "7206": [
+      35
+    ],
+    "7207": [
+      36,
+      37,
+      38,
+      2
+    ],
+    "7208": [
+      12
+    ],
+    "7209": [
+      39
+    ],
+    "7210": [
+      40
+    ],
+    "7211": [
+      41,
+      42
+    ],
+    "7212": [
+      43
+    ],
+    "7213": [
+      21,
+      22,
+      2
+    ],
+    "7316": [
+      44
+    ],
+    "11001": [
+      24,
+      25,
+      2
+    ],
+    "13033": [
+      23
+    ]
+  }
+}

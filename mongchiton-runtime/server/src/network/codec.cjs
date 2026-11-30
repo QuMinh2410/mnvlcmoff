@@ -1,0 +1,69 @@
+class Writer {
+  constructor() {
+    this.parts = [];
+  }
+  num(m, n, v) {
+    let b = Buffer.alloc(n);
+    b[m](v);
+    this.parts.push(b);
+    return this;
+  }
+  u8(v) {
+    return this.num("writeUInt8", 1, v);
+  }
+  u16(v) {
+    return this.num("writeUInt16BE", 2, v);
+  }
+  i16(v) {
+    return this.num("writeInt16BE", 2, v);
+  }
+  u32(v) {
+    return this.num("writeUInt32BE", 4, v);
+  }
+  i32(v) {
+    return this.num("writeInt32BE", 4, v);
+  }
+  f64(v) {
+    return this.num("writeDoubleBE", 8, v);
+  }
+  str(v) {
+    let b = Buffer.from(v);
+    this.u16(b.length);
+    this.parts.push(b);
+    return this;
+  }
+  bytes() {
+    return Buffer.concat(this.parts);
+  }
+}
+
+function frames(data) {
+  const result = [];
+  for (let off = 0; off < data.length;) {
+    if (data.length - off < 6) throw Error("frame header");
+    const length = data.readUInt16BE(off);
+    if (length < 6 || off + length > data.length) throw Error("frame length");
+    result.push({ id: data.readInt32BE(off + 2), body: data.subarray(off + 6, off + length) });
+    off += length;
+  }
+  return result;
+}
+function validate(id, b) {
+  const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
+  if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
+  if (id === 501 && (b.length < 10 || b.readUInt16BE(8) + 10 !== b.length || b.length > 266)) throw Error("ranking search length");
+  if ((id === 2040 || id === 2041) && b.length !== 4) throw Error("packet length");
+  const sizes = {819:10,2:4,3:5,6:4,200:8,201:5,370:0,371:16,372:16,1200:1,1201:5,10051:4};
+  if (sizes[id] !== undefined && b.length !== sizes[id]) throw Error("packet length");
+  if (id === 1) {
+    if (b.length < 8) throw Error("hello length");
+    const base = b.readUInt16BE(2) + 8;
+    if (b.length !== base && (b.length < base + 4 || b.readUInt16BE(base + 1) + base + 4 !== b.length)) throw Error("hello length");
+  }
+  if (id === 4 && (b.length < 3 || b.readUInt16BE(1) + 3 !== b.length)) throw Error("chat length");
+  if (id === 10061) {
+    if (b.length < 6 || b[4] > 120 || b.length !== 6 + Math.ceil(b[4] / 2)) throw Error("walk length");
+    for (let i = 0; i < b[4]; i++) if (((b[5 + (i >> 1)] >> (i % 2 ? 0 : 4)) & 15) > 7) throw Error("direction");
+  }
+}
+module.exports = { Writer, frames, validate };

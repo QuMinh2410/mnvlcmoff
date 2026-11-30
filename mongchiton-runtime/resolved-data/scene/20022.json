@@ -1,0 +1,1 @@
+{"bgSound":"3360","h":32,"id":20022,"name":"Hiên Nhà","npcs":[{"id":1230,"name":"Cô Ngốc","nickname":"","sceneId":20022,"x":26,"y":16,"model":227,"type":2,"direction":0,"talk":"Hi hi…, có phải ngươi muốn cho ta ăn không?","icon":2126}],"pathName":"minzhaixiangfang","permitPvp":true,"trans":[{"id":620,"x":24,"y":27,"target":20004,"targetName":"Ngưu Gia Thôn"}],"w":48}

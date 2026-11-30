@@ -1,0 +1,1 @@
+{"bgSound":"3356","h":80,"id":20030,"name":"Trại Ngựa","npcs":[{"id":1723,"name":"Mã Tam ","nickname":"Luyện Ngựa","sceneId":20030,"x":37,"y":47,"model":10044,"type":3,"direction":0,"talk":"Xưa có Bá Lạc, nay có Mã Tam.","icon":3357}],"pathName":"machang","permitPvp":false,"trans":[{"id":1399,"x":75,"y":66,"target":20001,"targetName":"Chung Nam Sơn 2"}],"w":80}

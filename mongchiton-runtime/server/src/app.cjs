@@ -1,0 +1,536 @@
+const http = require("http"),
+  fs = require("fs"),
+  path = require("path"),
+  crypto = require("crypto");
+const { WebSocketServer } = require("ws");
+const ROOT = path.resolve(__dirname, "../.."),
+  CDN = path.join(ROOT, "client/cdn-mct.tepaylink.vn/h5"),
+  WEB = path.join(ROOT, "client/h5.mongchiton.vn");
+const config = require("./config/index.cjs");
+const { Budget } = require("./network/budget.cjs");
+const { Sessions } = require("./session/sessions.cjs");
+const { metrics, health } = require("./monitoring/metrics.cjs");
+let draining = false;
+const owners = new Map();
+let sessions = new Sessions(config.sessionTtlMs);
+const clients = new Set();
+let sqlStore;
+const store = process.env.STATE_FILE || path.join(__dirname, "../storage/state.json");
+let db = !process.env.MYSQL_URL && fs.existsSync(store)
+  ? JSON.parse(fs.readFileSync(store))
+  : { roles: [], next: 100001 };
+const { Checkpoint } = require("./persistence/checkpoint.cjs");
+const checkpoint = new Checkpoint(store, () => db, {
+  intervalMs: config.saveIntervalMs,
+  onError: (error) => { console.error("checkpoint", error.code || "failed"); },
+});
+function save() { checkpoint.dirty(); }
+const scenes = new Map(
+  fs.readdirSync(path.join(ROOT, "resolved-data/scene")).map((f) => {
+    let s = JSON.parse(
+      fs.readFileSync(path.join(ROOT, "resolved-data/scene", f)),
+    );
+    return [s.id, s];
+  }),
+);
+const resourceFile = path.join(__dirname, "../config/resources.json");
+const resourceConfig = () =>
+  fs.existsSync(resourceFile)
+    ? JSON.parse(fs.readFileSync(resourceFile))
+    : undefined;
+const sv = {
+  state: "open",
+  id: 1000,
+  no: 1,
+  name: "Local",
+  label: "S1",
+  status: 1,
+  load: 1,
+  recommended: true,
+  url: "/choi/",
+  game: "/choi/",
+  http: "",
+  ws: "/ws",
+};
+async function session(account) {
+  let token = crypto.randomBytes(24).toString("hex");
+  await sessions.set(token, account);
+  return token;
+}
+const server = http.createServer(async (req, res) => {
+  try {
+    let u = new URL(req.url, "http://localhost"),
+      p = u.pathname;
+    function json(o, status = 200) {
+      res.writeHead(status, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(o));
+    }
+    if (p === "/healthz") return json({ ...health(clients.size, draining), storage: { database: sqlStore ? "mysql" : "json", sessions: process.env.REDIS_URL ? "redis" : "memory" }, instances: world.instances.size, persistence: { dirtyRevision: checkpoint.revision, savedRevision: checkpoint.saved, error: checkpoint.lastError } }, draining || checkpoint.lastError ? 503 : 200);
+    if (draining) return json({ ok: false, error: "unavailable" }, 503);
+    if (p.endsWith("vlcm.client.json"))
+      return json({
+        api: "",
+        assets: "/cdn",
+        portal: "/",
+        game: "/choi/",
+        version: "7c1bebf98598",
+        ws: "/ws",
+        frameOrigins: [],
+      });
+    if (p.startsWith("/api/") || p.startsWith("/lapi/")) {
+      let raw = "";
+      for await (const c of req) {
+        raw += c;
+        if (raw.length > 65536) return json({ ok: false }, 413);
+      }
+      if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      let b;
+      try { b = raw ? JSON.parse(raw) : {}; } catch { return json({ ok: false, error: "json" }, 400); }
+      if (!b || typeof b !== "object" || Array.isArray(b)) return json({ ok: false }, 400);
+      let a = await sessions.get(
+          b.token || req.headers.authorization?.replace("Bearer ", ""),
+        );
+
+      if (p.endsWith("/login")) {
+        a = b.ticket ? await sessions.get(b.ticket) : b.account;
+        if (typeof a !== "string" || !a.trim() || a.length > 128) return json({ ok: false, error: "account" }, 400);
+        let token = await session(a);
+        return json({
+          ok: true,
+          res: resourceConfig(),
+          token,
+          session: token,
+          account: a,
+          channels: [sv],
+          servers: [sv],
+          roles: db.roles.filter((r) => r.account === a),
+          channel: 1000,
+          server: 1000,
+          ws: "/ws",
+        });
+      }
+      if (p.endsWith("/servers"))
+        return json({ ok: true, servers: [sv], last: 1000 });
+      if (!a && !p.endsWith("/random-name")) return json({ ok: false, error: "session" }, 401);
+      if (p.endsWith("/ticket"))
+        return json({ ok: true, ticket: await session(a), server: sv });
+      if (p.endsWith("/role/list"))
+        return json({
+          ok: true,
+          roles: db.roles.filter((r) => r.account === (a || "local")),
+        });
+      if (p.endsWith("/random-name"))
+        return json({ ok: true, name: "Thiếu Hiệp" + db.next });
+      if (p.endsWith("/role/create")) {
+        let role = {
+          id: db.next++,
+          name: String(b.name || "Thiếu Hiệp").slice(0, 24),
+          party: b.party || 1,
+          head: b.head || 10,
+          sex: 0,
+          body: 158,
+          level: 1,
+          scene: 20001,
+          x: 85,
+          y: 92,
+          account: a || "local",
+        };
+        db.roles.push(role);
+        save();
+        await checkpoint.flush();
+        return json({
+          ok: true,
+          role,
+          roles: db.roles.filter((r) => r.account === role.account),
+        });
+      }
+      if (p.endsWith("/channel/select") || p.endsWith("/session/resume"))
+        return json({
+          ok: true,
+          token: b.token,
+          channel: sv,
+          server: sv,
+          ws: "/ws",
+          roles: db.roles.filter((r) => r.account === (a || "local")),
+        });
+      return json({ ok: false, error: "unknown route" }, 404);
+    }
+    if (p.includes("/data/scene/")) {
+      let s = scenes.get(Number(path.basename(p, ".json")));
+      if (s) return json(s);
+    }
+    let rel = p.startsWith("/cdn/") ? p.slice(5) : null,
+      base = rel !== null ? CDN : WEB;
+    let file = path.resolve(base, "." + (rel !== null ? "/" + rel : p));
+    if (!file.startsWith(base + path.sep) && file !== base) {
+      res.writeHead(403);
+      return res.end();
+    }
+    if (p.endsWith("/")) file = path.join(file, "index.html");
+    if (!fs.existsSync(file) && p.startsWith("/data/"))
+      file = path.join(CDN, p);
+    if (!fs.existsSync(file) && rel?.startsWith("rese/")) {
+      const versioned = path.join(CDN, "v/7c1bebf98598", rel);
+      if (fs.existsSync(versioned)) file = versioned;
+    }
+    if (!fs.existsSync(file) && rel !== null) {
+      let upstream = await fetch("https://cdn-mct.tepaylink.vn/h5/" + rel, {
+        signal: AbortSignal.timeout(15000),
+      });
+      if (upstream.ok) {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, Buffer.from(await upstream.arrayBuffer()));
+      }
+    }
+    if (!fs.existsSync(file)) {
+      console.log("MISS", p);
+      res.writeHead(404);
+      return res.end("Not found");
+    }
+    let data = fs.readFileSync(file),
+      ext = path.extname(file);
+    const mime = {
+      ".html": "text/html",
+      ".js": "text/javascript",
+      ".json": "application/json",
+      ".css": "text/css",
+      ".png": "image/png",
+      ".jpg": "image/jpeg",
+      ".webp": "image/webp",
+      ".svg": "image/svg+xml",
+    };
+    if ([".html", ".js", ".css", ".json"].includes(ext))
+      data = Buffer.from(
+        data
+          .toString()
+          .replaceAll("https://cdn-mct.tepaylink.vn/h5", "/cdn")
+          .replaceAll("https://h5.mongchiton.vn", ""),
+      );
+    res.writeHead(200, {
+      "Content-Type": mime[ext] || "application/octet-stream",
+    });
+    res.end(data);
+  } catch (e) {
+    console.error(e);
+    res.writeHead(500);
+    res.end("Server error");
+  }
+});
+const { Writer, frames, validate } = require("./network/codec.cjs");
+function send(ws, id, fn = () => {}) {
+  if (ws.readyState !== 1) return;
+  if (ws.bufferedAmount > config.maxBufferedBytes) { metrics.backpressure++; ws.close(1013, "Slow consumer"); return; }
+  const w = new Writer();
+  w.u16(0).i32(id); fn(w);
+  const b = w.bytes();
+  if (b.length > 65535) throw Error("outgoing frame length");
+  b.writeUInt16BE(b.length);
+  metrics.packetsOut++; ws.send(b);
+}
+function enter(ws) {
+  ws.ready = false;
+  let r = ws.role;
+  send(ws, 102, (w) => w.i32(r.scene).i16(r.x).i16(r.y).u8(0));
+}
+const { World } = require("./world/world.cjs");
+const world = new World({
+  enter: (peer, entity) => { send(peer, 103, w => { w.u16(1); entity.write(w); }); gameplay.effects.snapshot(peer, entity); gameplay.jump.snapshot(peer, entity); },
+  leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
+});
+const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"));
+const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene });
+function transferScene(ws,sceneId) {
+  if(gameplay.effects.blocked(ws.entity)||gameplay.jump.flying(ws))return false;
+  const dest=scenes.get(sceneId),map=collision.maps.get(sceneId);
+  if(!dest||!map)return false;
+  const origin=dest.npcs?.[0]||{x:Math.floor(dest.w/2),y:Math.floor(dest.h/2)};
+  let point;
+  for(let radius=0;radius<=30&&!point;radius++)for(let dx=-radius;dx<=radius&&!point;dx++)for(let dy=-radius;dy<=radius;dy++){
+    const x=origin.x+dx,y=origin.y+dy;
+    if(x>=0&&y>=0&&x<dest.w&&y<dest.h&&!map.solid(x,y)){point={x,y};break;}
+  }
+  if(!point)return false;
+  gameplay.meditation.stop(ws);gameplay.auto.stop(ws);gameplay.jump.stop(ws);
+  world.remove(ws.entity);ws.entity=null;ws.itemShop=null;
+  Object.assign(ws.role,{scene:sceneId,...point});enter(ws);return true;
+}
+const titles = require("./gameplay/titles.cjs")({send,roles:()=>db.roles,clients,save});
+const titleTimer=setInterval(()=>titles.sync(),2000);titleTimer.unref();
+const ranking = require("./gameplay/ranking.cjs")({send, roles:()=>db.roles, clients, writeItem:gameplay.inventory.writeItem});
+const appearance=require("./gameplay/appearance.cjs");
+function writeEntity(w, r) {
+  w.u32(r.id)
+    .u8(1)
+    .str(r.name)
+    .i32(0)
+    .i32(r.body)
+    .u8(r.sex)
+    .u16(r.level)
+    .i16(r.x)
+    .i16(r.y)
+    .u8(0)
+    .i32(1000)
+    .i32(1000)
+    .u8(0);
+  appearance.write(w,r).u16(0);
+}
+const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},50);
+autoTimer.unref();
+const pingTimer = setInterval(() => {
+  for (const peer of clients)
+    if (peer.role) send(peer, 10002, (w) => w.f64(Date.now()).u16(0));
+}, 5000);
+pingTimer.unref();
+const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 65536 });
+wss.on("connection", (ws) => {
+  if (draining || clients.size >= config.maxConnections) { ws.close(1013, "Unavailable"); return; }
+  ws.budget = new Budget(config.packetRate, config.packetBurst);
+  clients.add(ws);
+  ws.on("error", console.error);
+  ws.on("close", () => {
+    clients.delete(ws);
+    if(ws.role)gameplay.social.logout(ws);
+    gameplay.meditation.stop(ws);
+    gameplay.jump.stop(ws);
+    if (ws.role && owners.get(ws.role.id) === ws) {
+      owners.delete(ws.role.id);
+      if (ws.entity) world.remove(ws.entity);
+    }
+    if (ws.role) { save(); checkpoint.flush().catch(error => console.error("logout save", error.code || "failed")); }
+  });
+  let pending = 0, pendingBytes = 0, processing = Promise.resolve();
+  ws.on("message", (data, isBinary) => {
+    if (pending >= 64 || pendingBytes + data.length > 131072) { ws.close(1008, "Command queue full"); return; }
+    pending++; pendingBytes += data.length;
+    processing = processing.then(async () => {
+    try {
+      if (draining || ws.readyState !== 1) return;
+      if (!isBinary) throw Error("binary required");
+      const batch = frames(data);
+      if (!ws.budget.take(batch.length)) { metrics.rateLimited++; ws.close(1008, "Rate limit"); return; }
+      for (const { id, body: b } of batch) {
+        validate(id, b);
+        metrics.packetsIn++;
+        let p = 0;
+        const str = () => {
+          let n = b.readUInt16BE(p);
+          p += 2;
+          let v = b.toString("utf8", p, p + n);
+          p += n;
+          return v;
+        };
+
+        if (id === 1) {
+          p = 2;
+          let token = str(),
+            rid = b.readInt32BE(p);
+          let r = db.roles.find((r) => r.id === rid);
+          if (!r || await sessions.get(token) !== r.account) {
+            ws.close(1008, "Invalid session");
+            return;
+          }
+          const expires = await sessions.expiresAt(token);
+          if (ws.readyState !== 1) return;
+          if (expires <= Date.now()) { ws.close(1008, "Session expired"); return; }
+          if (ws.role || owners.has(r.id)) { ws.close(1008, "Role already connected"); return; }
+          owners.set(r.id, ws);
+          ws.sessionToken = token;
+          ws.sessionExpires = expires;
+          if (r.body === 1) r.body = 158;
+          ws.role = r;
+          send(ws, 101, (w) =>
+            w.u32(r.id).str(r.name).u8(r.sex).i32(r.body).f64(Date.now()).u8(0),
+          );
+          delete r.meditating;
+          gameplay.init(r);
+          gameplay.self(ws);
+          gameplay.sheet(ws);
+          gameplay.catalog(ws);
+          gameplay.inventory.login(ws);
+          enter(ws);
+          continue;
+        }
+        let r = ws.role;
+        if (!r) { ws.close(1008, "Login required"); return; }
+        if (Date.now() >= ws.sessionExpires) { ws.close(1008, "Session expired"); return; }
+        // The client may still send movement/portal packets during its predicted
+        // flight. Ignore them: S107 would cancel the animation and snap the camera.
+        if ([3, 10061, 10051].includes(id) && gameplay.jump.flying(ws)) { gameplay.jump.queueGround(ws,id,b); continue; }
+        if ([3, 10061, 10051].includes(id) && gameplay.effects.blocked(ws.entity)) {
+          send(ws, 107, w => w.u32(r.id).i16(r.x).i16(r.y).u8(0));
+          continue;
+        }
+        if (titles.handle(ws, id, b)) continue;
+        if (ranking(ws, id, b)) continue;
+        if (gameplay.handle(ws, id, b)) continue;
+        // Local world travel costs 1 tpoint. Quote and charge use the same fee.
+        if (id === 2040) {
+          if (!ws.ready) continue;
+          const target = b.readInt32BE(0);
+          if (!scenes.has(target)) continue;
+          send(ws, 2060, w => w.i32(target).i32(1).u8(0));
+          continue;
+        }
+        if (id === 2041) {
+          const target = b.readInt32BE(0);
+          const notice = text => send(ws, 112, w => w.u8(1).str(text));
+          if (!ws.ready || !ws.entity || target === r.scene || !scenes.has(target)) {
+            notice("Không thể dịch chuyển tới bản đồ này.");
+            continue;
+          }
+          if ((r.combat?.hp ?? 1) <= 0) {
+            notice("Không thể dịch chuyển khi đã tử vong.");
+            continue;
+          }
+          if (!Number.isFinite(r.wallet?.gold) || r.wallet.gold < 1) {
+            notice("Không đủ tpoint để dịch chuyển (cần 1 tpoint).");
+            continue;
+          }
+          if (!transferScene(ws, target)) {
+            notice("Hiện không thể dịch chuyển tới bản đồ này.");
+            continue;
+          }
+          r.wallet.gold -= 1;
+          send(ws, 850, w => w.f64(r.wallet.gold).f64(r.wallet.locked || 0).f64(0));
+          save();
+          continue;
+        }
+        if (id === 2) {
+          if (b.readInt32BE() !== r.scene || ws.ready) continue;
+          ws.ready = true;
+          gameplay.dummy(ws);
+          ws.entity = { id: r.id, scene: r.scene, x: r.x, y: r.y, peer: ws, write: w => writeEntity(w,r) };
+          world.add(ws.entity);
+          gameplay.effects.restore(ws.entity);
+          gameplay.effects.snapshot(ws, ws.entity);
+          gameplay.combo.reset(ws,true);
+          gameplay.auto.configPacket(ws);
+          gameplay.jump.state(ws);
+          gameplay.resources(ws);
+          gameplay.meridian.login(ws);
+          gameplay.mounts.login(ws);
+          gameplay.tasks.login(ws);
+          titles.ready(ws);
+          gameplay.social.login(ws);
+          gameplay.guild.login(ws);
+          send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
+          continue;
+        }
+        if (id === 4) {
+          let channel = b[p++],
+            text = str().slice(0, 300);
+          for (const peer of clients)
+            if (peer.role?.scene === r.scene)
+              send(peer, 108, (w) =>
+                w.u8(channel).u32(r.id).str(r.name).str(text),
+              );
+          continue;
+        }
+        if (id === 3) {
+          if (!ws.ready) continue;
+          const x = b.readInt16BE(0), y = b.readInt16BE(2), scene = scenes.get(r.scene);
+          if (x < 0 || y < 0 || x >= scene.w || y >= scene.h) continue;
+          r.x = x; r.y = y;
+          world.move(ws.entity, x, y);
+          for (const peer of world.observers(ws.entity))
+            if (peer !== ws)
+              send(peer, 106, (w) =>
+                w
+                  .u32(r.id)
+                  .i16(r.x)
+                  .i16(r.y)
+                  .u8(b[4] || 0),
+              );
+          save();
+        }
+        if (id === 10061) {
+          if (!ws.ready) continue;
+          if (b.length < 5 || b[4] > 120 || b.length < 5 + Math.ceil(b[4] / 2))
+            throw Error("walk length");
+          let x = b.readInt16BE(0),
+            y = b.readInt16BE(2),
+            n = b[4],
+            dx = [-1, 0, 1, 1, 1, 0, -1, -1],
+            dy = [-1, -1, -1, 0, 1, 1, 1, 0];
+          for (let i = 0; i < n; i++) {
+            let d = (b[5 + (i >> 1)] >> (i % 2 ? 0 : 4)) & 15;
+            if (d > 7) throw Error("direction");
+            x += dx[d];
+            y += dy[d];
+          }
+          let s = scenes.get(r.scene);
+          if (x >= 0 && y >= 0 && x < s.w && y < s.h) {
+            r.x = x;
+            r.y = y;
+            world.move(ws.entity, x, y);
+            for (const peer of world.observers(ws.entity))
+              if (peer !== ws)
+                send(peer, 105, (w) => {
+                  w.u32(r.id).u16(gameplay.movementSpeed(ws));
+                  w.parts.push(b.subarray(0, 5 + Math.ceil(n / 2)));
+                });
+            save();
+          }
+        }
+        if (id === 10051) {
+          let x = b.readInt16BE(0),
+            y = b.readInt16BE(2),
+            s = scenes.get(r.scene),
+            t = s.trans?.find(
+              (t) => Math.abs(t.x - x) <= 1 && Math.abs(t.y - y) <= 1,
+            );
+          if (ws.ready && t && Math.max(Math.abs(r.x - t.x), Math.abs(r.y - t.y)) <= 1 && scenes.has(t.target)) {
+            let dest = scenes.get(t.target),
+              back = dest.trans?.find((t) => t.target === r.scene);
+            world.remove(ws.entity);
+            ws.entity = null;
+            r.scene = t.target;
+            r.x = back?.x || Math.floor(dest.w / 2);
+            r.y = back?.y || Math.floor(dest.h / 2);
+            enter(ws);
+            save();
+          }
+        }
+      }
+    } catch (e) {
+      metrics.packetErrors++;
+      console.error("packet", e.message);
+      ws.close(1002, "Malformed packet");
+    } finally { pending--; pendingBytes -= data.length; }
+    }).catch(() => { ws.close(1011, "Command processing failed"); });
+  });
+});
+async function bootstrap() {
+  if (process.env.MYSQL_URL) {
+    sqlStore = require("./database/mysql.cjs").MysqlStore.connect(process.env.MYSQL_URL);
+    db = await sqlStore.load();
+    checkpoint.write = snapshot => sqlStore.write(snapshot);
+  }
+  if (process.env.REDIS_URL) sessions = await require("./cache/redis-sessions.cjs").RedisSessions.connect(process.env.REDIS_URL, config.sessionTtlMs);
+  server.listen(Number(process.env.PORT || 3100), "127.0.0.1", () => console.log("Local client: http://localhost:" + (process.env.PORT || 3100) + "/choi/"));
+}
+bootstrap().catch(async () => {
+  console.error("Startup failed: check storage connectivity and migrations");
+  clearInterval(pingTimer);
+  clearInterval(autoTimer); clearInterval(checkpoint.timer);
+  await sqlStore?.close(); await sessions.close?.(); process.exitCode = 1;
+});
+
+function shutdown() {
+  if (draining) return;
+  draining = true;
+  clearInterval(pingTimer);
+  clearInterval(autoTimer);
+  gameplay.effects.close();
+  gameplay.jump.close();
+  const deadline = setTimeout(() => { for (const ws of clients) ws.terminate(); server.closeAllConnections(); }, 5000);
+  deadline.unref();
+  for (const ws of clients) ws.close(1001, "Server shutdown");
+  server.close(async () => {
+    try { save(); await checkpoint.close(); } catch { process.exitCode = 1; console.error("shutdown save failed"); }
+    finally { await sqlStore?.close(); await sessions.close?.(); clearTimeout(deadline); }
+  });
+  wss.close();
+}
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);
