@@ -1,0 +1,2680 @@
+{
+ "scenes": [
+  {
+   "id": 20001,
+   "name": "Chung Nam Sơn 2",
+   "pathName": "zhongnanshanxia",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1400,
+     "x": 70,
+     "y": 16,
+     "target": 20029
+    },
+    {
+     "id": 1401,
+     "x": 5,
+     "y": 86,
+     "target": 20030
+    },
+    {
+     "id": 1402,
+     "x": 145,
+     "y": 14,
+     "target": 20002
+    }
+   ],
+   "info": {
+    "id": 20001,
+    "restrict": 0,
+    "monst": "Cấp 2-8",
+    "level": "",
+    "desc": "",
+    "bossId": 0,
+    "bossName": "",
+    "time": "",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20002,
+   "name": "Tương Dương",
+   "pathName": "xiangyangcheng",
+   "levelLimit": 10,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 2055,
+     "x": 147,
+     "y": 15,
+     "target": 20028
+    },
+    {
+     "id": 2056,
+     "x": 16,
+     "y": 131,
+     "target": 20003
+    },
+    {
+     "id": 2057,
+     "x": 141,
+     "y": 122,
+     "target": 20006
+    },
+    {
+     "id": 2058,
+     "x": 6,
+     "y": 21,
+     "target": 20010
+    },
+    {
+     "id": 2059,
+     "x": 11,
+     "y": 80,
+     "target": 20001
+    }
+   ],
+   "info": {
+    "id": 20002,
+    "restrict": 10,
+    "monst": "",
+    "level": "",
+    "desc": "",
+    "bossId": 0,
+    "bossName": "",
+    "time": "",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20003,
+   "name": "Đại Thắng Quan",
+   "pathName": "dashengguan",
+   "levelLimit": 10,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1297,
+     "x": 148,
+     "y": 155,
+     "target": 20004
+    },
+    {
+     "id": 1298,
+     "x": 139,
+     "y": 14,
+     "target": 20020
+    },
+    {
+     "id": 1299,
+     "x": 21,
+     "y": 146,
+     "target": 20160
+    },
+    {
+     "id": 1507,
+     "x": 7,
+     "y": 30,
+     "target": 20002
+    }
+   ],
+   "info": {
+    "id": 20003,
+    "restrict": 10,
+    "monst": "Cấp 12-18",
+    "level": "Cấp 10-20",
+    "desc": "Cấp 10-20",
+    "bossId": 1082,
+    "bossName": "Hoắc Đô",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20004,
+   "name": "Ngưu Gia Thôn",
+   "pathName": "niujiacun",
+   "levelLimit": 10,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1154,
+     "x": 113,
+     "y": 35,
+     "target": 20021
+    },
+    {
+     "id": 1155,
+     "x": 125,
+     "y": 32,
+     "target": 20022
+    },
+    {
+     "id": 1156,
+     "x": 144,
+     "y": 28,
+     "target": 20023
+    },
+    {
+     "id": 1157,
+     "x": 12,
+     "y": 46,
+     "target": 20003
+    },
+    {
+     "id": 1158,
+     "x": 143,
+     "y": 153,
+     "target": 20005
+    },
+    {
+     "id": 1159,
+     "x": 14,
+     "y": 106,
+     "target": 20166
+    }
+   ],
+   "info": {
+    "id": 20004,
+    "restrict": 10,
+    "monst": "Cấp 22-28",
+    "level": "Cấp 20-30",
+    "desc": "Cấp 20-30",
+    "bossId": 1141,
+    "bossName": "Hồng Lăng Ba",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20005,
+   "name": "Tuyệt Tình Cốc",
+   "pathName": "jueqinggu",
+   "levelLimit": 10,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1160,
+     "x": 148,
+     "y": 26,
+     "target": 20019
+    },
+    {
+     "id": 1161,
+     "x": 16,
+     "y": 17,
+     "target": 20004
+    },
+    {
+     "id": 1162,
+     "x": 150,
+     "y": 148,
+     "target": 20007
+    },
+    {
+     "id": 1163,
+     "x": 63,
+     "y": 104,
+     "target": 20164
+    }
+   ],
+   "info": {
+    "id": 20005,
+    "restrict": 10,
+    "monst": "Cấp 32-38",
+    "level": "Cấp 30-40",
+    "desc": "Cấp 30-40",
+    "bossId": 1271,
+    "bossName": "Công Tôn Chỉ",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20006,
+   "name": "Ngư Thôn",
+   "pathName": "yucun",
+   "levelLimit": 10,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1215,
+     "x": 31,
+     "y": 17,
+     "target": 20009
+    },
+    {
+     "id": 1216,
+     "x": 145,
+     "y": 154,
+     "target": 20002
+    },
+    {
+     "id": 1217,
+     "x": 10,
+     "y": 73,
+     "target": 20173
+    }
+   ],
+   "info": {
+    "id": 20006,
+    "restrict": 10,
+    "monst": "Cấp 32-38",
+    "level": "Cấp 30-40",
+    "desc": "Cấp 30-40",
+    "bossId": 1191,
+    "bossName": "Tiêu Tương Tử",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20007,
+   "name": "Tuyệt Tình Thác",
+   "pathName": "jueqingshenjian",
+   "levelLimit": 10,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1164,
+     "x": 14,
+     "y": 130,
+     "target": 20008
+    },
+    {
+     "id": 1165,
+     "x": 12,
+     "y": 17,
+     "target": 20005
+    },
+    {
+     "id": 1166,
+     "x": 139,
+     "y": 24,
+     "target": 20165
+    }
+   ],
+   "info": {
+    "id": 20007,
+    "restrict": 10,
+    "monst": "Cấp 42-48",
+    "level": "Cấp 40-50",
+    "desc": "Cấp 40-50",
+    "bossId": 1351,
+    "bossName": "Phàn Nhất Ông",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20008,
+   "name": "Tuyệt Tình Động",
+   "pathName": "jueqingdidong",
+   "levelLimit": 40,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1167,
+     "x": 109,
+     "y": 108,
+     "target": 20007
+    },
+    {
+     "id": 1168,
+     "x": 29,
+     "y": 103,
+     "target": 20163
+    }
+   ]
+  },
+  {
+   "id": 20009,
+   "name": "Đào Hoa",
+   "pathName": "taohuadao",
+   "levelLimit": 25,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1207,
+     "x": 97,
+     "y": 74,
+     "target": 20006
+    },
+    {
+     "id": 1208,
+     "x": 13,
+     "y": 34,
+     "target": 20172
+    }
+   ],
+   "info": {
+    "id": 20009,
+    "restrict": 25,
+    "monst": "Cấp 36-42",
+    "level": "Cấp 33-44",
+    "desc": "Cấp 34-44",
+    "bossId": 1231,
+    "bossName": "Quách Phù",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20010,
+   "name": "Chiến Trường",
+   "pathName": "xiangyangzhanchang",
+   "levelLimit": 40,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 2067,
+     "x": 40,
+     "y": 153,
+     "target": 20002
+    },
+    {
+     "id": 2068,
+     "x": 73,
+     "y": 17,
+     "target": 20011
+    },
+    {
+     "id": 2069,
+     "x": 11,
+     "y": 33,
+     "target": 20012
+    },
+    {
+     "id": 2070,
+     "x": 141,
+     "y": 42,
+     "target": 20168
+    }
+   ],
+   "info": {
+    "id": 20010,
+    "restrict": 40,
+    "monst": "Cấp 52-58",
+    "level": "Cấp 50-60",
+    "desc": "Cấp 50-60",
+    "bossId": 1471,
+    "bossName": "Tướng Mông Cổ",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20011,
+   "name": "Thần Điêu Cốc",
+   "pathName": "shendiaogu",
+   "levelLimit": 45,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1173,
+     "x": 42,
+     "y": 154,
+     "target": 20010
+    },
+    {
+     "id": 1174,
+     "x": 121,
+     "y": 19,
+     "target": 20015
+    },
+    {
+     "id": 1175,
+     "x": 25,
+     "y": 20,
+     "target": 20167
+    }
+   ],
+   "info": {
+    "id": 20011,
+    "restrict": 45,
+    "monst": "Cấp 62-68",
+    "level": "Cấp 60-70",
+    "desc": "Cấp 60-70",
+    "bossId": 1561,
+    "bossName": "Ni Ma Tinh",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20012,
+   "name": "Chung Nam Sơn",
+   "pathName": "zhongnanshan",
+   "levelLimit": 50,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1285,
+     "x": 28,
+     "y": 51,
+     "target": 20026
+    },
+    {
+     "id": 1286,
+     "x": 150,
+     "y": 19,
+     "target": 20013
+    },
+    {
+     "id": 1287,
+     "x": 144,
+     "y": 156,
+     "target": 20010
+    },
+    {
+     "id": 1288,
+     "x": 35,
+     "y": 13,
+     "target": 20169
+    }
+   ],
+   "info": {
+    "id": 20012,
+    "restrict": 50,
+    "monst": "Cấp 72-78",
+    "level": "Cấp 70-80",
+    "desc": "Cấp 70-80",
+    "bossId": 1641,
+    "bossName": "Triệu Chí Kính",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20013,
+   "name": "Chung Nam Sơn 1",
+   "pathName": "zhongnanhoushan",
+   "levelLimit": 55,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1317,
+     "x": 141,
+     "y": 15,
+     "target": 20174
+    },
+    {
+     "id": 1318,
+     "x": 13,
+     "y": 133,
+     "target": 20012
+    },
+    {
+     "id": 1319,
+     "x": 150,
+     "y": 81,
+     "target": 20014
+    }
+   ],
+   "info": {
+    "id": 20013,
+    "restrict": 55,
+    "monst": "Cấp 76-82",
+    "level": "Cấp 74-84",
+    "desc": "Cấp 74-84",
+    "bossId": 1711,
+    "bossName": "Lực Sĩ Mông Cổ",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20014,
+   "name": "Cổ Mộ",
+   "pathName": "gumu",
+   "levelLimit": 60,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1180,
+     "x": 12,
+     "y": 42,
+     "target": 20013
+    },
+    {
+     "id": 1181,
+     "x": 84,
+     "y": 104,
+     "target": 20018
+    },
+    {
+     "id": 1182,
+     "x": 36,
+     "y": 106,
+     "target": 20161
+    }
+   ],
+   "info": {
+    "id": 20014,
+    "restrict": 60,
+    "monst": "Cấp 82-88",
+    "level": "Cấp 70-90",
+    "desc": "Cấp 80-90",
+    "bossId": 1761,
+    "bossName": "Lý Mạc Sầu",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20015,
+   "name": "Hoa Sơn",
+   "pathName": "huashan",
+   "levelLimit": 65,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1185,
+     "x": 11,
+     "y": 154,
+     "target": 20011
+    },
+    {
+     "id": 1186,
+     "x": 133,
+     "y": 23,
+     "target": 20162
+    },
+    {
+     "id": 1187,
+     "x": 143,
+     "y": 153,
+     "target": 20171
+    }
+   ],
+   "info": {
+    "id": 20015,
+    "restrict": 65,
+    "monst": "Cấp 92-98",
+    "level": "Cấp 90-100",
+    "desc": "Cấp 90-100",
+    "bossId": 0,
+    "bossName": "Kim Luân Pháp Vương Bạch Hổ",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20016,
+   "name": "Bạch Hổ Đường",
+   "pathName": "baihutang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 614,
+     "x": 16,
+     "y": 39,
+     "target": 20028
+    }
+   ]
+  },
+  {
+   "id": 20017,
+   "name": "Binh Khí Phòng",
+   "pathName": "bingqifang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 659,
+     "x": 34,
+     "y": 24,
+     "target": 20028
+    }
+   ]
+  },
+  {
+   "id": 20018,
+   "name": "Cổ Mộ Thất",
+   "pathName": "gumushinei",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 661,
+     "x": 30,
+     "y": 88,
+     "target": 20014
+    }
+   ]
+  },
+  {
+   "id": 20019,
+   "name": "Tuyệt Tình Cốc-Điện",
+   "pathName": "jueqinggudadian",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 618,
+     "x": 17,
+     "y": 41,
+     "target": 20005
+    }
+   ]
+  },
+  {
+   "id": 20020,
+   "name": "Lục Gia Trang-Phòng",
+   "pathName": "lujiazhuangdatang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 619,
+     "x": 11,
+     "y": 30,
+     "target": 20003
+    }
+   ]
+  },
+  {
+   "id": 20021,
+   "name": "Phòng Khách",
+   "pathName": "minzhaikefang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 380,
+     "x": 34,
+     "y": 24,
+     "target": 20004
+    }
+   ]
+  },
+  {
+   "id": 20022,
+   "name": "Hiên Nhà",
+   "pathName": "minzhaixiangfang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 620,
+     "x": 24,
+     "y": 27,
+     "target": 20004
+    }
+   ]
+  },
+  {
+   "id": 20023,
+   "name": "Sảnh Chính",
+   "pathName": "minzhaizhengting",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 621,
+     "x": 16,
+     "y": 23,
+     "target": 20004
+    }
+   ]
+  },
+  {
+   "id": 20024,
+   "name": "Phòng Khách",
+   "pathName": "xiangyangfukefang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 622,
+     "x": 11,
+     "y": 25,
+     "target": 20028
+    }
+   ]
+  },
+  {
+   "id": 20025,
+   "name": "Tửu Quán",
+   "pathName": "xiangyangjiuguan",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": []
+  },
+  {
+   "id": 20026,
+   "name": "Trùng Dương Cung-Điện",
+   "pathName": "chongyanggongdadian",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 623,
+     "x": 71,
+     "y": 61,
+     "target": 20012
+    }
+   ]
+  },
+  {
+   "id": 20027,
+   "name": "Phòng Sổ Sách",
+   "pathName": "zhubufang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 624,
+     "x": 15,
+     "y": 23,
+     "target": 20028
+    }
+   ]
+  },
+  {
+   "id": 20028,
+   "name": "Tương Dương Phủ",
+   "pathName": "xiangyangfu",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 681,
+     "x": 86,
+     "y": 69,
+     "target": 20027
+    },
+    {
+     "id": 682,
+     "x": 110,
+     "y": 16,
+     "target": 20024
+    },
+    {
+     "id": 683,
+     "x": 7,
+     "y": 71,
+     "target": 20002
+    },
+    {
+     "id": 684,
+     "x": 63,
+     "y": 39,
+     "target": 20016
+    },
+    {
+     "id": 685,
+     "x": 10,
+     "y": 27,
+     "target": 20017
+    }
+   ]
+  },
+  {
+   "id": 20029,
+   "name": "Động",
+   "pathName": "shandong",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1373,
+     "x": 6,
+     "y": 71,
+     "target": 20001
+    }
+   ]
+  },
+  {
+   "id": 20030,
+   "name": "Trại Ngựa",
+   "pathName": "machang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1399,
+     "x": 75,
+     "y": 66,
+     "target": 20001
+    }
+   ]
+  },
+  {
+   "id": 20032,
+   "name": "Khu Liên Trảm",
+   "pathName": "lianzhan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 806,
+     "x": 133,
+     "y": 17,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20033,
+   "name": "Mê Cung 1",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1232,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1233,
+     "x": 40,
+     "y": 26,
+     "target": 20177
+    },
+    {
+     "id": 1234,
+     "x": 116,
+     "y": 28,
+     "target": 20177
+    }
+   ]
+  },
+  {
+   "id": 20034,
+   "name": "Thiên Quan",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20037,
+   "name": "Tàng Long Đàm",
+   "pathName": "hushuitiaoyue",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1220,
+     "x": 129,
+     "y": 147,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20038,
+   "name": "Thiên Quan 1",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 822,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20039,
+   "name": "Thiên Quan 2",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 824,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20040,
+   "name": "Thiên Quan 3",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 826,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20041,
+   "name": "Thiên Quan 4",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 828,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20042,
+   "name": "Thiên Quan 5",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 830,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20043,
+   "name": "Thiên Quan 6",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 832,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20044,
+   "name": "Thiên Quan 7",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 834,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20045,
+   "name": "Thiên Quan 8",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 836,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20046,
+   "name": "Thiên Quan 9",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 838,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20047,
+   "name": "Thiên Quan 10",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 840,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20048,
+   "name": "Thiên Quan 11",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 842,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20049,
+   "name": "Thiên Quan 12",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 844,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20050,
+   "name": "Thiên Quan 13",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 845,
+     "x": 16,
+     "y": 15,
+     "target": 20002
+    },
+    {
+     "id": 846,
+     "x": 90,
+     "y": 68,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20051,
+   "name": "Thiên Quan 14",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20052,
+   "name": "Thiên Quan 15",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20053,
+   "name": "Thiên Quan 16",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20054,
+   "name": "Thiên Quan 17",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20055,
+   "name": "Thiên Quan 18",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20056,
+   "name": "Thiên Quan 19",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20057,
+   "name": "Thiên Quan 20",
+   "pathName": "tianguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20058,
+   "name": "Doanh Trại 1",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20059,
+   "name": "Doanh Trại 2",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20060,
+   "name": "Doanh Trại 1",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1051,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20061,
+   "name": "Doanh Trại 3",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1053,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20062,
+   "name": "Doanh Trại 5",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1055,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20063,
+   "name": "Doanh Trại 7",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1057,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20064,
+   "name": "Doanh Trại 9",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1059,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20065,
+   "name": "Doanh Trại 11",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1061,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20066,
+   "name": "Doanh Trại 13",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1063,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20067,
+   "name": "Doanh Trại 15",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1065,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20068,
+   "name": "Doanh Trại 17",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1067,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20069,
+   "name": "Doanh Trại 19",
+   "pathName": "babaililianying1",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1069,
+     "x": 6,
+     "y": 27,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20110,
+   "name": "Doanh Trại 2",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 862,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20111,
+   "name": "Doanh Trại 4",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 864,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20112,
+   "name": "Doanh Trại 6",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 866,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20113,
+   "name": "Doanh Trại 8",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 868,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20114,
+   "name": "Doanh Trại 10",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 878,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20115,
+   "name": "Doanh Trại 12",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 879,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20116,
+   "name": "Doanh Trại 14",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 882,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20117,
+   "name": "Doanh Trại 16",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 884,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20118,
+   "name": "Doanh Trại 18",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 886,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20119,
+   "name": "Doanh Trại 20",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1230,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    },
+    {
+     "id": 1231,
+     "x": 79,
+     "y": 46,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20142,
+   "name": "Doanh Trại 18",
+   "pathName": "babaililianying2",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1015,
+     "x": 8,
+     "y": 8,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20160,
+   "name": "Xích Doan",
+   "pathName": "BossFubenDashengguan",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1300,
+     "x": 9,
+     "y": 40,
+     "target": 20003
+    }
+   ]
+  },
+  {
+   "id": 20161,
+   "name": "Cổ Mộ Thất",
+   "pathName": "BossFubenGumu",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1189,
+     "x": 64,
+     "y": 21,
+     "target": 20014
+    }
+   ]
+  },
+  {
+   "id": 20162,
+   "name": "Hang Tuyết Hổ",
+   "pathName": "BossFubenHuashan",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1190,
+     "x": 32,
+     "y": 42,
+     "target": 20015
+    }
+   ],
+   "info": {
+    "id": 20162,
+    "restrict": 0,
+    "monst": "",
+    "level": "",
+    "desc": "",
+    "bossId": 1842,
+    "bossName": "Bạch Hổ",
+    "time": "",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20163,
+   "name": "Độc Quật",
+   "pathName": "BossFubenJueqingdidong",
+   "levelLimit": 10,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1191,
+     "x": 47,
+     "y": 42,
+     "target": 20008
+    }
+   ],
+   "info": {
+    "id": 20163,
+    "restrict": 10,
+    "monst": "Cấp 42-48",
+    "level": "Cấp 40-50",
+    "desc": "",
+    "bossId": 1431,
+    "bossName": "Nhện Chúa",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20164,
+   "name": "Bí Cảnh",
+   "pathName": "BossFubenJueqinggu",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1192,
+     "x": 16,
+     "y": 44,
+     "target": 20005
+    }
+   ]
+  },
+  {
+   "id": 20165,
+   "name": "Thủy Lao",
+   "pathName": "BossFubenJueqingshenjian",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1193,
+     "x": 65,
+     "y": 43,
+     "target": 20007
+    }
+   ]
+  },
+  {
+   "id": 20166,
+   "name": "Ngưu Gia Thôn",
+   "pathName": "BossFubenNiujiacun",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1194,
+     "x": 66,
+     "y": 14,
+     "target": 20004
+    }
+   ]
+  },
+  {
+   "id": 20167,
+   "name": "Hang Thần Điêu",
+   "pathName": "BossFubenShendiaogu",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1195,
+     "x": 68,
+     "y": 17,
+     "target": 20011
+    }
+   ]
+  },
+  {
+   "id": 20168,
+   "name": "Soái Trướng",
+   "pathName": "BossFubenXiangyangzhanchang",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1196,
+     "x": 26,
+     "y": 46,
+     "target": 20010
+    }
+   ]
+  },
+  {
+   "id": 20169,
+   "name": "Chung Nam Lâm",
+   "pathName": "BossFubenZhongnanshan",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1197,
+     "x": 67,
+     "y": 36,
+     "target": 20012
+    }
+   ]
+  },
+  {
+   "id": 20170,
+   "name": "Chung Nam 2 BOSS Phó Bản",
+   "pathName": "BossFubenZhongnanshanxia",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": []
+  },
+  {
+   "id": 20171,
+   "name": "Hoa Sơn Lâm",
+   "pathName": "BossFubenHuashan",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1198,
+     "x": 32,
+     "y": 42,
+     "target": 20015
+    }
+   ],
+   "info": {
+    "id": 20171,
+    "restrict": 0,
+    "monst": "",
+    "level": "",
+    "desc": "",
+    "bossId": 1841,
+    "bossName": "Kim Luân Pháp Vương",
+    "time": "",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20172,
+   "name": "Đào Hoa U Cảnh",
+   "pathName": "BossFubenTaohuadao",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1203,
+     "x": 68,
+     "y": 25,
+     "target": 20009
+    }
+   ]
+  },
+  {
+   "id": 20173,
+   "name": "Phỉ Địa",
+   "pathName": "BossFubenYucun",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1202,
+     "x": 68,
+     "y": 18,
+     "target": 20006
+    }
+   ]
+  },
+  {
+   "id": 20174,
+   "name": "Tịnh Địa",
+   "pathName": "BossFubenZhongnanhoushan",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1201,
+     "x": 63,
+     "y": 29,
+     "target": 20013
+    }
+   ]
+  },
+  {
+   "id": 20175,
+   "name": "Phu Tử Trận",
+   "pathName": "fuzi",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1222,
+     "x": 78,
+     "y": 53,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20176,
+   "name": "Lưỡng Nghi Trận",
+   "pathName": "liangyizhen",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1223,
+     "x": 45,
+     "y": 111,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20177,
+   "name": "Mê Cung 2",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1235,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1236,
+     "x": 40,
+     "y": 26,
+     "target": 20178
+    },
+    {
+     "id": 1237,
+     "x": 116,
+     "y": 28,
+     "target": 20178
+    }
+   ]
+  },
+  {
+   "id": 20178,
+   "name": "Mê Cung 3",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1238,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1239,
+     "x": 40,
+     "y": 26,
+     "target": 20179
+    },
+    {
+     "id": 1240,
+     "x": 116,
+     "y": 28,
+     "target": 20179
+    }
+   ]
+  },
+  {
+   "id": 20179,
+   "name": "Mê Cung 4",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1241,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1242,
+     "x": 40,
+     "y": 26,
+     "target": 20180
+    },
+    {
+     "id": 1243,
+     "x": 116,
+     "y": 28,
+     "target": 20180
+    }
+   ]
+  },
+  {
+   "id": 20180,
+   "name": "Mê Cung 5",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1244,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1245,
+     "x": 40,
+     "y": 26,
+     "target": 20181
+    },
+    {
+     "id": 1246,
+     "x": 116,
+     "y": 28,
+     "target": 20181
+    }
+   ]
+  },
+  {
+   "id": 20181,
+   "name": "Mê Cung 6",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1247,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1248,
+     "x": 40,
+     "y": 26,
+     "target": 20182
+    },
+    {
+     "id": 1249,
+     "x": 116,
+     "y": 28,
+     "target": 20182
+    }
+   ]
+  },
+  {
+   "id": 20182,
+   "name": "Mê Cung 7",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1250,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1251,
+     "x": 40,
+     "y": 26,
+     "target": 20183
+    },
+    {
+     "id": 1252,
+     "x": 116,
+     "y": 28,
+     "target": 20183
+    }
+   ]
+  },
+  {
+   "id": 20183,
+   "name": "Mê Cung 8",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1253,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1254,
+     "x": 40,
+     "y": 26,
+     "target": 20184
+    },
+    {
+     "id": 1255,
+     "x": 116,
+     "y": 28,
+     "target": 20184
+    }
+   ]
+  },
+  {
+   "id": 20184,
+   "name": "Mê Cung 9",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1256,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1257,
+     "x": 40,
+     "y": 26,
+     "target": 20185
+    },
+    {
+     "id": 1258,
+     "x": 116,
+     "y": 28,
+     "target": 20185
+    }
+   ]
+  },
+  {
+   "id": 20185,
+   "name": "Mê Cung 10",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1259,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1260,
+     "x": 40,
+     "y": 26,
+     "target": 20186
+    },
+    {
+     "id": 1261,
+     "x": 116,
+     "y": 28,
+     "target": 20186
+    }
+   ]
+  },
+  {
+   "id": 20186,
+   "name": "Mê Cung 11",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1262,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1263,
+     "x": 40,
+     "y": 26,
+     "target": 20187
+    },
+    {
+     "id": 1264,
+     "x": 116,
+     "y": 28,
+     "target": 20187
+    }
+   ]
+  },
+  {
+   "id": 20187,
+   "name": "Mê Cung 12",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1265,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1266,
+     "x": 40,
+     "y": 26,
+     "target": 20188
+    },
+    {
+     "id": 1267,
+     "x": 116,
+     "y": 28,
+     "target": 20188
+    }
+   ]
+  },
+  {
+   "id": 20188,
+   "name": "Mê Cung 13",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1268,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1269,
+     "x": 40,
+     "y": 26,
+     "target": 20189
+    },
+    {
+     "id": 1270,
+     "x": 116,
+     "y": 28,
+     "target": 20189
+    }
+   ]
+  },
+  {
+   "id": 20189,
+   "name": "Mê Cung 14",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1271,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1272,
+     "x": 40,
+     "y": 26,
+     "target": 20190
+    },
+    {
+     "id": 1273,
+     "x": 116,
+     "y": 28,
+     "target": 20190
+    }
+   ]
+  },
+  {
+   "id": 20190,
+   "name": "Mê Cung 15",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1274,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    },
+    {
+     "id": 1275,
+     "x": 40,
+     "y": 26,
+     "target": 20191
+    },
+    {
+     "id": 1276,
+     "x": 116,
+     "y": 28,
+     "target": 20191
+    }
+   ]
+  },
+  {
+   "id": 20191,
+   "name": "Mê Cung 16",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1277,
+     "x": 78,
+     "y": 80,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20192,
+   "name": "Mê Cung Thần Bí 1",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1278,
+     "x": 78,
+     "y": 80,
+     "target": 20185
+    }
+   ]
+  },
+  {
+   "id": 20193,
+   "name": "Mê Cung Thần Bí 2",
+   "pathName": "migong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1279,
+     "x": 78,
+     "y": 80,
+     "target": 20185
+    }
+   ]
+  },
+  {
+   "id": 20194,
+   "name": "Thánh Thú Phong Ấn Trận",
+   "pathName": "sishengshou",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1292,
+     "x": 65,
+     "y": 11,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20195,
+   "name": "Vạn thú tập kích",
+   "pathName": "wanshoushanzhuang",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1323,
+     "x": 42,
+     "y": 30,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20196,
+   "name": "Luận Kiếm Đài",
+   "pathName": "lunjiantai",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1295,
+     "x": 80,
+     "y": 125,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20197,
+   "name": "Chiến trường liên server",
+   "pathName": "kuafulunjiantai",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1301,
+     "x": 17,
+     "y": 42,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20198,
+   "name": "Xích Doanh (Phó bản)",
+   "pathName": "BossFubenDashengguan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1302,
+     "x": 9,
+     "y": 40,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20199,
+   "name": "Ngưu Gia Thôn (Ngoài) (Phó bản)",
+   "pathName": "BossFubenNiujiacun",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1303,
+     "x": 66,
+     "y": 14,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20200,
+   "name": "Bí Cảnh (Phó bản)",
+   "pathName": "BossFubenJueqinggu",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1304,
+     "x": 16,
+     "y": 44,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20201,
+   "name": "Thủy Lao (Phó bản)",
+   "pathName": "BossFubenJueqingshenjian",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1305,
+     "x": 65,
+     "y": 43,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20202,
+   "name": "Độc Quật (Phó bản)",
+   "pathName": "BossFubenJueqingdidong",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1306,
+     "x": 47,
+     "y": 42,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20203,
+   "name": "Phỉ Địa (Phó bản)",
+   "pathName": "BossFubenYucun",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1307,
+     "x": 68,
+     "y": 18,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20204,
+   "name": "Đào Hoa U Cảnh (Phó bản)",
+   "pathName": "BossFubenTaohuadao",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1308,
+     "x": 68,
+     "y": 25,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20205,
+   "name": "Soái Trướng (Phó bản)",
+   "pathName": "BossFubenXiangyangzhanchang",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1309,
+     "x": 26,
+     "y": 46,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20206,
+   "name": "Hang Thần Điêu (Phó bản)",
+   "pathName": "BossFubenShendiaogu",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1310,
+     "x": 68,
+     "y": 17,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20207,
+   "name": "Chung Nam Lâm (Phó bản)",
+   "pathName": "BossFubenZhongnanshan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1311,
+     "x": 67,
+     "y": 36,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20208,
+   "name": "Tịnh Địa (Phó bản)",
+   "pathName": "BossFubenZhongnanhoushan",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1312,
+     "x": 63,
+     "y": 29,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20209,
+   "name": "Cổ Mộ Thất (Phó bản)",
+   "pathName": "BossFubenGumu",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1313,
+     "x": 64,
+     "y": 21,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20210,
+   "name": "Hang Tuyết Hổ (Phó bản)",
+   "pathName": "BossFubenHuashan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1315,
+     "x": 32,
+     "y": 42,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20211,
+   "name": "Hoa Sơn Lâm (Phó bản)",
+   "pathName": "BossFubenHuashan",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": [
+    {
+     "id": 1314,
+     "x": 32,
+     "y": 42,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20212,
+   "name": "Viên Nguyệt",
+   "pathName": "yuanyueshanzhuangdiyiceng",
+   "levelLimit": 65,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1347,
+     "x": 40,
+     "y": 19,
+     "target": 20213
+    }
+   ],
+   "info": {
+    "id": 20212,
+    "restrict": 65,
+    "monst": "Cấp 100-105",
+    "level": "Cấp 95-107",
+    "desc": "Cấp 95-107",
+    "bossId": 2040,
+    "bossName": "Sơn Trang Thủ Hộ",
+    "time": "8:30,12:30,17:30,23:30",
+    "expand": 1
+   }
+  },
+  {
+   "id": 20213,
+   "name": "Viên Nguyệt 2",
+   "pathName": "yuanyueshanzhuangdierceng",
+   "levelLimit": 80,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1331,
+     "x": 28,
+     "y": 94,
+     "target": 20212
+    },
+    {
+     "id": 1332,
+     "x": 127,
+     "y": 24,
+     "target": 20214
+    }
+   ]
+  },
+  {
+   "id": 20214,
+   "name": "Viên Nguyệt 3",
+   "pathName": "yuanyueshanzhuangdisanceng",
+   "levelLimit": 100,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1333,
+     "x": 13,
+     "y": 133,
+     "target": 20213
+    }
+   ]
+  },
+  {
+   "id": 20215,
+   "name": "Vân Đài Trận",
+   "pathName": "yuntaizhen",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20217,
+   "name": "Cổ Mộ Mật Thất 1",
+   "pathName": "gumuzhen",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1324,
+     "x": 147,
+     "y": 16,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20218,
+   "name": "Cổ Mộ Mật Thất 2",
+   "pathName": "gumuzhen",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1325,
+     "x": 147,
+     "y": 16,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20219,
+   "name": "Cổ Mộ Mật Thất 3",
+   "pathName": "gumuzhen",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1326,
+     "x": 147,
+     "y": 16,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20220,
+   "name": "Cổ Mộ Mật Thất 4",
+   "pathName": "gumuzhen",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1477,
+     "x": 147,
+     "y": 16,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20221,
+   "name": "Cổ Mộ Mật Thất 5",
+   "pathName": "gumuzhen",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 2024,
+     "x": 147,
+     "y": 16,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20222,
+   "name": "Thập Tự Trận",
+   "pathName": "shizizhen",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20227,
+   "name": "Viên Nguyệt",
+   "pathName": "biwuleitai01",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20230,
+   "name": "Vạn Bảo Các",
+   "pathName": "cangbaoge",
+   "levelLimit": 0,
+   "isFuben": false,
+   "trans": [
+    {
+     "id": 1403,
+     "x": 77,
+     "y": 19,
+     "target": 20002
+    }
+   ]
+  },
+  {
+   "id": 20245,
+   "name": "Viên Nguyệt",
+   "pathName": "biwuleitai01",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20246,
+   "name": "Hoa Sơn",
+   "pathName": "huashanzhidian",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  },
+  {
+   "id": 20248,
+   "name": "Hoa Sơn",
+   "pathName": "huashanzhidian",
+   "levelLimit": 0,
+   "isFuben": true,
+   "trans": []
+  }
+ ]
+}

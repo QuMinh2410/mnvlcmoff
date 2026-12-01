@@ -11,7 +11,7 @@ test("original client HTTP and binary login, movement persistence, invalid sessi
     port = 32179;
   let child = spawn(process.execPath, ["server/index.cjs"], {
     env: {
-      ...process.env,TRAINING_DUMMY:"1",
+      ...process.env,OPEN_LOGIN:"1",MYSQL_URL:"",REDIS_URL:"",TRAINING_DUMMY:"1",
       PORT: String(port),
       SAVE_INTERVAL_MS: "10",
       STATE_FILE: path.join(dir, "state.json"),

@@ -1,0 +1,24 @@
+{
+    "name": "Võ Lâm Chân Mệnh",
+    "short_name": "VL Chân Mệnh",
+    "description": "Võ Lâm Chân Mệnh bản HTML5",
+    "lang": "vi",
+    "start_url": "./",
+    "scope": "./",
+    "display": "fullscreen",
+    "display_override": [
+        "fullscreen",
+        "standalone"
+    ],
+    "orientation": "landscape",
+    "background_color": "#05080d",
+    "theme_color": "#05080d",
+    "icons": [
+        {
+            "src": "/apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

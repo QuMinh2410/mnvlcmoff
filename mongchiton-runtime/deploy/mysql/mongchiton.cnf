@@ -1,0 +1,12 @@
+# Installed to /etc/mysql/mysql.conf.d/zz-mongchiton.cnf by deploy/setup-stack.sh.
+# MySQL stays private: only the game server on this host connects to it.
+[mysqld]
+bind-address        = 127.0.0.1
+mysqlx              = OFF
+character-set-server = utf8mb4
+collation-server    = utf8mb4_unicode_ci
+# Character rows hold the full role JSON (state_json); keep packets comfortably above that.
+max_allowed_packet  = 64M
+# Small single-tenant box: the game uses a pool of 4 connections.
+max_connections     = 64
+innodb_buffer_pool_size = 256M

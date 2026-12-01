@@ -8,7 +8,8 @@ const gear = [
   {id:2011,name:'Kiếm Tinh Luyện (local)',position:1,attack:40,icon:3138,mallPrice:100},
   {id:2012,name:'Áo Tinh Luyện (local)',position:3,defence:25,icon:3312,mallPrice:80},
 ].map(d=>({...d,kind:2,stack:1,drugType:0,value:0,salePrice:100,shopType:d.position===1?1:3}));
-const localDefs = [...gear,
+const vipGear = require('../../data/vip-gear.json').items.map(d=>({...d,kind:2,stack:1,party:0,limitGrade:1,durability:0,drugType:0,value:0,salePrice:0,flags:0}));
+const localDefs = [...gear,...vipGear,
  ...[[900021,21,'Yên Ngựa'],[900022,22,'Giáp Ngựa'],[900023,23,'Móng Ngựa'],[900024,24,'Dây Cương']].map(([id,position,name])=>({id,position,name:name+' (local)',icon:4003,kind:2,stack:1,attack:position===21?10:0,defence:position===22?10:0,hp:position===24?50:0,moveSpeed:position===23?5:0,drugType:0,value:0})),
   {id:900025,name:'Sữa Ngựa (local)',icon:4003,kind:1,stack:99,drugType:16,value:300},
   {id:900020,name:'Cỏ Thú Cưỡi (local)',icon:4003,kind:1,stack:99,buyPrice:100,shopType:6,drugType:0,value:100},

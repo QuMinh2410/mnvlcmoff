@@ -1,0 +1,45 @@
+# systemd unit for the Mộng Chí Tôn runtime.
+# Install: deploy/install-service.sh (copies this file to /etc/systemd/system).
+#
+# The checkout lives under /root/vlcm (mode 0700), so the service runs as root
+# but is sandboxed: the filesystem is read-only except for the state directory
+# and the CDN cache directory the server writes missing assets into.
+# If you move the checkout (e.g. to /opt/mongchiton), update the paths below.
+
+[Unit]
+Description=Mong Chi Ton local game server
+After=network-online.target mysql.service redis-server.service
+Wants=network-online.target mysql.service redis-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root/vlcm/mongchiton-runtime
+ExecStart=/usr/bin/node server/index.cjs
+# Optional overrides (PORT, STATE_FILE, MYSQL_URL, REDIS_URL, ...). See .env.example.
+EnvironmentFile=-/etc/mongchiton.env
+Environment=NODE_ENV=production
+
+# Shutdown: the server drains for up to 5 s, then flushes state. Allow time for the final save.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=3
+
+# Sandboxing
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/root/vlcm/mongchiton-runtime/server/storage
+ReadWritePaths=/root/vlcm/mongchiton-runtime/client/cdn-mct.tepaylink.vn/h5
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

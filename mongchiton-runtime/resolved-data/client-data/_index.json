@@ -1,0 +1,195 @@
+{
+ "build": "7c1bebf98598",
+ "decryptedAt": "2026-11-30T06:26:45.655Z",
+ "files": [
+  {
+   "name": "amulet.json",
+   "file": "rese/1/0a/1345a7470e0f652a8a442c6cdf3468.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 3518
+  },
+  {
+   "name": "arena.json",
+   "file": "rese/1/2a/be543e43e212ebdae085d5025b96c6.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 4620
+  },
+  {
+   "name": "audio.json",
+   "file": "rese/1/9a/8638acd6224f6653d00c888b5bbc4c.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 646
+  },
+  {
+   "name": "dazuo.json",
+   "file": "rese/1/69/6483b4414618abac54b273d14f8698.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 3300
+  },
+  {
+   "name": "equip.json",
+   "file": "rese/1/af/c99c17dc2525674e5a9b0234c4396b.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 9346
+  },
+  {
+   "name": "feast.json",
+   "file": "rese/1/4e/4f507fb5052e069d353003f7ab3bbd.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 1995
+  },
+  {
+   "name": "guide.json",
+   "file": "rese/1/df/d533ddc1e9c29c86b9ca134c8a7aa2.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 2917
+  },
+  {
+   "name": "hslk.json",
+   "file": "rese/1/30/a9b65dee8b6ab51dcff0ff3c0cb204.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 1626
+  },
+  {
+   "name": "kungfu.json",
+   "file": "rese/1/54/a810d735d3a1a917e75a10ae207b68.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 6897
+  },
+  {
+   "name": "luckycard.json",
+   "file": "rese/1/a6/7129825dbaaac52e3031d65da5f97c.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 426
+  },
+  {
+   "name": "m-bando.json",
+   "file": "rese/1/07/40cc8dda2776b7922b6a5d1731e6a8.vres",
+   "status": "ok",
+   "source": "upstream",
+   "bytes": 5686
+  },
+  {
+   "name": "map-movies.json",
+   "file": "rese/1/76/0b54d25dfd7e3f43b9403894bb1856.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 252
+  },
+  {
+   "name": "mentor.json",
+   "file": "rese/1/f4/b773d470927e2f6ca987bcbc48ffdb.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 2868
+  },
+  {
+   "name": "mobs.json",
+   "file": "rese/1/20/1efc8c984f28d2fc5dca8f68733020.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 8002
+  },
+  {
+   "name": "mobtalk.json",
+   "file": "rese/1/4a/e141eb9735ebfd9e948009c3b722c4.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 551
+  },
+  {
+   "name": "mount.json",
+   "file": "rese/1/72/3a2abe30202bc911f28f510d86dd06.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 9304
+  },
+  {
+   "name": "mountfight.json",
+   "file": "rese/1/b3/d843ed41cf0d1b1c8da429da88dc43.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 1918
+  },
+  {
+   "name": "portals.json",
+   "file": "rese/1/4f/60605cc38b36dd9e80229544a2cbac.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 211
+  },
+  {
+   "name": "prestige.json",
+   "file": "rese/1/5e/7967ed720f41c757e2f70886ab9b7c.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 1231
+  },
+  {
+   "name": "shouji.json",
+   "file": "rese/1/eb/4519a413cad3e1609f4a01452652da.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 4484
+  },
+  {
+   "name": "skilltip.json",
+   "file": "rese/1/51/fec892d86b4f84bbf63dac923f9517.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 9486
+  },
+  {
+   "name": "tuteng.json",
+   "file": "rese/1/92/8cbf560b8f81341cc71bc4d0076bab.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 842
+  },
+  {
+   "name": "twitchgift.json",
+   "file": "rese/1/f2/0353fa404acb1b2c2dac9bc116280e.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 4084
+  },
+  {
+   "name": "weapon.json",
+   "file": "rese/1/21/fcefb8f755ff64c79af2d0b656de69.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 5197
+  },
+  {
+   "name": "wedding.json",
+   "file": "rese/1/07/de23f24a9da891b92b5d67660ddc29.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 7134
+  },
+  {
+   "name": "world.json",
+   "file": "rese/1/0f/2bafe2af2b6790de5d5bc9c3aa9e7a.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 4262
+  },
+  {
+   "name": "target.json",
+   "file": "rese/1/ad/912ef40b3e77f3c047b7b736e367ad.vres",
+   "status": "ok",
+   "source": "mirror",
+   "bytes": 11602
+  }
+ ]
+}

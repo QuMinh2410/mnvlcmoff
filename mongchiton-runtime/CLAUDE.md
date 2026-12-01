@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A local server for the H5 MMO client "Mộng Chí Tôn". The `client/` tree is a mirrored copy of the original web client. You don't edit it. `server/` reimplements the game backend: an HTTP API, static/CDN serving, and a binary WebSocket protocol. Docs, comments and in-game strings are in Vietnamese. Keep new player-facing messages in Vietnamese.
+
+## Commands
+
+Run all commands from this directory (`mongchiton-runtime/`). CommonJS only (`.cjs`), no build step, no linter.
+
+Requires Node.js ≥ 20 (this host has Node 24 from NodeSource). The live instance runs as the systemd service `mongchiton` behind nginx (public `http://103.15.222.86/`). It uses MySQL (characters, authoritative) and Redis (sessions), with credentials in `/etc/mongchiton.env`, never in git. Provisioning and configs live in `deploy/`; `deploy/setup-stack.sh` is idempotent. `server/storage/state.json` is a stale pre-migration snapshot. For experiments, run a separate instance with its own `PORT` and `STATE_FILE` and `MYSQL_URL=` `REDIS_URL=` empty, and don't touch the live DB. Write new docs in English.
+
+```bash
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
+npm start                                  # http://127.0.0.1:3100/choi/  (login only needs an account name)
+npm test                                   # node --test server/tests/*.test.cjs
+node --test server/tests/jump.test.cjs     # single test file
+node --test --test-name-pattern="respawn" server/tests/*.test.cjs   # filter by test name
+curl http://127.0.0.1:3100/healthz
+PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs  # isolated instance
+```
+
+- Integration tests use the `*.integration.cjs` suffix, so `npm test` skips them. Run them only against throwaway services: `MYSQL_TEST_URL=... node --test server/tests/mysql.integration.cjs`, and the Redis one the same way.
+- `npm run db:migrate` (applies `server/migrations/*.sql` in order and tracks them in `schema_migrations`) and `npm run db:import` (copies JSON state into MySQL) both require `MYSQL_URL`.
+- Env vars are listed in `.env.example`. Nothing loads dotenv automatically, so export them yourself. `TRAINING_DUMMY=1` enables the test dummy that many tests rely on.
+- `server/README.md` mentions several scripts that aren't in this tree (`scripts/capture-*.cjs`, `download-missing-terrain.cjs`, `report-world-coverage.cjs`, `smoke-*.cjs`). Only `server/scripts/{migrate,import-state,backup-state}.cjs` exist.
+
+## Architecture
+
+**Entry point:** `server/index.cjs` only requires `server/src/app.cjs`. That file owns everything at process level:
+- HTTP routing: `/healthz`, the `/api/*` and `/lapi/*` JSON POST endpoints (login, role create/list, tickets), and `/data/scene/<id>.json` from `resolved-data/scene`.
+- Static files. `/cdn/*` is served from `client/cdn-mct.tepaylink.vn/h5`. Missing files are fetched from the real CDN and cached to disk. Everything else comes from `client/h5.mongchiton.vn`. Text responses get the original absolute domains rewritten to local paths.
+- The WebSocket at `/ws`, the 50 ms gameplay/auto tick, the 5 s ping, and graceful shutdown on SIGTERM/SIGINT (drain, then flush state).
+
+**Wire protocol** (`network/codec.cjs`): frames are `u16 length | i32 packetId | body`, big-endian, and the length includes the 6-byte header. `Writer` builds outgoing bodies and `send(ws, id, fn)` in app.cjs writes the frame. `validate()` enforces exact body sizes per packet ID. If you add or change an inbound packet with a fixed size, update `validate()` too, because a size mismatch closes the socket. Packet IDs are the original client's numeric IDs (for example 1 hello/login, 2 scene ready, 3/10061 move/walk, 10051 portal, 200 cast, 102 enter scene, 103/104 AOI enter/leave, 110 HP update).
+
+**Inbound dispatch:** each socket processes messages strictly in order through a promise chain. Packets go to `titles.handle`, then `ranking`, then `gameplay.handle(ws, id, b)`, and finally the core movement, portal and chat handlers inline in app.cjs. Every handler returns `true` when it consumes a packet. `gameplay/gameplay.cjs` is a factory that receives `{ send, clients, save, world, collision, scenes, roles, transfer }`. It wires up the subsystems (`combat/effects`, `combat/skill-runtime`, `movement/jump`, `monster-ai`, `auto`, `inventory`, `mounts`, `meridian`, `tasks`, `guild`, `social`, `pve-combo`, ...) and chains their `handle` methods. New features follow the same pattern: a module factory that takes deps and exposes `handle`, `login` and `tick`, registered in gameplay.cjs.
+
+**World/AOI** (`world/world.cjs`): entities are `{ id, scene, x, y, peer?, actor?, write(w) }`. `world.add`, `move` and `remove` fire enter/leave callbacks that send packets 103/104 to observers. `world.observers(entity)` gives you the broadcast set. Monsters respawn with a full leave/enter cycle, not a revive packet, because the client deletes corpses after 3 seconds.
+
+**State and persistence:** the in-memory `db = { roles: [], next }` is the source of truth. A role object is both the saved character and `ws.role`. Mutate it, then call `save()`, which marks the `persistence/checkpoint.cjs` checkpoint dirty. The checkpoint writes on an interval, either to `STATE_FILE` (default `server/storage/state.json`, with backups in `storage/backups/`) or to MySQL when `MYSQL_URL` is set. MySQL is then authoritative and uses revision checks against stale writers. Sessions live in memory, or in Redis when `REDIS_URL` is set. Don't add Redis or DB I/O to movement or combat handlers.
+
+**Data:**
+- `resolved-data/` holds world data captured from the original game: scenes (`scene/*.json`, with `w`, `h`, `npcs` and `trans` portals), terrain collision maps (`map/`, VMAP format), monsters and spawn spots, tasks, mall and mounts, plus `volamcm/` reference packs.
+- `server/data/` holds skill, mount, meridian and task catalogs.
+- `server/config/resources.json` is the client resource-decryption key returned at login.
+
+**Auth** (`src/auth/`): players register at `/dang-ky/` (`server/public/dang-ky.html`) and log in through the original portal against `/lapi/*` (`portal.cjs`). The portal issues a single-use ticket, which the game redeems at `/api/login {ticket}`. Name-only `/api/login` works only with `OPEN_LOGIN=1`, so spawning tests must set it. Response shapes, token formats (32-hex session, 64-hex remember token, `v1.` ticket) and the absolute `portal`/`page`/`http` URLs are dictated by the obfuscated client. To read a client chunk, decode its string table rather than guessing.
+
+**Data fidelity rule (from the README):** monster names, cfgIds, models, levels, HP and spawn spots must come from observed original data. Don't invent monsters or substitute an unverified model for a map. Spawns go only on walkable tiles. EXP, coin rewards, the 5 s respawn and level progression are local formulas, not original tables. Guards give no EXP or coin. `reference-packs.test.cjs` and `monsters.test.cjs` enforce this.
+
+## Tests
+
+Tests use `node:test` with `node:assert/strict`. Many are black-box tests that spawn `server/index.cjs` on a fixed high port with a temporary `STATE_FILE`, `MYSQL_URL=''` and `REDIS_URL=''`. They then speak the binary protocol over `ws`; see `multiplayer.test.cjs` for the frame and hello helpers. Pure modules are tested by calling their factories directly with stub `send` and `world`. Give a new spawning test its own unused port.

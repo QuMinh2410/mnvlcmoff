@@ -1,0 +1,1139 @@
+{
+ "ver": 1,
+ "nen": "#0b2a25",
+ "note": "Sinh bằng node tools/make-m-bando-art.js; thoả thuận giữa hình và cửa sổ Bản đồ MMO-113. Ảnh rộng w*s, cao h*s; ô (tx,ty) tâm ở ((tx+0.5)*s, (ty+0.5)*s).",
+ "maps": {
+  "BossFubenDashengguan": {
+   "file": "m-bd-BossFubenDashengguan.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 22.5,
+   "fuben": false,
+   "scenes": [
+    20160,
+    20198
+   ],
+   "sha": "d30bed182a60185d65f5d2171fc1c98c0e02cdfca91804182703c852be397794"
+  },
+  "BossFubenGumu": {
+   "file": "m-bd-BossFubenGumu.webp",
+   "w": 72,
+   "h": 40,
+   "s": 9,
+   "kb": 20.4,
+   "fuben": false,
+   "scenes": [
+    20161,
+    20209
+   ],
+   "sha": "9ec1e6297685955b6c76906c8f70f50868821175765ee9cbf1b7be87f9b37dd5"
+  },
+  "BossFubenHuashan": {
+   "file": "m-bd-BossFubenHuashan.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 24.7,
+   "fuben": false,
+   "scenes": [
+    20162,
+    20171,
+    20210,
+    20211
+   ],
+   "sha": "8459139f19728dc4760c3f86da838072abe59190a57080d31b6eb480bb6f9865"
+  },
+  "BossFubenJueqingdidong": {
+   "file": "m-bd-BossFubenJueqingdidong.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 25,
+   "fuben": false,
+   "scenes": [
+    20163,
+    20202
+   ],
+   "sha": "b24bc4db94f4eba11dcbbffb47044f3d1c9420603ff988d5960af48ba26604c7"
+  },
+  "BossFubenJueqinggu": {
+   "file": "m-bd-BossFubenJueqinggu.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 26.6,
+   "fuben": false,
+   "scenes": [
+    20164,
+    20200
+   ],
+   "sha": "ffc09f023691e211284a93d1df04d002148d28ae6f468e4c32b834924be1b003"
+  },
+  "BossFubenJueqingshenjian": {
+   "file": "m-bd-BossFubenJueqingshenjian.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 23,
+   "fuben": false,
+   "scenes": [
+    20165,
+    20201
+   ],
+   "sha": "a783babd0b53ffc43cf00e33083b3ffcc272484b913baa81a56c8c826f97c009"
+  },
+  "BossFubenNiujiacun": {
+   "file": "m-bd-BossFubenNiujiacun.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 24.6,
+   "fuben": false,
+   "scenes": [
+    20166,
+    20199
+   ],
+   "sha": "5cbbb6a3d2d83bfb11ffb37c2264b7ed2504172ac9070084dc1df859ac69dd67"
+  },
+  "BossFubenShendiaogu": {
+   "file": "m-bd-BossFubenShendiaogu.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 27.2,
+   "fuben": false,
+   "scenes": [
+    20167,
+    20206
+   ],
+   "sha": "c8f34772200beb03ee4144f2a3eff3ba203fab4fce090009a885765a538386eb"
+  },
+  "BossFubenTaohuadao": {
+   "file": "m-bd-BossFubenTaohuadao.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 24,
+   "fuben": false,
+   "scenes": [
+    20172,
+    20204
+   ],
+   "sha": "91ce6bb81894ac565a7c18d8493fa8b0bd92ce54e23e3d82aee3ed4fc32b128b"
+  },
+  "BossFubenXiangyangzhanchang": {
+   "file": "m-bd-BossFubenXiangyangzhanchang.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 23.9,
+   "fuben": false,
+   "scenes": [
+    20168,
+    20205
+   ],
+   "sha": "d551e16363a9c7cbfc971d11465a655368761c905514d72b07da068621c4619a"
+  },
+  "BossFubenYucun": {
+   "file": "m-bd-BossFubenYucun.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 23.3,
+   "fuben": false,
+   "scenes": [
+    20173,
+    20203
+   ],
+   "sha": "8718463f829b78a72a2eef26c913130fa9e002d6205e03779d0d59719f14b389"
+  },
+  "BossFubenZhongnanhoushan": {
+   "file": "m-bd-BossFubenZhongnanhoushan.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 25.3,
+   "fuben": false,
+   "scenes": [
+    20174,
+    20208
+   ],
+   "sha": "1cf2a4e7521f49154f327d92691e3fbc53a683e68fa29e48227c7ca2552b5499"
+  },
+  "BossFubenZhongnanshan": {
+   "file": "m-bd-BossFubenZhongnanshan.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 25.2,
+   "fuben": false,
+   "scenes": [
+    20169,
+    20207
+   ],
+   "sha": "766d4523e50ec4baa6c4029c5f1f8c8cb16f191a2559107b579b1de33b6af8b7"
+  },
+  "BossFubenZhongnanshanxia": {
+   "file": "m-bd-BossFubenZhongnanshanxia.webp",
+   "w": 80,
+   "h": 56,
+   "s": 8,
+   "kb": 24.3,
+   "fuben": false,
+   "scenes": [
+    20170
+   ],
+   "sha": "61f0ccaf41e9e56e8c37656cfd0abf0bbdb8f91e256ff217132a0ffcafef501f"
+  },
+  "babaililianying1": {
+   "file": "m-bd-babaililianying1.webp",
+   "w": 96,
+   "h": 56,
+   "s": 7,
+   "kb": 23.8,
+   "fuben": true,
+   "scenes": [
+    20058,
+    20060,
+    20061,
+    20062,
+    20063,
+    20064,
+    20065,
+    20066,
+    20067,
+    20068,
+    20069
+   ],
+   "sha": "10078628c58c4a3612200235015b5d9e8610884b9aa8f40eb9dc1bc3fd7b0f95"
+  },
+  "babaililianying2": {
+   "file": "m-bd-babaililianying2.webp",
+   "w": 96,
+   "h": 56,
+   "s": 7,
+   "kb": 22.9,
+   "fuben": true,
+   "scenes": [
+    20059,
+    20110,
+    20111,
+    20112,
+    20113,
+    20114,
+    20115,
+    20116,
+    20117,
+    20118,
+    20119,
+    20142
+   ],
+   "sha": "5337a8b17095b2be10e1c27d999a141803418911aaa8c5a96cf8840c71c72534"
+  },
+  "baihutang": {
+   "file": "m-bd-baihutang.webp",
+   "w": 80,
+   "h": 48,
+   "s": 8,
+   "kb": 13.5,
+   "fuben": false,
+   "scenes": [
+    20016
+   ],
+   "sha": "67665769c631ae7f9d94645cb04131a43c9567a8fb3c123ca2bff78b649710eb"
+  },
+  "bingqifang": {
+   "file": "m-bd-bingqifang.webp",
+   "w": 48,
+   "h": 32,
+   "s": 14,
+   "kb": 7.6,
+   "fuben": false,
+   "scenes": [
+    20017
+   ],
+   "sha": "f3f242f83575291f45deec53b7e42246d350d0f783e589869af17b951d0955af"
+  },
+  "biwuleitai01": {
+   "file": "m-bd-biwuleitai01.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 93.5,
+   "fuben": true,
+   "scenes": [
+    20227,
+    20245
+   ],
+   "sha": "b91a62a9623956ebe898480dbe3821d0b4a179599cfe4591cf64e96b8cb52de5"
+  },
+  "cangbaoge": {
+   "file": "m-bd-cangbaoge.webp",
+   "w": 104,
+   "h": 64,
+   "s": 7,
+   "kb": 18.8,
+   "fuben": false,
+   "scenes": [
+    20230
+   ],
+   "sha": "1111dd2be6b9b1221b9e4cab31cf868895cd4b792d1bc1924782e590a663e5f2"
+  },
+  "cangjingge": {
+   "file": "m-bd-cangjingge.webp",
+   "w": 104,
+   "h": 72,
+   "s": 7,
+   "kb": 13.7,
+   "fuben": true,
+   "scenes": [
+    20231,
+    20232,
+    20233,
+    20234,
+    20235,
+    20236,
+    20237
+   ],
+   "sha": "d816f054f1f582fda0b178761b7ac560b023a8c838c8342b5940b043a0d1842d"
+  },
+  "cangjinggeshangceng": {
+   "file": "m-bd-cangjinggeshangceng.webp",
+   "w": 144,
+   "h": 88,
+   "s": 6,
+   "kb": 19.8,
+   "fuben": true,
+   "scenes": [
+    20238,
+    20239,
+    20240
+   ],
+   "sha": "5d6d4a7c951f5cf1aa3bddb983aacbd1e0fc3f9ad1c4d1eaef52aa1b41dca789"
+  },
+  "chongyanggongdadian": {
+   "file": "m-bd-chongyanggongdadian.webp",
+   "w": 96,
+   "h": 80,
+   "s": 7,
+   "kb": 14.7,
+   "fuben": false,
+   "scenes": [
+    20026
+   ],
+   "sha": "154db130cb5e6848321c2fb50e20c9b1d3a4f5dac538d48649e3298193849a7a"
+  },
+  "dashengguan": {
+   "file": "m-bd-dashengguan.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 92.7,
+   "fuben": false,
+   "scenes": [
+    20003
+   ],
+   "sha": "4011d564180528146d502bb8ae0a4ae10f964f5da225c3e95d7c928a6e3dc0ab"
+  },
+  "fuzi": {
+   "file": "m-bd-fuzi.webp",
+   "w": 96,
+   "h": 64,
+   "s": 7,
+   "kb": 29.1,
+   "fuben": true,
+   "scenes": [
+    20175
+   ],
+   "sha": "d9336918baccc289f3e080e9144e490a47d153c591c25dfb9d5cbeb40b68eae8"
+  },
+  "gumu": {
+   "file": "m-bd-gumu.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 99.7,
+   "fuben": false,
+   "scenes": [
+    20014
+   ],
+   "sha": "677c96c03dc783adcb4d0d3b076411c04c43f8ae6eb76616d108bbc2de391377"
+  },
+  "gumushinei": {
+   "file": "m-bd-gumushinei.webp",
+   "w": 160,
+   "h": 104,
+   "s": 6,
+   "kb": 44.3,
+   "fuben": false,
+   "scenes": [
+    20018
+   ],
+   "sha": "dfa2348c2bb4595aa8be2380d5ea338d8c0fe1ae5cb5184bdf6fd290e0bd3591"
+  },
+  "gumuzhen": {
+   "file": "m-bd-gumuzhen.webp",
+   "w": 160,
+   "h": 104,
+   "s": 6,
+   "kb": 62.8,
+   "fuben": false,
+   "scenes": [
+    20217,
+    20218,
+    20219,
+    20220,
+    20221
+   ],
+   "sha": "15c7e58f03e783315384bdd70ce9de43e1e5048f599e26b7569f7045c5a25576"
+  },
+  "huashan": {
+   "file": "m-bd-huashan.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 98,
+   "fuben": false,
+   "scenes": [
+    20015
+   ],
+   "sha": "064590e742f861fbb1127a0898322ad3549d4bfb1a06d4ea4953f4301edafaad"
+  },
+  "huashanzhidian": {
+   "file": "m-bd-huashanzhidian.webp",
+   "w": 120,
+   "h": 80,
+   "s": 6,
+   "kb": 36.3,
+   "fuben": true,
+   "scenes": [
+    20246,
+    20248
+   ],
+   "sha": "7e204b6e340a532cd427f27f2002ec1d9242db6974cfec624662ea3a2bb2453e"
+  },
+  "hushuitiaoyue": {
+   "file": "m-bd-hushuitiaoyue.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 125.2,
+   "fuben": true,
+   "scenes": [
+    20037
+   ],
+   "sha": "4a5a3bc8719e6f47c24251170d2c6ac9eaf36e1ff5f503cac8627581d2460867"
+  },
+  "jueqingdidong": {
+   "file": "m-bd-jueqingdidong.webp",
+   "w": 120,
+   "h": 120,
+   "s": 6,
+   "kb": 46.4,
+   "fuben": false,
+   "scenes": [
+    20008
+   ],
+   "sha": "d8fe419a145aa2140006a05602eafab8084bf8eab6a9e65d6aec43caec47158c"
+  },
+  "jueqinggu": {
+   "file": "m-bd-jueqinggu.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 100.5,
+   "fuben": false,
+   "scenes": [
+    20005
+   ],
+   "sha": "bfbcd3fc06fdf6b07c8da701d405d936cbd248d7af7f88cdfccd14e28a9b13e6"
+  },
+  "jueqinggudadian": {
+   "file": "m-bd-jueqinggudadian.webp",
+   "w": 88,
+   "h": 56,
+   "s": 8,
+   "kb": 12.7,
+   "fuben": false,
+   "scenes": [
+    20019
+   ],
+   "sha": "26c81aea7b93688ca6db16344ae0cf2376ee6b5966fc641b222d417641b370b5"
+  },
+  "jueqingshenjian": {
+   "file": "m-bd-jueqingshenjian.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 99.7,
+   "fuben": false,
+   "scenes": [
+    20007
+   ],
+   "sha": "95396f96724361fd84a7979d5365ae38578c27a6f4ea345505d1215c53435506"
+  },
+  "kuafulunjiantai": {
+   "file": "m-bd-kuafulunjiantai.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 77.1,
+   "fuben": true,
+   "scenes": [
+    20197
+   ],
+   "sha": "1c1ac5ee4440d822f526a8ba5e8fdf2806b4b5628b654023fb84f7a06e480330"
+  },
+  "liangyizhen": {
+   "file": "m-bd-liangyizhen.webp",
+   "w": 160,
+   "h": 120,
+   "s": 6,
+   "kb": 69.9,
+   "fuben": true,
+   "scenes": [
+    20176
+   ],
+   "sha": "baa66f8cf8126bac0f9dce47b280843a3140e49cd2c9d1f831ece9a58059c6a1"
+  },
+  "lianzhan": {
+   "file": "m-bd-lianzhan.webp",
+   "w": 160,
+   "h": 120,
+   "s": 6,
+   "kb": 67.3,
+   "fuben": true,
+   "scenes": [
+    20032
+   ],
+   "sha": "8117857a04c3dd3ddd4fb4650035502224e12025dd9aaec69f0b84e303a9a9e8"
+  },
+  "lujiazhuangdatang": {
+   "file": "m-bd-lujiazhuangdatang.webp",
+   "w": 56,
+   "h": 40,
+   "s": 12,
+   "kb": 13.7,
+   "fuben": false,
+   "scenes": [
+    20020
+   ],
+   "sha": "e6f3736b430aead5a25de72d5291cf608c9ffc8943916c277ac2a87f8a4434be"
+  },
+  "lunjiantai": {
+   "file": "m-bd-lunjiantai.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 79.6,
+   "fuben": true,
+   "scenes": [
+    20196
+   ],
+   "sha": "95c0a32ba625115fb1b7bfe5981d5e27eb4c3422420f33e3cf3e835b1dee1f98"
+  },
+  "machang": {
+   "file": "m-bd-machang.webp",
+   "w": 80,
+   "h": 80,
+   "s": 8,
+   "kb": 32.8,
+   "fuben": false,
+   "scenes": [
+    20030
+   ],
+   "sha": "f17cf34d1b1bd34e2d371d14466789e1629c5e74952ec09dc705c87f9f339c6c"
+  },
+  "migong": {
+   "file": "m-bd-migong.webp",
+   "w": 152,
+   "h": 88,
+   "s": 6,
+   "kb": 40.4,
+   "fuben": true,
+   "scenes": [
+    20033,
+    20177,
+    20178,
+    20179,
+    20180,
+    20181,
+    20182,
+    20183,
+    20184,
+    20185,
+    20186,
+    20187,
+    20188,
+    20189,
+    20190,
+    20191,
+    20192,
+    20193
+   ],
+   "sha": "c5ae4c1944e6cdc6c51818a07203d9a417fa4149677803edcfaca4d3da337f39"
+  },
+  "minzhaikefang": {
+   "file": "m-bd-minzhaikefang.webp",
+   "w": 48,
+   "h": 32,
+   "s": 14,
+   "kb": 7.7,
+   "fuben": false,
+   "scenes": [
+    20021
+   ],
+   "sha": "fa9e284842a9c87a155043c730457b10b9813b7e3df4e7bb8497170e189c7784"
+  },
+  "minzhaixiangfang": {
+   "file": "m-bd-minzhaixiangfang.webp",
+   "w": 48,
+   "h": 32,
+   "s": 14,
+   "kb": 9.7,
+   "fuben": false,
+   "scenes": [
+    20022
+   ],
+   "sha": "f0fd86303fa39412087bbc3cffb55b0b85539baec01c3beef263eb1036be2b75"
+  },
+  "minzhaizhengting": {
+   "file": "m-bd-minzhaizhengting.webp",
+   "w": 48,
+   "h": 32,
+   "s": 14,
+   "kb": 10.9,
+   "fuben": false,
+   "scenes": [
+    20023
+   ],
+   "sha": "1611c1adceb118bee9507348028bfe6d7880ef0c96a8b383fa22b843493bcc65"
+  },
+  "niujiacun": {
+   "file": "m-bd-niujiacun.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 94.9,
+   "fuben": false,
+   "scenes": [
+    20004
+   ],
+   "sha": "9f6d8b407b3e1e743b564e4ab9dec6af7fffac22ec7dda23cfd75c3954f0ad46"
+  },
+  "shandong": {
+   "file": "m-bd-shandong.webp",
+   "w": 80,
+   "h": 80,
+   "s": 8,
+   "kb": 28.6,
+   "fuben": false,
+   "scenes": [
+    20029
+   ],
+   "sha": "cab272809ac783de76b1138d258893458a3fc4f4fecabcd9537650ee50ecdb33"
+  },
+  "shendiaogu": {
+   "file": "m-bd-shendiaogu.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 101.5,
+   "fuben": false,
+   "scenes": [
+    20011
+   ],
+   "sha": "3c2cd7aff61ba5a8124be40252eedad8086781452aa77f84977c4fa635b0db8a"
+  },
+  "shizizhen": {
+   "file": "m-bd-shizizhen.webp",
+   "w": 120,
+   "h": 80,
+   "s": 6,
+   "kb": 33.4,
+   "fuben": true,
+   "scenes": [
+    20222
+   ],
+   "sha": "e2c695a731952944513371dd39ecfede4f2c04c18216c88b54b935f3fd4ba1f3"
+  },
+  "sishengshou": {
+   "file": "m-bd-sishengshou.webp",
+   "w": 128,
+   "h": 72,
+   "s": 6,
+   "kb": 35.9,
+   "fuben": true,
+   "scenes": [
+    20194
+   ],
+   "sha": "5317e47f0eaee311d2db334cda4b0d1c4eb88cbfb50a854d21157c997739d241"
+  },
+  "taohuadao": {
+   "file": "m-bd-taohuadao.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 96,
+   "fuben": false,
+   "scenes": [
+    20009
+   ],
+   "sha": "74b0d27fabed2f0d7fd90335adff4a762fdcdd39efddd017b5df8b408981eb9c"
+  },
+  "tianguan": {
+   "file": "m-bd-tianguan.webp",
+   "w": 104,
+   "h": 80,
+   "s": 7,
+   "kb": 27.2,
+   "fuben": true,
+   "scenes": [
+    20034,
+    20038,
+    20039,
+    20040,
+    20041,
+    20042,
+    20043,
+    20044,
+    20045,
+    20046,
+    20047,
+    20048,
+    20049,
+    20050,
+    20051,
+    20052,
+    20053,
+    20054,
+    20055,
+    20056,
+    20057
+   ],
+   "sha": "1937f649df9a6bac200dc0e910a0234a80832d7177df0b21b503559e785de3ac"
+  },
+  "wanshoushanzhuang": {
+   "file": "m-bd-wanshoushanzhuang.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 93.8,
+   "fuben": true,
+   "scenes": [
+    20195
+   ],
+   "sha": "c2c690539274971acea0f62843ddbbe1f405c84276d3a4b1ba4c614704842b21"
+  },
+  "xiangyangcheng": {
+   "file": "m-bd-xiangyangcheng.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 105.3,
+   "fuben": false,
+   "scenes": [
+    20002
+   ],
+   "sha": "ae7d84496fe7057201d18c9126d9ae43d39cb2a2fe1d47a17d973f665040a913"
+  },
+  "xiangyangfu": {
+   "file": "m-bd-xiangyangfu.webp",
+   "w": 120,
+   "h": 80,
+   "s": 6,
+   "kb": 41.6,
+   "fuben": false,
+   "scenes": [
+    20028
+   ],
+   "sha": "ff8a90548ff0e3a2b27d180f67c3ce1be2c0902cda12567022cb1336c0798dc2"
+  },
+  "xiangyangfukefang": {
+   "file": "m-bd-xiangyangfukefang.webp",
+   "w": 48,
+   "h": 32,
+   "s": 14,
+   "kb": 8.6,
+   "fuben": false,
+   "scenes": [
+    20024
+   ],
+   "sha": "9eeb90ec3955e886b1679439138743785e52b5de85a53b4f3b330e6f5dda61ab"
+  },
+  "xiangyangjiuguan": {
+   "file": "m-bd-xiangyangjiuguan.webp",
+   "w": 56,
+   "h": 40,
+   "s": 12,
+   "kb": 8.7,
+   "fuben": false,
+   "scenes": [
+    20025
+   ],
+   "sha": "0e6a68a0f19db0af0c47b5f1176b7c40636ea8b063e3cd66d104bdf575d1caa3"
+  },
+  "xiangyangzhanchang": {
+   "file": "m-bd-xiangyangzhanchang.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 92.7,
+   "fuben": false,
+   "scenes": [
+    20010
+   ],
+   "sha": "8a070c3a1862b4f43a6a46d5e6320a34096c854380ec6922c0da6737f190e58c"
+  },
+  "yuanyueshanzhuangdierceng": {
+   "file": "m-bd-yuanyueshanzhuangdierceng.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 89.2,
+   "fuben": false,
+   "scenes": [
+    20213
+   ],
+   "sha": "7d34a6785375124bdba76b831b9ab780e6e0662c43313ebdaf8a03e0dd42f6c1"
+  },
+  "yuanyueshanzhuangdisanceng": {
+   "file": "m-bd-yuanyueshanzhuangdisanceng.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 89.4,
+   "fuben": false,
+   "scenes": [
+    20214
+   ],
+   "sha": "ba2e395f68c08eeae69aa424dc4f3a14ad47845c2b33567d8f6db74cf3361c32"
+  },
+  "yuanyueshanzhuangdiyiceng": {
+   "file": "m-bd-yuanyueshanzhuangdiyiceng.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 96.6,
+   "fuben": false,
+   "scenes": [
+    20212
+   ],
+   "sha": "ed0bbf377cdcda5f64298cac60c40cb57ad133ca01e848564ce663df965dd56c"
+  },
+  "yucun": {
+   "file": "m-bd-yucun.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 101.1,
+   "fuben": false,
+   "scenes": [
+    20006
+   ],
+   "sha": "f02adf132c2034f91dc92c347e28dce1578ee8ba825460561661d7236faab328"
+  },
+  "yuntaizhen": {
+   "file": "m-bd-yuntaizhen.webp",
+   "w": 120,
+   "h": 80,
+   "s": 6,
+   "kb": 31.4,
+   "fuben": true,
+   "scenes": [
+    20215
+   ],
+   "sha": "2d5576bf4e3da29d5f8f4e230d1b107274f5c7d9dcb75f1b3607059088e3c6e9"
+  },
+  "zhongnanhoushan": {
+   "file": "m-bd-zhongnanhoushan.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 98.5,
+   "fuben": false,
+   "scenes": [
+    20013
+   ],
+   "sha": "34e71e849cc67fb65ccae9a4756e3f8be41bf43105f56f8906999f70bd02f4d1"
+  },
+  "zhongnanshan": {
+   "file": "m-bd-zhongnanshan.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 92,
+   "fuben": false,
+   "scenes": [
+    20012
+   ],
+   "sha": "33bb5ddaf67849aabb6c0c6cf3461d4434a225c70dd8efcb274fe6177f72e52d"
+  },
+  "zhongnanshanxia": {
+   "file": "m-bd-zhongnanshanxia.webp",
+   "w": 160,
+   "h": 160,
+   "s": 6,
+   "kb": 94.2,
+   "fuben": false,
+   "scenes": [
+    20001
+   ],
+   "sha": "31a0b2fb435b78810a6ab9b6a3c268f9ed78c1ba9fa26bdd3d84995c0909b1fa"
+  },
+  "zhubufang": {
+   "file": "m-bd-zhubufang.webp",
+   "w": 48,
+   "h": 32,
+   "s": 14,
+   "kb": 8.7,
+   "fuben": false,
+   "scenes": [
+    20027
+   ],
+   "sha": "3b9fe649ff7e535bcc4b59672728eea52c35f329083f84fed8b6947e2b770083"
+  }
+ },
+ "scenes": {
+  "20001": "zhongnanshanxia",
+  "20002": "xiangyangcheng",
+  "20003": "dashengguan",
+  "20004": "niujiacun",
+  "20005": "jueqinggu",
+  "20006": "yucun",
+  "20007": "jueqingshenjian",
+  "20008": "jueqingdidong",
+  "20009": "taohuadao",
+  "20010": "xiangyangzhanchang",
+  "20011": "shendiaogu",
+  "20012": "zhongnanshan",
+  "20013": "zhongnanhoushan",
+  "20014": "gumu",
+  "20015": "huashan",
+  "20016": "baihutang",
+  "20017": "bingqifang",
+  "20018": "gumushinei",
+  "20019": "jueqinggudadian",
+  "20020": "lujiazhuangdatang",
+  "20021": "minzhaikefang",
+  "20022": "minzhaixiangfang",
+  "20023": "minzhaizhengting",
+  "20024": "xiangyangfukefang",
+  "20025": "xiangyangjiuguan",
+  "20026": "chongyanggongdadian",
+  "20027": "zhubufang",
+  "20028": "xiangyangfu",
+  "20029": "shandong",
+  "20030": "machang",
+  "20032": "lianzhan",
+  "20033": "migong",
+  "20034": "tianguan",
+  "20037": "hushuitiaoyue",
+  "20038": "tianguan",
+  "20039": "tianguan",
+  "20040": "tianguan",
+  "20041": "tianguan",
+  "20042": "tianguan",
+  "20043": "tianguan",
+  "20044": "tianguan",
+  "20045": "tianguan",
+  "20046": "tianguan",
+  "20047": "tianguan",
+  "20048": "tianguan",
+  "20049": "tianguan",
+  "20050": "tianguan",
+  "20051": "tianguan",
+  "20052": "tianguan",
+  "20053": "tianguan",
+  "20054": "tianguan",
+  "20055": "tianguan",
+  "20056": "tianguan",
+  "20057": "tianguan",
+  "20058": "babaililianying1",
+  "20059": "babaililianying2",
+  "20060": "babaililianying1",
+  "20061": "babaililianying1",
+  "20062": "babaililianying1",
+  "20063": "babaililianying1",
+  "20064": "babaililianying1",
+  "20065": "babaililianying1",
+  "20066": "babaililianying1",
+  "20067": "babaililianying1",
+  "20068": "babaililianying1",
+  "20069": "babaililianying1",
+  "20110": "babaililianying2",
+  "20111": "babaililianying2",
+  "20112": "babaililianying2",
+  "20113": "babaililianying2",
+  "20114": "babaililianying2",
+  "20115": "babaililianying2",
+  "20116": "babaililianying2",
+  "20117": "babaililianying2",
+  "20118": "babaililianying2",
+  "20119": "babaililianying2",
+  "20142": "babaililianying2",
+  "20160": "BossFubenDashengguan",
+  "20161": "BossFubenGumu",
+  "20162": "BossFubenHuashan",
+  "20163": "BossFubenJueqingdidong",
+  "20164": "BossFubenJueqinggu",
+  "20165": "BossFubenJueqingshenjian",
+  "20166": "BossFubenNiujiacun",
+  "20167": "BossFubenShendiaogu",
+  "20168": "BossFubenXiangyangzhanchang",
+  "20169": "BossFubenZhongnanshan",
+  "20170": "BossFubenZhongnanshanxia",
+  "20171": "BossFubenHuashan",
+  "20172": "BossFubenTaohuadao",
+  "20173": "BossFubenYucun",
+  "20174": "BossFubenZhongnanhoushan",
+  "20175": "fuzi",
+  "20176": "liangyizhen",
+  "20177": "migong",
+  "20178": "migong",
+  "20179": "migong",
+  "20180": "migong",
+  "20181": "migong",
+  "20182": "migong",
+  "20183": "migong",
+  "20184": "migong",
+  "20185": "migong",
+  "20186": "migong",
+  "20187": "migong",
+  "20188": "migong",
+  "20189": "migong",
+  "20190": "migong",
+  "20191": "migong",
+  "20192": "migong",
+  "20193": "migong",
+  "20194": "sishengshou",
+  "20195": "wanshoushanzhuang",
+  "20196": "lunjiantai",
+  "20197": "kuafulunjiantai",
+  "20198": "BossFubenDashengguan",
+  "20199": "BossFubenNiujiacun",
+  "20200": "BossFubenJueqinggu",
+  "20201": "BossFubenJueqingshenjian",
+  "20202": "BossFubenJueqingdidong",
+  "20203": "BossFubenYucun",
+  "20204": "BossFubenTaohuadao",
+  "20205": "BossFubenXiangyangzhanchang",
+  "20206": "BossFubenShendiaogu",
+  "20207": "BossFubenZhongnanshan",
+  "20208": "BossFubenZhongnanhoushan",
+  "20209": "BossFubenGumu",
+  "20210": "BossFubenHuashan",
+  "20211": "BossFubenHuashan",
+  "20212": "yuanyueshanzhuangdiyiceng",
+  "20213": "yuanyueshanzhuangdierceng",
+  "20214": "yuanyueshanzhuangdisanceng",
+  "20215": "yuntaizhen",
+  "20217": "gumuzhen",
+  "20218": "gumuzhen",
+  "20219": "gumuzhen",
+  "20220": "gumuzhen",
+  "20221": "gumuzhen",
+  "20222": "shizizhen",
+  "20227": "biwuleitai01",
+  "20230": "cangbaoge",
+  "20231": "cangjingge",
+  "20232": "cangjingge",
+  "20233": "cangjingge",
+  "20234": "cangjingge",
+  "20235": "cangjingge",
+  "20236": "cangjingge",
+  "20237": "cangjingge",
+  "20238": "cangjinggeshangceng",
+  "20239": "cangjinggeshangceng",
+  "20240": "cangjinggeshangceng",
+  "20245": "biwuleitai01",
+  "20246": "huashanzhidian",
+  "20248": "huashanzhidian"
+ },
+ "world": {
+  "file": "m-bd-the-gioi.webp",
+  "w": 634,
+  "h": 409,
+  "s": 2,
+  "kb": 202.6,
+  "sha": "be93f68bd65e759a1428a02fcd50d7475654bd8198f5dbf4fe8fc24a732b12dc",
+  "places": [
+   {
+    "id": 20015,
+    "x": 255,
+    "y": 54
+   },
+   {
+    "id": 20014,
+    "x": 153,
+    "y": 84
+   },
+   {
+    "id": 20011,
+    "x": 209,
+    "y": 99
+   },
+   {
+    "id": 20013,
+    "x": 90,
+    "y": 121
+   },
+   {
+    "id": 20012,
+    "x": 131,
+    "y": 163
+   },
+   {
+    "id": 20010,
+    "x": 257,
+    "y": 164
+   },
+   {
+    "id": 20006,
+    "x": 353,
+    "y": 177
+   },
+   {
+    "id": 20009,
+    "x": 471,
+    "y": 144
+   },
+   {
+    "id": 20002,
+    "x": 295,
+    "y": 216
+   },
+   {
+    "id": 20001,
+    "x": 203,
+    "y": 235
+   },
+   {
+    "id": 20003,
+    "x": 375,
+    "y": 265
+   },
+   {
+    "id": 20004,
+    "x": 327,
+    "y": 321
+   },
+   {
+    "id": 20007,
+    "x": 174,
+    "y": 331
+   },
+   {
+    "id": 20005,
+    "x": 248,
+    "y": 336
+   },
+   {
+    "id": 20212,
+    "x": 390,
+    "y": 97
+   }
+  ]
+ }
+}

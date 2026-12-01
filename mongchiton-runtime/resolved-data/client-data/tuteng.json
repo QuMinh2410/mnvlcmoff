@@ -1,0 +1,23 @@
+{
+ "text": {
+  "#取出装备": "Lấy trang bị",
+  "#放入装备": "Đặt trang bị",
+  "#确定": "Đồng ý",
+  "#请放入包裹中的物品": "Bỏ vật phẩm trong túi vào",
+  "#请放入装备": "Bỏ trang bị vào",
+  "#跨服服务器中，禁用此功能": "Không dùng chức năng này trong server liên server",
+  "#图腾属性替换卡": "Thẻ thay đổi thuộc tính Đồ Đằng",
+  "#青龙战纹攻击增强": "Tăng công kích Thanh Long chiến văn",
+  "#朱雀战纹伤害反弹": "Tăng sát thương phản đòn Chu Tước chiến văn",
+  "#白虎战纹忽视防御": "Bỏ qua phòng thủ Bạch Hổ chiến văn",
+  "#玄武战纹伤害减免": "Giảm sát thương Huyền Vũ chiến văn",
+  "TutengShuxingTihuankaPanel#玩家装备图腾属性达到梦幻满值忽视防御最高伤害反弹伤害减免攻击": "<font color='$0'>Khi thuộc tính Chiến Văn trang bị của người chơi đạt đến tối đa (Bỏ qua phòng thủ 5%, phản đòn 4%, giảm đòn 4%, tăng tấn công 5%), có thể sử dụng Thẻ Đồ Đằng để đổi thành một thuộc tính khác mà mình muốn.</font>",
+  "#请选择图腾战纹：": "Chọn Chiến Văn: ",
+  "#请选择": "Chọn",
+  "#青龙战纹": "Thanh Long Chiến",
+  "#朱雀战纹": "Chu Tước Chiến",
+  "#白虎战纹": "Bạch Hổ Chiến",
+  "#玄武战纹": "Huyền Vũ Chiến",
+  "#请替换其他属性战纹！": "Đổi Chiến văn thuộc tính khác!"
+ }
+}
