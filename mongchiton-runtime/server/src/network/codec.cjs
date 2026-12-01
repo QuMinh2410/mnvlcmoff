@@ -53,7 +53,7 @@ function validate(id, b) {
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
   if (id === 501 && (b.length < 10 || b.readUInt16BE(8) + 10 !== b.length || b.length > 266)) throw Error("ranking search length");
   if ((id === 2040 || id === 2041) && b.length !== 4) throw Error("packet length");
-  const sizes = {819:10,2:4,3:5,6:4,200:8,201:5,370:0,371:16,372:16,1200:1,1201:5,10051:4};
+  const sizes = {801:1,819:10,2:4,3:5,6:4,200:8,201:5,370:0,371:16,372:16,1200:1,1201:5,10051:4};
   if (sizes[id] !== undefined && b.length !== sizes[id]) throw Error("packet length");
   if (id === 1) {
     if (b.length < 8) throw Error("hello length");

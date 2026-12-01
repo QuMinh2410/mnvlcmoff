@@ -1,0 +1,23 @@
+{
+  "source": "Local VIP set for admin-granted characters. Positions follow the client equip slots (decoded chunk-JDZN5XQZ: 1 Vũ Khí ... 14 Thần Khí; 21-24 mount gear). Stats are local balance, not original tables. Icons for slots 2, 7-12 and 21-24 are the original icons of the same slot type (prestige.json); 1 and 3 reuse the existing local weapon/armour icons; 4, 5, 6, 13 and 14 have no known original icon and borrow a related one.",
+  "items": [
+    { "id": 101999, "position": 1,  "name": "Chí Tôn Thần Kiếm (VIP)",    "icon": 3138, "attack": 3000, "crit": 300 },
+    { "id": 102999, "position": 2,  "name": "Chí Tôn Kỳ Binh (VIP)",      "icon": 2294, "iconBig": 2304, "attack": 1500, "crit": 150 },
+    { "id": 103999, "position": 3,  "name": "Chí Tôn Bảo Y (VIP)",        "icon": 3312, "defence": 1500, "hp": 8000 },
+    { "id": 104999, "position": 4,  "name": "Chí Tôn Hộ Thủ (VIP)",       "icon": 2720, "iconBig": 2726, "attack": 600, "defence": 600 },
+    { "id": 105999, "position": 5,  "name": "Chí Tôn Yêu Đới (VIP)",      "icon": 2742, "iconBig": 2748, "defence": 800, "hp": 5000 },
+    { "id": 106999, "position": 6,  "name": "Chí Tôn Hài (VIP)",          "icon": 2766, "iconBig": 2772, "defence": 600, "dodge": 300, "moveSpeed": 20 },
+    { "id": 107999, "position": 7,  "name": "Chí Tôn Quán (VIP)",         "icon": 2693, "iconBig": 2699, "defence": 1000, "hp": 6000 },
+    { "id": 108999, "position": 8,  "name": "Chí Tôn Hạng Liên (VIP)",    "icon": 2802, "iconBig": 2808, "attack": 800, "crit": 200 },
+    { "id": 109999, "position": 9,  "name": "Chí Tôn Giới (VIP)",         "icon": 2706, "iconBig": 2712, "attack": 800, "hp": 4000 },
+    { "id": 110999, "position": 10, "name": "Chí Tôn Trạc (VIP)",         "icon": 2720, "iconBig": 2726, "attack": 800, "dodge": 200 },
+    { "id": 111999, "position": 11, "name": "Chí Tôn Ngọc Bội (VIP)",     "icon": 2754, "iconBig": 2814, "hp": 10000, "mp": 3000 },
+    { "id": 112999, "position": 12, "name": "Chí Tôn Phi Phong (VIP)",    "icon": 2732, "iconBig": 2738, "defence": 1200, "hp": 6000 },
+    { "id": 113999, "position": 13, "name": "Chí Tôn Bảo Phù (VIP)",      "icon": 2802, "iconBig": 2808, "attack": 1000, "defence": 1000 },
+    { "id": 114999, "position": 14, "name": "Chí Tôn Thần Khí (VIP)",     "icon": 2294, "iconBig": 2304, "attack": 2500, "hp": 10000 },
+    { "id": 121999, "position": 21, "name": "Chí Tôn Yên (VIP)",          "icon": 2790, "iconBig": 2796, "attack": 800 },
+    { "id": 122999, "position": 22, "name": "Chí Tôn Cương (VIP)",        "icon": 2742, "iconBig": 2748, "defence": 800 },
+    { "id": 123999, "position": 23, "name": "Chí Tôn Đăng (VIP)",         "icon": 2780, "iconBig": 2786, "moveSpeed": 20 },
+    { "id": 124999, "position": 24, "name": "Chí Tôn Đề (VIP)",           "icon": 2766, "iconBig": 2772, "hp": 8000 }
+  ]
+}

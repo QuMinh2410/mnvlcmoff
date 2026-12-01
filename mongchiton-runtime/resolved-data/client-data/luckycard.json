@@ -1,0 +1,12 @@
+{
+ "text": {
+  "#取出装备": "Lấy trang bị",
+  "#放入装备": "Đặt trang bị",
+  "#确定": "Đồng ý",
+  "#请放入装备": "Bỏ trang bị vào",
+  "#您所放入的物品类型不是装备": "Vật phẩm bỏ vào không phải trang bị",
+  "#属性打造卡": "Bùa May Mắn",
+  "#装备属性打造成功": "Nâng cấp thành công thuộc tính trang bị",
+  "ShuxingDazaokaPanel#使用属性打造卡可以将条相同附加属性的装备升级为条相同属性的装1": "<font color='$0'>Nâng cấp trang bị 5 dòng thuộc tính giống nhau lên thành trang bị 6 dòng thuộc tính giống nhau.</font>"
+ }
+}

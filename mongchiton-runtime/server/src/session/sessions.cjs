@@ -1,5 +1,6 @@
+// In-memory token store (sessions, portal sessions, remember tokens, tickets).
 class Sessions {
-  constructor(ttl = 3600000, limit = 10000) { this.ttl = ttl; this.limit = limit; this.entries = new Map(); }
+  constructor(ttl = 3600000, limit = 10000, { tokenLength = null } = {}) { this.ttl = ttl; this.limit = limit; this.tokenLength = tokenLength; this.entries = new Map(); }
   set(token, account) {
     const now = Date.now();
     for (const [key, value] of this.entries) if (value.expires <= now) this.entries.delete(key);
@@ -8,10 +9,14 @@ class Sessions {
   }
   expiresAt(token) { return this.entries.get(token)?.expires || 0; }
   get(token) {
+    if (typeof token !== 'string' || (this.tokenLength && token.length !== this.tokenLength)) return;
     const value = this.entries.get(token);
     if (!value) return;
     if (value.expires <= Date.now()) { this.entries.delete(token); return; }
     return value.account;
   }
+  delete(token) { this.entries.delete(token); }
+  // Single-use read (tickets).
+  take(token) { const account = this.get(token); this.delete(token); return account; }
 }
 module.exports = { Sessions };

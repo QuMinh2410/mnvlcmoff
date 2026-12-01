@@ -7,7 +7,7 @@ const itemBuffRules = require("./item-buffs.cjs");
 const DUMMY_MAX_HP = 2_000_000_000;
 const { passiveStats, drainAmount } = require("../combat/skill-stats.cjs");
 const byId = new Map(definitions.map((d) => [d.id, d]));
-module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, trainingDummy = !scenes.size }) {
+module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, landing = () => null, trainingDummy = !scenes.size }) {
   const dummies = new Map();
   const combo = require("./pve-combo.cjs").createCombo({send,changed:ws=>{
     if(ws.entity)for(const peer of world.observers(ws.entity))
@@ -53,7 +53,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         send(peer,110,w=>w.u32(ws.role.id).i32(hp).i32(stats(ws.role).hp));
         if(hp===0)send(peer,111,w=>w.u32(ws.role.id).u32(d.id));
       }
-      if(hp===0){auto.stop(ws);meditation.stop(ws);}
+      if(hp===0){auto.stop(ws);meditation.stop(ws);death.died(ws,{id:d.id,name:d.name});}
       self(ws);resources(ws);save();
     },
   });
@@ -96,6 +96,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     needsHealing: (ws) => currentHp(ws.role) < stats(ws.role).hp,
     supply,
   });
+  const death = require("./death.cjs")({send,world,stats,save,landing,notice,
+    transfer:(ws,scene)=>transfer?.(ws,scene),
+    refresh:(ws,bag)=>{self(ws);sheet(ws);resources(ws);if(bag)inventory.snapshot(ws);}});
   const guild = require("./guild.cjs")({send,clients,roles,save,changed:ws=>{self(ws);inventory.snapshot(ws);}});
   const social = require("./social.cjs")({send,clients,roles,save,scenes,stats});
   const meditation = require("./meditation.cjs")({send,world,auto,notice,
@@ -428,6 +431,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   function handle(ws, id, b) {
     const r = ws.role;
     init(r);
+    if (death.handle(ws,id,b)) return true;
+    // A dead player can only choose how to revive.
+    if (death.dead(ws) && [6,200,819,351,1120].includes(id)) return true;
     if (guild.handle(ws,id,b)) return true;
     if (social.handle(ws,id,b)) return true;
     if (meditation.handle(ws,id,b)) return true;
@@ -628,6 +634,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     }
   }
   return {
+    death,
     combo,
     meditation,
     social,

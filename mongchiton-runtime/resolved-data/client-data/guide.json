@@ -1,0 +1,412 @@
+{
+ "steps": [
+  {
+   "id": 1,
+   "type": 0,
+   "max": 3,
+   "when": "Có nhiệm vụ chưa nhận khi mở giao diện và đối thoại với NPC nhiệm vụ 3 lần đầu",
+   "where": "Chỗ mục chọn nhận nhiệm vụ của giao diện đối thoại nhiệm vụ",
+   "content": "Nhấp chọn nhận nhiệm vụ",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp chọn dòng nhiệm vụ",
+    "Đóng bảng đối thoại"
+   ]
+  },
+  {
+   "id": 2,
+   "type": 0,
+   "max": 46,
+   "when": "3 lần đầu gặp nhiệm vụ đối thoại nhiều",
+   "where": "Chỗ mục chọn đối thoại của giao diện đối thoại nhiệm vụ",
+   "content": "Nhấp chọn tiếp tục đối thoại",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp chọn dòng đối thoại",
+    "Đóng bảng đối thoại"
+   ]
+  },
+  {
+   "id": 3,
+   "type": 0,
+   "max": 24,
+   "when": "Có nhiệm vụ đã hoàn thành khi mở giao diện và đối thoại với NPC nhiệm vụ 3 lần đầu",
+   "where": "Chỗ mục chọn giao nhiệm vụ của giao diện đối thoại nhiệm vụ",
+   "content": "Nhấp chọn hoàn thành nhiệm vụ",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp chọn dòng nhiệm vụ",
+    "Đóng bảng đối thoại"
+   ]
+  },
+  {
+   "id": 4,
+   "type": 0,
+   "max": 2,
+   "when": "Sau khi nhận nhiệm vụ 3 lần đầu",
+   "where": "Chỗ liên kết tìm đường trong theo dõi nhiệm vụ",
+   "content": "Nhấp chọn chữ {link#color:30E100,type:0}màu xanh{/link}\\ntự động tìm thấy người có nhiệm vụ",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào liên kết tìm đường",
+    "Sau khi giao nhiệm vụ, theo dõi thay đổi"
+   ]
+  },
+  {
+   "id": 5,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận nhiệm vụ mới lần thứ 4",
+   "where": "Thanh thao tác chính, trên nút nhiệm vụ",
+   "content": "Nhấp vào đây\\nXem chi tiết nhiệm vụ",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào nút nhiệm vụ"
+   ]
+  },
+  {
+   "id": 6,
+   "type": 0,
+   "max": 3,
+   "when": "Khi mở bảng nhiệm vụ 3 lần đầu, kiểm tra nhiệm vụ chưa xong",
+   "where": "Chỗ mục tiêu nhiệm vụ của giao diện nhiệm vụ",
+   "content": "Nhấp vào đây\\nTự động tìm thấy mục tiêu",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào liên kết tìm đường",
+    "Đóng bảng nhiệm vụ"
+   ]
+  },
+  {
+   "id": 7,
+   "type": 0,
+   "max": 3,
+   "when": "Khi mở bảng nhiệm vụ 3 lần đầu, xem nhiệm vụ đã xong",
+   "where": "Chỗ nhiệm vụ của giao diện nhiệm vụ",
+   "content": "Nhấp vào đây\\nTự động tìm thấy người có nhiệm vụ",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào liên kết tìm đường",
+    "Đóng bảng nhiệm vụ"
+   ]
+  },
+  {
+   "id": 8,
+   "type": 0,
+   "max": 3,
+   "when": "Khi mở bảng nhiệm vụ 3 lần đầu, xem nhiệm vụ có thể làm",
+   "where": "Chỗ NPC nhận nhiệm vụ trong giao diện nhiệm vụ",
+   "content": "Nhấp vào đây\\nTự động tìm thấy người có nhiệm vụ",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào liên kết tìm đường",
+    "Đóng bảng nhiệm vụ"
+   ]
+  },
+  {
+   "id": 9,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận được phần thưởng vật phẩm nhiệm vụ loại trang bị lần đầu",
+   "where": "Thanh thao tác chính, chỗ nút túi",
+   "content": "Nhấp vào đây\\nMở túi",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào túi"
+   ]
+  },
+  {
+   "id": 10,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận nhiệm vụ đeo trang bị, mở giao diện túi trước",
+   "where": "Chỗ phần thưởng nhiệm vụ trong túi",
+   "content": "Nhấp vào trang bị, chọn đeo\\nđể mặc lên người",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào vật phẩm trong túi"
+   ]
+  },
+  {
+   "id": 11,
+   "type": 0,
+   "max": 1,
+   "when": "Lần đầu nhận nhiệm vụ đi đánh quái",
+   "where": "Chỗ tên quái vật trong theo dõi nhiệm vụ",
+   "content": "Con chuột biến thành [Kiếm]\\nlà có thể tấn công quái",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào liên kết tìm đường",
+    "Sau khi giao nhiệm vụ, theo dõi thay đổi"
+   ]
+  },
+  {
+   "id": 12,
+   "type": 0,
+   "max": 1,
+   "when": "Lần đầu nhận được nhiệm vụ phải nhảy",
+   "where": "Thanh thao tác chính, trên nút nhảy",
+   "content": "Những nơi không đi qua được\\nhãy thử khinh công",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào nút Nhảy"
+   ]
+  },
+  {
+   "id": 13,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận nhiệm vụ đánh quái tự động tìm chỗ quái xuất hiện",
+   "where": "Nhiệm vụ đặc định trên đầu quái",
+   "content": "Nhấp chuột vào quái\\nđể phát động tấn công",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Bắt đầu tấn công quái"
+   ]
+  },
+  {
+   "id": 14,
+   "type": 0,
+   "max": 1,
+   "when": "Trong quá trình nhiệm vụ tấn công quái thứ 1",
+   "where": "Trên biểu tượng kỹ năng của thanh phím tắt kỹ năng chính",
+   "content": "Nhấp vào biểu tượng kỹ năng\\ndùng võ công tấn công",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào biểu tượng kỹ năng",
+    "Nhấn phím tắt kỹ năng"
+   ]
+  },
+  {
+   "id": 15,
+   "type": 0,
+   "max": 1,
+   "when": "Khi lần đầu nhận nhiệm vụ đi bắt thú cưỡi",
+   "where": "Chỗ tên ngựa trong theo dõi nhiệm vụ",
+   "content": "Con chuột biến thành [Dây cương]\\nlà có thể bắt thú cưỡi",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào liên kết tìm đường",
+    "Sau khi giao nhiệm vụ, theo dõi thay đổi"
+   ]
+  },
+  {
+   "id": 16,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận nhiệm vụ bắt thú cưỡi tự động tìm đến chỗ thú cưỡi xuất hiện",
+   "where": "Nhiệm vụ đặc định trên đầu thú cưỡi",
+   "content": "Nhấp vào thú cưỡi\\nđể bắt",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Bắt đầu bắt thú cưỡi"
+   ]
+  },
+  {
+   "id": 17,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi bắt được 1 thú cưỡi",
+   "where": "Thanh thao tác chính, trên nút thú cưỡi",
+   "content": "Nhấp vào đây\\nđể cưỡi thú cưỡi",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào nút \"Cưỡi\"",
+    "Dùng cách khác để cưỡi thú cưỡi"
+   ]
+  },
+  {
+   "id": 18,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi thăng cấp thú cưỡi lần đầu",
+   "where": "Thanh thao tác chính, trên nút thú cưỡi",
+   "content": "Thú cưỡi thăng cấp rồi\\nNhấp xem thuộc tính",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào nút Thú cưỡi"
+   ]
+  },
+  {
+   "id": 19,
+   "type": 0,
+   "max": 3,
+   "when": "Khi nhận được nhiệm vụ mua vật phẩm 3 lần đầu",
+   "where": "Chỗ mục chọn mua vật phẩm",
+   "content": "Nhấp vào đây\\nmở giao diện mua vật phẩm",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào liên kết chức năng",
+    "Đóng bảng đối thoại"
+   ]
+  },
+  {
+   "id": 20,
+   "type": 0,
+   "max": 3,
+   "when": "Khi mở giao diện mua hàng của NPC 3 lần đầu",
+   "where": "Bên phải khung giao diện mua hàng",
+   "content": "Nhấp vào biểu tượng\\nđể mua vật phẩm",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Nhấp vào vật phẩm trong Cửa Hàng",
+    "Đóng bảng Cửa Hàng"
+   ]
+  },
+  {
+   "id": 21,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận được nhiệm vụ Mở lòng",
+   "where": "Trên khung nhập chữ của giao diện chính",
+   "content": "Sau khi nhập chữ\\nnhấn phím Enter để gửi",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Gửi tin chat thành công"
+   ]
+  },
+  {
+   "id": 22,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận nhiệm vụ Mở lòng, nhập vào câu thứ nhất",
+   "where": "Trên khung nhập chữ của giao diện chính",
+   "content": "Hãy mở rộng lòng mình\\nhò hét 1 câu",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Gửi tin chat thành công"
+   ]
+  },
+  {
+   "id": 23,
+   "type": 0,
+   "max": 1,
+   "when": "Sau khi nhận nhiệm vụ Mở lòng, nhập vào câu thứ 2",
+   "where": "Trên khung nhập chữ của giao diện chính",
+   "content": "Cuối cùng hãy gửi 1 câu\\nsẽ hoàn thành nhiệm vụ",
+   "hide": [
+    "Nhấp vào nút X phía trên",
+    "Gửi tin chat thành công"
+   ]
+  },
+  {
+   "id": 24,
+   "type": 0,
+   "max": 1,
+   "when": "Lần đầu nhận được thuốc đỏ",
+   "where": "Trên thanh phím tắt của giao diện chính",
+   "content": "Thuốc đã tự động thêm vào thanh phím tắt",
+   "hide": [
+    "Nhấp vào nút X phía trên"
+   ]
+  },
+  {
+   "id": 25,
+   "type": 0,
+   "max": 1,
+   "when": "Lần đầu nhận được thuốc lam",
+   "where": "Trên thanh phím tắt của giao diện chính",
+   "content": "Thuốc đã tự động thêm vào thanh phím tắt",
+   "hide": [
+    "Nhấp vào nút X phía trên"
+   ]
+  },
+  {
+   "id": 26,
+   "type": 0,
+   "max": 1,
+   "when": "Lần đầu nhận được thuốc vàng",
+   "where": "Trên thanh phím tắt của giao diện chính",
+   "content": "Thuốc đã tự động thêm vào thanh phím tắt",
+   "hide": [
+    "Nhấp vào nút X phía trên"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "level": 2,
+   "content": "Chúc mừng đã lên cấp 2, {link#color:00ff00,type:0}hãy chọn vũ khí{/link}\\nỞ giai đoạn hiện tại {link#color:ff9912,type:0}cách thăng cấp nhanh nhất là làm nhiệm vụ chính tuyến{/link}"
+  },
+  {
+   "level": 4,
+   "content": "Lại thăng cấp rồi! Thông qua {link#color:00ff00,type:0}bí kíp có thể học được các chiêu thức võ công mạnh mẽ{/link}\\nMở bảng võ công để kéo chiêu thức vào khung phím tắt.\\nBí kíp nhận được từ phần thưởng, đánh bại BOSS ở khu luyện công cũng có xác suất rơi ra"
+  },
+  {
+   "level": 5,
+   "content": "Chúc mừng đã lên cấp 5, {link#color:00ff00,type:0}mở Túi Quà Tân Thủ được rồi{/link}\\n{link#color:ff9912,type:0}Hãy đổi trang bị trong túi quà{/link} để thăng cấp nhanh hơn"
+  },
+  {
+   "level": 6,
+   "content": "Mở {link#color:1e90ff,type:0}bảng Võ công, chọn kỹ năng, nhấp nút \"Nâng cấp\"\\nđể tiến hành thăng cấp kỹ năng{/link}\\nChân khí tiêu hao khi thăng cấp kỹ năng được bổ sung bằng cách ngồi thiền,\\nthăng cấp kỹ năng giúp võ công phát huy sức mạnh cao nhất"
+  },
+  {
+   "level": 10,
+   "content": "Chúc mừng đã lên cấp 10, có thể cưỡi\\nthú cưỡi bắt được trong Trại Ngựa, {link#color:1e90ff,type:0}mở bảng thú cưỡi, chọn thú cưỡi tiến hành cưỡi hoặc chiến đấu{/link}"
+  },
+  {
+   "level": 11,
+   "content": "Chúc mừng đã lên cấp 11, vào Tương Dương nào! Đừng quên mở Túi quà thăng cấp nhé\\nĐến chỗ {link#color:1e90ff,type:0}Thủ Khố cất những vật phẩm tạm thời không cần đến{/link}\\nỞ giai đoạn hiện tại {link#color:ff9912,type:0}cách thăng cấp nhanh nhất là làm nhiệm vụ chính tuyến{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Đại Thắng Quan{/link}"
+  },
+  {
+   "level": 12,
+   "content": "Hãy {link#color:1e90ff,type:0}mở bảng nhiệm vụ, xem trang \"Chưa nhận\"{/link}\\nTrong quá trình đánh quái tiện thể hoàn thành các nhiệm vụ này\\nđể có thêm nhiều kinh nghiệm"
+  },
+  {
+   "level": 13,
+   "content": "Vào {link#color:1e90ff,type:0}bảng Nhân vật trang Mạch, thực hiện xung mạch để nhận được các thuộc tính cộng thêm{/link}\\nThông qua {link#color:1e90ff,type:0}ngồi thiền{/link} để tăng chân khí, khi có đủ chân khí dự trữ thì\\n{link#color:1e90ff,type:0}nhấn nút \"Xung huyệt\" để đả thông kinh mạch{/link}"
+  },
+  {
+   "level": 14,
+   "content": "Khi tiêu diệt được 1 con quái thì bắt đầu tính {link#color:1e90ff,type:0}Liên trảm{/link}, trước khi\\nbuff Liên trảm biến mất mỗi khi tiêu diệt thêm 1 con quái, số liên trảm sẽ +1\\n{link#color:00ff00,type:0}Số liên trảm càng cao sẽ có phần thưởng bất ngờ đấy!{/link}"
+  },
+  {
+   "level": 15,
+   "content": "Chúc mừng đã lên cấp 15! {link#color:00ff00,type:0}Hãy mở Túi quà thăng cấp mới{/link}\\nBạn có thể vào Phó Bản Liên Trảm để nhận nhiều kinh nghiệm hơn"
+  },
+  {
+   "level": 17,
+   "content": "Khi mệt mỏi, bạn có thể chọn {link#color:1e90ff,type:0}ngồi thiền hoặc bế quan để nghỉ ngơi đồng thời\\nvẫn nhận được kinh nghiệm{/link}"
+  },
+  {
+   "level": 20,
+   "content": "Chúc mừng đã lên cấp 20, {link#color:00ff00,type:0}bạn có thể đổi trang bị mới rồi{/link}\\nHãy tiếp tục {link#color:ff9912,type:0}tiến hành nhiệm vụ chính tuyến{/link}, đồng thời đến Tương Dương {link#color:ff9912,type:0}mở Nhiệm Vụ Ngày{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Ngưu Gia Thôn{/link}"
+  },
+  {
+   "level": 22,
+   "content": "Bạn có thể đến Tương Dương tìm {link#color:1e90ff,type:0}Thầy Ghép và Cường Hóa để cường hóa trang bị{/link}\\ngiúp vũ khí và trang bị của bạn mạnh hơn"
+  },
+  {
+   "level": 25,
+   "content": "Bạn đã đạt cấp 25, có thể đến {link#color:1e90ff,type:0}Tương Dương nhận nhiệm vụ vận tiêu{/link}"
+  },
+  {
+   "level": 30,
+   "content": "Chúc mừng đã lên cấp 30\\nBạn có thể {link#color:ff9912,type:0}tiếp tục làm nhiệm vụ chính tuyến,{/link} đồng thời đến Tương Dương {link#color:ff9912,type:0}mở Nhiệm Vụ Tuần{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Tuyệt Tình Cốc, Ngư Thôn{/link}"
+  },
+  {
+   "level": 40,
+   "content": "Chúc mừng đã lên cấp 40\\nBạn có thể {link#color:ff9912,type:0}tiếp tục làm nhiệm vụ chính tuyến{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Tuyệt Tình Thác, Đào Hoa Đảo{/link}"
+  },
+  {
+   "level": 50,
+   "content": "Chúc mừng đã lên cấp 50\\nBạn có thể {link#color:ff9912,type:0}tiếp tục làm nhiệm vụ chính tuyến{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Chiến Trường{/link}"
+  },
+  {
+   "level": 60,
+   "content": "Chúc mừng đã lên cấp 60\\nBạn có thể {link#color:ff9912,type:0}tiếp tục làm nhiệm vụ chính tuyến{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Thần Điêu Cốc{/link}"
+  },
+  {
+   "level": 70,
+   "content": "Chúc mừng đã lên cấp 70\\nBạn có thể {link#color:ff9912,type:0}tiếp tục làm nhiệm vụ chính tuyến{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Chung Nam Sơn, Chung Nam Sơn 1{/link}"
+  },
+  {
+   "level": 80,
+   "content": "Chúc mừng đã lên cấp 80\\nBạn có thể {link#color:ff9912,type:0}tiếp tục làm nhiệm vụ chính tuyến{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Chung Nam Sơn 1, Cổ Mộ{/link}"
+  },
+  {
+   "level": 90,
+   "content": "Chúc mừng đã lên cấp 90\\nBạn có thể {link#color:ff9912,type:0}tiếp tục làm nhiệm vụ chính tuyến{/link}\\n{link#color:00ff00,type:0}Khu vực quái phù hợp cấp hiện tại là Hoa Sơn{/link}"
+  }
+ ]
+}

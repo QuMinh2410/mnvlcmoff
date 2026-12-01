@@ -6,7 +6,7 @@ function frame(id,body){const b=Buffer.alloc(6+body.length);b.writeUInt16BE(b.le
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await delay(10);}throw Error('Timed out waiting for packet');}
 test('airborne movement never snaps the camera',{timeout:10000},async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mct-multi-')),port=33000+Math.floor(Math.random()*10000),state=path.join(dir,'state.json');let child;const sockets=[];
- const start=async()=>{child=spawn(process.execPath,['server/index.cjs'],{env:{...process.env,TRAINING_DUMMY:"1",MYSQL_URL:'',REDIS_URL:'',PORT:String(port),STATE_FILE:state,SAVE_INTERVAL_MS:'60000'},stdio:['ignore','pipe','pipe']});await once(child.stdout,'data');};
+ const start=async()=>{child=spawn(process.execPath,['server/index.cjs'],{env:{...process.env,OPEN_LOGIN:"1",TRAINING_DUMMY:"1",MYSQL_URL:'',REDIS_URL:'',PORT:String(port),STATE_FILE:state,SAVE_INTERVAL_MS:'60000'},stdio:['ignore','pipe','pipe']});await once(child.stdout,'data');};
  const api=async(route,body)=>(await fetch(`http://127.0.0.1:${port}/api/${route}`,{method:'POST',headers:{'content-type':'application/json','connection':'close'},body:JSON.stringify(body)})).json();
  try {
   await start();

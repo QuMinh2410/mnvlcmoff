@@ -10,4 +10,6 @@ module.exports = {
   packetRate: positive('PACKET_RATE', 200),
   packetBurst: positive('PACKET_BURST', 400),
   maxBufferedBytes: positive('MAX_BUFFERED_BYTES', 1048576),
+  // Name-only login without a password: tests and offline development only.
+  openLogin: process.env.OPEN_LOGIN === '1',
 };

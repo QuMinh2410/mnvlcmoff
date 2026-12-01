@@ -1,0 +1,125 @@
+{
+ "soulCount": 1,
+ "superSoulCount": 1,
+ "dollTimes": 1,
+ "items": {
+  "9101": {
+   "name": "Búp Bê Chân Khí (Trống)",
+   "icon": 3749,
+   "iconBig": 3754
+  },
+  "9102": {
+   "name": "Búp Bê Chân Khí (Đầy)",
+   "icon": 3748,
+   "iconBig": 3753
+  },
+  "9103": {
+   "name": "Cổ Thụ Phách",
+   "icon": 3750,
+   "iconBig": 3755
+  },
+  "9115": {
+   "name": "Cổ Thụ Phách (Siêu)",
+   "icon": 4850,
+   "iconBig": 4852
+  }
+ },
+ "text": {
+  "Fight_BuffProxy#您获得了状态": "Bạn nhận được trạng thái [ $0 ]  $1",
+  "Fight_BuffProxy#状态已消失": "Trạng thái [ $0 ] đã hủy",
+  "ZhenqiDoll_MsgReceivedProxy#恭喜您成功灌入真气": "Chúc mừng bạn dẫn nhập chân khí thành công, giờ có thể giao dịch Búp Bê cho người chơi khác sử dụng, khi hút chân khí ra cần có \"Cổ Thụ Phách\"",
+  "ZhenqiDoll_Mediator#该道具不能被放入": "Đạo cụ này không thể đặt vào",
+  "ShuangXiuIntroPanel#双休真气与经验的提成": "<textformat leading='2'>Tốc độ nhận chân khí và kinh nghiệm\\n sẽ tăng 20% so với ngồi thiền một mình</textformat>",
+  "ShuangXiuIntroPanel#进入打坐双修模式": "<textformat leading='2'>Nhập tên nhân vật bạn muốn song tu,\\nnhấn nút Song Tu để vào trạng thái song tu.</textformat>",
+  "ShuangXiuPanel#帮派和门派": "Bang: 　　　　　　 Phái: ",
+  "ShuangXiuPanel#昵称：": "Tên:",
+  "ShuangXiuPanel#该玩家希望与您开始打坐双修": "<textformat leading='4'><font color='$0'>Nhân vật này muốn song tu với bạn<br><font color='$1'>Sau khi bắt đầu song tu, tốc độ nhận được chân khí và kinh nghiệm\\nsẽ tăng 20% so với bế quan cá nhân\\n</font>Bạn đồng ý song tu chứ?</font></textformat>",
+  "ZhenQi_emptyCanvas#开始提取": "Bắt đầu rút",
+  "ZhenQi_emptyCanvas#您拥有真气": " ",
+  "ZhenQi_emptyCanvas#所需精魄": "Cổ Thụ Phách cần",
+  "ZhenQi_emptyCanvas#放入娃娃": "Bỏ Búp Bê vào",
+  "ZhenQi_emptyCanvas#本次提取需要消耗古树精魄1枚": "<textformat leading=''><font color='$0'>Lần rút này cần $1 Cổ Thụ Phách.<br></font>Mỗi ngày chỉ được rút tối đa $2 lần</textformat>",
+  "ZhenQi_fullCanvas#修炼上限": "Giới hạn tu luyện",
+  "ZhenQi_fullCanvas#可以灌注": "<textformat leading=''>Chân khí đã đầy, có thể nạp;<font color='$0'><br>Chú ý: Sau khi nạp chân khí của bạn sẽ<br>mất hết,Búp bê chỉ dùng cho người khác</font></textformat>",
+  "ZhenQi_fullCanvas#开始灌注": "Bắt đầu nạp",
+  "ZhenQi_fullCanvas#当前真气": "Chân khí hiện tại",
+  "ZhenQi_fullCanvas#无法灌注": "<textformat leading=''><font color='$0'>Chân khí không đủ, không thể nạp<br></font>Bạn có thể ngồi thiền hoặc song tu để<br>chân khí đạt đến giới hạn, rồi bắt đầu nạp</textformat>",
+  "ZhenQi_fullCanvas#灌注后": "Sau khi nạp",
+  "ZhenQi_fullCanvas#真气获得途径": "<font color='$0'>Cách nhận chân khí:<br>Ngồi thiền, bế quan rời mạng đều nhận được.<br>Sau khi đạt đến giới hạn chân khí sẽ không tăng nữa<br></font> <font color='$1'>Cách dùng:<br>Tăng cấp võ công, xung mạch, cường hóa trang bị</font></textformat>",
+  "ButtonContainer#进入双人同时打坐修炼状态": "Trong trạng thái song tu, kinh nghiệm và chân khí sẽ tăng nhanh",
+  "ButtonContainer#进入在线自动挂机战斗状态": "Trong trạng thái tự đánh, có thể nhận được vô số kinh nghiệm",
+  "ButtonContainer#领取您的闭关收益": "Nhận lợi ích bế quan: điểm kinh nghiệm và chân khí.",
+  "#双修": "Song tu",
+  "#双修简介": "Giới thiệu",
+  "#取消": "Hủy",
+  "#同意": "Đồng ý",
+  "#名字": "Tên",
+  "#开始双修": "Song tu",
+  "#拒绝": "Từ chối",
+  "#本处支持模糊玩家名搜索": "Hỗ trợ tìm tên người chơi",
+  "#查找结果": "Xem kết quả",
+  "#查看资料": "Thông tin",
+  "#查询": "Tra",
+  "#玩家名字": "Người chơi",
+  "#真气提取": "Rút khí",
+  "#真气灌注": "Nạp chân khí",
+  "#确定": "Đồng ý",
+  "#等级": "Cấp",
+  "#请输入名字": "Nhập tên",
+  "#门派": "Phái",
+  "#疗伤": "Trị liệu",
+  "#同意治疗": "Đồng ý",
+  "#玩家希望为您治疗您的经脉重伤状态，您同意接受治疗吗？": "Người chơi muốn trị thương giúp bạn,\\nBạn đồng ý chứ?",
+  "#移动操作会打断双修，您确定要结束双修吗？": "Di chuyển sẽ dừng song tu, bạn đồng ý không?",
+  "#移动操作会打断疗伤，您确定要结束疗伤吗？": "Di chuyển sẽ dừng trị thương, bạn đồng ý không?",
+  "ShuangXiuIntroPanel#双休的注意条件": "<textformat leading='4'>Chú ý: <br>1.Đối phương phải ở trong phạm vi 5 ô<br>2.Nếu đối phương ở trạng thái ngồi thiền sẽ không cần đối phương đồng ý vẫn có thể song tu<br>3. Nếu đối phương ở trạng thái đứng thì cần đối phương đồng ý<br>mới có thể song tu</",
+  "#本处只会返回受伤玩家搜索结果": "Chỉ tìm người chơi đang bị thương",
+  "#开始治疗": "Bắt đầu",
+  "#昵称：": "Tên",
+  "LiaoshangPanel#帮派门派": "Bang:　　　　　　 Phái:",
+  "LiaoshangPanel#希望为您治疗您的经脉重伤状态": " muốn trị thương giúp bạn, bạn đồng ý không?",
+  "LiaoshangIntroPanel#请输入您希望治疗的玩家们": "Nhập người chơi bạn muốn trị thương\\nNhấn nút bắt đầu để vào trị liệu.",
+  "LiaoshangIntroPanel#治疗完成后": "Trị liệu xong bạn có thể nhận được điểm kinh nghiệm",
+  "LiaoshangIntroPanel#注意": "Chú ý: <br>1: Bên được trị thương phải ở trạng thái bị thương<br>2: Bên được trị thương phải ở cách bạn phạm vi 5 ô<br>3: Nếu đối phương ở trạng thái ngồi thiền thì không <br>cần đối phương đồng ý, lập tức bắt đầu trị thương, ngược lại, cần phải nhấp nút ",
+  "#开始提取": "Bắt đầu rút",
+  "#您拥有真气": "Chân Khí",
+  "#超级精魄": "Tinh Phách Siêu Cấp",
+  "#放入娃娃": "Bỏ Búp Bê vào",
+  "SuperJingHunCanvas#在拥有充足的超级古树精魄时": "<font color='$0'>Khi đã có đủ Cổ Thụ Phách, có nghĩa<br>ngươi đang có nguồn chân khí vô tận.",
+  "SuperJingHunCanvas#超级古木精魄": "<font color='$0'>Cổ Mộc Tinh Hồn-Siêu<br></font><font color='$1'> Sinh ra từ tinh hoa của \"Hiên Viên Bách\", cực kỳ hiếm có.<br>Dùng nguyên liệu này khi rút Chân Khí từ Búp Bê Chân Khí (Đầy)<br></font><font color='$2'>Thao tác: <br></font>\"<font color='$3'",
+  "ZhenQi_emptyCanvas#充气娃娃": "<textformat leading='6'><font color='$0'>Cùng được chế tạo từ \"Hiên Viên Bách\" giống Búp Bê Chân Khí. <br>Khi rút Chân Khí từ Búp Bê, cần dùng nguyên liệu này. <br>Khi rút Chân Khí người khác, dùng Cổ Thụ Phách bảo vệ kinh mạch.</font></textformat>",
+  "ZhenQi_fullCanvas#充气娃娃": "<textformat leading='6'><font color='$0'>Một cành nhỏ của \"Hiên Viên Bách \" có năng lực giữ Chân Khí rất tốt;<br>nhận nhiều chân khí 1 cách nhanh chóng không còn là truyền thuyết. <br>Các đại môn phái, bang hội đều chuẩn bị rất nhiều nguyên liệu này. <br>",
+  "#双修打坐": "Song tu",
+  "#查询玩家": "Xem tin",
+  "#醍醐灌顶": "Quán Đỉnh",
+  "#疗伤说明": "Giải thích trị liệu",
+  "#很抱歉，对方距离您过远": "Thứ lỗi, khoảng cách với đối phương xa",
+  "#在水中禁止此操作！": "Dưới nước không thể thao tác!"
+ },
+ "buffs": {
+  "100001": {
+   "name": "Ngồi thiền",
+   "desc": "Khi ngồi thiền, cách một thời gian sẽ tăng kinh nghiệm và chân khí một lần. Tăng kinh nghiệm có thể tăng cấp, tăng chân khí có thể dùng để xung huyệt và tăng cấp võ công (0:00-8:00 hiệu quả cao hơn)",
+   "short": "Đang cưỡi thú, cách 1 thời gian sẽ nhận được kinh nghiệm và chân khí",
+   "icon": 3311
+  },
+  "100002": {
+   "name": "Ngồi Song Tu",
+   "desc": "Cách một thời gian sẽ tăng kinh nghiệm và chân khí một lần (song tu tăng 20%)",
+   "short": "Đang song tu, kinh nghiệm và chân khí tăng nhanh",
+   "icon": 3384
+  },
+  "100003": {
+   "name": "Đang điều trị",
+   "desc": "Đang điều trị cho người khác, xin đừng gián đoạn, sau khi điều trị thành công nhận được vô số kinh nghiệm.",
+   "short": "Bắt đầu giúp người chơi khác điều trị kinh mạch",
+   "icon": 4710
+  },
+  "100004": {
+   "name": "Đang được điều trị",
+   "desc": "Đang được người khác điều trị, xin đừng gián đoạn, sau khi điều trị thành công, kinh mạch bị thương sẽ hồi phục bình thường.",
+   "short": "Người chơi khác đang điều trị kinh mạch cho ngươi",
+   "icon": 4710
+  }
+ }
+}

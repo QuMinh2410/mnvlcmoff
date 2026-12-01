@@ -1,0 +1,313 @@
+{
+ "luckStoneMax": 9,
+ "luckStonePercent": 3,
+ "thanLongAppend": 15,
+ "thanLongLegendAppend": 20,
+ "amulets": [
+  {
+   "id": 113101,
+   "grade": 1
+  },
+  {
+   "id": 113201,
+   "grade": 2
+  },
+  {
+   "id": 113301,
+   "grade": 3
+  },
+  {
+   "id": 113401,
+   "grade": 4
+  },
+  {
+   "id": 113501,
+   "grade": 5
+  }
+ ],
+ "special": [
+  {
+   "id": 113601,
+   "grade": 6
+  },
+  {
+   "id": 113701,
+   "grade": 7
+  },
+  {
+   "id": 113801,
+   "grade": 8
+  }
+ ],
+ "relics": [
+  {
+   "id": 10001,
+   "grade": 1
+  },
+  {
+   "id": 10002,
+   "grade": 2
+  },
+  {
+   "id": 10003,
+   "grade": 3
+  },
+  {
+   "id": 10004,
+   "grade": 4
+  },
+  {
+   "id": 10005,
+   "grade": 5
+  },
+  {
+   "id": 10006,
+   "grade": 6
+  },
+  {
+   "id": 10007,
+   "grade": 7
+  },
+  {
+   "id": 10008,
+   "grade": 8
+  },
+  {
+   "id": 10009,
+   "grade": 9
+  },
+  {
+   "id": 10010,
+   "grade": 10
+  }
+ ],
+ "skills": [
+  {
+   "id": 52001,
+   "name": "Hấp Tinh Đại Pháp"
+  },
+  {
+   "id": 52002,
+   "name": "Hóa Công Đại Pháp"
+  },
+  {
+   "id": 52003,
+   "name": "Miên Cốt Đại Pháp"
+  },
+  {
+   "id": 52004,
+   "name": "Thoát Bào Liệt Giáp"
+  },
+  {
+   "id": 52005,
+   "name": "Bạch Thủ Cách Nhẫn"
+  },
+  {
+   "id": 52006,
+   "name": "Cách Không Độ Khí"
+  },
+  {
+   "id": 52007,
+   "name": "Từ Hàng Phổ Độ"
+  },
+  {
+   "id": 52008,
+   "name": "Chiến Ý Kích Ngang"
+  },
+  {
+   "id": 52009,
+   "name": "Võ Thần Lâm Thể"
+  },
+  {
+   "id": 53001,
+   "name": "Đan Điền Thổ Nạp"
+  },
+  {
+   "id": 53002,
+   "name": "Huyền Môn Thổ Nạp"
+  },
+  {
+   "id": 53003,
+   "name": "Kim Lí Hàn"
+  },
+  {
+   "id": 53004,
+   "name": "Huyền Nguyên Công"
+  },
+  {
+   "id": 53005,
+   "name": "Tiểu Vô Tướng Công"
+  },
+  {
+   "id": 53006,
+   "name": "Địa Linh Chân Kinh"
+  },
+  {
+   "id": 53007,
+   "name": "Chiến Khí Tâm Quyết"
+  },
+  {
+   "id": 53008,
+   "name": "Đại Kim Cang Lực"
+  },
+  {
+   "id": 53009,
+   "name": "Tu Di Sơn Lực"
+  },
+  {
+   "id": 53010,
+   "name": "Điểm Huyệt Tiệt Mạch"
+  },
+  {
+   "id": 53011,
+   "name": "Bế Quan Phong Huyệt"
+  },
+  {
+   "id": 53012,
+   "name": "Ngũ Độc Kỳ Kinh"
+  },
+  {
+   "id": 53013,
+   "name": "Đường Môn Dược Ký"
+  },
+  {
+   "id": 53014,
+   "name": "Li Hợp Quyết"
+  },
+  {
+   "id": 53015,
+   "name": "Lưỡng Nghi Quyết"
+  },
+  {
+   "id": 53016,
+   "name": "Cố Bản Bồi Nguyên"
+  },
+  {
+   "id": 53017,
+   "name": "Giáp Cốt Công"
+  },
+  {
+   "id": 53018,
+   "name": "Ôn Nhẫn Quyết"
+  },
+  {
+   "id": 53019,
+   "name": "Thác Cốt Phân Cân"
+  },
+  {
+   "id": 53020,
+   "name": "Cự Linh Tâm Quyết"
+  },
+  {
+   "id": 53021,
+   "name": "Sư Tử Hống"
+  },
+  {
+   "id": 53022,
+   "name": "Như Phong Tự Bế"
+  },
+  {
+   "id": 53023,
+   "name": "Thiên Hoan Chưởng"
+  },
+  {
+   "id": 53024,
+   "name": "Thính Thanh Biện Vị"
+  },
+  {
+   "id": 53025,
+   "name": "Sát Chưởng"
+  },
+  {
+   "id": 53026,
+   "name": "Chiến Quyết"
+  }
+ ],
+ "text": {
+  "ItemTipData#可镶嵌舍利子数": "Có thể khảm Xá Lợi [$0]",
+  "ItemTipData#宝石属性": "Thuộc tính đá",
+  "ItemTipData#层": "Tầng",
+  "ItemTipData#生命值上限": "Sinh lực +",
+  "ItemTipData#镶嵌属性": "Thuộc tính khảm",
+  "AmultAddSheLiZi_Mediator#该物品不是舍利子": "Vật phẩm này không phải Xá Lợi",
+  "AmultAddSheLiZi_Mediator#镶嵌绑定提示": "<font color='$0'>Khảm thành công sẽ bị khóa.</font><br><font color='$1'>Bạn muốn khảm không?</font>",
+  "Amult_Mediator#不能升级或合成": "Vật phẩm này không thể thăng cấp hoặc ghép",
+  "Amult_Mediator#护身符合成中": "Đang ghép phù",
+  "Amult_Mediator#武功类型重置中": "Đang tái tạo võ công",
+  "Amult_Mediator#精炼石不足": "Đá tinh luyện không đủ",
+  "Amult_Mediator#舍利子合成中": "Đang ghép Xá Lợi",
+  "Amult_Mediator#该物品不是舍利子": "Vật phẩm này không phải Xá Lợi",
+  "Amult_Mediator#该物品不能放入": "Vật phẩm này không thể bỏ vào",
+  "Amult_Mediator#请放入包裹中的护身符": "Hãy bỏ phù vào",
+  "Amult_Mediator#请放入包裹中的物品": "Hãy bỏ vật phẩm vào",
+  "Amult_Mediator#请放入舍利子": "Hãy bỏ Xá Lợi vào",
+  "Amult_Mediator#进结合成": "<font color='$0'>Phù sau khi ghép thành công: \"$1\"</font><br><br>",
+  "Amult_Mediator#进结合成2": "<font color='$0'>Cấp đeo thấp nhất: $1\"<br>cấp nhân vật của bạn chưa đủ, <br>thăng cấp không?</font><br>",
+  "Amult_Mediator#进阶": "Thăng cấp",
+  "Amult_Mediator#铜钱不足": "Đồng không đủ",
+  "ShenLongAmult_Mediator#圣龙护身符查询失败": "Thánh Long Phù khảm đủ 5 Xá Lợi (loại 10) mới có thể tạo ra hộ phù cấp cao nhất",
+  "ShenLongAmult_Mediator#护身符合成中": "Đang ghép phù",
+  "ShenLongAmult_Mediator#请放入包裹中的物品": "Hãy bỏ vật phẩm vào",
+  "ShenLongAmult_Mediator#请放入护身符": "Hãy bỏ phù vào",
+  "AmuletMakeCanvas#取出护符": "Lấy hộ phù",
+  "AmuletMakeCanvas#开始进阶": "Bắt đầu thăng cấp",
+  "AmuletMakeCanvas#护身符进阶合成": "<textformat leading='4'><font color='$0'>Ghép Hộ thân phù: </font><br><font color='$1'>Thành công sẽ nhận Hộ thân phù cấp cao hơn,<br></font><font color='$2'>có nhiều thuộc tính hơn, có thể khảm được<br></font><font color='$3'>nhiều Xá Lợi hơn, tối đa là 5 Xá Lợi. ",
+  "AmuletMakeCanvas#放入护符": "Đặt Hộ phù",
+  "AmuletMakeCanvas#本次操作消耗聚灵珠": "<textformat leading='8'>Tiền đồng yêu cầu: $0<br>Tụ Linh Châu yêu cầu: $1<br>Tỷ lệ thành công: $2%<br></textformat>",
+  "AmuletMakeCanvas#本次操作消耗铜币": "<textformat leading='8'>Lần này mất đồng: <br>Tụ Linh Châu yêu cầu: <br>Tỷ lệ thành công: <br></textformat>",
+  "AmuletMakeCanvas#若进阶失败只回收聚灵珠和铜币": "<textformat leading='4'>Thất bại chỉ mất Tụ Linh Châu và tiền đồng,<br><font color='$0'>không ảnh hưởng đến Hộ thân phù.<br></font><font color='$1'>Đồng thời tăng tỷ lệ thành công cho lần sau<br></font><font color='$2'>Nên tiến hành trong cùng thời điểm.<",
+  "AmuletMakeCanvas#进阶合成步骤说明": "<textformat leading='4'><font color='$0'>Hướng dẫn các bước ghép: </font><br><font color='$1'>1: Hãy đặt Hộ thân phù vào khung bên trái<br></font><font color='$2'>2: Chuẩn bị <font color='$3'>Tụ Linh Châu</font> (có trong túi)<br></font><font color='$3'>3: Nhấn [Bắt đầu] để thăng cấp",
+  "ResetGestCanvas#开始进阶": "Bắt đầu thăng cấp",
+  "ResetGestCanvas#放入舍利": "Đặt Xá Lợi",
+  "ResetGestCanvas#本次操作使用个幸运晶": "Lần này dùng               Đá May Mắn",
+  "ResetGestCanvas#本次操作消耗精炼石": "<textformat leading='4'>Tiền đồng yêu cầu:<br>Lần này mất Đá Tinh Luyện:<br>Tỷ lệ thành công: <br></textformat>",
+  "ResetGestCanvas#武功层数加成不变，重新生成武功类型": "Cấp võ công cộng thêm không đổi, tái tạo loại võ công",
+  "ResetGestCanvas#武功类型重置步骤说明": "<textformat leading='4'><font color='$0'>Hướng dẫn bước tái tạo loại võ công: </font><br><font color='$1'>1: Hãy đặt Xá Lợi vào khung trang bị bên trái<br></font><font color='$2'>2: Chuẩn bị <font color='$3'>Đá Tinh Luyện</font> đặt trong túi.<br></font><",
+  "ShenLongFuLianZiPanel#取出护符": "Lấy hộ phù",
+  "ShenLongFuLianZiPanel#属性加成": "<textformat leading=''>Tấn công +100; phòng thủ +100; bạo kích +100<br>né tránh +100; sinh lực +200<br>Tất cả võ công +15 cấp</textformat>",
+  "ShenLongFuLianZiPanel#开始炼制": "Bắt đầu đúc",
+  "ShenLongFuLianZiPanel#放入护符": "Đặt hộ phù",
+  "ShenLongFuLianZiPanel#活动期间炼制": "<textformat leading=''>Chú ý:<br>Trong thời gian hoạt động, đúc trang bị<br>không cần tốn Tụ Linh Châu</textformat>",
+  "ShenLongFuLianZiPanel#炼制所需材料": "<textformat leading='6'><font color='$0'>Nguyên liệu cần:</font><br>Thánh Long Phù*1 đã khảm 5 Xá Lợi (Loại 10)<br>Tụ Linh Châu*2888 <br>Đồng*100000 vạn<br><font color='$1'>Tỷ lệ thành công: 100%</font></textformat>",
+  "SheliziEnchasePanel#镶嵌舍利子": "Hộ Thân Phù này có thể khảm số Xá Lợi: $0</font><br>Chỉ khảm [Xá Lợi tăng loại võ công khác nhau]",
+  "#取出": "Lấy",
+  "#取消": "Hủy",
+  "#将背包中的舍利子拖入本窗口": "Đặt Xá Lợi trong túi vào cửa sổ này",
+  "#层": "Tầng",
+  "#开始进阶": "Thăng cấp",
+  "#成功几率为100%，镶嵌后舍利子绑定": "Tỷ lệ thành công 100%, sau khi khảm Xá Lợi sẽ khóa",
+  "#护身符进阶合成": "Ghép Hộ Thân Phù",
+  "#舍利子进阶合成": "Nâng cấp Xá Lợi",
+  "#舍利子镶嵌与取出不消耗任何费用": "Khảm và tháo Xá Lợi không tốn phí",
+  "#请放入包裹中的物品": "Bỏ vật phẩm trong túi vào",
+  "#重置武功类型": "Tái tạo võ công",
+  "#镶嵌": "Khảm",
+  "#镶嵌舍利子": "Khảm Xá Lợi",
+  "#鼠标点击本窗口中的舍利子即可": "Nhấp vào Xá Lợi trong cửa sổ này",
+  "ResetGestCanvas#重置成功后舍利子加成的武功层数不变": "<textformat leading='4'><font color='$0'>Chú ý: </font><br><font color='$1'>1: Thao tác thành công, cấp võ công trên Xá Lợi<br></font><font color='$2'>không đổi, loại võ công được tạo ngẫu nhiên<br></font><font color='$3'>2: Thất bại chỉ nhận lại Xá Lợi ban đầu.",
+  "#放入舍利": "Đặt Xá Lợi",
+  "SheliziMakeCanvas#舍利子进阶合成：": "Nâng cấp Xá Lợi:",
+  "SheliziMakeCanvas#合成成功后您将获得更高级别舍利子": "Thành công nhận được Xá Lợi cấp cao hơn,<br>nhưng loại võ công vẫn giữ nguyên.<br>Cấp võ công sẽ tăng thêm tối đa 15 cấp<br>",
+  "SheliziMakeCanvas#本次操作消耗铜币": "Thao tác cần tiền đồng: <br>Thao tác này tốn Tụ Linh Châu: <br>Tỷ lệ thành công:  ",
+  "#取出舍利": "Lấy Xá Lợi",
+  "SheliziMakeCanvas#进阶合成步骤说明": "<textformat leading='4'><font color='$0'>Hướng dẫn các bước ghép: <br></font><font color='$1'>1: Đặt Xá lợi Tử vào ô bên trái.<br></font><font color='$1'>2: Chuẩn bị <font color='$2'>Tụ Linh Châu</font> đặt trong túi.<br></font><font color='$1'>3: Nhấn [Bắt đầu] để thăng cấp",
+  "SheliziMakeCanvas#若进阶失败只回收聚灵珠和铜币不会": "<textformat leading='4'>Thất bại chỉ mất Tụ Linh Châu và tiền đồng,<br><font color='$0'>không ảnh hưởng đến Xá Lợi Tử. <br></font><font color='$1'>Đồng thời sẽ tăng tỷ lệ thành công cho lần sau.<br></font><font color='$2'>Nên thăng cấp trong cùng thời điểm.",
+  "SheliziMakeCanvas#本次操作消耗铜币聚灵珠": "<textformat leading='8'>Tiền đồng yêu cầu: $0<br>Tụ Linh Châu yêu cầu: $1<br>Tỷ lệ thành công: $2%<br></textformat>",
+  "#很抱歉，您的背包中没有幸运晶，无法提升成功几率": "Bạn không có Đá May Mắn, không thể tăng tỷ lệ thành công",
+  "#请先放入材料": "Chọn nguyên liệu",
+  "ResetGestCanvas#很抱歉，您的背包中只有": "Rất tiếc, trong túi chỉ còn $0 Đá May Mắn",
+  "ResetGestCanvas#本次操作消耗铜币：": "Tiền đồng cần: $0<br>Đá tinh luyện cần: $1<br>Tỷ lệ thành công: $2%<br>",
+  "ResetGestCanvas#本次操作消耗铜币": "Tiền đồng cần: $0<br>Đá tinh luyện cần: $1<br>Tỷ lệ thành công: $2%<br>",
+  "#开始炼制": "Bắt đầu đúc",
+  "#放入护符": "Đặt Hộ phù",
+  "#个幸运晶": " Đá May Mắn",
+  "#很抱歉，您的背包中只有": "Xin lỗi! Bạn chỉ còn ",
+  "SheliziEnchasePanel#本护身符可镶嵌舍利子：X个": "Hộ Thân Phù này có thể khảm Xá Lợi: X cái</font><br>Chỉ có thể khảm [Xá Lợi tăng loại võ công khác nhau]",
+  "#开始重置": "Bắt đầu",
+  "SheliziMakeCanvas#本次操作消耗铜币聚灵珠1": "Yêu cầu tiền đồng : $0<br>Tụ Linh Châu tiêu hao trong thao tác lần này: $1 hạt<br>Tỷ lệ thành công: $2%",
+  "#神龙护身符": "Thần Long Phù",
+  "#舍利子炼制": "Nâng cấp xá lợi",
+  "#舍利子镶嵌与取出": "Khảm xá lợi",
+  "#所有武功层数+": "Tất cả tầng võ công +"
+ }
+}

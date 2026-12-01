@@ -13,6 +13,28 @@ const { metrics, health } = require("./monitoring/metrics.cjs");
 let draining = false;
 const owners = new Map();
 let sessions = new Sessions(config.sessionTtlMs);
+// Portal sessions (32 hex), remembered logins (64 hex, 30 days) and single-use game tickets (2 min).
+let portalSessions = new Sessions(config.sessionTtlMs, 10000, { tokenLength: 32 });
+let rememberTokens = new Sessions(30 * 24 * 3600 * 1000, 50000, { tokenLength: 64 });
+const { newTicket, TICKET_LENGTH } = require("./auth/portal.cjs");
+let tickets = new Sessions(120000, 10000, { tokenLength: TICKET_LENGTH });
+let portal;
+const registerPage = path.join(__dirname, "../public/dang-ky.html");
+// The original portal's "Đăng ký" button points at the publisher's site; serve ours instead.
+const { encodeLiteral } = require("./auth/client-strings.cjs");
+const REGISTER_LINK = [encodeLiteral("https://id.tpl.vn/register?utm_source=MCT"), encodeLiteral("/dang-ky/")];
+// Public origin of this request (behind nginx: Host + X-Forwarded-Proto). The client only
+// accepts absolute URLs for the portal and game page links.
+function publicOrigin(req) {
+  const host = String(req.headers.host || "");
+  if (!/^[A-Za-z0-9.-]+(:\d{1,5})?$|^\[[0-9a-fA-F:]+\](:\d{1,5})?$/.test(host)) return "";
+  return (req.headers["x-forwarded-proto"] === "https" ? "https://" : "http://") + host;
+}
+function clientIp(req) {
+  const remote = req.socket.remoteAddress || "";
+  const proxied = /^(::ffff:)?127\.0\.0\.1$|^::1$/.test(remote) && req.headers["x-real-ip"];
+  return String(proxied || remote).slice(0, 45);
+}
 const clients = new Set();
 let sqlStore;
 const store = process.env.STATE_FILE || path.join(__dirname, "../storage/state.json");
@@ -69,31 +91,51 @@ const server = http.createServer(async (req, res) => {
     if (draining) return json({ ok: false, error: "unavailable" }, 503);
     if (p.endsWith("vlcm.client.json"))
       return json({
-        api: "",
+        api: "/lapi",
         assets: "/cdn",
-        portal: "/",
+        portal: (publicOrigin(req) || "") + "/",
         game: "/choi/",
         version: "7c1bebf98598",
         ws: "/ws",
         frameOrigins: [],
       });
+    // Client performance beacons (main.js `gz`): accepted and dropped.
+    if (p === "/debug/client-perf") { res.writeHead(204); return res.end(); }
+    if (p === "/dang-ky" || p === "/dang-ky/" || p === "/register" || p === "/register/") {
+      if (!p.endsWith("/")) { res.writeHead(301, { Location: p + "/" }); return res.end(); }
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-cache",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+      });
+      return res.end(fs.readFileSync(registerPage));
+    }
     if (p.startsWith("/api/") || p.startsWith("/lapi/")) {
       let raw = "";
       for await (const c of req) {
         raw += c;
         if (raw.length > 65536) return json({ ok: false }, 413);
       }
-      if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      const portalRoute = p.startsWith("/lapi/") ? p.slice(6) : null;
+      if (req.method !== "POST" && !(portalRoute && req.method === "GET")) return json({ ok: false, error: "method" }, 405);
       let b;
       try { b = raw ? JSON.parse(raw) : {}; } catch { return json({ ok: false, error: "json" }, 400); }
       if (!b || typeof b !== "object" || Array.isArray(b)) return json({ ok: false }, 400);
-      let a = await sessions.get(
-          b.token || req.headers.authorization?.replace("Bearer ", ""),
-        );
+      const bearer = req.headers.authorization?.replace("Bearer ", "");
+      if (portalRoute) {
+        const result = await portal.handle(portalRoute, req.method, b, bearer, clientIp(req), publicOrigin(req));
+        if (result.retryAfter) res.setHeader("Retry-After", String(result.retryAfter));
+        return json(result.body, result.status);
+      }
+      let a = await sessions.get(b.token || bearer);
 
       if (p.endsWith("/login")) {
-        a = b.ticket ? await sessions.get(b.ticket) : b.account;
-        if (typeof a !== "string" || !a.trim() || a.length > 128) return json({ ok: false, error: "account" }, 400);
+        // Players arrive with a portal ticket. Name-only login exists for tests and offline dev (OPEN_LOGIN=1).
+        a = typeof b.ticket === "string" ? await tickets.take(b.ticket) : config.openLogin ? b.account : undefined;
+        if (!a && b.ticket === undefined && !config.openLogin) return json({ ok: false, error: "Vui lòng đăng nhập bằng tài khoản và mật khẩu." }, 401);
+        if (typeof a !== "string" || !a.trim() || a.length > 128) return json({ ok: false, error: b.ticket !== undefined ? "Vé vào máy chủ đã hết hạn, hãy chọn máy chủ lại." : "account" }, b.ticket !== undefined ? 401 : 400);
         let token = await session(a);
         return json({
           ok: true,
@@ -113,7 +155,7 @@ const server = http.createServer(async (req, res) => {
         return json({ ok: true, servers: [sv], last: 1000 });
       if (!a && !p.endsWith("/random-name")) return json({ ok: false, error: "session" }, 401);
       if (p.endsWith("/ticket"))
-        return json({ ok: true, ticket: await session(a), server: sv });
+        { const ticket = newTicket(); await tickets.set(ticket, a); return json({ ok: true, ticket, server: sv }); }
       if (p.endsWith("/role/list"))
         return json({
           ok: true,
@@ -167,6 +209,10 @@ const server = http.createServer(async (req, res) => {
       return res.end();
     }
     if (p.endsWith("/")) file = path.join(file, "index.html");
+    else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+      res.writeHead(301, { Location: p + "/" + (u.search || "") });
+      return res.end();
+    }
     if (!fs.existsSync(file) && p.startsWith("/data/"))
       file = path.join(CDN, p);
     if (!fs.existsSync(file) && rel?.startsWith("rese/")) {
@@ -198,13 +244,15 @@ const server = http.createServer(async (req, res) => {
       ".jpg": "image/jpeg",
       ".webp": "image/webp",
       ".svg": "image/svg+xml",
+      ".webmanifest": "application/manifest+json",
     };
     if ([".html", ".js", ".css", ".json"].includes(ext))
       data = Buffer.from(
         data
           .toString()
           .replaceAll("https://cdn-mct.tepaylink.vn/h5", "/cdn")
-          .replaceAll("https://h5.mongchiton.vn", ""),
+          .replaceAll("https://h5.mongchiton.vn", "")
+          .replaceAll(REGISTER_LINK[0], REGISTER_LINK[1]),
       );
     res.writeHead(200, {
       "Content-Type": mime[ext] || "application/octet-stream",
@@ -238,17 +286,21 @@ const world = new World({
   leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
 });
 const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"));
-const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene });
+const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint });
+// Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
+function landingPoint(sceneId) {
+  const dest=scenes.get(sceneId),map=collision.maps.get(sceneId);
+  if(!dest||!map)return null;
+  const origin=dest.npcs?.[0]||{x:Math.floor(dest.w/2),y:Math.floor(dest.h/2)};
+  for(let radius=0;radius<=30;radius++)for(let dx=-radius;dx<=radius;dx++)for(let dy=-radius;dy<=radius;dy++){
+    const x=origin.x+dx,y=origin.y+dy;
+    if(x>=0&&y>=0&&x<dest.w&&y<dest.h&&!map.solid(x,y))return {x,y};
+  }
+  return null;
+}
 function transferScene(ws,sceneId) {
   if(gameplay.effects.blocked(ws.entity)||gameplay.jump.flying(ws))return false;
-  const dest=scenes.get(sceneId),map=collision.maps.get(sceneId);
-  if(!dest||!map)return false;
-  const origin=dest.npcs?.[0]||{x:Math.floor(dest.w/2),y:Math.floor(dest.h/2)};
-  let point;
-  for(let radius=0;radius<=30&&!point;radius++)for(let dx=-radius;dx<=radius&&!point;dx++)for(let dy=-radius;dy<=radius;dy++){
-    const x=origin.x+dx,y=origin.y+dy;
-    if(x>=0&&y>=0&&x<dest.w&&y<dest.h&&!map.solid(x,y)){point={x,y};break;}
-  }
+  const point=landingPoint(sceneId);
   if(!point)return false;
   gameplay.meditation.stop(ws);gameplay.auto.stop(ws);gameplay.jump.stop(ws);
   world.remove(ws.entity);ws.entity=null;ws.itemShop=null;
@@ -292,6 +344,7 @@ wss.on("connection", (ws) => {
     if(ws.role)gameplay.social.logout(ws);
     gameplay.meditation.stop(ws);
     gameplay.jump.stop(ws);
+    gameplay.death.stop(ws);
     if (ws.role && owners.get(ws.role.id) === ws) {
       owners.delete(ws.role.id);
       if (ws.entity) world.remove(ws.entity);
@@ -343,6 +396,7 @@ wss.on("connection", (ws) => {
           );
           delete r.meditating;
           gameplay.init(r);
+          gameplay.death.login(r);
           gameplay.self(ws);
           gameplay.sheet(ws);
           gameplay.catalog(ws);
@@ -356,7 +410,7 @@ wss.on("connection", (ws) => {
         // The client may still send movement/portal packets during its predicted
         // flight. Ignore them: S107 would cancel the animation and snap the camera.
         if ([3, 10061, 10051].includes(id) && gameplay.jump.flying(ws)) { gameplay.jump.queueGround(ws,id,b); continue; }
-        if ([3, 10061, 10051].includes(id) && gameplay.effects.blocked(ws.entity)) {
+        if ([3, 10061, 10051].includes(id) && (gameplay.effects.blocked(ws.entity) || gameplay.death.dead(ws))) {
           send(ws, 107, w => w.u32(r.id).i16(r.x).i16(r.y).u8(0));
           continue;
         }
@@ -506,7 +560,17 @@ async function bootstrap() {
     db = await sqlStore.load();
     checkpoint.write = snapshot => sqlStore.write(snapshot);
   }
-  if (process.env.REDIS_URL) sessions = await require("./cache/redis-sessions.cjs").RedisSessions.connect(process.env.REDIS_URL, config.sessionTtlMs);
+  if (process.env.REDIS_URL) {
+    sessions = await require("./cache/redis-sessions.cjs").RedisSessions.connect(process.env.REDIS_URL, config.sessionTtlMs);
+    portalSessions = sessions.scope("mct:portal:", config.sessionTtlMs, 32);
+    rememberTokens = sessions.scope("mct:remember:", 30 * 24 * 3600 * 1000, 64);
+    tickets = sessions.scope("mct:ticket:", 120000, TICKET_LENGTH);
+  }
+  const { JsonAccounts, MysqlAccounts } = require("./auth/accounts.cjs");
+  portal = require("./auth/portal.cjs").createPortal({
+    accounts: sqlStore ? new MysqlAccounts(sqlStore.pool) : new JsonAccounts(() => db, save),
+    sessions: portalSessions, remember: rememberTokens, tickets, server: sv, roles: () => db.roles,
+  });
   server.listen(Number(process.env.PORT || 3100), "127.0.0.1", () => console.log("Local client: http://localhost:" + (process.env.PORT || 3100) + "/choi/"));
 }
 bootstrap().catch(async () => {

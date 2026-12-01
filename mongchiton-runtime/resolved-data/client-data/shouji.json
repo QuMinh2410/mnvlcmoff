@@ -1,0 +1,2343 @@
+{
+ "sets": [
+  {
+   "id": 1,
+   "name": "Bộ Đường Tam",
+   "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 40,
+   "goods": [
+    {
+     "id": 20041,
+     "count": 20,
+     "name": "Sĩ Nữ Dũng",
+     "scene": 20009,
+     "x": 150,
+     "y": 106,
+     "dis": 1,
+     "monster": "Lãng Nhân"
+    },
+    {
+     "id": 20042,
+     "count": 15,
+     "name": "Kỵ Binh Dũng",
+     "scene": 20009,
+     "x": 102,
+     "y": 105,
+     "dis": 1,
+     "monster": "Thanh Xà"
+    },
+    {
+     "id": 20043,
+     "count": 10,
+     "name": "Tẩu Thú Dũng",
+     "scene": 20009,
+     "x": 22,
+     "y": 63,
+     "dis": 1,
+     "monster": "Thích Khách Bịt Mặt"
+    },
+    {
+     "id": 20044,
+     "count": 5,
+     "name": "Phi Điểu Dũng",
+     "scene": 20009,
+     "x": 150,
+     "y": 106,
+     "dis": 1,
+     "monster": "Lãng Nhân"
+    },
+    {
+     "id": 20045,
+     "count": 2,
+     "name": "Quan Âm Dũng",
+     "scene": 20009,
+     "x": 100,
+     "y": 27,
+     "dis": 1,
+     "monster": "Dơi"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Bộ Tượng Phật",
+   "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 40,
+   "goods": [
+    {
+     "id": 20046,
+     "count": 20,
+     "name": "Tượng Phổ Hiền",
+     "scene": 20009,
+     "x": 22,
+     "y": 63,
+     "dis": 1,
+     "monster": "Thích Khách Bịt Mặt"
+    },
+    {
+     "id": 20047,
+     "count": 15,
+     "name": "Tượng Kim Cang",
+     "scene": 20009,
+     "x": 150,
+     "y": 106,
+     "dis": 1,
+     "monster": "Lãng Nhân"
+    },
+    {
+     "id": 20048,
+     "count": 10,
+     "name": "Tượng Văn Thù",
+     "scene": 20009,
+     "x": 150,
+     "y": 106,
+     "dis": 1,
+     "monster": "Lãng Nhân"
+    },
+    {
+     "id": 20049,
+     "count": 5,
+     "name": "Tượng Như Lai",
+     "scene": 20009,
+     "x": 100,
+     "y": 27,
+     "dis": 1,
+     "monster": "Dơi"
+    },
+    {
+     "id": 20050,
+     "count": 2,
+     "name": "Tượng Quan Âm",
+     "scene": 20009,
+     "x": 100,
+     "y": 27,
+     "dis": 1,
+     "monster": "Dơi"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Bộ Thanh Từ",
+   "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 40,
+   "goods": [
+    {
+     "id": 20051,
+     "count": 20,
+     "name": "Bình Liên Hoa",
+     "scene": 20007,
+     "x": 51,
+     "y": 46,
+     "dis": 1,
+     "monster": "Vượn Trắng"
+    },
+    {
+     "id": 20052,
+     "count": 15,
+     "name": "Nghiên Lục Túc",
+     "scene": 20007,
+     "x": 137,
+     "y": 15,
+     "dis": 1,
+     "monster": "Thợ Săn"
+    },
+    {
+     "id": 20053,
+     "count": 10,
+     "name": "Bình Kê Thủ",
+     "scene": 20007,
+     "x": 137,
+     "y": 15,
+     "dis": 1,
+     "monster": "Thợ Săn"
+    },
+    {
+     "id": 20054,
+     "count": 5,
+     "name": "Bát Văn Thác",
+     "scene": 20007,
+     "x": 136,
+     "y": 142,
+     "dis": 1,
+     "monster": "Phi Tặc"
+    },
+    {
+     "id": 20055,
+     "count": 2,
+     "name": "Chậu Hoa Văn",
+     "scene": 20007,
+     "x": 136,
+     "y": 142,
+     "dis": 1,
+     "monster": "Phi Tặc"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Bộ Thanh Hoa",
+   "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 40,
+   "goods": [
+    {
+     "id": 20056,
+     "count": 20,
+     "name": "Bình Hồi Văn",
+     "scene": 20008,
+     "x": 93,
+     "y": 82,
+     "dis": 1,
+     "monster": "Nhện Độc"
+    },
+    {
+     "id": 20057,
+     "count": 15,
+     "name": "Bình Long Phụng",
+     "scene": 20008,
+     "x": 31,
+     "y": 90,
+     "dis": 1,
+     "monster": "Rết Độc"
+    },
+    {
+     "id": 20058,
+     "count": 10,
+     "name": "Chậu Quỳ Khẩu",
+     "scene": 20008,
+     "x": 30,
+     "y": 50,
+     "dis": 1,
+     "monster": "Rắn Độc"
+    },
+    {
+     "id": 20059,
+     "count": 5,
+     "name": "Bình Hoa Mai",
+     "scene": 20007,
+     "x": 33,
+     "y": 140,
+     "dis": 1,
+     "monster": "Báo"
+    },
+    {
+     "id": 20060,
+     "count": 2,
+     "name": "Bình Thanh Nhân",
+     "scene": 20008,
+     "x": 64,
+     "y": 26,
+     "dis": 1,
+     "monster": "Cóc Độc"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Bộ Thanh Đồng",
+   "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 40,
+   "goods": [
+    {
+     "id": 20061,
+     "count": 20,
+     "name": "Tẩu Thú Bôi",
+     "scene": 20008,
+     "x": 30,
+     "y": 50,
+     "dis": 1,
+     "monster": "Rắn Độc"
+    },
+    {
+     "id": 20062,
+     "count": 15,
+     "name": "Ngư Văn Bôi",
+     "scene": 20007,
+     "x": 33,
+     "y": 140,
+     "dis": 1,
+     "monster": "Báo"
+    },
+    {
+     "id": 20063,
+     "count": 10,
+     "name": "Hoa Điểu Bôi",
+     "scene": 20007,
+     "x": 33,
+     "y": 140,
+     "dis": 1,
+     "monster": "Báo"
+    },
+    {
+     "id": 20064,
+     "count": 5,
+     "name": "Phi Long Bôi",
+     "scene": 20008,
+     "x": 64,
+     "y": 26,
+     "dis": 1,
+     "monster": "Cóc Độc"
+    },
+    {
+     "id": 20065,
+     "count": 2,
+     "name": "Phụng Văn Bôi",
+     "scene": 20008,
+     "x": 64,
+     "y": 26,
+     "dis": 1,
+     "monster": "Cóc Độc"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Bộ Quan Từ",
+   "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 50,
+   "goods": [
+    {
+     "id": 20066,
+     "count": 20,
+     "name": "Bát Định Dao",
+     "scene": 20010,
+     "x": 27,
+     "y": 116,
+     "dis": 1,
+     "monster": "Đao Binh"
+    },
+    {
+     "id": 20067,
+     "count": 15,
+     "name": "Bình Ca Dao",
+     "scene": 20010,
+     "x": 27,
+     "y": 116,
+     "dis": 1,
+     "monster": "Đao Binh"
+    },
+    {
+     "id": 20068,
+     "count": 10,
+     "name": "Bình Nhữ Dao",
+     "scene": 20010,
+     "x": 27,
+     "y": 116,
+     "dis": 1,
+     "monster": "Đao Binh"
+    },
+    {
+     "id": 20069,
+     "count": 5,
+     "name": "Bát Quân Dao",
+     "scene": 20010,
+     "x": 16,
+     "y": 13,
+     "dis": 1,
+     "monster": "Kỵ Binh"
+    },
+    {
+     "id": 20070,
+     "count": 2,
+     "name": "Bình Quan Dao",
+     "scene": 20010,
+     "x": 16,
+     "y": 13,
+     "dis": 1,
+     "monster": "Kỵ Binh"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Bộ Hoa Văn",
+   "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 50,
+   "goods": [
+    {
+     "id": 20071,
+     "count": 20,
+     "name": "Bình Song Nhĩ",
+     "scene": 20010,
+     "x": 16,
+     "y": 13,
+     "dis": 1,
+     "monster": "Kỵ Binh"
+    },
+    {
+     "id": 20072,
+     "count": 15,
+     "name": "Cao Túc Bôi",
+     "scene": 20010,
+     "x": 16,
+     "y": 13,
+     "dis": 1,
+     "monster": "Kỵ Binh"
+    },
+    {
+     "id": 20073,
+     "count": 10,
+     "name": "Bát Đoàn Hoa",
+     "scene": 20010,
+     "x": 16,
+     "y": 13,
+     "dis": 1,
+     "monster": "Kỵ Binh"
+    },
+    {
+     "id": 20074,
+     "count": 5,
+     "name": "Bình Phụng Thủ",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20075,
+     "count": 2,
+     "name": "Bình Đao Nhân",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Bộ Ấm Trà",
+   "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 50,
+   "goods": [
+    {
+     "id": 20076,
+     "count": 20,
+     "name": "Ấm Ngũ Trúc",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20077,
+     "count": 15,
+     "name": "Ấm Hợp Đào",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20078,
+     "count": 10,
+     "name": "Ấm Trúc Đoạn",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20079,
+     "count": 5,
+     "name": "Ấm Tử Sa",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    },
+    {
+     "id": 20080,
+     "count": 2,
+     "name": "Ấm Đề Lương",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Bộ Lư Đồng",
+   "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 50,
+   "goods": [
+    {
+     "id": 20081,
+     "count": 20,
+     "name": "Lư Song Nhĩ",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20082,
+     "count": 15,
+     "name": "Lư Phụng Nhãn",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20083,
+     "count": 10,
+     "name": "Lư Tam Túc",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    },
+    {
+     "id": 20084,
+     "count": 5,
+     "name": "Lư Đồng Thủ",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    },
+    {
+     "id": 20085,
+     "count": 2,
+     "name": "Lư Thú Diện",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Bộ Ngà Voi",
+   "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 50,
+   "goods": [
+    {
+     "id": 20086,
+     "count": 20,
+     "name": "Tháp Ngà Voi",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20087,
+     "count": 15,
+     "name": "Quạt Ngà Voi",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    },
+    {
+     "id": 20088,
+     "count": 10,
+     "name": "Hộp Ngà Voi",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    },
+    {
+     "id": 20089,
+     "count": 5,
+     "name": "Tượng Ngà Voi",
+     "scene": 20011,
+     "x": 100,
+     "y": 135,
+     "dis": 1,
+     "monster": "Mãnh Hổ"
+    },
+    {
+     "id": 20090,
+     "count": 2,
+     "name": "Ống Ngà Voi",
+     "scene": 20011,
+     "x": 100,
+     "y": 135,
+     "dis": 1,
+     "monster": "Mãnh Hổ"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Bộ Cổ Mặc",
+   "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 60,
+   "goods": [
+    {
+     "id": 20091,
+     "count": 20,
+     "name": "Kim Thái Mặc",
+     "scene": 20010,
+     "x": 146,
+     "y": 108,
+     "dis": 1,
+     "monster": "Loạn Quân"
+    },
+    {
+     "id": 20092,
+     "count": 15,
+     "name": "Vân Văn Mặc",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    },
+    {
+     "id": 20093,
+     "count": 10,
+     "name": "Long Văn Mặc",
+     "scene": 20010,
+     "x": 136,
+     "y": 54,
+     "dis": 1,
+     "monster": "Thân Binh"
+    },
+    {
+     "id": 20094,
+     "count": 5,
+     "name": "Bàn Vân Mặc",
+     "scene": 20011,
+     "x": 100,
+     "y": 135,
+     "dis": 1,
+     "monster": "Mãnh Hổ"
+    },
+    {
+     "id": 20095,
+     "count": 2,
+     "name": "Chu Sa Mặc",
+     "scene": 20011,
+     "x": 100,
+     "y": 135,
+     "dis": 1,
+     "monster": "Mãnh Hổ"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Bộ Ngọc Bội",
+   "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 60,
+   "goods": [
+    {
+     "id": 20096,
+     "count": 20,
+     "name": "Phi Thiên Bội",
+     "scene": 20011,
+     "x": 100,
+     "y": 135,
+     "dis": 1,
+     "monster": "Mãnh Hổ"
+    },
+    {
+     "id": 20097,
+     "count": 15,
+     "name": "Tiên Nữ Bội",
+     "scene": 20011,
+     "x": 100,
+     "y": 135,
+     "dis": 1,
+     "monster": "Mãnh Hổ"
+    },
+    {
+     "id": 20098,
+     "count": 10,
+     "name": "Vũ Nhân Bội",
+     "scene": 20011,
+     "x": 28,
+     "y": 106,
+     "dis": 1,
+     "monster": "Thương Binh Phản Bội"
+    },
+    {
+     "id": 20099,
+     "count": 5,
+     "name": "Song Phụng Bội",
+     "scene": 20011,
+     "x": 28,
+     "y": 106,
+     "dis": 1,
+     "monster": "Thương Binh Phản Bội"
+    },
+    {
+     "id": 20100,
+     "count": 2,
+     "name": "Quan Âm Bội",
+     "scene": 20011,
+     "x": 28,
+     "y": 106,
+     "dis": 1,
+     "monster": "Thương Binh Phản Bội"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Bộ Ngọc Thạch",
+   "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 60,
+   "goods": [
+    {
+     "id": 20101,
+     "count": 20,
+     "name": "Bình Long Văn",
+     "scene": 20011,
+     "x": 28,
+     "y": 106,
+     "dis": 1,
+     "monster": "Thương Binh Phản Bội"
+    },
+    {
+     "id": 20102,
+     "count": 15,
+     "name": "Li Long Bội",
+     "scene": 20011,
+     "x": 66,
+     "y": 20,
+     "dis": 1,
+     "monster": "Đao Binh Phản Bội"
+    },
+    {
+     "id": 20103,
+     "count": 10,
+     "name": "Ngọc Long Phiến",
+     "scene": 20011,
+     "x": 66,
+     "y": 20,
+     "dis": 1,
+     "monster": "Đao Binh Phản Bội"
+    },
+    {
+     "id": 20104,
+     "count": 5,
+     "name": "Văn Ngọc Bản",
+     "scene": 20011,
+     "x": 146,
+     "y": 74,
+     "dis": 1,
+     "monster": "Kỵ Binh Phản Bội"
+    },
+    {
+     "id": 20105,
+     "count": 2,
+     "name": "Chậu Văn Long",
+     "scene": 20011,
+     "x": 146,
+     "y": 74,
+     "dis": 1,
+     "monster": "Kỵ Binh Phản Bội"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Danh Họa",
+   "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 60,
+   "goods": [
+    {
+     "id": 20106,
+     "count": 20,
+     "name": "Xuân Sơn Đồ",
+     "scene": 20011,
+     "x": 28,
+     "y": 106,
+     "dis": 1,
+     "monster": "Thương Binh Phản Bội"
+    },
+    {
+     "id": 20107,
+     "count": 15,
+     "name": "Tường Long Đồ",
+     "scene": 20011,
+     "x": 28,
+     "y": 106,
+     "dis": 1,
+     "monster": "Thương Binh Phản Bội"
+    },
+    {
+     "id": 20108,
+     "count": 10,
+     "name": "Không Động Đồ",
+     "scene": 20011,
+     "x": 146,
+     "y": 74,
+     "dis": 1,
+     "monster": "Kỵ Binh Phản Bội"
+    },
+    {
+     "id": 20109,
+     "count": 5,
+     "name": "Tam Cao Đồ",
+     "scene": 20011,
+     "x": 146,
+     "y": 74,
+     "dis": 1,
+     "monster": "Kỵ Binh Phản Bội"
+    },
+    {
+     "id": 20110,
+     "count": 2,
+     "name": "Mặc Lam Đồ",
+     "scene": 20011,
+     "x": 66,
+     "y": 20,
+     "dis": 1,
+     "monster": "Đao Binh Phản Bội"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Danh Thiếp",
+   "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 60,
+   "goods": [
+    {
+     "id": 20111,
+     "count": 20,
+     "name": "Lan Đình Thiếp",
+     "scene": 20011,
+     "x": 28,
+     "y": 106,
+     "dis": 1,
+     "monster": "Thương Binh Phản Bội"
+    },
+    {
+     "id": 20112,
+     "count": 15,
+     "name": "Tang Loạn Thiếp",
+     "scene": 20011,
+     "x": 146,
+     "y": 74,
+     "dis": 1,
+     "monster": "Kỵ Binh Phản Bội"
+    },
+    {
+     "id": 20113,
+     "count": 10,
+     "name": "Nhị Tạ Thiếp",
+     "scene": 20011,
+     "x": 146,
+     "y": 74,
+     "dis": 1,
+     "monster": "Kỵ Binh Phản Bội"
+    },
+    {
+     "id": 20114,
+     "count": 5,
+     "name": "Khổng Thị Thiếp",
+     "scene": 20011,
+     "x": 66,
+     "y": 20,
+     "dis": 1,
+     "monster": "Đao Binh Phản Bội"
+    },
+    {
+     "id": 20115,
+     "count": 2,
+     "name": "Hàn Thiết Thiếp",
+     "scene": 20011,
+     "x": 66,
+     "y": 20,
+     "dis": 1,
+     "monster": "Đao Binh Phản Bội"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Bộ Chén Sứ",
+   "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 70,
+   "goods": [
+    {
+     "id": 20116,
+     "count": 20,
+     "name": "Bát Thủy Dụ",
+     "scene": 20012,
+     "x": 140,
+     "y": 140,
+     "dis": 1,
+     "monster": "Bò Cạp"
+    },
+    {
+     "id": 20117,
+     "count": 15,
+     "name": "Bát Mẫu Đơn",
+     "scene": 20012,
+     "x": 140,
+     "y": 140,
+     "dis": 1,
+     "monster": "Bò Cạp"
+    },
+    {
+     "id": 20118,
+     "count": 10,
+     "name": "Bát Liên Văn",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20119,
+     "count": 5,
+     "name": "Bát Điệp Văn",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20120,
+     "count": 2,
+     "name": "Bát Hoa Văn",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Bộ Cổ Đồng",
+   "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 70,
+   "goods": [
+    {
+     "id": 20121,
+     "count": 20,
+     "name": "Đồng Xa Mã",
+     "scene": 20012,
+     "x": 140,
+     "y": 140,
+     "dis": 1,
+     "monster": "Bò Cạp"
+    },
+    {
+     "id": 20122,
+     "count": 15,
+     "name": "Nhạn Túc Đăng",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20123,
+     "count": 10,
+     "name": "Tiểu Khắc Đỉnh",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20124,
+     "count": 5,
+     "name": "Điểu Hình Đào",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20125,
+     "count": 2,
+     "name": "Bình Thú Diện",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Bộ Kim Phật",
+   "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 70,
+   "goods": [
+    {
+     "id": 20126,
+     "count": 20,
+     "name": "Tượng Quang Minh",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20127,
+     "count": 15,
+     "name": "Tượng Vàng Di Lặc",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20128,
+     "count": 10,
+     "name": "Tượng Vàng Quan Âm",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20129,
+     "count": 5,
+     "name": "Tượng Vàng Địa Tạng",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20130,
+     "count": 2,
+     "name": "Tượng Vàng Như Lai",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Bộ Hoàng Gia",
+   "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 70,
+   "goods": [
+    {
+     "id": 20131,
+     "count": 20,
+     "name": "Bát Thái Dụ",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20132,
+     "count": 15,
+     "name": "Bình Phụng Văn",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20133,
+     "count": 10,
+     "name": "Nghiên Điêu Long",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20134,
+     "count": 5,
+     "name": "Lư Đồng Hương",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20135,
+     "count": 2,
+     "name": "Thiên Tử Ấn",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Bộ Chiến Quốc",
+   "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 70,
+   "goods": [
+    {
+     "id": 20136,
+     "count": 20,
+     "name": "Tư Mẫu Đỉnh",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20137,
+     "count": 15,
+     "name": "Mã Đạp Phi Yến",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20138,
+     "count": 10,
+     "name": "Hổ Lăng Phù",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20139,
+     "count": 5,
+     "name": "Thố Kim Chung",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20140,
+     "count": 2,
+     "name": "Bình Tứ Dương",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Bộ Cổ Cầm",
+   "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 72,
+   "goods": [
+    {
+     "id": 20141,
+     "count": 20,
+     "name": "Nhiễu Lương Cầm",
+     "scene": 20012,
+     "x": 140,
+     "y": 140,
+     "dis": 1,
+     "monster": "Bò Cạp"
+    },
+    {
+     "id": 20142,
+     "count": 15,
+     "name": "Lục Khởi Cầm",
+     "scene": 20012,
+     "x": 140,
+     "y": 140,
+     "dis": 1,
+     "monster": "Bò Cạp"
+    },
+    {
+     "id": 20143,
+     "count": 10,
+     "name": "Hiệu Chung Cầm",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20144,
+     "count": 5,
+     "name": "Tiêu Vĩ Cầm",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20145,
+     "count": 2,
+     "name": "Thanh Giác Cầm",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Bộ Sách Nhạc",
+   "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 72,
+   "goods": [
+    {
+     "id": 20146,
+     "count": 20,
+     "name": "Dương Xuân Phổ",
+     "scene": 20012,
+     "x": 140,
+     "y": 140,
+     "dis": 1,
+     "monster": "Bò Cạp"
+    },
+    {
+     "id": 20147,
+     "count": 15,
+     "name": "Cao Sơn Phổ",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20148,
+     "count": 10,
+     "name": "Mai Phục Phổ",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20149,
+     "count": 5,
+     "name": "Hán Cung Phổ",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20150,
+     "count": 2,
+     "name": "Quảng Lăng Tán",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Bộ Sách Cờ",
+   "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 72,
+   "goods": [
+    {
+     "id": 20151,
+     "count": 20,
+     "name": "Kim Cốc Phổ",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20152,
+     "count": 15,
+     "name": "Tam Tử Phổ",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20153,
+     "count": 10,
+     "name": "Tứ Tử Phổ",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20154,
+     "count": 5,
+     "name": "Đào Hoa Phổ",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20155,
+     "count": 2,
+     "name": "Vọng Ưu Tập",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Bộ Kinh Phật",
+   "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 72,
+   "goods": [
+    {
+     "id": 20156,
+     "count": 20,
+     "name": "Kim Cang Kinh",
+     "scene": 20012,
+     "x": 93,
+     "y": 105,
+     "dis": 1,
+     "monster": "Ong"
+    },
+    {
+     "id": 20157,
+     "count": 15,
+     "name": "Quan Âm Kinh",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20158,
+     "count": 10,
+     "name": "Pháp Hoa Kinh",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20159,
+     "count": 5,
+     "name": "Quang Minh Kinh",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20160,
+     "count": 2,
+     "name": "Đại Tàng Kinh",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Bộ Dạ Minh",
+   "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 72,
+   "goods": [
+    {
+     "id": 20161,
+     "count": 20,
+     "name": "Dạ Khoáng",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20162,
+     "count": 15,
+     "name": "Tùy Châu",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20163,
+     "count": 10,
+     "name": "Huyền Lê",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20164,
+     "count": 5,
+     "name": "Thủy Châu",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20165,
+     "count": 2,
+     "name": "Tường Gai",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Bộ Thích Tú",
+   "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 74,
+   "goods": [
+    {
+     "id": 20166,
+     "count": 20,
+     "name": "Ví Thêu",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20167,
+     "count": 15,
+     "name": "Quạt Thêu",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20168,
+     "count": 10,
+     "name": "Tranh Thêu",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20169,
+     "count": 5,
+     "name": "Khăn Thêu",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20170,
+     "count": 2,
+     "name": "Tranh Mẫu Đơn",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Bộ Hương Liệu",
+   "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 74,
+   "goods": [
+    {
+     "id": 20171,
+     "count": 20,
+     "name": "Trầm Hương",
+     "scene": 20012,
+     "x": 59,
+     "y": 78,
+     "dis": 1,
+     "monster": "Hào Khách"
+    },
+    {
+     "id": 20172,
+     "count": 15,
+     "name": "Tô Hợp Hương",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20173,
+     "count": 10,
+     "name": "Đàn Hương",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20174,
+     "count": 5,
+     "name": "Xạ Hương",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20175,
+     "count": 2,
+     "name": "Long Đản Hương",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Bộ Tơ Tằm",
+   "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 74,
+   "goods": [
+    {
+     "id": 20176,
+     "count": 20,
+     "name": "Vũ Nhân Cẩm",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20177,
+     "count": 15,
+     "name": "Đối Dương Cẩm",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20178,
+     "count": 10,
+     "name": "Thái Liên Cẩm",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20179,
+     "count": 5,
+     "name": "Song Phượng Cẩm",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20180,
+     "count": 2,
+     "name": "Long Phượng Cẩm",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Bộ Đá Quý",
+   "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 74,
+   "goods": [
+    {
+     "id": 20181,
+     "count": 20,
+     "name": "Lục Tùng Thạch",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20182,
+     "count": 15,
+     "name": "Đá Mắt Mèo",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20183,
+     "count": 10,
+     "name": "Hổ Phách",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20184,
+     "count": 5,
+     "name": "Ngọc Bích",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20185,
+     "count": 2,
+     "name": "Kim Cương Tím",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Bộ Quạt Xếp",
+   "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 74,
+   "goods": [
+    {
+     "id": 20186,
+     "count": 20,
+     "name": "Quạt Trầm Hương",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20187,
+     "count": 15,
+     "name": "Quạt Đồi Mồi",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20188,
+     "count": 10,
+     "name": "Quạt Đàn Hương",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20189,
+     "count": 5,
+     "name": "Quạt Xếp Ngà Voi",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20190,
+     "count": 2,
+     "name": "Quạt Huyền Ngọc",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Bộ Tê Giác",
+   "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 76,
+   "goods": [
+    {
+     "id": 20191,
+     "count": 20,
+     "name": "Điêu Văn Bôi",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20192,
+     "count": 15,
+     "name": "Lan Hoa Bôi",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20193,
+     "count": 10,
+     "name": "Song Ly Bôi",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20194,
+     "count": 5,
+     "name": "Điêu Thiền",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20195,
+     "count": 2,
+     "name": "Văn Long",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Bộ Văn Phòng",
+   "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 76,
+   "goods": [
+    {
+     "id": 20196,
+     "count": 20,
+     "name": "Giấy Tuyên Châu",
+     "scene": 20013,
+     "x": 123,
+     "y": 139,
+     "dis": 1,
+     "monster": "Đao Khách Giang Hồ"
+    },
+    {
+     "id": 20197,
+     "count": 15,
+     "name": "Mực Huy Châu",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20198,
+     "count": 10,
+     "name": "Bút Hồ Châu",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20199,
+     "count": 5,
+     "name": "Nghiên Đoan Châu",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20200,
+     "count": 2,
+     "name": "Giấy Ngọc Sư",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Bộ Kính Đồng",
+   "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 76,
+   "goods": [
+    {
+     "id": 20201,
+     "count": 20,
+     "name": "Kính Tương Hoa",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20202,
+     "count": 15,
+     "name": "Kính Hướng Dương",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20203,
+     "count": 10,
+     "name": "Kính Thôn Vân",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20204,
+     "count": 5,
+     "name": "Kính Bát Sĩ",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20205,
+     "count": 2,
+     "name": "Kính Thanh Đồng",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Bộ Gia Dụng",
+   "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 76,
+   "goods": [
+    {
+     "id": 20206,
+     "count": 20,
+     "name": "Hộp Gỗ Táo",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20207,
+     "count": 15,
+     "name": "Ghế Gỗ Sồi",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20208,
+     "count": 10,
+     "name": "Bình Phong Gỗ",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20209,
+     "count": 5,
+     "name": "Tủ Tô Cẩm",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20210,
+     "count": 2,
+     "name": "Bàn Thờ Vàng",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Bộ Pháp Lang",
+   "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 76,
+   "goods": [
+    {
+     "id": 20211,
+     "count": 20,
+     "name": "Bình Ti Tôn",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20212,
+     "count": 15,
+     "name": "Chậu Đồng Lang",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20213,
+     "count": 10,
+     "name": "Bảo Lam Quán",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20214,
+     "count": 5,
+     "name": "Bình Miêu Hoa",
+     "scene": 20013,
+     "x": 127,
+     "y": 18,
+     "dis": 1,
+     "monster": "Sát Thủ"
+    },
+    {
+     "id": 20215,
+     "count": 2,
+     "name": "Tượng Dát Vàng",
+     "scene": 20013,
+     "x": 127,
+     "y": 18,
+     "dis": 1,
+     "monster": "Sát Thủ"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Bộ Đại Mạo",
+   "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 78,
+   "goods": [
+    {
+     "id": 20216,
+     "count": 20,
+     "name": "Nam Dương Trạc",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20217,
+     "count": 15,
+     "name": "Thất Thái Liên",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20218,
+     "count": 10,
+     "name": "Huyền Sắc Châu",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20219,
+     "count": 5,
+     "name": "Kim Tất Phiến",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20220,
+     "count": 2,
+     "name": "Tràng Hạt Xanh",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Bộ Như Ý",
+   "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 78,
+   "goods": [
+    {
+     "id": 20221,
+     "count": 20,
+     "name": "Như Ý Trân Châu",
+     "scene": 20012,
+     "x": 137,
+     "y": 26,
+     "dis": 1,
+     "monster": "Thích Khách"
+    },
+    {
+     "id": 20222,
+     "count": 15,
+     "name": "Như Ý Lưu Ly",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20223,
+     "count": 10,
+     "name": "Như Ý Phỉ Thúy",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20224,
+     "count": 5,
+     "name": "Như Ý Tường Vân",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20225,
+     "count": 2,
+     "name": "Như Ý Vô Hạ",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Bộ Trân Châu",
+   "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 78,
+   "goods": [
+    {
+     "id": 20226,
+     "count": 20,
+     "name": "Tinh Châu Liên",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20227,
+     "count": 15,
+     "name": "Nguyệt Châu Liên",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20228,
+     "count": 10,
+     "name": "Phượng Châu Thoa",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20229,
+     "count": 5,
+     "name": "Viên Châu Liêm",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20230,
+     "count": 2,
+     "name": "Long Nhãn Châu",
+     "scene": 20013,
+     "x": 127,
+     "y": 18,
+     "dis": 1,
+     "monster": "Sát Thủ"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Bộ Nhạc Cụ",
+   "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 78,
+   "goods": [
+    {
+     "id": 20231,
+     "count": 20,
+     "name": "Kim Ti Cầm",
+     "scene": 20013,
+     "x": 128,
+     "y": 67,
+     "dis": 1,
+     "monster": "Kiếm Khách Giang Hồ"
+    },
+    {
+     "id": 20232,
+     "count": 15,
+     "name": "Ngọc Tì Bà",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20233,
+     "count": 10,
+     "name": "Bạch Ngọc Tiêu",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20234,
+     "count": 5,
+     "name": "Sáo Miêu Kim",
+     "scene": 20013,
+     "x": 127,
+     "y": 18,
+     "dis": 1,
+     "monster": "Sát Thủ"
+    },
+    {
+     "id": 20235,
+     "count": 2,
+     "name": "Đàn Hương Tranh",
+     "scene": 20013,
+     "x": 127,
+     "y": 18,
+     "dis": 1,
+     "monster": "Sát Thủ"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Bộ Chuông Cổ",
+   "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+   "grade": 78,
+   "goods": [
+    {
+     "id": 20236,
+     "count": 20,
+     "name": "Song Xà Chung",
+     "scene": 20013,
+     "x": 22,
+     "y": 31,
+     "dis": 1,
+     "monster": "Thích Khách Giang Hồ"
+    },
+    {
+     "id": 20237,
+     "count": 15,
+     "name": "Vô Mai Chung",
+     "scene": 20013,
+     "x": 127,
+     "y": 18,
+     "dis": 1,
+     "monster": "Sát Thủ"
+    },
+    {
+     "id": 20238,
+     "count": 10,
+     "name": "Liên Hoa Chung",
+     "scene": 20013,
+     "x": 127,
+     "y": 18,
+     "dis": 1,
+     "monster": "Sát Thủ"
+    },
+    {
+     "id": 20239,
+     "count": 5,
+     "name": "Phù Điêu Chung",
+     "scene": 20014,
+     "x": 54,
+     "y": 53,
+     "dis": 1,
+     "monster": "Cơ Quan Nhân"
+    },
+    {
+     "id": 20240,
+     "count": 2,
+     "name": "Long Văn Chung",
+     "scene": 20014,
+     "x": 54,
+     "y": 53,
+     "dis": 1,
+     "monster": "Cơ Quan Nhân"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "Shouji_ShoujiProxy#恭喜您完成": "<textformat leading=''><font color='$0'> Chúc mừng bạn hoàn thành【 $1 】thu thập </font><br><font color='$2'> Lần này nhận được $3 điểm tiềm năng </font><br><font color='$4'> Phân phối ngẫu nhiên：</font><br><font color='$5'>Tấn công：+ $6 điểm</font><br><font color='$7'>Phòng thủ：+ $8 điểm</font><br><font color='$9'>Thân pháp：+ $10 điểm</font><br><font color='$11'>Sức khỏe：+ $12 điểm</font><br></textformat>",
+  "Shouji_ShoujiPlaneMediator#级收集": "-cấp",
+  "CurioCollectPanel#唐三彩套件": "Bộ Đường Tam (cấp 40)\n\nThưởng: tăng ngẫu nhiên 5 điểm tiềm năng",
+  "CurioCollectPanel#奖励": "\n\nThưởng: ",
+  "CurioCollectPanel#已提交数": " đã nộp=số lượng yêu cầu thì không cần nộp nữa</font>)",
+  "CurioCollectPanel#当收集进度为100%时": "Khi tiến độ đạt 100%, có thể nhận thưởng tăng thuộc tính vĩnh viễn",
+  "CurioCollectPanel#您可以将背包中的古玩分阶段提交": "Có thể cất giữ đồ cổ trong hành trang, sau khi cất giữ sẽ lưu lại tiến độ.",
+  "CurioCollectPanel#提交物品": "Giao nộp      ",
+  "CurioCollectPanel#收集进度": "Tiến độ: ",
+  "CurioCollectPanel#未完成": "chưa đủ",
+  "CurioCollectPanel#背包中的数量": "Số lượng trong túi: ",
+  "CurioCollectPanel#自动将背包中的古玩进行提交": "Tự động nộp đồ cổ trong túi và ghi lại tiến độ sưu tầm.<br>(Nếu đồ cổ",
+  "CurioCollectPanel#需要套件": "Yêu cầu                   Đã có/tổng số                      Quái rơi",
+  "CurioCollectPanel#领取奖励": "Nhận thưởng",
+  "#已完成": "Xong",
+  "#未完成": "Chưa xong",
+  "#古玩套件收集": "Thu thập đồ cổ"
+ }
+}

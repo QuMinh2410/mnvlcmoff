@@ -120,6 +120,10 @@ Có hai loại test:
 
 ## 3. Tầng HTTP (`server/src/app.cjs`)
 
+### 3.0 Cổng đăng nhập (`/lapi/*`) và trang đăng ký
+
+Cập nhật 2026-11-30: người chơi đăng ký tài khoản ở `/dang-ky/` và đăng nhập bằng mật khẩu qua portal gốc. Luồng ticket gồm `/lapi/login`, `/lapi/servers`, `/lapi/ticket`, `/lapi/resolve`, rồi `/api/login {ticket}`. Mã nằm ở `server/src/auth/`; chi tiết bằng tiếng Anh ở mục "Accounts and login" của `README.md`. Trong bảng dưới, `/login` theo `account` chỉ còn hoạt động khi đặt `OPEN_LOGIN=1`.
+
 ### 3.1 API JSON (`/api/*`, `/lapi/*`)
 
 Mọi request phải là POST, body JSON dạng object, tối đa 64 KiB. Token lấy từ `body.token` hoặc header `Authorization: Bearer`.

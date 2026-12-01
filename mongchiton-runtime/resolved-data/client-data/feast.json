@@ -1,0 +1,78 @@
+{
+ "sceneId": 20002,
+ "types": [
+  {
+   "type": 1,
+   "name": "Tiệc Thường",
+   "tableId": 21001,
+   "minCopper": 50000
+  },
+  {
+   "type": 2,
+   "name": "Tiệc Phú Quý",
+   "tableId": 21002,
+   "minCopper": 100000
+  },
+  {
+   "type": 3,
+   "name": "Tiệc Quyền Thế",
+   "tableId": 21003,
+   "minCopper": 200000
+  }
+ ],
+ "tableIds": [
+  21001,
+  21002,
+  21003
+ ],
+ "text": {
+  "ImageLeadCanvas#TA特地为您举办了一场": "<textformat leading='6'><font color='$0'>Người ấy sẽ cùng bạn tổ chức tiệc cưới $1.<br>Vào lúc 20:00-21:00 ngày $2 tại kênh $3.<br>Bạn không nên bỏ lỡ dịp này</font></textformat>",
+  "ImageLeadCanvas#您还没有领走您的婚宴红包": "<textformat leading='6'><font color='$0'>Bạn chưa nhận bao lì xì tiệc cưới.<br>Bạn muốn nhận không?</font></textformat>",
+  "WeddingList#婚宴帮助": "Hướng dẫn",
+  "WeddingList#婚宴规模": " Quy mô               Thời gian                Trạng thái                    Tân lang                        Tân nương                Kênh",
+  "WeddingList#送上红包": "Tặng tiền",
+  "WeddingList#领取红包": "Nhận tiền",
+  "MarriageDinePanel#婚宴信息": "Hãy nhanh tay\\nDùng thức ăn tăng kinh nghiệm và chân khí\\nThức ăn tiệc cưới tăng kinh nghiệm,chân khí",
+  "MarriageDinePanel#婚宴信息2": "Cấp nhân vật ảnh hưởng đến lợi ích thu được",
+  "MarriageGiveCashGiftPanel#红包信息": "Lì xì tiệc thường gồm 10 vạn đồng<br>Lì xì tiệc phú quý gồm 25 vạn đồng<br>Lì xì tiệc quyền thế gồm 100 vạn đồng",
+  "MarriageGiveCashGiftPanel#赠送红包": "Trước khi dùng tiệc cần tặng một số tiền đồng làm\\nlì xì. Chỉ cần tặng 1 lần, khi dùng bàn tiệc khác\\ncủa tiệc cưới đó sẽ không cần tặng nữa",
+  "MarriageWeddingPanel#婚宴信息": "Tiệc thường: Tổ chức khi độ hảo hữu của phu thê trên 250.\\nTương Dương sẽ xuất hiện 24 bàn tiệc, mỗi bàn gồm 5 người;\\nMỗi phần thức ăn sẽ giúp tăng kinh nghiệm và chân khí.\\nTổ chức 1 lần tốn 250 vạn đồng",
+  "MarriageWeddingPanel#婚宴信息2": "Tiệc phú quý: Tổ chức khi độ hảo hữu của phu thê trên 2500.\\nTương Dương sẽ xuất hiện 120 bàn tiệc, mỗi bàn gồm 10 người;\\nMỗi phần thức ăn sẽ giúp tăng kinh nghiệm và chân khí.\\nĐồng thời ngẫu nhiên có 20 [Chuột Tiền] đến góp vui.\\nTổ chức 1 lần tốn 500 vạn đồng",
+  "MarriageWeddingPanel#婚宴信息3": "Tiệc quyền thế: Tổ chức khi độ hảo hữu của phu thê trên 25000.\\nTương Dương sẽ xuất hiện 300 bàn tiệc, mỗi bàn gồm 100 người;\\nMỗi phần thức ăn sẽ giúp tăng kinh nghiệm và chân khí.\\nĐồng thời ngẫu nhiên có 100 [Chuột Tiền] và [Sóc Báu] góp vui.\\nTổ chức 1 lần tốn 1000 vạn đồng",
+  "MarriageWeddingPanel#婚宴信息4": "Chỉ cần chọn loại tiệc cưới và nộp tiền đồng.\\nTiệc cưới sẽ cử hành vào 20:00-21:00 thứ Năm và thứ Bảy.\\nKhi khách đến dự tiệc sẽ tặng lì xì tương ứng.\\nSau khi tiệc cưới kết thúc, lì xì được chia làm hai.\\nCó thể tổ chức nhiều lần không giới hạn.\\nKhi khách dùng tiệc được chân khí và kinh nghiệm",
+  "#【婚宴红包】": "[Lễ bao]",
+  "#【新的婚宴】": "[Tiệc cưới mới]",
+  "#上一页": "Trước",
+  "#下一页": "Sau",
+  "#今日累计赠出红包数": "Số lì xì đã tặng trong ngày",
+  "#今日食用婚宴所获得真气": "Nhận chân khí tiệc cưới hôm nay",
+  "#今日食用婚宴所获得经验": "Nhận kinh nghiệm tiệc cưới hôm nay",
+  "#剩余未领取": "Chưa nhận",
+  "#婚宴举办说明": "Hướng dẫn tổ chức tiệc cưới",
+  "#婚宴列表": "Danh sách",
+  "#婚宴结束后结婚双方可各自领走一半红包": "Sau buổi tiệc, mỗi bên sẽ nhận một nửa tiền mừng.",
+  "#宾客名称": "Tên khách mời",
+  "#富贵": "Phú quý",
+  "#已结束": "Kết thúc",
+  "#总参与人次": "Số khách mời",
+  "#总红包收益": "Tổng tiền",
+  "#普通": "Thường",
+  "#未开始": "Chưa bắt đầu",
+  "#本餐桌上现在食物人数": "Số người dùng tiệc",
+  "#申请举办": "Xin tổ chức",
+  "#确定": "Đồng ý",
+  "#等级": "Cấp",
+  "#红包数额": "Tiền mừng",
+  "#请输入您要赠送的红包铜钱数额": "Nhập số tiền lì xì muốn tặng",
+  "#豪门": "Quyền thế",
+  "#进行中": "Đang làm",
+  "#送上红包": "Tặng lì xì",
+  "#领取": "Nhận",
+  "#领取红包": "Nhận tiền mừng",
+  "#食用餐桌上的菜肴": "Thức ăn trên bàn tiệc",
+  "MarriageGiveCashGiftPanel#红包信息1": "Số đồng trong Hồng Bao Tiệc thường không được ít hơn 5 vạn đồng<br>Số đồng trong Hồng Bao Tiệc phú quý không được ít hơn 10 vạn đồng<br>Số đồng trong Hồng Bao Tiệc quyền thế không được ít hơn 20 vạn đồng",
+  "#红包列表": "Danh sách hồng bao",
+  "#参加婚宴": "Tham gia tiệc cưới",
+  "#举办婚宴": "Tổ chức tiệc cưới"
+ }
+}

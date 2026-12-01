@@ -2,12 +2,14 @@
 const definitions=[
   {id:1,name:'Top 10 Đẳng Cấp',value:r=>r.level||1},
   {id:2,name:'Top 10 Tài Phú',value:r=>r.copper||0},
+  // Admin-granted (server/scripts/make-vip.cjs sets role.vipTitle); not a ranking.
+  {id:3,name:'Võ Lâm Chí Tôn',holders:r=>r.vipTitle===true},
 ];
 module.exports=({send,roles,clients,save})=>{
   let winners=new Map();
   const snapshots=new WeakMap();
   function refresh(){
-    winners=new Map(definitions.map(d=>[d.id,new Set([...roles()].sort((a,b)=>d.value(b)-d.value(a)||a.id-b.id).slice(0,10).map(r=>r.id))]));
+    winners=new Map(definitions.map(d=>[d.id,d.holders?new Set([...roles()].filter(d.holders).map(r=>r.id)):new Set([...roles()].sort((a,b)=>d.value(b)-d.value(a)||a.id-b.id).slice(0,10).map(r=>r.id))]));
   }
   function state(r){return r.titles ||= {showAll:true,hidden:[]};}
   function owned(r){return definitions.filter(d=>winners.get(d.id).has(r.id));}

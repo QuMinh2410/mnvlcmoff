@@ -31,7 +31,7 @@ PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci   # Playwright is only used by data-ca
 npm start                                   # http://127.0.0.1:3100/choi/
 ```
 
-Logging in only needs an account name; there are no real account passwords.
+Players register at `/dang-ky/` and log in with a password through the portal at `/` (see [Accounts and login](#accounts-and-login)). For local experiments, `OPEN_LOGIN=1` restores the old name-only login in the game's dev lobby.
 
 Game state is stored in `server/storage/state.json`. To run a separate instance that doesn't touch it:
 
@@ -49,7 +49,7 @@ Internet ──:80──▶ nginx ──▶ 127.0.0.1:3100 game server (systemd:
                                    └──▶ 127.0.0.1:6379 Redis  (login sessions, db 1)
 ```
 
-- **Public URL:** `http://103.15.222.86/choi/` (portal at `/`). Only ports 22 (SSH) and 80 (nginx) are reachable from outside. MySQL, Redis and the game server bind to loopback only.
+- **Public URL:** `http://103.15.222.86/` (login portal), with registration at `/dang-ky/` and the game at `/choi/`. Only ports 22 (SSH) and 80 (nginx) are reachable from outside. MySQL, Redis and the game server bind to loopback only.
 - **`/healthz`** is restricted to localhost by nginx. Check it with `curl http://127.0.0.1/healthz`.
 - **Characters live in MySQL** (`mongchiton.characters`, one JSON document per role). `server/storage/state.json` is no longer written. It is kept only as the pre-migration snapshot, and editing it has no effect. Back up with `MYSQL_URL=... BACKUP_STATE_FILE=/path/new.json node server/scripts/backup-state.cjs`.
 - **Secrets are not in git.** The generated MySQL and Redis passwords live in `/etc/mongchiton.env` (0600, read by the service) and `/etc/redis/mongchiton-secret.conf` (`requirepass`). `deploy/mongchiton.env.example` is the template.
@@ -72,6 +72,51 @@ sudo deploy/setup-stack.sh   # safe to re-run after changing any file in deploy/
 ```
 
 New schema changes go in a new `server/migrations/NNN_*.sql` file. Then run `set -a; . /etc/mongchiton.env; set +a; npm run db:migrate`, or simply re-run `setup-stack.sh`.
+
+## Accounts and login
+
+The shipped client already contains the publisher's full portal flow. It only needed a server that answers it, which `server/src/auth/` now provides:
+
+```
+/dang-ky/ ──POST /lapi/register──▶ accounts (MySQL `accounts`, scrypt hashes)
+/  (portal) ─POST /lapi/login {account,password}──▶ portal session (32 hex)
+            ─GET /lapi/servers ─POST /lapi/ticket──▶ single-use ticket v1.… (2 min)
+/choi/#t=… ─POST /lapi/resolve─POST /api/login {ticket}──▶ game token (48 hex) ─▶ WebSocket
+```
+
+- **Endpoints:** `/lapi/register`, `/lapi/login` (password, or a remembered 64-hex token valid for 30 days), `/lapi/forget`, `/lapi/servers`, `/lapi/ticket`, `/lapi/resolve`, `/lapi/wallet` (disabled), `/lapi/logout`. Field names and token formats follow the obfuscated client (`chunk-NP2TEURA` / `chunk-7L5GGQ6D`); the comments in `server/src/auth/portal.cjs` cite them.
+- **`/api/login` takes a ticket only.** Name-only login is refused unless `OPEN_LOGIN=1`, which the spawning tests use.
+- **Account names** are 4–32 characters `[a-z0-9_]`, normalized to lowercase. Passwords are 8–128 characters and may not contain the account name.
+- **Names that already own characters cannot be registered.** Those are the four pre-existing accounts (`123123`, `localtest`, `smoke1795282010934`, `zxczxc`). On 2026-11-30 they were given the default password `123123` (set with `--allow-weak`, which bypasses the registration rules). That password is trivially guessable, so change it with the same script:
+
+  ```bash
+  set -a; . /etc/mongchiton.env; set +a
+  read -rs PW && printf %s "$PW" | node server/scripts/set-password.cjs zxczxc   # add --allow-weak to skip the 8-char rule
+  ```
+
+- **Rate limits** (in memory, per process): 10 failed logins per account+IP and 60 per IP per 15 minutes, then HTTP 429 with `Retry-After`. Registration is limited to 5 per IP per hour. The client IP comes from nginx's `X-Real-IP`, trusted only when the request arrives from loopback.
+- **Where tokens live:** portal sessions, remembered logins and tickets are stored in Redis under `mct:portal:`, `mct:remember:` and `mct:ticket:` (keys are SHA-256 of the token), or in memory when Redis is not configured.
+- **Absolute URLs:** the client only follows absolute portal and game URLs, so `vlcm.client.json` (`portal`) and the portal's server entries (`page`, `http`) are built from the request's `Host` and `X-Forwarded-Proto` headers.
+- **Register button:** the portal's built-in "Đăng ký" button pointed at the publisher's site. The server swaps that literal in the obfuscated string table (`server/src/auth/client-strings.cjs`) for `/dang-ky/` while serving the JS. The files under `client/` are unchanged.
+
+## VIP characters (admin)
+
+`server/scripts/make-vip.cjs <account-or-name>` gives one character the admin VIP package: level 200, every skill of its sect at level 200, both meridian tiers and all Khí Hải complete, the local VIP gear set (`server/data/vip-gear.json`, 14 worn slots plus 4 mount-gear slots), five top mounts at grade 100 with VIP mount gear, the exclusive title "Võ Lâm Chí Tôn" (`titles.cjs` id 3, flag `role.vipTitle`), currency and consumables. VIP stats are local balance, not original data. The server rewrites every character on each checkpoint, so stop it first:
+
+```bash
+systemctl stop mongchiton && (set -a; . /etc/mongchiton.env; node server/scripts/make-vip.cjs hanh); systemctl start mongchiton
+```
+
+## Client data files
+
+The client loads about 25 data tables (`data/*.json`) as encrypted `.vres` files from the CDN. `server/scripts/client-data.cjs` decrypts them into `resolved-data/client-data/`, using the key in `server/config/resources.json` and the client's own `resenc` scheme (ChaCha with SHA-256-derived file names; details in the script header). Files missing from the mirror are fetched from the upstream CDN and cached.
+
+```bash
+node server/scripts/client-data.cjs              # all known tables
+node server/scripts/client-data.cjs kungfu.json  # one table
+```
+
+The tables hold client-side data only: system tables (kungfu, hidden weapons, bows, amulets, wedding, collections), shop lists with item descriptions, skill and mount tooltips, the tutorial guide, and UI strings. They contain **no quest definitions and no full item catalog**; in the original game the server sends both over the socket. `world.json`, `mobs.json`, `audio.json` and `target.json` are identical to the copies already in `resolved-data/`.
 
 ## Run as a service (systemd)
 
@@ -122,12 +167,20 @@ Stop the game server and back up the state file before you import.
 
 ## Security notes
 
-- **Login has no password.** Anyone who can reach the public URL can log in as *any* account name, including the names of existing accounts, and play those characters. This is how the local runtime was designed. Before sharing the URL widely, add real authentication or put the site behind an allowlist or HTTP basic auth in nginx.
-- **Traffic is unencrypted.** The site is plain HTTP and has no TLS, because a certificate needs a domain name.
+- **Login requires a password** (since 2026-11-30). Before that, anyone could log in as any account name. The registration form has no CAPTCHA or email verification, so per-IP rate limits are the only defence against bulk sign-ups.
+- **Traffic is unencrypted.** The site is plain HTTP and has no TLS, because a certificate needs a domain name. Passwords therefore cross the network in clear text until HTTPS is set up.
 - **No host firewall.** ufw is inactive. Exposure is limited because every service except SSH and nginx binds to loopback.
 - **This GitHub repository is public.** `server/config/resources.json` (the client resource key) and `server/storage/` (character state and backups) are committed and therefore public.
 
 ## Changelog
+
+**2026-11-30: account registration and password login**
+- Added the registration page `/dang-ky/` (`server/public/dang-ky.html`), which matches the portal's style and works on mobile.
+- Added the portal API `/lapi/*` and the `accounts` table (`server/migrations/002_accounts.sql`, applied). Passwords are hashed with scrypt.
+- Closed name-only login: `/api/login` now takes a single-use ticket. `OPEN_LOGIN=1` is for tests and dev only.
+- `vlcm.client.json` now sets `api: "/lapi"` and an absolute `portal`, which switches the shipped client from its "dev login" screen to the real portal flow.
+- Added `server/scripts/set-password.cjs` for legacy accounts. Added `X-Forwarded-Proto` to the nginx config.
+- Verified: `npm test` passes 119/119 (7 new auth tests). A headless Chromium run over the public IP went through register → portal login → server list → ticket → game channel select → character-creation screen. The test account and its tokens were removed afterwards.
 
 **2026-11-30: MySQL, Redis, nginx and public access**
 - Installed MySQL 8.0.46, Redis 6.0.16 and nginx 1.18 (Ubuntu packages), all enabled at boot.
