@@ -313,7 +313,7 @@ const ranking = require("./gameplay/ranking.cjs")({send, roles:()=>db.roles, cli
 const appearance=require("./gameplay/appearance.cjs");
 let accounts;
 const admin = require("./admin/http.cjs")({
-  token: config.adminToken, allowRemote: config.adminRemote,
+  token: config.adminToken, allowRemote: config.adminRemote, local: config.adminLocal,
   roles: () => db.roles, save, flush: () => checkpoint.flush(), scenes,
   init: r => gameplay.init(r), grant: (r, id, count) => gameplay.inventory.grant(r, id, count),
   online: r => { const ws = owners.get(r.id); return ws?.readyState === 1 ? ws : null; },
@@ -330,6 +330,7 @@ const admin = require("./admin/http.cjs")({
   transfer: transferScene, landing: landingPoint, accounts: () => accounts,
 });
 if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN is shorter than 16 characters: admin panel disabled");
+if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 is ignored together with ADMIN_REMOTE=1: the admin panel needs ADMIN_TOKEN");
 function writeEntity(w, r) {
   w.u32(r.id)
     .u8(1)
@@ -594,7 +595,7 @@ async function bootstrap() {
   });
   server.listen(Number(process.env.PORT || 3100), "127.0.0.1", () => {
     console.log("Local client: http://localhost:" + (process.env.PORT || 3100) + "/choi/");
-    if (admin.enabled) console.log("Admin panel: http://localhost:" + (process.env.PORT || 3100) + "/admin/");
+    if (admin.enabled) console.log("Admin panel: http://localhost:" + (process.env.PORT || 3100) + "/admin/" + (admin.open ? " (no token, this machine only)" : ""));
   });
 }
 bootstrap().catch(async () => {

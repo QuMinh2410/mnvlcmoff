@@ -27,7 +27,7 @@ The script then:
 2. Runs `npm ci` the first time, and again only when `package-lock.json` changes.
 3. Starts the server at `http://localhost:3100/` with its own data file `.local/state.json`. MySQL and Redis are not used, and the committed `server/storage/state.json` is not touched.
 4. Opens the browser once the server is up. Register at `/dang-ky/`, then log in at `/`. Stop with Ctrl+C.
-5. Enables the admin panel at `http://localhost:3100/admin/` (edit level, money, items, gear, skills, mounts, meridians of any character). The token is generated once into `.local/admin-token` and printed at startup. See [Admin panel](mongchiton-runtime/README.md#admin-panel).
+5. Enables the admin panel at `http://localhost:3100/admin/` (edit level, money, items, gear, skills, mounts, meridians of any character). No token is needed on this machine (`ADMIN_LOCAL=1`). See [Admin panel](mongchiton-runtime/README.md#admin-panel).
 
 Options (Windows name / Linux name):
 
@@ -48,7 +48,7 @@ The first run needs internet access (Node.js, npm packages, and game assets miss
 cd mongchiton-runtime
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 OPEN_LOGIN=1 npm start        # http://127.0.0.1:3100/choi/  (name-only dev login)
-npm test                      # 132 tests (node:test)
+npm test                      # 133 tests (node:test)
 ```
 
 Without `OPEN_LOGIN=1`, players register at `/dang-ky/` and log in with a password through the portal at `/`. MySQL and Redis are optional: without them the server stores characters in a JSON file and keeps sessions in memory.

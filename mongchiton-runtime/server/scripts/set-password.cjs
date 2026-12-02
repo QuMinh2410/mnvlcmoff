@@ -1,6 +1,6 @@
 // Set or reset an account password (also gives legacy name-only accounts a password).
 // Usage: [MYSQL_URL=...] node server/scripts/set-password.cjs <account>   (password read from stdin)
-//   echo -n 'secret' | node server/scripts/set-password.cjs zxczxc
+//   echo -n 'secret' | node server/scripts/set-password.cjs <account>
 // --allow-weak skips the registration password rules (admin-chosen defaults such as for legacy accounts).
 // Without MYSQL_URL it edits STATE_FILE (default server/storage/state.json); stop the server first in JSON mode.
 const fs = require('node:fs');
