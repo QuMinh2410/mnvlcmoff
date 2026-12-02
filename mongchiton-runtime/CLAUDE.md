@@ -14,7 +14,7 @@ Requires Node.js ≥ 20 (this host has Node 24 from NodeSource). The live instan
 
 ```bash
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
-npm start                                  # http://127.0.0.1:3100/choi/  (login only needs an account name)
+npm start                                  # http://127.0.0.1:3100/  (portal login; OPEN_LOGIN=1 for name-only dev login)
 npm test                                   # node --test server/tests/*.test.cjs
 node --test server/tests/jump.test.cjs     # single test file
 node --test --test-name-pattern="respawn" server/tests/*.test.cjs   # filter by test name
@@ -25,7 +25,8 @@ PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs  # isolated in
 - Integration tests use the `*.integration.cjs` suffix, so `npm test` skips them. Run them only against throwaway services: `MYSQL_TEST_URL=... node --test server/tests/mysql.integration.cjs`, and the Redis one the same way.
 - `npm run db:migrate` (applies `server/migrations/*.sql` in order and tracks them in `schema_migrations`) and `npm run db:import` (copies JSON state into MySQL) both require `MYSQL_URL`.
 - Env vars are listed in `.env.example`. Nothing loads dotenv automatically, so export them yourself. `TRAINING_DUMMY=1` enables the test dummy that many tests rely on.
-- `server/README.md` mentions several scripts that aren't in this tree (`scripts/capture-*.cjs`, `download-missing-terrain.cjs`, `report-world-coverage.cjs`, `smoke-*.cjs`). Only `server/scripts/{migrate,import-state,backup-state}.cjs` exist.
+- `server/README.md` mentions several scripts that aren't in this tree (`scripts/capture-*.cjs`, `download-missing-terrain.cjs`, `report-world-coverage.cjs`, `smoke-*.cjs`). Only `server/scripts/{migrate,import-state,backup-state,set-password,make-vip,client-data}.cjs` exist. `playwright` and `acorn` in `package.json` belonged to those missing scripts; nothing in the tree requires them.
+- Runs on Windows too: `checkpoint.cjs` skips the directory fsync there (`EPERM`). Spawning tests that rely on `SIGTERM` must be skipped on `win32`, because `child.kill()` is a hard kill there. `run.sh`/`run.bat` in the repo root are the zero-to-local-run scripts. Keep them working on both OSes.
 
 ## Architecture
 

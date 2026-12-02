@@ -4,7 +4,8 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function frame(id,body){const b=Buffer.alloc(6+body.length);b.writeUInt16BE(b.length);b.writeInt32BE(id,2);body.copy(b,6);return b;}
 async function until(fn){for(let i=0;i<100;i++){if(fn())return;await delay(10);}throw Error('Timed out waiting for packet');}
-test('two sockets share entity/monster HP; shutdown flush survives restart',{timeout:15000},async()=>{
+// Windows has no catchable SIGTERM: child.kill() terminates without the graceful flush this test checks.
+test('two sockets share entity/monster HP; shutdown flush survives restart',{timeout:15000,skip:process.platform==='win32'&&'needs POSIX SIGTERM'},async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mct-multi-')),port=32181,state=path.join(dir,'state.json');let child;const sockets=[];
  const start=async()=>{child=spawn(process.execPath,['server/index.cjs'],{env:{...process.env,OPEN_LOGIN:"1",TRAINING_DUMMY:"1",MYSQL_URL:'',REDIS_URL:'',PORT:String(port),STATE_FILE:state,SAVE_INTERVAL_MS:'60000'},stdio:['ignore','pipe','pipe']});await once(child.stdout,'data');};
  const api=async(route,body)=>(await fetch(`http://127.0.0.1:${port}/api/${route}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})).json();

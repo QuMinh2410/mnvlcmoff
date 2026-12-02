@@ -1,3 +1,5 @@
 mongchiton-runtime.zip
 node_modules/
 mongchiton-runtime/server/storage/backups/*.sql
+.runtime/
+.local/
