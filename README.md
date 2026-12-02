@@ -1,67 +1,108 @@
 # vlcm
 
-A self-hosted server for the **Mộng Chí Tôn** H5 MMO client. The original web client is mirrored unchanged, and a Node.js backend reimplements what the game needs from a server: the login portal, the HTTP API, static/CDN serving and the binary WebSocket protocol with gameplay.
+Server tự dựng cho client H5 **Mộng Chí Tôn**. Client web gốc được giữ nguyên, còn backend Node.js viết lại mọi thứ game cần từ server: cổng đăng nhập, HTTP API, phục vụ file tĩnh/CDN, giao thức WebSocket nhị phân và gameplay.
 
-Everything lives in [`mongchiton-runtime/`](mongchiton-runtime/):
+## Chạy nhanh: 1 lệnh là lên
 
-| Path | Contents |
+Không cần cài gì trước, kể cả Node.js. Script tự lo hết rồi mở trình duyệt vào game.
+
+**Windows** (PowerShell hoặc CMD):
+
+```powershell
+git clone https://github.com/zhaduchanhzz/vlcm.git; cd vlcm; .\run.bat
+```
+
+**Linux / macOS:**
+
+```bash
+git clone https://github.com/zhaduchanhzz/vlcm.git && cd vlcm && ./run.sh
+```
+
+Đã có sẵn mã nguồn thì chỉ cần chạy lệnh cuối. Trên Windows có thể bấm đúp vào `run.bat`. Không có git thì tải ZIP từ GitHub (**Code → Download ZIP**), giải nén rồi chạy `run.bat` hoặc `./run.sh` trong thư mục đó.
+
+Khi server lên, màn hình in ra:
+
+```
+[vlcm] Register: http://localhost:3100/dang-ky/
+[vlcm] Login:    http://localhost:3100/
+[vlcm] Admin:    http://localhost:3100/admin/  (no token needed on this machine)
+[vlcm] Stop with Ctrl+C.
+```
+
+| Địa chỉ | Dùng để |
 |---|---|
-| [`server/`](mongchiton-runtime/server/) | Node.js backend (CommonJS, no build step): HTTP + WebSocket, gameplay, auth, persistence, tests |
-| [`client/`](mongchiton-runtime/client/) | Mirrored original web client and CDN assets, served as-is (do not edit) |
-| [`resolved-data/`](mongchiton-runtime/resolved-data/) | World data captured from the original game: scenes, terrain, monsters, spawn spots, tasks, mall, mounts |
-| [`deploy/`](mongchiton-runtime/deploy/) | Production provisioning: systemd unit, MySQL / Redis / nginx configs, `setup-stack.sh` |
-| [`docs/ARCHITECTURE.md`](mongchiton-runtime/docs/ARCHITECTURE.md) | Architecture and operations write-up (Vietnamese) |
+| `http://localhost:3100/dang-ky/` | Đăng ký tài khoản (tên 4–32 ký tự `a-z 0-9 _`, mật khẩu từ 8 ký tự) |
+| `http://localhost:3100/` | Đăng nhập, chọn server rồi vào game |
+| `http://localhost:3100/admin/` | Trang quản trị nhân vật: sửa cấp, tiền, vật phẩm, trang bị, kỹ năng, thú cưỡi, kinh mạch, gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
 
-## Quick start (zero to local run)
+Dừng server bằng **Ctrl+C**. Lần chạy sau dùng lại đúng lệnh `run.bat` / `./run.sh`, nhân vật vẫn còn.
 
-One script takes a fresh machine to a running game. Nothing needs to be installed first: if Node.js 20+ is missing, the script downloads a portable copy.
+### Script làm những gì
 
-| OS | Command |
-|---|---|
-| Windows | Double-click `run.bat`, or run `run.bat` in a terminal |
-| Linux / macOS | `./run.sh` |
+1. **Node.js:** dùng Node.js có sẵn nếu từ bản 20 trở lên. Nếu không có, tải Node.js 24.x mới nhất từ nodejs.org vào `.runtime/`, kiểm tra SHA-256 rồi dùng. Không cần quyền admin và không đổi gì trên hệ thống.
+2. **Thư viện:** chạy `npm ci` ở lần đầu, và chỉ chạy lại khi `package-lock.json` thay đổi.
+3. **Dữ liệu:** lưu nhân vật vào `.local/state.json`. Không dùng MySQL hay Redis và không đụng tới `server/storage/state.json` trong repo. Không cần cấu hình database, Redis hay nginx.
+4. **Trình duyệt:** tự mở khi server đã sẵn sàng.
+5. **Admin:** bật trang `/admin/` không cần mã (`ADMIN_LOCAL=1`). Trang chỉ nhận truy cập từ chính máy này. Chi tiết ở [Admin panel](mongchiton-runtime/README.md#admin-panel).
 
-The script then:
+Lần chạy đầu cần internet để tải Node.js, các gói npm và những file đồ hoạ mà bản client lưu sẵn còn thiếu. Server tự tải các file đó từ CDN gốc rồi lưu lại.
 
-1. Uses the installed Node.js if it is version 20 or newer. Otherwise it downloads the latest Node.js 24.x from nodejs.org into `.runtime/`, checks its SHA-256 and uses it. This needs no admin rights and changes nothing system-wide.
-2. Runs `npm ci` the first time, and again only when `package-lock.json` changes.
-3. Starts the server at `http://localhost:3100/` with its own data file `.local/state.json`. MySQL and Redis are not used, and the committed `server/storage/state.json` is not touched.
-4. Opens the browser once the server is up. Register at `/dang-ky/`, then log in at `/`. Stop with Ctrl+C.
-5. Enables the admin panel at `http://localhost:3100/admin/` (edit level, money, items, gear, skills, mounts, meridians of any character). The token is generated once into `.local/admin-token` and printed at startup. See [Admin panel](mongchiton-runtime/README.md#admin-panel).
+### Tuỳ chọn
 
-Options (Windows name / Linux name):
+Thêm vào sau lệnh chạy, ví dụ `.\run.bat -Port 3200 -OpenLogin` hoặc `./run.sh --port 3200 --open-login`.
 
-| Windows | Linux / macOS | Effect |
+| Windows | Linux / macOS | Tác dụng |
 |---|---|---|
-| `-Port 3200` | `--port 3200` | Use another port |
-| `-OpenLogin` | `--open-login` | Skip accounts: name-only dev login at `/choi/` |
-| `-NoBrowser` | `--no-browser` | Don't open a browser |
-| `-Reset` | `--reset` | Delete the local game data first |
-| `-Test` | `--test` | Run the test suite instead of the server |
-| `-PortableNode` | `--portable-node` | Use the downloaded Node.js even if one is installed |
+| `-Port 3200` | `--port 3200` | Chạy ở cổng khác (khi cổng 3100 đã bị dùng) |
+| `-OpenLogin` | `--open-login` | Bỏ qua tài khoản: vào thẳng `/choi/`, gõ tên bất kỳ là chơi |
+| `-NoBrowser` | `--no-browser` | Không tự mở trình duyệt |
+| `-Reset` | `--reset` | Xoá dữ liệu game local rồi chạy lại từ đầu |
+| `-Test` | `--test` | Chạy bộ test thay vì chạy server |
+| `-PortableNode` | `--portable-node` | Dùng Node.js tải về kể cả khi máy đã có Node.js |
 
-The first run needs internet access (Node.js, npm packages, and game assets missing from the local mirror, which the server fetches from the upstream CDN). `.runtime/` and `.local/` are git-ignored. Delete them to start over.
+### Gặp lỗi
 
-### Manual start
+- **`Port 3100 is in use`:** cổng đang bị chương trình khác dùng, có thể là một server cũ chưa tắt. Tắt nó đi, hoặc chạy với `-Port 3200` / `--port 3200`.
+- **`./run.sh: Permission denied`:** chạy `bash run.sh`, hoặc `chmod +x run.sh` một lần.
+- **Linux báo `Need curl or wget to download Node.js`:** máy chưa có Node.js và cũng không có công cụ để tải. Cài một trong hai, ví dụ `sudo apt install curl`.
+- **Muốn làm lại từ đầu:** xoá thư mục `.local/` (dữ liệu game) và `.runtime/` (Node.js tải về). Cả hai đã nằm trong `.gitignore`.
+
+## Cấu trúc repo
+
+Toàn bộ mã nằm trong [`mongchiton-runtime/`](mongchiton-runtime/):
+
+| Đường dẫn | Nội dung |
+|---|---|
+| [`server/`](mongchiton-runtime/server/) | Backend Node.js (CommonJS, không cần build): HTTP + WebSocket, gameplay, đăng nhập, lưu trữ, test |
+| [`client/`](mongchiton-runtime/client/) | Client web gốc và file CDN, phục vụ nguyên trạng (không sửa) |
+| [`resolved-data/`](mongchiton-runtime/resolved-data/) | Dữ liệu thế giới lấy từ game gốc: bản đồ, địa hình, quái, điểm xuất hiện, nhiệm vụ, cửa hàng, thú cưỡi |
+| [`deploy/`](mongchiton-runtime/deploy/) | Triển khai production: systemd unit, cấu hình MySQL / Redis / nginx, `setup-stack.sh` |
+| [`docs/ARCHITECTURE.md`](mongchiton-runtime/docs/ARCHITECTURE.md) | Kiến trúc và vận hành |
+
+`run.bat` / `run.sh` chỉ dùng để chạy trên máy cá nhân. Chúng **không** chạy `deploy/setup-stack.sh` và không cài MySQL, Redis hay nginx. Cách dựng server production có trong [`mongchiton-runtime/README.md`](mongchiton-runtime/README.md#production-stack).
+
+## Chạy thủ công (không dùng script)
+
+Cần Node.js 20 trở lên:
 
 ```bash
 cd mongchiton-runtime
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
-OPEN_LOGIN=1 npm start        # http://127.0.0.1:3100/choi/  (name-only dev login)
-npm test                      # 132 tests (node:test)
+OPEN_LOGIN=1 npm start        # http://127.0.0.1:3100/choi/  (vào bằng tên, không cần tài khoản)
+npm test                      # 133 test (node:test)
 ```
 
-Without `OPEN_LOGIN=1`, players register at `/dang-ky/` and log in with a password through the portal at `/`. MySQL and Redis are optional: without them the server stores characters in a JSON file and keeps sessions in memory.
+Không có `OPEN_LOGIN=1` thì người chơi đăng ký ở `/dang-ky/` và đăng nhập bằng mật khẩu ở `/`. Khi chạy thủ công như trên, dữ liệu được ghi vào `server/storage/state.json` của repo. Muốn tách riêng thì đặt `STATE_FILE`, giống cách script làm.
 
-## Documentation
+## Tài liệu
 
-- [`mongchiton-runtime/README.md`](mongchiton-runtime/README.md): setup, production stack, accounts and login, admin panel and scripts, security notes, changelog.
-- [`mongchiton-runtime/docs/ARCHITECTURE.md`](mongchiton-runtime/docs/ARCHITECTURE.md): HTTP layer, wire protocol, packet IDs, gameplay core, persistence (Vietnamese).
-- [`mongchiton-runtime/server/README.md`](mongchiton-runtime/server/README.md): server layout and monster-data rules (Vietnamese).
-- [`mongchiton-runtime/CLAUDE.md`](mongchiton-runtime/CLAUDE.md): conventions for working on the code.
+- [`mongchiton-runtime/README.md`](mongchiton-runtime/README.md): cài đặt, hệ thống production, tài khoản và đăng nhập, trang admin, các script, lưu ý bảo mật, changelog (tiếng Anh).
+- [`mongchiton-runtime/docs/ARCHITECTURE.md`](mongchiton-runtime/docs/ARCHITECTURE.md): tầng HTTP, giao thức, mã gói tin, gameplay, lưu trữ.
+- [`mongchiton-runtime/server/README.md`](mongchiton-runtime/server/README.md): bố cục server và quy tắc dữ liệu quái.
+- [`mongchiton-runtime/CLAUDE.md`](mongchiton-runtime/CLAUDE.md): quy ước khi sửa code (tiếng Anh).
 
-## Notes
+## Ghi chú
 
-- **This repository is public.** It includes the client resource key (`server/config/resources.json`) and character snapshots (`server/storage/`). Production secrets (MySQL/Redis passwords) live only in `/etc/mongchiton.env` on the host.
-- `node_modules/`, `.runtime/`, `.local/`, `mongchiton-runtime.zip` and SQL dumps in `server/storage/backups/` are git-ignored.
-- Tested 2026-12-02 from a clean start: Windows 11 (`run.bat`: 123 passed, 1 skipped) and Ubuntu 24.04 with no Node.js installed (`run.sh`: 124/124). On both, register → portal login → ticket → game login → character creation worked and was saved to `.local/state.json`.
+- **Repo này công khai.** Repo có chứa khoá tài nguyên của client (`server/config/resources.json`) và bản lưu nhân vật (`server/storage/`). Mật khẩu MySQL/Redis của production chỉ nằm trong `/etc/mongchiton.env` trên server, không có trong git.
+- `node_modules/`, `.runtime/`, `.local/`, `mongchiton-runtime.zip` và các file SQL dump trong `server/storage/backups/` không được đưa vào git.
+- Đã thử từ máy trắng trên Windows 11 (`run.bat`) và Ubuntu 24.04 chưa cài Node.js (`run.sh`). Trên cả hai: đăng ký → đăng nhập portal → vào game → tạo nhân vật đều chạy và được lưu vào `.local/state.json`.

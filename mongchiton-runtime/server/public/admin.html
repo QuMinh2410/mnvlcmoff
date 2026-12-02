@@ -155,7 +155,7 @@ function toast(text, ok = true) {
 async function api(path, body) {
   const res = await fetch('/admin-api/' + path, {
     method: body ? 'POST' : 'GET',
-    headers: { Authorization: 'Bearer ' + token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { 'X-VLCM-Admin': '1', ...(token ? { Authorization: 'Bearer ' + token } : {}), ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   let data;
@@ -172,14 +172,17 @@ function logout(message) {
   $('token').value = ''; $('token').focus();
 }
 
+// Without a saved token this still succeeds when the server runs with ADMIN_LOCAL=1 (run.sh / run.bat).
 async function start() {
+  const hadToken = !!token;
   try {
-    await api('me');
+    const me = await api('me');
     catalog = await api('catalog');
     $('login').classList.add('hidden'); $('app').classList.remove('hidden');
-    sessionStorage.setItem(KEY, token);
+    $('logout').classList.toggle('hidden', me.open);
+    if (token) sessionStorage.setItem(KEY, token);
     await loadRoles();
-  } catch (e) { if (token) logout(e.message); }
+  } catch (e) { logout(hadToken ? e.message : ''); }
 }
 
 async function loadRoles() {
@@ -360,7 +363,7 @@ $('login-form').addEventListener('submit', e => { e.preventDefault(); token = $(
 $('logout').addEventListener('click', () => logout());
 $('reload').addEventListener('click', () => { loadRoles().catch(e => toast(e.message, false)); if (current) openRole(current.id); });
 $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadRoles().catch(e => toast(e.message, false)), 250); });
-if (token) start(); else logout();
+start();
 </script>
 </body>
 </html>

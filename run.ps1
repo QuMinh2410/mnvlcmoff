@@ -127,16 +127,8 @@ $env:MYSQL_URL = ''     # an empty value removes the variable
 $env:REDIS_URL = ''
 if ($OpenLogin) { $env:OPEN_LOGIN = '1'; $url = "http://localhost:$Port/choi/" }
 else { $env:OPEN_LOGIN = ''; $url = "http://localhost:$Port/" }
-# Admin panel token: generated once into .local\admin-token unless ADMIN_TOKEN is already set.
-if (-not $env:ADMIN_TOKEN) {
-  $tokenFile = Join-Path $Data 'admin-token'
-  if (-not (Test-Path $tokenFile) -or -not (Get-Content $tokenFile -Raw)) {
-    $bytes = New-Object byte[] 24
-    [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-    Set-Content -Path $tokenFile -Value (($bytes | ForEach-Object { $_.ToString('x2') }) -join '') -NoNewline -Encoding ascii
-  }
-  $env:ADMIN_TOKEN = (Get-Content $tokenFile -Raw).Trim()
-}
+# Admin panel without a token: the server only listens on 127.0.0.1 and accepts the panel from this machine.
+$env:ADMIN_LOCAL = '1'
 $env:ADMIN_REMOTE = ''
 
 & $node -e "const s=require('net').createServer();s.once('error',()=>process.exit(1));s.listen(+process.argv[1],'127.0.0.1',()=>s.close())" $Port
@@ -150,7 +142,7 @@ if ($OpenLogin) {
   Write-Step "Register: http://localhost:$Port/dang-ky/"
   Write-Step "Login:    $url"
 }
-Write-Step "Admin:    http://localhost:$Port/admin/  (token: $($env:ADMIN_TOKEN))"
+Write-Step "Admin:    http://localhost:$Port/admin/  (no token needed on this machine)"
 Write-Step 'Stop with Ctrl+C.'
 
 if (-not $NoBrowser) {

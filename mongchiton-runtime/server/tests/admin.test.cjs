@@ -112,7 +112,7 @@ test('admin mounts: add respects stable size, remove returns mount gear to the b
 async function startServer(port, env) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'mct-admin-')), state = path.join(dir, 'state.json');
   const child = spawn(process.execPath, ['server/index.cjs'], {
-    env: { ...process.env, OPEN_LOGIN: '1', MYSQL_URL: '', REDIS_URL: '', ADMIN_REMOTE: '', PORT: String(port), STATE_FILE: state, ...env },
+    env: { ...process.env, OPEN_LOGIN: '1', MYSQL_URL: '', REDIS_URL: '', ADMIN_REMOTE: '', ADMIN_LOCAL: '', PORT: String(port), STATE_FILE: state, ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   await once(child.stdout, 'data');
@@ -130,12 +130,44 @@ test('admin panel is absent without ADMIN_TOKEN and with a short one', { timeout
   }
 });
 
+// Raw request, because fetch() does not let the caller choose the Host header.
+function rawGet(port, route, headers) {
+  return new Promise((resolve, reject) => {
+    require('node:http').get({ host: '127.0.0.1', port, path: '/admin-api/' + route, headers }, res => {
+      let data = ''; res.on('data', c => data += c); res.on('end', () => resolve({ status: res.statusCode, body: data ? JSON.parse(data) : null }));
+    }).on('error', reject);
+  });
+}
+
+test('ADMIN_LOCAL: no token on this machine, still guarded against other sites and remote clients', { timeout: 15000 }, async () => {
+  const port = 32194, server = await startServer(port, { ADMIN_LOCAL: '1', ADMIN_TOKEN: '' });
+  try {
+    const ok = await rawGet(port, 'me', { host: `localhost:${port}`, 'x-vlcm-admin': '1' });
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.open, true);
+    assert.equal((await rawGet(port, 'me', { host: `127.0.0.1:${port}`, 'x-vlcm-admin': '1' })).status, 200);
+    assert.equal((await rawGet(port, 'me', { host: `localhost:${port}` })).status, 403); // no header: cross-site form/fetch
+    assert.equal((await rawGet(port, 'me', { host: 'attacker.example', 'x-vlcm-admin': '1' })).status, 403); // DNS rebinding
+    assert.equal((await rawGet(port, 'me', { host: `localhost:${port}`, 'x-vlcm-admin': '1', 'x-real-ip': '198.51.100.7' })).status, 403);
+
+    const { token } = await (await fetch(`http://127.0.0.1:${port}/api/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ account: 'local' }) })).json();
+    const { role } = await (await fetch(`http://127.0.0.1:${port}/api/role/create`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token, name: 'Local', party: 1, head: 10 }) })).json();
+    const res = await fetch(`http://127.0.0.1:${port}/admin-api/roles/${role.id}/basic`, { method: 'POST', headers: { 'x-vlcm-admin': '1', 'content-type': 'application/json' }, body: JSON.stringify({ level: 15 }) });
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).role.level, 15);
+  } finally { await server.stop(); }
+  // Never without a token when remote access is allowed.
+  const remote = await startServer(32195, { ADMIN_LOCAL: '1', ADMIN_REMOTE: '1', ADMIN_TOKEN: '' });
+  try { assert.equal((await fetch('http://127.0.0.1:32195/admin/')).status, 404); }
+  finally { await remote.stop(); }
+});
+
 test('admin HTTP: auth, loopback only, edits persist, online player refreshed or re-logged', { timeout: 20000 }, async () => {
   const port = 32193, base = `http://127.0.0.1:${port}`;
   const server = await startServer(port, { ADMIN_TOKEN: TOKEN });
   const sockets = [];
   const admin = async (route, body, headers = {}) => {
-    const res = await fetch(`${base}/admin-api/${route}`, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + TOKEN, 'content-type': 'application/json', ...headers }, body: body && JSON.stringify(body) });
+    const res = await fetch(`${base}/admin-api/${route}`, { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + TOKEN, 'x-vlcm-admin': '1', 'content-type': 'application/json', ...headers }, body: body && JSON.stringify(body) });
     return { status: res.status, body: await res.json() };
   };
   const api = async (route, body) => (await fetch(`${base}/api/${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })).json();
@@ -145,6 +177,9 @@ test('admin HTTP: auth, loopback only, edits persist, online player refreshed or
     assert.match(page.headers.get('content-security-policy'), /frame-ancestors 'none'/);
     assert.equal((await admin('me', null, { authorization: 'Bearer wrong-token-wrong-token' })).status, 401);
     assert.equal((await admin('me', null, { 'x-real-ip': '203.0.113.9' })).status, 403);
+    assert.equal((await admin('me', null, { 'x-vlcm-admin': '' })).status, 403); // CSRF guard
+    assert.equal((await admin('me', null, { authorization: '' })).status, 401);
+    assert.equal((await admin('me')).body.open, false);
     const catalog = (await admin('catalog')).body;
     assert.ok(catalog.items.length > 50 && catalog.skills.length && catalog.mounts.length && catalog.scenes.length);
 

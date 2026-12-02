@@ -15,4 +15,6 @@ module.exports = {
   // Admin panel (/admin/): off unless ADMIN_TOKEN has >= 16 characters; loopback only unless ADMIN_REMOTE=1.
   adminToken: process.env.ADMIN_TOKEN || '',
   adminRemote: process.env.ADMIN_REMOTE === '1',
+  // No token at all, for run.sh / run.bat on a developer machine. Ignored with ADMIN_REMOTE=1.
+  adminLocal: process.env.ADMIN_LOCAL === '1',
 };

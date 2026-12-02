@@ -12,8 +12,8 @@ For architecture and internals, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
 
 ## Requirements
 
-- **Linux, macOS or Windows.** Production runs on Ubuntu 22.04. For a local run on any of them, the repository root has `run.sh` and `run.bat`, which go from zero to a running server (see the root `README.md`). On Windows, one test (`multiplayer.test.cjs`) is skipped because it needs POSIX `SIGTERM`.
-- **Node.js 20 or newer.** `redis`, `playwright` and `@redis/*` declare `engines: >=20`. Ubuntu 22.04's own `nodejs` package (v12) is too old. This host runs Node 24 LTS from the NodeSource apt repository:
+- **Linux, macOS or Windows.** `deploy/setup-stack.sh` targets Ubuntu 22.04. For a local run on any of them, the repository root has `run.sh` and `run.bat`, which go from zero to a running server (see the root `README.md`). On Windows, one test (`multiplayer.test.cjs`) is skipped because it needs POSIX `SIGTERM`.
+- **Node.js 20 or newer.** `redis`, `playwright` and `@redis/*` declare `engines: >=20`. Ubuntu 22.04's own `nodejs` package (v12) is too old. One way to get Node 24 LTS is the NodeSource apt repository:
 
   ```bash
   curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
@@ -23,7 +23,7 @@ For architecture and internals, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
   sudo apt-get update && sudo apt-get install -y nodejs
   ```
 
-- **MySQL 8, Redis 6, nginx** (Ubuntu packages). None is strictly required: without MySQL and Redis the server falls back to a JSON state file and in-memory sessions. This host runs the full stack, provisioned by `deploy/setup-stack.sh` (see below).
+- **MySQL 8, Redis 6, nginx** (Ubuntu packages). None is strictly required: without MySQL and Redis the server falls back to a JSON state file and in-memory sessions. For production, `deploy/setup-stack.sh` provisions all three (see below).
 
 ## Install and run locally
 
@@ -44,7 +44,7 @@ PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs
 
 Environment variables are listed in `.env.example`. Nothing loads them automatically, so export them yourself or put them in `/etc/mongchiton.env` for the service.
 
-## Production stack on this host
+## Production stack
 
 ```
 Internet ──:80──▶ nginx ──▶ 127.0.0.1:3100 game server (systemd: mongchiton)
@@ -52,7 +52,7 @@ Internet ──:80──▶ nginx ──▶ 127.0.0.1:3100 game server (systemd:
                                    └──▶ 127.0.0.1:6379 Redis  (login sessions, db 1)
 ```
 
-- **Public URL:** `http://103.15.222.86/` (login portal), with registration at `/dang-ky/` and the game at `/choi/`. Only ports 22 (SSH) and 80 (nginx) are reachable from outside. MySQL, Redis and the game server bind to loopback only.
+- **Public entry:** nginx on port 80 serves the login portal at `/`, registration at `/dang-ky/` and the game at `/choi/`. MySQL, Redis and the game server bind to loopback only, so only SSH (22) and nginx (80) need to be reachable from outside.
 - **`/healthz`** is restricted to localhost by nginx. Check it with `curl http://127.0.0.1/healthz`.
 - **Characters live in MySQL** (`mongchiton.characters`, one JSON document per role). `server/storage/state.json` is no longer written. It is kept only as the pre-migration snapshot, and editing it has no effect. Back up with `MYSQL_URL=... BACKUP_STATE_FILE=/path/new.json node server/scripts/backup-state.cjs`.
 - **Secrets are not in git.** The generated MySQL and Redis passwords live in `/etc/mongchiton.env` (0600, read by the service) and `/etc/redis/mongchiton-secret.conf` (`requirepass`). `deploy/mongchiton.env.example` is the template.
@@ -90,11 +90,11 @@ The shipped client already contains the publisher's full portal flow. It only ne
 - **Endpoints:** `/lapi/register`, `/lapi/login` (password, or a remembered 64-hex token valid for 30 days), `/lapi/forget`, `/lapi/servers`, `/lapi/ticket`, `/lapi/resolve`, `/lapi/wallet` (disabled), `/lapi/logout`. Field names and token formats follow the obfuscated client (`chunk-NP2TEURA` / `chunk-7L5GGQ6D`); the comments in `server/src/auth/portal.cjs` cite them.
 - **`/api/login` takes a ticket only.** Name-only login is refused unless `OPEN_LOGIN=1`, which the spawning tests use.
 - **Account names** are 4–32 characters `[a-z0-9_]`, normalized to lowercase. Passwords are 8–128 characters and may not contain the account name.
-- **Names that already own characters cannot be registered.** Those are the four pre-existing accounts (`123123`, `localtest`, `smoke1795282010934`, `zxczxc`). On 2026-11-30 they were given the default password `123123` (set with `--allow-weak`, which bypasses the registration rules). That password is trivially guessable, so change it with the same script:
+- **Names that already own characters cannot be registered**, for example accounts whose characters were created before registration existed. Give such an account a password with `set-password.cjs` (or from the admin panel):
 
   ```bash
   set -a; . /etc/mongchiton.env; set +a
-  read -rs PW && printf %s "$PW" | node server/scripts/set-password.cjs zxczxc   # add --allow-weak to skip the 8-char rule
+  read -rs PW && printf %s "$PW" | node server/scripts/set-password.cjs <account>   # --allow-weak skips the 8-char rule
   ```
 
 - **Rate limits** (in memory, per process): 10 failed logins per account+IP and 60 per IP per 15 minutes, then HTTP 429 with `Retry-After`. Registration is limited to 5 per IP per hour. The client IP comes from nginx's `X-Real-IP`, trusted only when the request arrives from loopback.
@@ -128,13 +128,13 @@ All scripts live in `server/scripts/`. `migrate`, `import-state` and `backup-sta
 
 Edits run inside the game server on the live character, are saved immediately, and are written to the log as `[admin] <ip> <action> role=<id> ...`. If the player is online, level, money, items, gear and title changes appear in the game right away; renames, skills, mounts, meridians and the VIP package disconnect the player (close code 4000) so the client reloads everything on the next login.
 
-**Access.** The panel is off unless `ADMIN_TOKEN` is set (16 characters or more), and it only answers loopback clients, because the site is plain HTTP and the token would otherwise cross the network in clear text. nginx denies `/admin` and `/admin-api` from outside as well. Ten wrong tokens from one IP block it for 15 minutes.
+**Access.** The panel is off unless `ADMIN_TOKEN` (16 characters or more) or `ADMIN_LOCAL=1` is set. It only answers loopback clients, because the site is plain HTTP and the token would otherwise cross the network in clear text; nginx denies `/admin` and `/admin-api` from outside as well. Every API request must carry the `X-VLCM-Admin: 1` header, which a page on another site cannot add (CSRF). Ten wrong tokens from one IP block it for 15 minutes.
 
-- **Local:** `run.sh` / `run.bat` generate the token into `.local/admin-token` and print it with the URL.
+- **Local (`run.sh` / `run.bat`):** these set `ADMIN_LOCAL=1`, so `http://localhost:3100/admin/` opens without a token. In this mode the request's `Host` must also be `localhost`, `127.0.0.1` or `[::1]`, which stops DNS-rebinding pages. `ADMIN_LOCAL` is ignored when `ADMIN_REMOTE=1` is set; never set it on a shared server.
 - **Production:** `setup-stack.sh` appends a generated `ADMIN_TOKEN` to `/etc/mongchiton.env` (restart the service after the first run). Read it with `sudo grep ADMIN_TOKEN /etc/mongchiton.env`, open an SSH tunnel and browse locally:
 
   ```bash
-  ssh -L 3100:127.0.0.1:3100 root@103.15.222.86   # then open http://localhost:3100/admin/
+  ssh -L 3100:127.0.0.1:3100 <user>@<server>   # then open http://localhost:3100/admin/
   ```
 
 `ADMIN_REMOTE=1` lifts the loopback rule. Use it only behind HTTPS.
@@ -144,7 +144,7 @@ Edits run inside the game server on the live character, are saved immediately, a
 `server/scripts/make-vip.cjs <account-or-name>` gives one character the admin VIP package: level 200, every skill of its sect at level 200, both meridian tiers and all Khí Hải complete, the local VIP gear set (`server/data/vip-gear.json`, 14 worn slots plus 4 mount-gear slots), five top mounts at grade 100 with VIP mount gear, the exclusive title "Võ Lâm Chí Tôn" (`titles.cjs` id 3, flag `role.vipTitle`), currency and consumables. VIP stats are local balance, not original data. With the server running, use the admin panel's "Gói VIP" button instead. The script edits storage directly, and the server rewrites every character on each checkpoint, so stop it first:
 
 ```bash
-systemctl stop mongchiton && (set -a; . /etc/mongchiton.env; node server/scripts/make-vip.cjs hanh); systemctl start mongchiton
+systemctl stop mongchiton && (set -a; . /etc/mongchiton.env; node server/scripts/make-vip.cjs <account>); systemctl start mongchiton
 ```
 
 ## Client data files
@@ -182,7 +182,7 @@ If nginx is used, proxy both HTTP and the WebSocket path `/ws` to `127.0.0.1:310
 
 ```bash
 curl http://127.0.0.1:3100/healthz     # 200 when healthy; 503 while draining or after a failed save
-npm test                               # 132 tests in 41 files (node:test); spawning tests set OPEN_LOGIN=1 themselves
+npm test                               # 133 tests in 41 files (node:test); spawning tests set OPEN_LOGIN=1 themselves
 node --test server/tests/jump.test.cjs # a single test file
 ```
 
@@ -195,7 +195,7 @@ MYSQL_TEST_URL=mysql://USER:PASS@127.0.0.1:3306/scratch_db REDIS_TEST_URL=redis:
 
 ## MySQL (manual setup elsewhere)
 
-`setup-stack.sh` already does these steps on this host. Setting `MYSQL_URL` makes MySQL the authoritative store, so run the migrations and import the JSON state first:
+`setup-stack.sh` already does these steps. Setting `MYSQL_URL` makes MySQL the authoritative store, so run the migrations and import the JSON state first:
 
 ```bash
 MYSQL_URL=mysql://USER:PASS@127.0.0.1:3306/mct npm run db:migrate
@@ -209,15 +209,21 @@ Stop the game server and back up the state file before you import.
 
 - **Login requires a password** (since 2026-11-30). Before that, anyone could log in as any account name. The registration form has no CAPTCHA or email verification, so per-IP rate limits are the only defence against bulk sign-ups.
 - **Traffic is unencrypted.** The site is plain HTTP and has no TLS, because a certificate needs a domain name. Passwords therefore cross the network in clear text until HTTPS is set up.
-- **No host firewall.** ufw is inactive. Exposure is limited because every service except SSH and nginx binds to loopback.
-- **Admin panel** is reachable from localhost only (app check plus nginx rule). The token is a bearer secret: keep it in `/etc/mongchiton.env`, and don't set `ADMIN_REMOTE=1` without HTTPS.
+- **Firewall.** `setup-stack.sh` does not configure one. Every service except SSH and nginx binds to loopback; a host firewall that allows only ports 22 and 80 adds defence in depth.
+- **Admin panel** is reachable from localhost only (app check plus nginx rule). The token is a bearer secret: keep it in `/etc/mongchiton.env`, don't set `ADMIN_REMOTE=1` without HTTPS, and keep `ADMIN_LOCAL=1` to developer machines.
 - **This GitHub repository is public.** `server/config/resources.json` (the client resource key) and `server/storage/` (character state and backups) are committed and therefore public.
 
 ## Changelog
 
+**2026-12-02: admin without a token for local runs; host details removed from the docs**
+- `ADMIN_LOCAL=1` opens the admin panel without a token, still for loopback clients only, and only when the `Host` is `localhost`/`127.0.0.1`/`[::1]`. It is ignored together with `ADMIN_REMOTE=1`. `run.sh`/`run.bat` set it instead of generating `.local/admin-token`.
+- Every admin API request now needs the `X-VLCM-Admin: 1` header (CSRF guard).
+- Removed the production server's address, account names, installed versions and other host-specific details from the documentation and examples.
+- Verified: `npm test` 133 tests, 132 passed and 1 skipped on Windows (new test for `ADMIN_LOCAL`: no token needed, header/Host/remote checks still refuse).
+
 **2026-12-02: admin panel**
 - Added `/admin/` with its API `/admin-api/*` (`server/src/admin/`, `server/public/admin.html`): edit level, EXP, points, money, bag pages, name; add/remove items and wear gear; skills; mounts; meridians; VIP package and title; teleport; kick; account password.
-- Access: `ADMIN_TOKEN` (off when unset), loopback clients only (`ADMIN_REMOTE=1` to override), 10 failures per IP per 15 minutes. nginx denies `/admin*` from outside; `setup-stack.sh` generates the token; `run.sh`/`run.bat` generate a local one.
+- Access: `ADMIN_TOKEN` (off when unset), loopback clients only (`ADMIN_REMOTE=1` to override), 10 failures per IP per 15 minutes. nginx denies `/admin*` from outside; `setup-stack.sh` generates the token.
 - `make-vip.cjs` now uses the shared `server/src/admin/vip.cjs`, and no longer runs when required as a module.
 - Verified: `npm test` 132 tests, 131 passed and 1 skipped on Windows (8 new admin tests, including an online player receiving a live level update and being re-logged after a skill change). The page was checked in Chrome: login, character list, info, items and mounts tabs, adding an item.
 
@@ -235,20 +241,17 @@ Stop the game server and back up the state file before you import.
 - Closed name-only login: `/api/login` now takes a single-use ticket. `OPEN_LOGIN=1` is for tests and dev only.
 - `vlcm.client.json` now sets `api: "/lapi"` and an absolute `portal`, which switches the shipped client from its "dev login" screen to the real portal flow.
 - Added `server/scripts/set-password.cjs` for legacy accounts. Added `X-Forwarded-Proto` to the nginx config.
-- Verified: `npm test` passes 119/119 (7 new auth tests). A headless Chromium run over the public IP went through register → portal login → server list → ticket → game channel select → character-creation screen. The test account and its tokens were removed afterwards.
+- Verified: `npm test` passes 119/119 (7 new auth tests). A headless Chromium run through nginx went through register → portal login → server list → ticket → game channel select → character-creation screen.
 
-**2026-11-30: MySQL, Redis, nginx and public access**
-- Installed MySQL 8.0.46, Redis 6.0.16 and nginx 1.18 (Ubuntu packages), all enabled at boot.
+**2026-11-30: MySQL, Redis and nginx**
 - Added `deploy/setup-stack.sh` together with the MySQL, Redis and nginx configs, the env template and a schema reference dump (`deploy/mysql/schema.sql`).
-- Migrated character storage from `server/storage/state.json` to MySQL. All 4 roles were imported and verified field-for-field, `next_role_id` is 100005, and the backup is `server/storage/backups/before-mysql-import-1796012584.json`. Sessions now live in Redis.
-- The game is publicly reachable at `http://103.15.222.86/` through nginx.
+- Character storage moved from `server/storage/state.json` to MySQL: `setup-stack.sh` imports the JSON state once, while the database is empty, after a backup in `server/storage/backups/`. Sessions moved to Redis.
+- nginx serves the game on port 80.
 - `mongchiton.service` now starts after MySQL and Redis.
-- Verified: `npm test` passes 112/112; the MySQL and Redis integration tests pass against a throwaway DB; an end-to-end run over the public IP (HTTP login, role create, WebSocket hello, scene enter with 119 entities) wrote to MySQL and Redis as expected. The smoke-test role and session were removed afterwards. Re-running `setup-stack.sh` does not re-import data.
+- Verified: `npm test` passes 112/112; the MySQL and Redis integration tests pass against a throwaway DB; an end-to-end run through nginx (HTTP login, role create, WebSocket hello, scene enter) wrote to MySQL and Redis as expected. Re-running `setup-stack.sh` does not re-import data.
 
 **2026-11-30: runtime environment set up**
-- Installed Node.js 24 LTS (NodeSource apt repository) and the locked npm dependencies (`npm ci`, without Playwright browsers).
-- Added `deploy/mongchiton.service` and `deploy/install-service.sh`. The `mongchiton` service, which this README already referenced but which didn't exist, is now installed, enabled and running on port 3100.
+- Added `deploy/mongchiton.service` and `deploy/install-service.sh`. The `mongchiton` service, which this README already referenced but which didn't exist, runs the server on port 3100.
 - Added `node_modules/` to the repository `.gitignore`.
 - Added `docs/ARCHITECTURE.md`, a full architecture and operations write-up.
 - Verified: `npm test` passes 112/112; `/healthz` returns 200; `/choi/`, CSS/JS bundles and scene data are served, with original domains rewritten; `/api/login` works.
-- Not set up: MySQL, Redis and nginx (all optional). The service runs on JSON state and in-memory sessions.

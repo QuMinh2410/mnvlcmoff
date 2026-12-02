@@ -1,5 +1,5 @@
 # Installed to /etc/mysql/mysql.conf.d/zz-mongchiton.cnf by deploy/setup-stack.sh.
-# MySQL stays private: only the game server on this host connects to it.
+# MySQL stays private: only the game server on the same machine connects to it.
 [mysqld]
 bind-address        = 127.0.0.1
 mysqlx              = OFF

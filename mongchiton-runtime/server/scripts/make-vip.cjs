@@ -3,7 +3,7 @@
 // VIP mount gear, the "Võ Lâm Chí Tôn" title, currency and consumables (server/src/admin/vip.cjs).
 // Usage: [MYSQL_URL=...] node server/scripts/make-vip.cjs <account-or-character-name>
 // The live server rewrites every character on each checkpoint, so STOP THE SERVER FIRST:
-//   systemctl stop mongchiton && node server/scripts/make-vip.cjs hanh && systemctl start mongchiton
+//   systemctl stop mongchiton && node server/scripts/make-vip.cjs <account> && systemctl start mongchiton
 // With the server running, use the admin panel (/admin/, "Gói VIP") instead.
 const fs = require('node:fs');
 const path = require('node:path');

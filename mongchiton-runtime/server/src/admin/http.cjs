@@ -1,8 +1,12 @@
 // Admin panel: the page at /admin/ and its JSON API at /admin-api/*.
-// - Disabled (404) unless ADMIN_TOKEN is set to at least 16 characters.
+// - Disabled (404) unless ADMIN_TOKEN is set to at least 16 characters, or ADMIN_LOCAL=1.
 // - Only loopback clients by default: the site is plain HTTP, so the token must not cross the
 //   network. Behind nginx, the client is X-Real-IP. Remote use: SSH tunnel, or ADMIN_REMOTE=1.
 // - Requests carry "Authorization: Bearer <ADMIN_TOKEN>"; 10 failures per IP per 15 minutes → 429.
+// - ADMIN_LOCAL=1 (run.sh / run.bat): no token. Ignored together with ADMIN_REMOTE=1. Without a
+//   secret, the browser is the attack surface, so the Host must be localhost (DNS rebinding).
+// - Every API request needs the X-VLCM-Admin header: a cross-site page cannot add it without a
+//   CORS preflight, which this server never grants (CSRF).
 // Edits run in this process on the live role objects, so they never race the checkpoint writer.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -19,17 +23,21 @@ const { learnable } = require('./vip.cjs');
 const PAGE = path.join(__dirname, '../../public/admin.html');
 const MIN_TOKEN = 16;
 const LOOPBACK = /^(::ffff:)?127\.\d+\.\d+\.\d+$|^::1$/;
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d{1,5})?$/i;
+const HEADER = 'x-vlcm-admin';
 const RELOGIN_NOTICE = 'Nhân vật vừa được quản trị viên cập nhật. Vui lòng vào lại game.';
 const digest = s => crypto.createHash('sha256').update(String(s)).digest();
 const skillById = new Map(skills.map(s => [s.id, s]));
 const itemById = new Map(itemDefinitions.map(d => [d.id, d]));
 
 module.exports = function createAdmin({
-  token, allowRemote = false, roles, save, flush, init, grant, online, refresh, kick, notice,
+  token, allowRemote = false, local = false, roles, save, flush, init, grant, online, refresh, kick, notice,
   transfer, landing, scenes, accounts, log = console.log,
 }) {
-  const enabled = typeof token === 'string' && token.length >= MIN_TOKEN;
-  const expected = enabled ? digest(token) : null;
+  const open = local === true && !allowRemote;
+  const hasToken = typeof token === 'string' && token.length >= MIN_TOKEN;
+  const enabled = open || hasToken;
+  const expected = hasToken ? digest(token) : null;
   const failures = new Limiter({ limit: 10, windowMs: 15 * 60 * 1000 });
 
   const catalog = {
@@ -67,11 +75,11 @@ module.exports = function createAdmin({
     };
   }
 
-  function authorized(req, ip) {
+  function bearer(req) {
     const header = String(req.headers.authorization || '');
-    const given = header.startsWith('Bearer ') ? header.slice(7) : '';
-    return crypto.timingSafeEqual(digest(given), expected);
+    return header.startsWith('Bearer ') ? header.slice(7) : '';
   }
+  const authorized = given => open || crypto.timingSafeEqual(digest(given), expected);
 
   async function body(req) {
     let raw = '';
@@ -121,11 +129,17 @@ module.exports = function createAdmin({
   async function api(req, res, route, ip) {
     const json = (o, status = 200) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
     if (!allowRemote && !LOOPBACK.test(ip)) return json({ ok: false, error: 'Trang quản trị chỉ mở cho truy cập từ chính máy chủ (localhost).' }, 403);
+    if (open && !LOCAL_HOST.test(String(req.headers.host || ''))) return json({ ok: false, error: 'Hãy mở trang quản trị qua http://localhost.' }, 403);
+    if (req.headers[HEADER] !== '1') return json({ ok: false, error: 'Thiếu header X-VLCM-Admin.' }, 403);
     const wait = failures.blocked(ip);
     if (wait) { res.setHeader('Retry-After', String(wait)); return json({ ok: false, error: 'Sai mã quá nhiều lần, thử lại sau.' }, 429); }
-    if (!authorized(req, ip)) { failures.hit(ip); return json({ ok: false, error: 'Mã quản trị không đúng.' }, 401); }
+    const given = bearer(req);
+    if (!authorized(given)) {
+      if (given) failures.hit(ip); // opening the page without a saved token is not a guess
+      return json({ ok: false, error: given ? 'Mã quản trị không đúng.' : 'Cần mã quản trị.' }, 401);
+    }
     try {
-      if (req.method === 'GET' && route === 'me') return json({ ok: true });
+      if (req.method === 'GET' && route === 'me') return json({ ok: true, open });
       if (req.method === 'GET' && route === 'catalog') return json({ ok: true, ...catalog });
       if (req.method === 'GET' && route === 'roles') {
         const q = String(new URL(req.url, 'http://x').searchParams.get('q') || '').trim().toLowerCase();
@@ -167,5 +181,5 @@ module.exports = function createAdmin({
     res.writeHead(404); res.end('Not found'); return true;
   }
 
-  return { enabled, handle, detail };
+  return { enabled, open, handle, detail };
 };
