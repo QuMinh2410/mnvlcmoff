@@ -50,6 +50,8 @@ PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs  # isolated in
 
 **Auth** (`src/auth/`): players register at `/dang-ky/` (`server/public/dang-ky.html`) and log in through the original portal against `/lapi/*` (`portal.cjs`). The portal issues a single-use ticket, which the game redeems at `/api/login {ticket}`. Name-only `/api/login` works only with `OPEN_LOGIN=1`, so spawning tests must set it. Response shapes, token formats (32-hex session, 64-hex remember token, `v1.` ticket) and the absolute `portal`/`page`/`http` URLs are dictated by the obfuscated client. To read a client chunk, decode its string table rather than guessing.
 
+**Admin** (`src/admin/`): `/admin/` page (`server/public/admin.html`) and `/admin-api/*`, off unless `ADMIN_TOKEN` (≥ 16 chars), loopback clients only unless `ADMIN_REMOTE=1`. `actions.cjs` holds pure, validated edits (each `{ run, live }`); `http.cjs` applies them to the live role, calls `save()` + `checkpoint.flush()`, then refreshes an online client (`live`) or closes its socket with 4000 so it re-logs. New character edits belong in `actions.cjs`, with error messages in Vietnamese via `AdminError`. The page builds DOM with `textContent` only: character names are player input.
+
 **Data fidelity rule (from the README):** monster names, cfgIds, models, levels, HP and spawn spots must come from observed original data. Don't invent monsters or substitute an unverified model for a map. Spawns go only on walkable tiles. EXP, coin rewards, the 5 s respawn and level progression are local formulas, not original tables. Guards give no EXP or coin. `reference-packs.test.cjs` and `monsters.test.cjs` enforce this.
 
 ## Tests

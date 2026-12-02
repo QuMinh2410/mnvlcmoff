@@ -115,9 +115,33 @@ All scripts live in `server/scripts/`. `migrate`, `import-state` and `backup-sta
 | `make-vip.cjs <account-or-name>` | Gives one character the admin VIP package (see below) |
 | `client-data.cjs [table.json]` | Decrypts the client's `.vres` data tables into `resolved-data/client-data/` |
 
+## Admin panel
+
+`/admin/` is a character editor for operators (`server/src/admin/`, page `server/public/admin.html`). For any character it can:
+
+- set the name, level (potential points are recomputed: 10 at level 1, +5 per level), EXP, unspent points, copper, TPoint, locked TPoint, zhenqi and bag pages; give back all spent points;
+- add items to the bag or wear gear directly (the worn piece moves to the bag), remove items or part of a stack;
+- learn every skill of the sect at a chosen level, or set or forget single skills;
+- add mounts (optionally fully grown) or remove them (their gear returns to the bag);
+- open all meridians, grant the VIP package (same as `make-vip.cjs`), toggle the "Võ Lâm Chí Tôn" title;
+- teleport the character, kick it from the game, set the account's password.
+
+Edits run inside the game server on the live character, are saved immediately, and are written to the log as `[admin] <ip> <action> role=<id> ...`. If the player is online, level, money, items, gear and title changes appear in the game right away; renames, skills, mounts, meridians and the VIP package disconnect the player (close code 4000) so the client reloads everything on the next login.
+
+**Access.** The panel is off unless `ADMIN_TOKEN` is set (16 characters or more), and it only answers loopback clients, because the site is plain HTTP and the token would otherwise cross the network in clear text. nginx denies `/admin` and `/admin-api` from outside as well. Ten wrong tokens from one IP block it for 15 minutes.
+
+- **Local:** `run.sh` / `run.bat` generate the token into `.local/admin-token` and print it with the URL.
+- **Production:** `setup-stack.sh` appends a generated `ADMIN_TOKEN` to `/etc/mongchiton.env` (restart the service after the first run). Read it with `sudo grep ADMIN_TOKEN /etc/mongchiton.env`, open an SSH tunnel and browse locally:
+
+  ```bash
+  ssh -L 3100:127.0.0.1:3100 root@103.15.222.86   # then open http://localhost:3100/admin/
+  ```
+
+`ADMIN_REMOTE=1` lifts the loopback rule. Use it only behind HTTPS.
+
 ## VIP characters (admin)
 
-`server/scripts/make-vip.cjs <account-or-name>` gives one character the admin VIP package: level 200, every skill of its sect at level 200, both meridian tiers and all Khí Hải complete, the local VIP gear set (`server/data/vip-gear.json`, 14 worn slots plus 4 mount-gear slots), five top mounts at grade 100 with VIP mount gear, the exclusive title "Võ Lâm Chí Tôn" (`titles.cjs` id 3, flag `role.vipTitle`), currency and consumables. VIP stats are local balance, not original data. The server rewrites every character on each checkpoint, so stop it first:
+`server/scripts/make-vip.cjs <account-or-name>` gives one character the admin VIP package: level 200, every skill of its sect at level 200, both meridian tiers and all Khí Hải complete, the local VIP gear set (`server/data/vip-gear.json`, 14 worn slots plus 4 mount-gear slots), five top mounts at grade 100 with VIP mount gear, the exclusive title "Võ Lâm Chí Tôn" (`titles.cjs` id 3, flag `role.vipTitle`), currency and consumables. VIP stats are local balance, not original data. With the server running, use the admin panel's "Gói VIP" button instead. The script edits storage directly, and the server rewrites every character on each checkpoint, so stop it first:
 
 ```bash
 systemctl stop mongchiton && (set -a; . /etc/mongchiton.env; node server/scripts/make-vip.cjs hanh); systemctl start mongchiton
@@ -158,7 +182,7 @@ If nginx is used, proxy both HTTP and the WebSocket path `/ws` to `127.0.0.1:310
 
 ```bash
 curl http://127.0.0.1:3100/healthz     # 200 when healthy; 503 while draining or after a failed save
-npm test                               # 124 tests in 40 files (node:test); spawning tests set OPEN_LOGIN=1 themselves
+npm test                               # 132 tests in 41 files (node:test); spawning tests set OPEN_LOGIN=1 themselves
 node --test server/tests/jump.test.cjs # a single test file
 ```
 
@@ -186,9 +210,16 @@ Stop the game server and back up the state file before you import.
 - **Login requires a password** (since 2026-11-30). Before that, anyone could log in as any account name. The registration form has no CAPTCHA or email verification, so per-IP rate limits are the only defence against bulk sign-ups.
 - **Traffic is unencrypted.** The site is plain HTTP and has no TLS, because a certificate needs a domain name. Passwords therefore cross the network in clear text until HTTPS is set up.
 - **No host firewall.** ufw is inactive. Exposure is limited because every service except SSH and nginx binds to loopback.
+- **Admin panel** is reachable from localhost only (app check plus nginx rule). The token is a bearer secret: keep it in `/etc/mongchiton.env`, and don't set `ADMIN_REMOTE=1` without HTTPS.
 - **This GitHub repository is public.** `server/config/resources.json` (the client resource key) and `server/storage/` (character state and backups) are committed and therefore public.
 
 ## Changelog
+
+**2026-12-02: admin panel**
+- Added `/admin/` with its API `/admin-api/*` (`server/src/admin/`, `server/public/admin.html`): edit level, EXP, points, money, bag pages, name; add/remove items and wear gear; skills; mounts; meridians; VIP package and title; teleport; kick; account password.
+- Access: `ADMIN_TOKEN` (off when unset), loopback clients only (`ADMIN_REMOTE=1` to override), 10 failures per IP per 15 minutes. nginx denies `/admin*` from outside; `setup-stack.sh` generates the token; `run.sh`/`run.bat` generate a local one.
+- `make-vip.cjs` now uses the shared `server/src/admin/vip.cjs`, and no longer runs when required as a module.
+- Verified: `npm test` 132 tests, 131 passed and 1 skipped on Windows (8 new admin tests, including an online player receiving a live level update and being re-logged after a skill change). The page was checked in Chrome: login, character list, info, items and mounts tabs, adding an item.
 
 **2026-12-02: documentation refresh**
 - Rewrote the repository root `README.md` (it held only a title).

@@ -22,6 +22,8 @@ fi
 mysql_pw="$(sed -nE 's#^MYSQL_URL=mysql://mongchiton:([^@]+)@.*#\1#p' "$env_file")"
 redis_pw="$(sed -nE 's#^REDIS_URL=redis://:([^@]+)@.*#\1#p' "$env_file")"
 [ -n "$mysql_pw" ] && [ -n "$redis_pw" ] || { echo "$env_file lacks MYSQL_URL/REDIS_URL passwords" >&2; exit 1; }
+# Admin panel token (/admin/, reachable through an SSH tunnel only). Added once, also to older env files.
+grep -q '^ADMIN_TOKEN=' "$env_file" || echo "ADMIN_TOKEN=$(openssl rand -hex 24)" >> "$env_file"
 
 # --- MySQL ---
 install -m 0644 "$here/mysql/mongchiton.cnf" /etc/mysql/mysql.conf.d/zz-mongchiton.cnf

@@ -287,7 +287,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     return null;
   }
   function mountBonuses(m){const out=Array(9).fill(0);for(const it of m.gear||[]){const d=defs.find(v=>v.id===it.id);if(!d)continue;for(const [i,key]of [[0,'hp'],[1,'mp'],[2,'sp'],[3,'attack'],[4,'defence'],[5,'crit'],[6,'dodge'],[8,'moveSpeed'],[7,'attackSpeed']])out[i]+=d[key]||0;}return out;}
-  return {init,login,handle,snapshot,bonuses,writeItem,mountGear,mountBonuses,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
+  return {init,login,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
 };
 
 module.exports.itemDefinitions=defs;
