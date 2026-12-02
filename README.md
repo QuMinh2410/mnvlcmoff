@@ -27,6 +27,7 @@ The script then:
 2. Runs `npm ci` the first time, and again only when `package-lock.json` changes.
 3. Starts the server at `http://localhost:3100/` with its own data file `.local/state.json`. MySQL and Redis are not used, and the committed `server/storage/state.json` is not touched.
 4. Opens the browser once the server is up. Register at `/dang-ky/`, then log in at `/`. Stop with Ctrl+C.
+5. Enables the admin panel at `http://localhost:3100/admin/` (edit level, money, items, gear, skills, mounts, meridians of any character). The token is generated once into `.local/admin-token` and printed at startup. See [Admin panel](mongchiton-runtime/README.md#admin-panel).
 
 Options (Windows name / Linux name):
 
@@ -47,14 +48,14 @@ The first run needs internet access (Node.js, npm packages, and game assets miss
 cd mongchiton-runtime
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 OPEN_LOGIN=1 npm start        # http://127.0.0.1:3100/choi/  (name-only dev login)
-npm test                      # 124 tests (node:test)
+npm test                      # 132 tests (node:test)
 ```
 
 Without `OPEN_LOGIN=1`, players register at `/dang-ky/` and log in with a password through the portal at `/`. MySQL and Redis are optional: without them the server stores characters in a JSON file and keeps sessions in memory.
 
 ## Documentation
 
-- [`mongchiton-runtime/README.md`](mongchiton-runtime/README.md): setup, production stack, accounts and login, admin scripts, security notes, changelog.
+- [`mongchiton-runtime/README.md`](mongchiton-runtime/README.md): setup, production stack, accounts and login, admin panel and scripts, security notes, changelog.
 - [`mongchiton-runtime/docs/ARCHITECTURE.md`](mongchiton-runtime/docs/ARCHITECTURE.md): HTTP layer, wire protocol, packet IDs, gameplay core, persistence (Vietnamese).
 - [`mongchiton-runtime/server/README.md`](mongchiton-runtime/server/README.md): server layout and monster-data rules (Vietnamese).
 - [`mongchiton-runtime/CLAUDE.md`](mongchiton-runtime/CLAUDE.md): conventions for working on the code.

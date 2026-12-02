@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quản trị — Mộng Chí Tôn</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --panel: #fffdf8; --line: #ddd5c4; --text: #2b2620; --muted: #7a6f60;
+    --accent: #9c3d1c; --accent-soft: #f6e3d9; --ok: #2f6b3a; --ok-soft: #e1efe2; --err: #a32020; --err-soft: #f8e0e0;
+    --online: #2f8f46;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 6px; padding: 5px 11px; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--err); }
+  button.danger:hover { border-color: var(--err); }
+  button:disabled { opacity: .45; cursor: default; }
+  input, select { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; background: #fff; color: var(--text); min-width: 0; }
+  input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  h1 { font-size: 17px; margin: 0; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  h3 { font-size: 13px; margin: 14px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .muted { color: var(--muted); }
+  .hidden { display: none !important; }
+
+  #login { max-width: 380px; margin: 12vh auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 26px; }
+  #login p { margin: 8px 0 16px; color: var(--muted); }
+  #login form { display: flex; gap: 8px; }
+  #login input { flex: 1; }
+
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  header .spacer { flex: 1; }
+  .layout { display: grid; grid-template-columns: 290px 1fr; min-height: calc(100vh - 49px); }
+  aside { border-right: 1px solid var(--line); background: var(--panel); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  aside input { width: 100%; }
+  #roles { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+  #roles li { padding: 7px 9px; border-radius: 6px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  #roles li:hover { background: var(--bg); }
+  #roles li.active { background: var(--accent-soft); }
+  #roles .name { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: inline-block; flex: none; }
+  .dot.on { background: var(--online); }
+  main { padding: 18px 22px; min-width: 0; }
+  .empty { color: var(--muted); margin-top: 18vh; text-align: center; }
+
+  .title-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .title-row h2 { font-size: 20px; margin: 0; }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+  .badge.on { background: var(--ok-soft); border-color: #b9d8bd; color: var(--ok); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 14px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .note { font-size: 13px; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 14px; }
+
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+  .tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 12px; color: var(--muted); }
+  .tabs button.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+  .grid-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 14px; }
+  .grid-form label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  .grid-form input { color: var(--text); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .row input[type=search], .row input.grow { flex: 1; min-width: 160px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.actions { text-align: right; white-space: nowrap; }
+  td.actions button { padding: 2px 8px; font-size: 12px; }
+  .tbl-wrap { max-height: 420px; overflow-y: auto; }
+  input.small { width: 74px; }
+
+  #toast { position: fixed; right: 18px; bottom: 18px; max-width: 460px; display: flex; flex-direction: column; gap: 8px; z-index: 5; }
+  #toast div { padding: 10px 14px; border-radius: 8px; border: 1px solid; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  #toast .ok { background: var(--ok-soft); border-color: #b9d8bd; color: var(--ok); }
+  #toast .err { background: var(--err-soft); border-color: #e7b4b4; color: var(--err); }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { border-right: none; border-bottom: 1px solid var(--line); max-height: 40vh; }
+  }
+</style>
+</head>
+<body>
+
+<section id="login" class="hidden">
+  <h1>Quản trị Mộng Chí Tôn</h1>
+  <p>Nhập mã quản trị (<code>ADMIN_TOKEN</code> của máy chủ).</p>
+  <form id="login-form">
+    <input id="token" type="password" autocomplete="current-password" placeholder="Mã quản trị" required>
+    <button class="primary" type="submit">Vào</button>
+  </form>
+  <p id="login-error" class="muted"></p>
+</section>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>Quản trị nhân vật</h1>
+    <span class="spacer"></span>
+    <button id="reload" type="button" title="Tải lại danh sách">Làm mới</button>
+    <button id="logout" type="button">Thoát</button>
+  </header>
+  <div class="layout">
+    <aside>
+      <input id="search" type="search" placeholder="Tìm tên, tài khoản hoặc ID…" autocomplete="off">
+      <div id="count" class="muted"></div>
+      <ul id="roles"></ul>
+    </aside>
+    <main id="main"><p class="empty">Chọn một nhân vật ở danh sách bên trái.</p></main>
+  </div>
+</div>
+
+<div id="toast" aria-live="polite"></div>
+
+<script>
+'use strict';
+const KEY = 'vlcm-admin-token';
+const SLOT_NAMES = { 1: 'Vũ khí', 2: 'Kỳ binh', 3: 'Áo', 4: 'Hộ thủ', 5: 'Đai lưng', 6: 'Giày', 7: 'Mũ', 8: 'Dây chuyền', 9: 'Nhẫn', 10: 'Vòng tay', 11: 'Ngọc bội', 12: 'Phi phong', 13: 'Bảo phù', 14: 'Thần khí' };
+const QUALITY = ['Thường', 'Tốt', 'Hiếm', 'Cực phẩm'];
+const fmt = n => Number(n || 0).toLocaleString('vi-VN');
+const slotName = pos => SLOT_NAMES[pos] || (pos >= 21 ? `Đồ thú cưỡi (ô ${pos})` : `Ô ${pos}`);
+const partyName = p => p ? `Phái ${p}` : 'Chung';
+
+let token = sessionStorage.getItem(KEY) || '';
+let catalog = null, current = null, tab = 'info', searchTimer = 0;
+const $ = id => document.getElementById(id);
+
+// Builds DOM nodes; text always goes through textContent, never HTML.
+function h(tag, props, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k in el && typeof v !== 'string') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : String(c));
+  return el;
+}
+
+function toast(text, ok = true) {
+  const el = h('div', { class: ok ? 'ok' : 'err', text });
+  $('toast').append(el);
+  setTimeout(() => el.remove(), ok ? 4500 : 8000);
+}
+
+async function api(path, body) {
+  const res = await fetch('/admin-api/' + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { Authorization: 'Bearer ' + token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  let data;
+  try { data = await res.json(); } catch { data = { ok: false, error: `Lỗi máy chủ (${res.status}).` }; }
+  if (res.status === 401) { logout(data.error); throw Error(data.error); }
+  if (!data.ok) throw Error(data.error || `Lỗi (${res.status}).`);
+  return data;
+}
+
+function logout(message) {
+  token = ''; sessionStorage.removeItem(KEY);
+  $('app').classList.add('hidden'); $('login').classList.remove('hidden');
+  $('login-error').textContent = message || '';
+  $('token').value = ''; $('token').focus();
+}
+
+async function start() {
+  try {
+    await api('me');
+    catalog = await api('catalog');
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    sessionStorage.setItem(KEY, token);
+    await loadRoles();
+  } catch (e) { if (token) logout(e.message); }
+}
+
+async function loadRoles() {
+  const q = $('search').value.trim();
+  const data = await api('roles' + (q ? '?q=' + encodeURIComponent(q) : ''));
+  $('count').textContent = `${data.total} nhân vật` + (data.total > data.roles.length ? ` (hiện ${data.roles.length})` : '');
+  $('roles').replaceChildren(...data.roles.map(r => h('li', {
+    class: current?.id === r.id ? 'active' : '', title: `ID ${r.id} · tài khoản ${r.account}`,
+    onclick: () => openRole(r.id),
+  }, h('span', { class: 'dot' + (r.online ? ' on' : '') }), h('span', { class: 'name', text: r.name }), h('span', { class: 'muted', text: 'Cấp ' + r.level }))));
+}
+
+async function openRole(id) {
+  try { current = (await api('roles/' + id)).role; render(); loadRoles(); }
+  catch (e) { toast(e.message, false); }
+}
+
+// Runs an action, shows its message and re-renders with the returned character.
+async function act(action, body = {}, confirmText) {
+  if (confirmText && !confirm(confirmText)) return;
+  try {
+    const data = await api(`roles/${current.id}/${action}`, body);
+    current = data.role; render(); toast(data.message); loadRoles();
+  } catch (e) { toast(e.message, false); }
+}
+
+function stat(k, v) { return h('div', { class: 'stat' }, h('div', { class: 'k', text: k }), h('div', { class: 'v', text: v })); }
+
+function render() {
+  const r = current;
+  const tabs = [['info', 'Thông tin'], ['items', 'Trang bị & vật phẩm'], ['skills', 'Kỹ năng'], ['mounts', 'Thú cưỡi'], ['extra', 'Kinh mạch & VIP']];
+  $('main').replaceChildren(...[
+    h('div', { class: 'title-row' },
+      h('h2', { text: r.name }),
+      h('span', { class: 'badge' + (r.online ? ' on' : ''), text: r.online ? 'Đang online' : 'Offline' }),
+      r.vipTitle && h('span', { class: 'badge', text: 'Võ Lâm Chí Tôn' }),
+      h('span', { class: 'muted', text: `ID ${r.id} · tài khoản ${r.account} · ${partyName(r.party)}` })),
+    h('div', { class: 'stats' },
+      stat('Cấp', `${r.level} / ${catalog.maxLevel}`), stat('EXP', `${fmt(r.exp)} / ${fmt(r.expNext)}`),
+      stat('Đồng', fmt(r.copper)), stat('TPoint', fmt(r.gold)), stat('TPoint khóa', fmt(r.locked)),
+      stat('Điểm tiềm năng', fmt(r.free)), stat('Bản đồ', r.scene ? `${r.sceneName || r.scene} (${r.x}, ${r.y})` : 'Chưa vào game')),
+    r.online ? h('div', { class: 'note', text: 'Nhân vật đang online. Cấp, tiền, vật phẩm và trang bị cập nhật ngay trong game. Đổi tên, kỹ năng, thú cưỡi, kinh mạch và gói VIP sẽ đưa người chơi ra để vào lại game.' }) : null,
+    h('nav', { class: 'tabs' }, tabs.map(([id, label]) => h('button', { type: 'button', class: tab === id ? 'active' : '', text: label, onclick: () => { tab = id; render(); } }))),
+    ({ info: infoTab, items: itemsTab, skills: skillsTab, mounts: mountsTab, extra: extraTab })[tab](r),
+  ].filter(Boolean));
+}
+
+function infoTab(r) {
+  const fields = [['name', 'Tên nhân vật', r.name, 'text'], ['level', 'Cấp', r.level], ['exp', `EXP (tối đa ${fmt(r.expNext)})`, r.exp],
+    ['free', 'Điểm tiềm năng chưa dùng', r.free], ['copper', 'Đồng', r.copper], ['gold', 'TPoint', r.gold], ['locked', 'TPoint khóa', r.locked],
+    ['zhenqi', `Chân khí (tối đa ${fmt(r.zhenqi.max)})`, r.zhenqi.now], ['pages', 'Số trang túi (1–10)', r.pages]];
+  const inputs = {};
+  const form = h('form', { onsubmit: e => {
+    e.preventDefault();
+    const body = {};
+    for (const [key, , value, type] of fields) {
+      const v = inputs[key].value.trim();
+      if (v === String(value)) continue;
+      body[key] = type === 'text' ? v : Number(v);
+    }
+    if (!Object.keys(body).length) return toast('Không có thay đổi nào.', false);
+    act('basic', body);
+  } },
+    h('div', { class: 'grid-form' }, fields.map(([key, label, value, type]) =>
+      h('label', {}, label, inputs[key] = h('input', { type: type || 'number', value: String(value), min: type ? undefined : '0', required: true })))),
+    h('div', { class: 'row' }, h('button', { class: 'primary', type: 'submit', text: 'Lưu thay đổi' }),
+      h('span', { class: 'muted', text: 'Đổi cấp sẽ tính lại điểm tiềm năng: 10 điểm ở cấp 1, thêm 5 điểm mỗi cấp.' })));
+
+  const scene = h('select', {}, catalog.scenes.map(s => h('option', { value: String(s.id), text: `${s.name} (${s.id})`, selected: s.id === r.scene })));
+  const password = h('input', { type: 'password', class: 'grow', placeholder: 'Mật khẩu mới (8–128 ký tự)', autocomplete: 'new-password' });
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: 'Chỉ số và tiền' }), form),
+    h('div', { class: 'card' }, h('h2', { text: 'Thao tác khác' }),
+      h('div', { class: 'row' }, h('span', { text: 'Dịch chuyển tới' }), scene, h('button', { type: 'button', text: 'Dịch chuyển', onclick: () => act('teleport', { scene: Number(scene.value) }) })),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', text: 'Trả lại điểm tiềm năng', onclick: () => act('points-reset', {}, 'Trả lại toàn bộ điểm tiềm năng đã phân bổ?') }),
+        h('button', { type: 'button', text: r.vipTitle ? 'Gỡ danh hiệu Võ Lâm Chí Tôn' : 'Trao danh hiệu Võ Lâm Chí Tôn', onclick: () => act('title', { vip: !r.vipTitle }) }),
+        h('button', { type: 'button', class: 'danger', text: 'Đưa ra khỏi game', disabled: !r.online, onclick: () => act('kick', {}, `Đưa ${r.name} ra khỏi game?`) })),
+      h('div', { class: 'row' }, h('span', { text: `Mật khẩu tài khoản ${r.account}` }), password,
+        h('button', { type: 'button', text: 'Đặt mật khẩu', onclick: () => { const pw = password.value; if (pw) act('password', { password: pw }, `Đặt mật khẩu mới cho tài khoản ${r.account}?`); } }))));
+}
+
+function itemTable(rows, worn) {
+  if (!rows.length) return h('p', { class: 'muted', text: worn ? 'Chưa mặc trang bị nào.' : 'Túi trống.' });
+  return h('div', { class: 'tbl-wrap' }, h('table', {},
+    h('thead', {}, h('tr', {}, h('th', { text: worn ? 'Vị trí' : 'Ô' }), h('th', { text: 'Vật phẩm' }), h('th', { class: 'num', text: 'Số lượng' }), h('th', { class: 'num', text: 'Mã' }), h('th'))),
+    h('tbody', {}, rows.map(it => h('tr', {},
+      h('td', { text: worn ? slotName(it.slot) : String(it.slot - 99) }), h('td', { text: it.name }),
+      h('td', { class: 'num', text: fmt(it.count) }), h('td', { class: 'num muted', text: String(it.id) }),
+      h('td', { class: 'actions' },
+        !worn && it.count > 1 ? h('button', { type: 'button', text: 'Bớt 1', onclick: () => act('item-remove', { slot: it.slot, count: 1 }) }) : null,
+        h('button', { type: 'button', class: 'danger', text: worn ? 'Xóa' : 'Xóa hết', onclick: () => act('item-remove', { slot: it.slot }, `Xóa ${it.count} × ${it.name}?`) })))))));
+}
+
+function itemsTab(r) {
+  const kind = h('select', {}, [['gear', 'Trang bị nhân vật'], ['mount', 'Trang bị thú cưỡi'], ['other', 'Vật phẩm khác'], ['all', 'Tất cả']].map(([v, t]) => h('option', { value: v, text: t })));
+  const search = h('input', { type: 'search', placeholder: 'Lọc theo tên hoặc mã…' });
+  const pick = h('select', { class: 'grow', size: 8, style: 'width:100%' });
+  const count = h('input', { type: 'number', class: 'small', value: '1', min: '1', max: '9999' });
+  const wear = h('button', { type: 'button', text: 'Mặc ngay' });
+  const add = h('button', { type: 'button', class: 'primary', text: 'Thêm vào túi' });
+  const isGear = d => d.kind === 2 && d.position >= 1 && d.position < 21;
+  function fill() {
+    const q = search.value.trim().toLowerCase(), k = kind.value;
+    const list = catalog.items.filter(d => (k === 'all' || (k === 'gear' ? isGear(d) : k === 'mount' ? d.kind === 2 && d.position >= 21 : d.kind !== 2))
+      && (!q || d.name.toLowerCase().includes(q) || String(d.id) === q));
+    pick.replaceChildren(...list.map(d => h('option', { value: String(d.id), text: `${d.name} · ${d.kind === 2 ? slotName(d.position) : 'tối đa ' + d.stack + '/ô'} · #${d.id}` })));
+    if (list.length) pick.selectedIndex = 0;
+    sync();
+  }
+  function sync() {
+    const d = catalog.items.find(d => String(d.id) === pick.value);
+    add.disabled = !d; wear.disabled = !d || !isGear(d);
+  }
+  kind.addEventListener('change', fill); search.addEventListener('input', fill); pick.addEventListener('change', sync);
+  add.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), count: Number(count.value) }));
+  wear.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), equip: true }));
+  fill();
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: 'Thêm trang bị / vật phẩm' }),
+      h('div', { class: 'row' }, kind, search), h('div', { class: 'row' }, pick),
+      h('div', { class: 'row' }, h('span', { text: 'Số lượng' }), count, add, wear,
+        h('span', { class: 'muted', text: '"Mặc ngay" thay trang bị đang mặc ở cùng vị trí; món cũ chuyển vào túi.' }))),
+    h('div', { class: 'card' }, h('h2', { text: `Đang mặc (${r.worn.length})` }), itemTable(r.worn, true)),
+    h('div', { class: 'card' }, h('h2', { text: `Túi đồ (${r.bag.length} / ${r.pages * 30} ô)` }), itemTable(r.bag, false)));
+}
+
+function skillsTab(r) {
+  const known = new Map(r.skills.map(s => [s.id, s]));
+  const rows = catalog.skills.filter(s => r.learnable.includes(s.id));
+  const all = h('input', { type: 'number', class: 'small', value: String(catalog.maxLevel), min: '1', max: String(catalog.maxLevel) });
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: 'Học nhanh' }),
+      h('div', { class: 'row' }, h('span', { text: `Học toàn bộ ${rows.length} kỹ năng của ${partyName(r.party)} và kỹ năng chung ở cấp` }), all,
+        h('button', { type: 'button', class: 'primary', text: 'Học tất cả', onclick: () => act('skills', { level: Number(all.value) }) }))),
+    h('div', { class: 'card' }, h('h2', { text: 'Từng kỹ năng' }), h('div', { class: 'tbl-wrap' }, h('table', {},
+      h('thead', {}, h('tr', {}, h('th', { text: 'Kỹ năng' }), h('th', { text: 'Loại' }), h('th', { class: 'num', text: 'Cấp' }), h('th'))),
+      h('tbody', {}, rows.map(s => {
+        const k = known.get(s.id);
+        const level = h('input', { type: 'number', class: 'small', value: String(k?.level || 0), min: '0', max: String(catalog.maxLevel) });
+        return h('tr', {}, h('td', { text: s.name }), h('td', { class: 'muted', text: partyName(s.party) }),
+          h('td', { class: 'num' }, level),
+          h('td', { class: 'actions' },
+            h('button', { type: 'button', text: k ? 'Lưu' : 'Học', onclick: () => act('skills', { skillId: s.id, level: Number(level.value) || 1 }) }),
+            k ? h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('skills', { skillId: s.id, level: 0 }, `Xóa kỹ năng ${s.name}?`) }) : null));
+      }))))));
+}
+
+function mountsTab(r) {
+  const model = h('select', { class: 'grow' }, catalog.mounts.map(m => h('option', { value: String(m.id), text: `${m.name} · #${m.id}` })));
+  const max = h('input', { type: 'checkbox', checked: true });
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: 'Thêm thú cưỡi' }),
+      h('div', { class: 'row' }, model, h('label', {}, max, ' Nuôi tối đa (cấp, tư chất, kỹ năng)'),
+        h('button', { type: 'button', class: 'primary', text: 'Thêm', disabled: r.mounts.length >= r.mountSlots, onclick: () => act('mount-add', { horseId: Number(model.value), max: max.checked }) })),
+      r.mounts.length >= r.mountSlots ? h('p', { class: 'muted', text: 'Chuồng thú đã đầy.' }) : null),
+    h('div', { class: 'card' }, h('h2', { text: `Chuồng thú (${r.mounts.length} / ${r.mountSlots})` }),
+      !r.mounts.length ? h('p', { class: 'muted', text: 'Chưa có thú cưỡi.' }) : h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { text: 'Thú cưỡi' }), h('th', { class: 'num', text: 'Cấp' }), h('th', { text: 'Phẩm chất' }), h('th', { class: 'num', text: 'Trang bị' }), h('th'))),
+        h('tbody', {}, r.mounts.map(m => h('tr', {},
+          h('td', {}, m.name, m.riding ? h('span', { class: 'muted', text: ' · đang cưỡi' }) : null),
+          h('td', { class: 'num', text: String(m.grade) }), h('td', { text: QUALITY[m.quality] ?? String(m.quality) }),
+          h('td', { class: 'num', text: String(m.gear.length) }),
+          h('td', { class: 'actions' }, h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('mount-remove', { mountId: m.id }, `Xóa thú cưỡi ${m.name}? Trang bị của thú sẽ về túi.`) }))))))));
+}
+
+function extraTab(r) {
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: 'Kinh mạch' }),
+      h('p', { text: `Tầng ${r.meridian.tier} · Khí Hải ${r.meridian.qihaiDone}/${r.meridian.qihaiTotal}` }),
+      h('button', { type: 'button', text: 'Mở toàn bộ kinh mạch', onclick: () => act('meridian', {}, 'Mở toàn bộ kinh mạch và Khí Hải cho nhân vật này?') })),
+    h('div', { class: 'card' }, h('h2', { text: 'Gói VIP' }),
+      h('p', { class: 'muted', text: 'Cấp tối đa, toàn bộ kỹ năng của phái ở cấp tối đa, kinh mạch đầy đủ, bộ trang bị VIP (trang bị đang mặc chuyển vào túi), túi 10 trang, 5 thú cưỡi tối đa kèm trang bị thú, danh hiệu Võ Lâm Chí Tôn, tiền và vật phẩm tiêu hao.' }),
+      h('button', { type: 'button', class: 'primary', text: 'Trao gói VIP', onclick: () => act('vip', {}, `Trao gói VIP cho ${r.name}? Thao tác này ghi đè cấp, tiền, kinh mạch và trang bị đang mặc.`) })));
+}
+
+$('login-form').addEventListener('submit', e => { e.preventDefault(); token = $('token').value.trim(); start(); });
+$('logout').addEventListener('click', () => logout());
+$('reload').addEventListener('click', () => { loadRoles().catch(e => toast(e.message, false)); if (current) openRole(current.id); });
+$('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadRoles().catch(e => toast(e.message, false)), 250); });
+if (token) start(); else logout();
+</script>
+</body>
+</html>

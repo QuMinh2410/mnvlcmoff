@@ -12,4 +12,7 @@ module.exports = {
   maxBufferedBytes: positive('MAX_BUFFERED_BYTES', 1048576),
   // Name-only login without a password: tests and offline development only.
   openLogin: process.env.OPEN_LOGIN === '1',
+  // Admin panel (/admin/): off unless ADMIN_TOKEN has >= 16 characters; loopback only unless ADMIN_REMOTE=1.
+  adminToken: process.env.ADMIN_TOKEN || '',
+  adminRemote: process.env.ADMIN_REMOTE === '1',
 };

@@ -89,6 +89,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === "/healthz") return json({ ...health(clients.size, draining), storage: { database: sqlStore ? "mysql" : "json", sessions: process.env.REDIS_URL ? "redis" : "memory" }, instances: world.instances.size, persistence: { dirtyRevision: checkpoint.revision, savedRevision: checkpoint.saved, error: checkpoint.lastError } }, draining || checkpoint.lastError ? 503 : 200);
     if (draining) return json({ ok: false, error: "unavailable" }, 503);
+    if (await admin.handle(req, res, p, clientIp(req))) return;
     if (p.endsWith("vlcm.client.json"))
       return json({
         api: "/lapi",
@@ -310,6 +311,25 @@ const titles = require("./gameplay/titles.cjs")({send,roles:()=>db.roles,clients
 const titleTimer=setInterval(()=>titles.sync(),2000);titleTimer.unref();
 const ranking = require("./gameplay/ranking.cjs")({send, roles:()=>db.roles, clients, writeItem:gameplay.inventory.writeItem});
 const appearance=require("./gameplay/appearance.cjs");
+let accounts;
+const admin = require("./admin/http.cjs")({
+  token: config.adminToken, allowRemote: config.adminRemote,
+  roles: () => db.roles, save, flush: () => checkpoint.flush(), scenes,
+  init: r => gameplay.init(r), grant: (r, id, count) => gameplay.inventory.grant(r, id, count),
+  online: r => { const ws = owners.get(r.id); return ws?.readyState === 1 ? ws : null; },
+  // Same packets the game sends after a purchase or an equipment change.
+  refresh: ws => {
+    gameplay.self(ws); gameplay.sheet(ws);
+    gameplay.inventory.snapshot(ws); gameplay.inventory.body(ws); gameplay.inventory.wallet(ws);
+    const r = ws.role, look = w => { w.u32(r.id); appearance.write(w, r); };
+    if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look);
+    else send(ws, 116, look);
+  },
+  notice: (ws, text) => send(ws, 112, w => w.u8(1).str(text)),
+  kick: ws => ws.close(4000, "Admin update"),
+  transfer: transferScene, landing: landingPoint, accounts: () => accounts,
+});
+if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN is shorter than 16 characters: admin panel disabled");
 function writeEntity(w, r) {
   w.u32(r.id)
     .u8(1)
@@ -567,11 +587,15 @@ async function bootstrap() {
     tickets = sessions.scope("mct:ticket:", 120000, TICKET_LENGTH);
   }
   const { JsonAccounts, MysqlAccounts } = require("./auth/accounts.cjs");
+  accounts = sqlStore ? new MysqlAccounts(sqlStore.pool) : new JsonAccounts(() => db, save);
   portal = require("./auth/portal.cjs").createPortal({
-    accounts: sqlStore ? new MysqlAccounts(sqlStore.pool) : new JsonAccounts(() => db, save),
+    accounts,
     sessions: portalSessions, remember: rememberTokens, tickets, server: sv, roles: () => db.roles,
   });
-  server.listen(Number(process.env.PORT || 3100), "127.0.0.1", () => console.log("Local client: http://localhost:" + (process.env.PORT || 3100) + "/choi/"));
+  server.listen(Number(process.env.PORT || 3100), "127.0.0.1", () => {
+    console.log("Local client: http://localhost:" + (process.env.PORT || 3100) + "/choi/");
+    if (admin.enabled) console.log("Admin panel: http://localhost:" + (process.env.PORT || 3100) + "/admin/");
+  });
 }
 bootstrap().catch(async () => {
   console.error("Startup failed: check storage connectivity and migrations");

@@ -127,6 +127,15 @@ fi
 export PORT STATE_FILE="$DATA/state.json" MYSQL_URL= REDIS_URL=
 if [ "$OPEN_LOGIN_MODE" = 1 ]; then export OPEN_LOGIN=1; URL="http://localhost:$PORT/choi/"
 else unset OPEN_LOGIN; URL="http://localhost:$PORT/"; fi
+# Admin panel token: generated once into .local/admin-token unless ADMIN_TOKEN is already set.
+if [ -z "${ADMIN_TOKEN:-}" ]; then
+  if [ ! -s "$DATA/admin-token" ]; then
+    (umask 077; node -e 'process.stdout.write(require("crypto").randomBytes(24).toString("hex"))' > "$DATA/admin-token")
+  fi
+  ADMIN_TOKEN="$(cat "$DATA/admin-token")"
+fi
+export ADMIN_TOKEN
+unset ADMIN_REMOTE
 
 node -e 'const s=require("net").createServer();s.once("error",()=>process.exit(1));s.listen(+process.argv[1],"127.0.0.1",()=>s.close())' "$PORT" \
   || die "Port $PORT is in use. Choose another: ./run.sh --port 3200"
@@ -139,6 +148,7 @@ else
   log "Register: http://localhost:$PORT/dang-ky/"
   log "Login:    $URL"
 fi
+log "Admin:    http://localhost:$PORT/admin/  (token: $ADMIN_TOKEN)"
 log "Stop with Ctrl+C."
 
 if [ "$OPEN_BROWSER" = 1 ] && { [ "$(uname -s)" = Darwin ] || [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; }; then
