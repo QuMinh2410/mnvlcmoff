@@ -12,6 +12,7 @@ For architecture and internals, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
 
 ## Requirements
 
+- **Linux, macOS or Windows.** Production runs on Ubuntu 22.04. For a local run on any of them, the repository root has `run.sh` and `run.bat`, which go from zero to a running server (see the root `README.md`). On Windows, one test (`multiplayer.test.cjs`) is skipped because it needs POSIX `SIGTERM`.
 - **Node.js 20 or newer.** `redis`, `playwright` and `@redis/*` declare `engines: >=20`. Ubuntu 22.04's own `nodejs` package (v12) is too old. This host runs Node 24 LTS from the NodeSource apt repository:
 
   ```bash
@@ -27,13 +28,15 @@ For architecture and internals, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
 ## Install and run locally
 
 ```bash
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci   # Playwright is only used by data-capture tooling
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci   # Playwright browsers are not needed (see note below)
 npm start                                   # http://127.0.0.1:3100/choi/
 ```
 
+`playwright` and `acorn` are still listed in `package.json`, but nothing in this tree requires them. They belonged to the data-capture scripts (`capture-*.cjs`, `smoke-*.cjs`), which are not in the repository.
+
 Players register at `/dang-ky/` and log in with a password through the portal at `/` (see [Accounts and login](#accounts-and-login)). For local experiments, `OPEN_LOGIN=1` restores the old name-only login in the game's dev lobby.
 
-Game state is stored in `server/storage/state.json`. To run a separate instance that doesn't touch it:
+Without `MYSQL_URL`, game state is stored in `server/storage/state.json`. To run a separate instance that doesn't touch it:
 
 ```bash
 PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs
@@ -99,6 +102,19 @@ The shipped client already contains the publisher's full portal flow. It only ne
 - **Absolute URLs:** the client only follows absolute portal and game URLs, so `vlcm.client.json` (`portal`) and the portal's server entries (`page`, `http`) are built from the request's `Host` and `X-Forwarded-Proto` headers.
 - **Register button:** the portal's built-in "Đăng ký" button pointed at the publisher's site. The server swaps that literal in the obfuscated string table (`server/src/auth/client-strings.cjs`) for `/dang-ky/` while serving the JS. The files under `client/` are unchanged.
 
+## Scripts
+
+All scripts live in `server/scripts/`. `migrate`, `import-state` and `backup-state` require `MYSQL_URL`. `set-password` and `make-vip` use MySQL when `MYSQL_URL` is set and the JSON state file (`STATE_FILE`) otherwise. Export `/etc/mongchiton.env` first on the production host.
+
+| Script | Purpose |
+|---|---|
+| `migrate.cjs` (`npm run db:migrate`) | Applies `server/migrations/*.sql` in order, tracked in `schema_migrations` |
+| `import-state.cjs` (`npm run db:import`) | Copies a JSON state file into MySQL (dry run unless `--apply`) |
+| `backup-state.cjs` | Dumps characters to a JSON file (`BACKUP_STATE_FILE`) |
+| `set-password.cjs <account>` | Sets an account password, read from stdin (`--allow-weak` skips the rules) |
+| `make-vip.cjs <account-or-name>` | Gives one character the admin VIP package (see below) |
+| `client-data.cjs [table.json]` | Decrypts the client's `.vres` data tables into `resolved-data/client-data/` |
+
 ## VIP characters (admin)
 
 `server/scripts/make-vip.cjs <account-or-name>` gives one character the admin VIP package: level 200, every skill of its sect at level 200, both meridian tiers and all Khí Hải complete, the local VIP gear set (`server/data/vip-gear.json`, 14 worn slots plus 4 mount-gear slots), five top mounts at grade 100 with VIP mount gear, the exclusive title "Võ Lâm Chí Tôn" (`titles.cjs` id 3, flag `role.vipTitle`), currency and consumables. VIP stats are local balance, not original data. The server rewrites every character on each checkpoint, so stop it first:
@@ -142,7 +158,7 @@ If nginx is used, proxy both HTTP and the WebSocket path `/ws` to `127.0.0.1:310
 
 ```bash
 curl http://127.0.0.1:3100/healthz     # 200 when healthy; 503 while draining or after a failed save
-npm test                               # 112 unit/integration tests (node:test)
+npm test                               # 124 tests in 40 files (node:test); spawning tests set OPEN_LOGIN=1 themselves
 node --test server/tests/jump.test.cjs # a single test file
 ```
 
@@ -173,6 +189,14 @@ Stop the game server and back up the state file before you import.
 - **This GitHub repository is public.** `server/config/resources.json` (the client resource key) and `server/storage/` (character state and backups) are committed and therefore public.
 
 ## Changelog
+
+**2026-12-02: documentation refresh**
+- Rewrote the repository root `README.md` (it held only a title).
+- Added `run.sh` (Linux/macOS) and `run.bat` + `run.ps1` (Windows) at the repository root: they find or download a portable Node.js, run `npm ci`, and start the server on `.local/state.json`.
+- Windows support: `persistence/checkpoint.cjs` no longer fsyncs the state directory on Windows (that fails with `EPERM` there) and retries the rename briefly when antivirus or OneDrive holds the file. `multiplayer.test.cjs` is skipped on Windows because it needs POSIX `SIGTERM`.
+- Updated this README: test count (124), a scripts table, supported platforms, and the unused `playwright`/`acorn` dependencies.
+- Fixed stale lines in `CLAUDE.md`, `server/README.md`, `docs/ARCHITECTURE.md` and `.env.example` (name-only login, missing scripts, files described as "not in git").
+- Verified: Windows 11 (Node 22 and a downloaded Node 24) passes 123 tests with 1 skipped. Before the fix, 6 tests failed there. Ubuntu 24.04 with no Node.js installed (`run.sh` downloaded Node 24) passes 124/124. On both, register → portal login → ticket → game login → character creation worked and was saved.
 
 **2026-11-30: account registration and password login**
 - Added the registration page `/dang-ky/` (`server/public/dang-ky.html`), which matches the portal's style and works on mobile.

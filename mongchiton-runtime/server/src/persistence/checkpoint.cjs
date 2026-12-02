@@ -1,5 +1,16 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const WINDOWS = process.platform === 'win32';
+// On Windows, antivirus or sync clients (OneDrive) can hold the target open for a moment: retry briefly.
+async function rename(from, to) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await fs.rename(from, to); }
+    catch (error) {
+      if (!WINDOWS || attempt >= 9 || !['EPERM', 'EACCES', 'EBUSY'].includes(error.code)) throw error;
+      await new Promise(resolve => setTimeout(resolve, 20 * (attempt + 1)));
+    }
+  }
+}
 // Single writer: captured revisions cannot overtake one another.
 class Checkpoint {
   constructor(file, snapshot, { intervalMs = 1000, onError = () => {}, write = null } = {}) {
@@ -18,9 +29,12 @@ class Checkpoint {
       await fs.mkdir(path.dirname(this.file), { recursive: true });
       const handle = await fs.open(this.file + '.tmp', 'w', 0o600);
       try { await handle.writeFile(payload); await handle.sync(); } finally { await handle.close(); }
-      await fs.rename(this.file + '.tmp', this.file);
-      const directory = await fs.open(path.dirname(this.file),'r');
-      try { await directory.sync(); } finally { await directory.close(); }
+      await rename(this.file + '.tmp', this.file);
+      // Windows cannot fsync a directory (EPERM); NTFS makes the rename durable without it.
+      if (!WINDOWS) {
+        const directory = await fs.open(path.dirname(this.file),'r');
+        try { await directory.sync(); } finally { await directory.close(); }
+      }
       this.saved = revision; this.lastError = null;
     })();
     try { await this.running; } catch (error) { this.lastError = error.code || 'save_failed'; throw error; }

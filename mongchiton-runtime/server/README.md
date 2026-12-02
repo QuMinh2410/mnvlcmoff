@@ -10,19 +10,26 @@ server/
 │   ├── gameplay/     # Combat, thuộc tính, kỹ năng và auto
 │   ├── world/        # Bản đồ và vùng nhìn thấy
 │   ├── network/      # Mã hóa gói tin và giới hạn lưu lượng
+│   ├── auth/         # Tài khoản, portal /lapi, giới hạn đăng nhập
+│   ├── combat/       # Hiệu ứng, kỹ năng, mục tiêu, thời gian hồi
+│   ├── movement/     # Nhảy
+│   ├── map/          # Va chạm địa hình (VMAP)
 │   ├── session/      # Phiên đăng nhập
 │   ├── database/     # MySQL
 │   ├── cache/        # Redis
 │   ├── persistence/  # Lưu trạng thái
 │   ├── monitoring/   # Health và số liệu vận hành
 │   └── config/       # Đọc cấu hình môi trường
-├── data/             # Danh mục kỹ năng
-├── config/           # Khóa tài nguyên riêng, không đưa lên Git
-├── storage/          # Trạng thái JSON dự phòng và backups, không đưa lên Git
+├── data/             # Danh mục kỹ năng, thú cưỡi, kinh mạch, nhiệm vụ, đồ VIP
+├── config/           # Khóa tài nguyên client và cấu hình hiệu ứng kỹ năng (có trong Git)
+├── storage/          # Trạng thái JSON dự phòng và backups (có trong Git; chỉ file .sql bị bỏ qua)
+├── public/           # Trang đăng ký /dang-ky/
 ├── migrations/       # Cấu trúc cơ sở dữ liệu
-├── scripts/          # Migrate, import và backup
+├── scripts/          # Migrate, import, backup, đặt mật khẩu, VIP, giải mã dữ liệu client
 └── tests/            # Test đơn vị và tích hợp
 ```
+
+> Lưu ý: các script `capture-*.cjs`, `smoke-*.cjs`, `download-missing-terrain.cjs` và `report-world-coverage.cjs` nhắc tới bên dưới **không có trong repo này**. Thư mục `scripts/` chỉ có `migrate`, `import-state`, `backup-state`, `set-password`, `make-vip` và `client-data`.
 
 `config/resources.json` chứa khóa tài nguyên. `storage/state.json` là đường dẫn mặc định khi chạy bằng JSON; `storage/backups/` giữ các bản sao trước đây. Có thể chỉ định file khác bằng `STATE_FILE`. Khi có `MYSQL_URL`, dữ liệu nhân vật vẫn được đọc/ghi qua MySQL; việc sắp xếp thư mục không đổi cơ sở dữ liệu.
 

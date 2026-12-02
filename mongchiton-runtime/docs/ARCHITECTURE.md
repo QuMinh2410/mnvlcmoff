@@ -42,12 +42,12 @@ Phụ thuộc (`package.json`): `ws` (WebSocket), `mysql2`, `redis`, `acorn` và
 ### 2.1 Chạy
 
 ```bash
-npm install
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 npm start                       # node server/index.cjs → http://127.0.0.1:3100/choi/
 curl http://127.0.0.1:3100/healthz
 ```
 
-Đăng nhập chỉ cần nhập tên tài khoản, không có mật khẩu. Muốn chạy một instance riêng để thử nghiệm:
+Người chơi đăng ký ở `/dang-ky/` và đăng nhập bằng mật khẩu qua portal ở `/` (xem mục 3.0). Đặt `OPEN_LOGIN=1` để dùng lại kiểu đăng nhập chỉ cần tên (chỉ cho dev/test). Muốn chạy một instance riêng để thử nghiệm:
 
 ```bash
 PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs
