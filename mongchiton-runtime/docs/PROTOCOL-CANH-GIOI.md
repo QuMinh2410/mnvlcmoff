@@ -11,7 +11,9 @@ Read out of the original client, build `7c1bebf98598`.
    (`realm()` + look kind 52). It has no packets of its own.
 2. **Cảnh giới (Jingjie)** — the ten-realm Tàng Kinh Các progression, the third tab of the
    character window's "Mạch / Rèn luyện / Cảnh Giới / Đan điền" group. That is what the rest of
-   this document describes. It is **not** implemented.
+   this document describes, and it is implemented in `server/src/gameplay/jingjie.cjs` — with
+   sampled balance numbers; see "What was implemented, and with which numbers" below before
+   trusting any figure in `server/data/jingjie.json`.
 
 Opcodes and readers for the whole tab group are in `chunk-R36NKMCD.js`: `p` (client → server),
 `f` (server → client), `x` (system enum), `M` (status), `A` (Cảnh giới actions), `U` (config
@@ -88,18 +90,31 @@ These are the only Cảnh giới numbers in the client; everything else arrives 
   nâng vượt cảnh giới". The page's button-coordinate arrays `W` and `P` hold exactly 10 entries
   and `viewLevel()` falls back to `top = 10`. Entry requirement: the level-60 daily dungeon
   Tàng Kinh Các.
-- **Upgrade material**: "Nâng cấp cần thu thập đủ 《Tàng Kinh Bí Quyển》" — that is
-  `config.itemId` / `config.itemStone`; the numeric item id is not in the client.
+- **The ten floors are real scenes**, 20231–20240 in `resolved-data/volamcm/scenes.json`, named
+  "Tàng Kinh Các 1".."Tàng Kinh Các 10" (`pathName` `cangjingge`, then `cangjinggeshangceng` from
+  floor 8), all `isFuben: true, fubenType: 1`. So `floor` N corresponds to scene 20230 + N.
+- **Upgrade material**: "Nâng cấp cần thu thập đủ 《Tàng Kinh Bí Quyển》", which
+  `chunk-NZQHGTL2` also hard-codes as the fallback name "Tàng Kinh Quyển". The **item id is
+  1318**, from the item → panel map `Tct` in `main.js`: `0x526` → `meridian:open` with
+  `tab: 'jingjie'` (decode with `decode-chunk.cjs main.js 20000`; the default 1200-string window is
+  far too small for `main.js`). That is `config.itemId` / `config.itemStone`. No icon for 1318
+  exists in the mirror.
 - **Vị Liệt Tiên Ban** (the `weilie` flag), from `chunk-3LTENEVM.js` `V.weilieGain` and the
   tooltip key: character attributes **+8888 tấn công, +5888 phòng thủ, +288888 sinh lực,
   +288 bạo kích, +588 né tránh**, plus the special "10% chance to trigger 3 s of invincibility;
   defence +20%, hp +50%".
 
-## Blocked on
+- Entry requirement, recorded but **deliberately not enforced on this server**: clearing Tàng Kinh
+  Các floor N before lĩnh ngộ realm N ("Thông qua Tàng Kinh Các thứ N"), and the dungeon's own
+  level-60 daily unlock. The dungeon is quest/daily content that does not exist here, so gating on
+  it would make all ten realms permanently unreachable. `floor` defaults to `top`, i.e. the
+  requirement is treated as already met; the **character-level** requirement 60 is kept.
 
-**There is no Cảnh giới balance table in the client.** The ten realm rows — names, `desc`,
-per-realm `atk`/`def`/`hp`/`mp`/`sp`, the võ học tầng bonuses, `itemId`/`itemCount`, `prob`,
-`zhufuMax` — are delivered only by S750 with `system = 3`.
+## What was implemented, and with which numbers
+
+`server/src/gameplay/jingjie.cjs` + `server/data/jingjie.json` + `server/tests/jingjie.test.cjs`.
+
+**There is still no Cảnh giới balance table in the client**, and nothing in this work changed that:
 
 - `server/scripts/client-data.cjs` decrypts every `data/*.json` the bundles reference. The names
   recovered from the decoded string tables of every file under `src/` are the 27 already in
@@ -107,22 +122,88 @@ per-realm `atk`/`def`/`hp`/`mp`/`sp`, the võ học tầng bonuses, `itemId`/`it
   `.vres` files in the mirror confirms it: 27 are those tables, the remaining 209 are scene JSON
   and VMAP terrain. The nearest thing is `kungfu.json`, which carries Dịch Cân Kinh, Độc Cô Cửu
   Kiếm and Giáng Long 18 Chưởng — not Cảnh giới.
-- The realm progression also depends on the Tàng Kinh Các dungeon (`floor`), which is a separate
-  unimplemented system; without it `floor` stays 0 and no realm is reachable.
+- The realm names are not in the client either. Grepping `境界` across the decoded string table of
+  every chunk returns only UI labels (`境界名称：`, `境界状态：`, `境界-位列仙班已激活`, …), and
+  `res/ui/jingjie/` holds only numbered silhouettes with no baked-in text.
 
-So the table has to be observed from the original server (one S750 with `system = 3`) before
-`server/src/gameplay/jingjie.cjs` can be written. Inventing ten realms of attributes, item
-costs and success rates would violate the data-fidelity rule. The protocol above is complete.
+So, with the repo owner's explicit authorisation ("phần tỉ lệ chi phí cứ cho sample để có cảm giác
+nâng cấp là được"), the realm rows are a **local balance sample**, kept strictly out of
+`resolved-data/client-data/`:
 
-Once the table exists, the module is a sibling of `meridian.cjs`:
+| field | provenance |
+|---|---|
+| `top` = 10, `levels[].id` | captured |
+| `levels[9].name` "Vị Liệt Tiên Ban" | captured (`境界-位列仙班已激活`) |
+| `weilie` (+8888 atk, +5888 def, +288888 hp, +288 crit, +588 dodge, and the 10% / 3 s invincibility + def 20% + hp 50% special) | captured verbatim |
+| `itemStone` / `levels[].itemId` = 1318, name `Tàng Kinh Bí Quyển` | captured |
+| `minLevel` = 60 | captured |
+| `levels[0..8].name` | **sampled** |
+| `levels[].desc` / `descTupo` | **sampled** (written for this server) |
+| `levels[].atk/def/hp/mp/sp` | **sampled** |
+| `levels[].attPhai/attGiangHo/attOther` | **sampled** |
+| `levels[].itemCount`, `prob`, `zhufuMax`, `zhufuPerFail` | **sampled** |
+| item 1318's icon (5611) | **sampled** — borrowed from 2042 Bí Kíp Giáng Long |
 
-- deps `{ send, save, onChange, random }`; `init(r)` seeds
-  `r.jingjie = { level, floor, zhufu, weilie, open }`; `add(r)` returns the
-  `[atk, def, crit, dodge, hp, mp, pp]` vector `gameplay.cjs` folds in next to `meridianAdd`
-  (realms fill atk/def/hp/mp/pp, and `weilie` adds the five captured numbers above), while
-  `attPhai`/`attGiangHo`/`attOther` are a skill-level bonus the skill runtime reads.
-- packets with fixed inbound sizes for `validate()`: **740 → 5, 743 → 5**.
-- role fields an admin panel would edit: `jingjie.level` (0..`top`), `jingjie.floor`,
-  `jingjie.zhufu`, `jingjie.weilie`, `jingjie.open`.
-- Do not touch `appearance.cjs` realm (look kind 52) while doing it: that is the skill-level
-  badge of item 1 above, a different system that happens to share the word and the art folder.
+Notes on the samples, all restated in `jingjie.json`'s `"source"` / `"_sampled"` fields:
+
+- The nine invented names follow the standard ten-step wuxia realm ladder that *ends* in
+  位列仙班 — which is exactly the captured top realm, so the ladder is a well-motivated guess, but
+  it is still a guess.
+- Attributes rise ~1.5× per realm (atk 80 → 3080, def = 0.6·atk, hp = 20·atk, mp = 5·atk,
+  sp = 0.5·atk). The ten realms together give about +9085 atk, +5451 def, +181700 hp, +45425 mp,
+  +4505 sp, deliberately the same order of magnitude as the captured Vị Liệt Tiên Ban capstone so
+  the ladder and its reward stay in proportion.
+- `itemCount` rises 10 → 400 and `prob` falls 8000 → 800 per ten-thousand, shaped like
+  `weapon.json`'s `upRate`. `zhufuMax` rises 300 → 900; 900 is the only blessing number the client
+  states anywhere, but that line belongs to the sibling Luyện thể panel's single global
+  `luckyGoal`, so the top realm was merely lined up with it rather than derived from it.
+- Blessing: each failure banks `zhufuPerFail` = 30, the effective rate is
+  `prob + zhufu/zhufuMax × (10000 − prob)`, and a full bar is a guaranteed breakthrough. It is
+  never reset by a day roll ("Trị chúc phúc được giữ qua ngày").
+- `attPhai`/`attGiangHo`/`attOther` total +3 / +3 / +3 across the ten realms, matching the one
+  tầng figure the client does state ("tất cả cấp võ công sẽ được +3", Kinh mạch). They are
+  returned by `tiers(r)`, **not** folded into `add(r)`: they are skill levels, and the skill
+  runtime owns those.
+- The weilie special (a 10% proc and two percentage multipliers) cannot be expressed in the
+  additive stat vector, so `special(r)` exposes it instead of it being silently dropped. No combat
+  integration is claimed.
+- `appearance.cjs`'s `realm()` / look kind 52 was not touched: that is the skill-level badge of
+  item 1 at the top of this document, a different system that happens to share the word and the
+  art folder.
+
+## Integration checklist
+
+**Factory** — `require("./jingjie.cjs")({ send, save, onChange, random?, now? })`:
+
+- `send`, `save` as everywhere else; `onChange(ws)` should do what `meridian.cjs`'s does
+  (`sheet`, `self`, `inventory.snapshot`, and the 116 appearance rebroadcast).
+- Register in `gameplay.cjs`: `jingjie.init(r)` inside `init`, `jingjie.handle(ws, id, b)` in the
+  handler chain (it returns `false` for any `system` other than 3, so its position relative to
+  `meridian.handle` and `dantian.handle` does not matter), `jingjie.login(ws)` on login, and
+  `jingjie.add(r)` folded into `stats()` next to `meridianAdd`. `jingjie.tiers(r)` belongs to the
+  skill runtime, `jingjie.special(r)` to combat; neither belongs in `stats()`.
+- `server/src/gameplay/inventory.cjs` already splices `meridian.json`'s `items` into its item
+  definitions; `jingjie.json`'s `items` (1318 Tàng Kinh Bí Quyển) needs the same treatment or the
+  material will not exist in the local catalog at all.
+
+**Packet ids and body sizes for `validate()`** — `module.exports.packets.sizes`:
+
+| id | dir | size | note |
+|---|---|---|---|
+| 740 | C | 5 | shared with `meridian.cjs` and `dantian.cjs`; the same 5 everywhere |
+| 743 | C | 5 | `u8 op` · `i32 value`; the client always sends `state.level + 1` |
+| 750 | S | — | config, `system = 3` |
+| 755 | S | 8 | state |
+| 758 | S | 11 | result, `system = 3` |
+
+**Role fields the admin panel edits** (all under `role.jingjie`):
+
+| field | range | meaning |
+|---|---|---|
+| `level` | 0..10 | realms lĩnh ngộ |
+| `floor` | 0..10 | highest Tàng Kinh Các floor cleared — **a plain role field, there is no dungeon.** It defaults to 10 so the ladder is reachable; set it lower to re-impose the original floor-by-floor gate, or to drive the per-realm button art. |
+| `zhufu` | 0..`levels[level].zhufuMax` | banked chúc phúc |
+| `weilie` | boolean | Vị Liệt Tiên Ban banner and bonus. Set automatically on reaching realm 10; `init()` also forces it on when `level >= top`, so it cannot be cleared out from under a maxed character. |
+
+`open` is not a role field: it is always 1 (see the entry-requirement note above). `init()` clamps
+`level`, `floor` and `zhufu`, so a hand-edited value cannot desync the panel.
