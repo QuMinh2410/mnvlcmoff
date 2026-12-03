@@ -48,6 +48,9 @@ function frames(data) {
   }
   return result;
 }
+// Imported rather than copied so a module and its validator cannot drift apart.
+const arenaSizes = require('../gameplay/arena.cjs').SIZES;
+const duguSizes = require('../gameplay/dugu.cjs').packets.sizes;
 function validate(id, b) {
   const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
@@ -55,6 +58,28 @@ function validate(id, b) {
   if ((id === 2040 || id === 2041) && b.length !== 4) throw Error("packet length");
   const sizes = {801:1,819:10,2:4,3:5,6:4,200:8,201:5,370:0,371:16,372:16,1200:1,1201:5,10051:4};
   if (sizes[id] !== undefined && b.length !== sizes[id]) throw Error("packet length");
+  // Fixed-size packets of the systems read out of the client; each module's doc carries the table.
+  const systemSizes = {
+    ...arenaSizes,                                   // Đấu trường C 900–910
+    ...duguSizes,                                    // Độc Cô C 762–765
+    1123: 2, 1124: 3,                                // Đồ Đằng
+    2160: 6, 2161: 6,                                // Danh vọng
+    880: 4, 882: 0, 884: 4, 885: 8, 887: 9, 889: 0, 893: 5, 897: 4, // Kết hôn (891/895 vary)
+  };
+  if (systemSizes[id] !== undefined && b.length !== systemSizes[id]) throw Error("packet length");
+  // Binh khí bodies depend on the leading op byte, so one size per packet will not do. Unknown ops
+  // are left alone on purpose: weapon.cjs answers them with a refusal instead of dropping the socket,
+  // and it re-checks every size itself, so the two tables have to stay in agreement.
+  const weaponSizes = {
+    780: { 1:1, 2:2, 3:2, 4:2, 5:1, 6:1, 7:5, 100:1 },
+    784: { 1:1, 2:2, 3:2, 4:6, 5:2, 6:5, 7:5, 100:1 },
+    788: { 1:1, 2:5, 3:2, 4:2, 5:2, 6:5, 100:1 },
+  };
+  if (weaponSizes[id]) {
+    if (!b.length) throw Error("weapon length");
+    const want = weaponSizes[id][b[0]];
+    if (want !== undefined && b.length !== want) throw Error("weapon length");
+  }
   if (id === 1) {
     if (b.length < 8) throw Error("hello length");
     const base = b.readUInt16BE(2) + 8;

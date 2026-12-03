@@ -273,3 +273,18 @@ the socket. `weapon.handle` re-checks every size itself, so the two have to stay
 
 After an edit the `live` half should re-send the states: `weapon.state(ws)` sends S795, S794 and all
 three state packets in one go.
+
+## Quest gates are not enforced on this server
+
+The captured table says the first ám khí comes from a quest (`hidden[].method`:
+"Nhiệm vụ ở [Trưởng Lão] nhận được"). Only one quest exists in the captured catalog
+(`server/data/tasks.json`), so enforcing that would make the whole system permanently unreachable
+here. `weapon.cjs` therefore grants grade 1 the first time the ám khí tab is opened, and only then —
+a grade already earned is never reset.
+
+The **level gates stay**, because they are captured and they are the progression worth keeping:
+ám khí 14, cung 60, ống tiêu 68. Below the gate the state packet still reports "not owned", so the
+panel behaves exactly as the original does for a character who has not qualified yet.
+
+The bow and the flute are unaffected: the original acquires those by using their own items, not by a
+quest, and that is what the module does.

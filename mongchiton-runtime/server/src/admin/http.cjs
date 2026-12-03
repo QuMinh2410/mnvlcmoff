@@ -50,7 +50,7 @@ module.exports = function createAdmin({
     skills: skills.map(s => ({ id: s.id, name: s.name, party: s.party, tab: s.tab })),
     skillGroups: SKILL_GROUPS.map(g => ({ key: g.key, name: g.name, tabs: g.tabs })),
     upgradeItems: upgradeItems.map(d => d.id),
-    titles: titleDefinitions.map(d => ({ id: d.id, name: d.name, ranked: !d.holders })),
+    titles: titleDefinitions.map(d => ({ id: d.id, name: d.name, kind: d.value ? 'ranked' : d.earned ? 'earned' : 'granted' })),
     pointNames: POINT_NAMES,
     head: { min: HEAD_MIN, max: HEAD_MAX },
     guildRanks: GUILD_RANKS,
@@ -123,11 +123,12 @@ module.exports = function createAdmin({
       seals: { foot: r.langbaSeals?.footUntil || 0, mount: r.langbaSeals?.mountUntil || 0, learned: !!r.known?.[58007] },
       mall: { day: r.mallPurchases?.day || '', rows: Object.keys(r.mallPurchases?.rows || {}).length },
       titleShowAll: r.titles?.showAll !== false,
-      // `owned` is what the game shows (ranking or grant); `granted` is the admin hand-out itself.
+      // `owned` is what the game shows (ranking, earned or granted); `granted` is the hand-out itself.
       titles: titleDefinitions.map(d => ({
-        id: d.id, name: d.name, ranked: !d.holders,
+        id: d.id, name: d.name,
+        kind: d.value ? 'ranked' : d.earned ? 'earned' : 'granted',
         owned: titleHolders(d, roles()).has(r.id),
-        granted: d.holders ? r.vipTitle === true : (r.titlesGranted || []).includes(d.id),
+        granted: d.flag ? r[d.flag] === true : (r.titlesGranted || []).includes(d.id),
         hidden: (r.titles?.hidden || []).includes(d.id),
       })),
     };

@@ -176,6 +176,28 @@ test("award gates on level 60 and pushes the right balance packet", () => {
   assert.match(h.m.award(h.ws, 1, 1.5), /không hợp lệ/);
 });
 
+test("awardEvent routes every sampled event to the right pool", () => {
+  const h = harness();
+  // Sampled local balance: the keys, not the numbers, are the contract with a future
+  // siege/arena module. Each one still has to land in the pool its event belongs to.
+  for (const [event, sale] of Object.entries(create.earnSale)) {
+    const g = harness();
+    assert.equal(g.m.awardEvent(g.ws, event), null, event);
+    assert.equal(g.m.balance(g.role, sale), create.earn[event]);
+    assert.equal(g.m.balance(g.role, sale === 1 ? 2 : 1), 0, "the other pool is untouched");
+  }
+  assert.equal(h.m.awardEvent(h.ws, "siegeKill", 7), null);
+  assert.equal(h.m.siege(h.role), create.earn.siegeKill * 7);
+  assert.match(h.m.awardEvent(h.ws, "nothingLikeThis"), /không hợp lệ/);
+  assert.match(h.m.awardEvent(h.ws, "siegeKill", 0), /không hợp lệ/);
+  assert.match(h.m.awardEvent(h.ws, "siegeKill", 1.5), /không hợp lệ/);
+  // The level gate is the client's own shop hint, and it is not quest-based.
+  h.role.level = 59;
+  assert.match(h.m.awardEvent(h.ws, "arenaWin"), /cấp 60/);
+  // Everything a siege/arena module needs is reachable from the module surface.
+  assert.deepEqual(Object.keys(h.m.earn).sort(), Object.keys(create.earnSale).sort());
+});
+
 test("prestige resets at Monday 00:00 (UTC+7)", () => {
   assert.equal(create.weekKey(Date.parse("2026-12-04T05:00:00Z")), "2026-11-30");
   // 2026-12-06 18:00Z is already Monday 2026-12-07 01:00 at UTC+7.

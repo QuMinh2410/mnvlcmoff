@@ -94,7 +94,7 @@ The card's own **item id is not in any captured table** (`original-mall.json` ha
 Văn", the engrave material, but not the swap card). `tuteng.cjs` therefore takes `cardItemId` as a
 factory dep: with the default `0` the swap consumes nothing and is labelled local balance.
 
-## Where the attribute comes from — equipment engraving (not implemented)
+## Where the attribute comes from — equipment engraving (implemented)
 
 The attribute itself is created by the **equip** module's "khắc chiến văn" operation, which is a
 different system (strengthen / restar / reroll / engrave / gems / synth / ascend all share one
@@ -130,10 +130,73 @@ Bodies, from the store class in `main.js`:
 
 For `op === Engrave` the client renders those `type` values through `$st`, i.e. as warpaint kinds
 1–4 with `+val%`, and the `max` field is the per-kind cap — the same 5/4/5/4 the panel guide quotes.
-Engraving binds the equipment on success and can destroy it on failure unless a Hồn Phù is used
-(`equip.json` strings `EquipZanWenKeHuaCanvas#战纹刻画失败` / `#成功装备绑定`). None of the odds or
-costs for it were captured, so **do not ship an engrave handler with guessed rates**;
-`tuteng.cjs` exposes `set(item, kind, value)` for an admin edit or a future equip module instead.
+
+### What the captured panel text settles
+
+`equip.json#text` carries the whole engrave panel in Vietnamese, and it answers most of the
+questions the opcode tables leave open. `tuteng.cjs` reads these strings rather than restating
+them, so the behaviour stays traceable:
+
+| key | string | what it fixes |
+|---|---|---|
+| `ZhanWenKeHua_Mediator#图腾战纹` | "`$1` Đồ Chiến Văn" | the material is **9108**, and the panel prints the required count |
+| `EquipZanWenKeHuaCanvas#战纹刻画成功` | "… Trang bị đã khắc chiến văn vẫn có thể khắc lại / Khắc thành công sẽ tạo thuộc tính **ngẫu nhiên**" | re-engraving is legal, and a success rolls a **random** warpaint kind |
+| `ZhanWenKeHua_Mediator#战纹新属性生成替换` | "Thuộc tính Chiến Văn cũ: `$0`  Thuộc tính Chiến Văn mới: `$1`  Đổi không?" | the result goes through the old/new **Confirm** (S723) and the player answers with **C708** |
+| `EquipZanWenKeHuaCanvas#战纹刻画失败` | "Thao tác thất bại, trang bị sẽ bị mất đi / Dùng Hồn Phù có thể giữ lại trang bị" | a failure **destroys** the equipment; **1006** (Hồn Phù) preserves it |
+| `EquipZanWenKeHuaCanvas#是否使用镇魂符` | "Sử dụng Hồn Phù" | the panel's only extra toggle — i.e. what C707's `u8 extra` carries |
+| `EquipZanWenKeHuaCanvas#成功装备绑定` | "Khắc chiến văn thành công, trang bị sẽ khóa" | success binds the equipment |
+| `ZhanWenKeHua_Mediator#无法纹刻图腾属性` | "Trang bị thuộc tính trắng, không thể khắc thuộc tính đồ đằng." | the original refused **white-quality** gear |
+
+The white-quality refusal is **original behaviour, deliberately not enforced on this server**:
+`inventory.cjs` carries no per-item quality and `writeItem` reports every instance as quality 0,
+so enforcing it would make engraving permanently unreachable. It is documented here rather than
+implemented. Equipment binding is also a no-op here for the same reason — `writeItem` already
+sets the instance flags byte to `1`, i.e. bound, for every item.
+
+### The flow `tuteng.cjs` implements
+
+1. **C700 op 14** `u8 14 · i16 slot · i32 extra` → **S720** with `itemId`, the success `rate`, the
+   copper `cost`, `material` = 9108 and the required `count`. `reward` and the trailing `extra`
+   are sent as `0`: the first because a failed engrave refunds nothing, the second because the
+   panel's use of that field for op 14 was not recovered.
+2. **C707** `i16 slot · i32 material · u8 extra` → charge, then roll. `material` is accepted as
+   `0`, `9108` or `1006`; `extra !== 0` (or `material === 1006`) means "use a Hồn Phù".
+   - failure → **S722** `ok 0`, the equipment is destroyed unless the charm was used, plus a 112
+     notice built from the captured failure string.
+   - success → **S723** with the old attribute and the fresh one, each as `u8 present · u8 kind ·
+     i32 val · i32 max`.
+3. **C708 op 14** `u8 14 · i16 slot · u8 yes` → `yes` writes `cvType`/`cvVal`, `no` keeps the old
+   attribute (the materials stay spent either way). Both answer **S722** and then re-send S720 so
+   the panel's cost line refreshes.
+
+Only ops `14` are claimed on 700 and 708; every other op of the equip family falls through
+`tuteng.handle` untouched, so a future equip module can take them.
+
+### Local balance in the engrave path (sampled, not captured)
+
+None of the odds or costs were captured. These three curves are this server's own, flagged in
+`tuteng.cjs` the same way the EXP and respawn formulas are. They are indexed by the warpaint's
+**current** whole percent (`0` = none yet), so each step up is dearer and less likely — the
+"cảm giác nâng cấp" the owner asked for. Rates are per ten-thousand, the unit the captured
+`weapon.json` upgrade rows use.
+
+| step (current %) | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| success rate | 90 % | 70 % | 50 % | 35 % | 20 % | 12 % |
+| đồng | 50 000 | 150 000 | 400 000 | 1 000 000 | 2 500 000 | 5 000 000 |
+| Đồ Chiến Văn (9108) | 1 | 2 | 3 | 5 | 8 | 12 |
+
+The fresh **kind** is a random pick over the four warpaints (captured). Its **percent** is
+`min(cap(kind), current + 1)` — a deterministic one-step climb, which is sampled: the original
+rolled the value randomly too, and a flat climb is what makes the cost curve above read as a
+progression instead of a lottery. A Hồn Phù costs exactly `1`, which is also sampled (the panel
+shows the charm slot but no count).
+
+Non-quest gates that stay: the copper and material costs, and nothing else — engraving has no
+captured level requirement, so none is imposed.
+
+`module.exports.engrave` re-exports `{MAT_TOTEM, MAT_SOUL, OP_ENGRAVE, RATE, COPPER, MATERIAL}`
+so a test or an admin screen reads the same numbers.
 
 ## Notes for the server module
 
@@ -158,6 +221,12 @@ costs for it were captured, so **do not ship an engrave handler with guessed rat
 | `save` | yes | marks the checkpoint dirty after a swap |
 | `inventory` | no | `snapshot(ws)` / `body(ws)` so the tooltip refreshes |
 | `cardItemId` | no | item id of Thẻ Đồ Đằng; `0` (default) = swap consumes nothing |
+| `destroyOnFail` | no | `true` (default) is the captured behaviour; `false` softens it so a failed engrave only wastes the materials |
+| `barMs` | no | duration for the optional S721 progress bar; `0` (default) = do not send it, because no duration was captured |
+| `random` | no | test seam, defaults to `Math.random` |
+
+The engrave path spends `role.copper` and the two captured materials straight out of the bag, so
+it needs no extra dep.
 
 **Wiring in `gameplay.cjs`**: chain `tuteng.handle` like the other subsystems, and hook
 `tuteng.use(ws, item)` into `inventory`'s `useMount`-style item-use chain so using the card pushes
@@ -166,10 +235,13 @@ S1125. `login` is a no-op (the panel is push-opened).
 **Packet ids with fixed body sizes for `validate()`**:
 
 ```js
-const tutengSizes = { 1123: 2, 1124: 3 };
+const tutengSizes = { 1123: 2, 1124: 3, 700: 7, 707: 7, 708: 4 };
 ```
 
-(`module.exports.packets.sizes` in `tuteng.cjs` is the same map.)
+(`module.exports.packets.sizes` in `tuteng.cjs` is the same map. `codec.cjs` currently lists only
+`1123`/`1124`; the three equip ids have to be added, and they are safe for a future equip module
+because every `Info` body in that family is `u8 op · i16 slot · i32 extra`, every `start` body is
+`i16 slot · i32 material · u8 extra`, and every `Agree` body is `u8 op · i16 slot · u8 yes`.)
 
 **`inventory.cjs` change the coordinator must make** (not touched by this module): `writeItem`,
 `snapshot` and `body` currently write `u8(0).u8(0)` for `cvFlags` / `cvVal`. They must write
@@ -184,4 +256,5 @@ role root:
 | `role.inventory.slots[].cvVal` | `u8`, 1…cap | whole percent, capped 5/4/5/4 by kind |
 
 An action should validate the kind against `tuteng.caps()` and clamp through `tuteng.set(item,
-kind, value)`, which returns a Vietnamese error string or `null`.
+kind, value)`, which returns a Vietnamese error string or `null`. `tuteng.engraveCost(value)`
+returns `{step, rate, copper, count}` if a panel wants to show the sampled curve.

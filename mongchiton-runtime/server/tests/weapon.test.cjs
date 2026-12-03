@@ -74,8 +74,9 @@ test('op 1 answers with the state packet of each subsystem plus the material bag
   assert.deepEqual(env.ids(), [795, 794, 781, 785, 789]);
   assert.deepEqual(env.last(795).b, Buffer.from([1, 1, 1]));
 
-  // the role state is created in init, like mounts.init / meridian.init
-  assert.deepEqual(env.role.weapon.hidden.id, 0);
+  // the role state is created in init, like mounts.init / meridian.init. Opening the ám khí tab
+  // grants grade 1, because the original's Trưởng Lão quest is not enforced on this server.
+  assert.deepEqual(env.role.weapon.hidden.id, 1);
   assert.deepEqual(env.role.weapon.bow.slots, [
     { item: 0, count: 0 },
     { item: 0, count: 0 },
@@ -85,16 +86,35 @@ test('op 1 answers with the state packet of each subsystem plus the material bag
   assert.equal(create.init(restored).bow.slots.length, 2);
 });
 
-test('empty state packets report "not owned" so the panel can stay closed', () => {
+test('opening the ám khí tab grants grade 1 instead of waiting for a quest', () => {
   const env = setup();
   env.weapon.handle(env.ws, 780, req(1));
   const hidden = env.last(781).b;
-  assert.equal(hidden[0], 0, 'have');
-  assert.equal(hidden.readInt32BE(1), 0, 'id');
+  assert.equal(hidden[0], 1, 'have');
+  assert.equal(hidden.readInt32BE(1), 1, 'grade 1');
   assert.equal(hidden.length, 30);
+  // Only once: a grade already earned is never reset by reopening the panel.
+  env.role.weapon.hidden.id = 9;
+  env.weapon.handle(env.ws, 780, req(1));
+  assert.equal(env.role.weapon.hidden.id, 9);
+});
+
+test('the captured level gate still applies, so ám khí stays unowned below level 14', () => {
+  const env = setup();
+  env.role.level = 13;
+  env.role.weapon = undefined;
+  env.weapon.handle(env.ws, 780, req(1));
+  assert.equal(env.role.weapon.hidden.id, 0);
+  assert.equal(env.last(781).b[0], 0, 'have');
+});
+
+test('empty state packets report "not owned" so the panel can stay closed', () => {
+  const env = setup();
   env.weapon.handle(env.ws, 788, req(1));
   assert.equal(env.last(789).b[0], 0, 'id');
   assert.equal(env.last(789).b[11], 0, 'state 0 = chưa có ống tiêu');
+  env.weapon.handle(env.ws, 784, req(1));
+  assert.equal(env.last(785).b.readInt32BE(0), 0, 'bow id');
 });
 
 test('hidden weapon training spends Đá Ám Khí and fills the captured mastery', () => {

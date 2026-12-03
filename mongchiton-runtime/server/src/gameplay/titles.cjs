@@ -1,16 +1,46 @@
 // Original achieve/title packets, including S.HeadTitles (587).
+//
+// The client keeps no title list of its own: packet 580 sends every name as a string, so the title
+// catalog is entirely server-side. There is nothing to recover from the capture, which is why
+// "Võ Lâm Chí Tôn" was already a local title. Everything below is therefore local, like the EXP and
+// respawn curves, and is grouped by how a character comes to hold it:
+//
+//   value   — a Top 10 ranking recomputed from the live roster every sync
+//   earned  — derived from role state the server already tracks, so it unlocks by playing
+//   (none)  — handed out by an operator only
+//
+// Any title can also be handed over by hand: `role.titlesGranted` is unioned in below, so the admin
+// panel can grant a ranking or earned title outright without the character qualifying.
+const meridianDone=r=>r.meridian?.tier===1&&r.meridian?.hoThe===true
+  &&r.meridian.process?.every((id,i)=>id===(i+1)*100+1);
 const definitions=[
   {id:1,name:'Top 10 Đẳng Cấp',value:r=>r.level||1},
   {id:2,name:'Top 10 Tài Phú',value:r=>r.copper||0},
-  // Admin-granted (server/scripts/make-vip.cjs sets role.vipTitle); not a ranking.
-  {id:3,name:'Võ Lâm Chí Tôn',holders:r=>r.vipTitle===true},
+  // `role.vipTitle` predates the rest and is what make-vip.cjs and the VIP package set.
+  {id:3,name:'Võ Lâm Chí Tôn',flag:'vipTitle'},
+  // Earned from state the server already keeps, so these unlock by playing.
+  {id:4,name:'Kinh Mạch Đại Thành',earned:meridianDone},
+  {id:5,name:'Võ Học Tông Sư',earned:r=>require('./appearance.cjs').realm(r)>=7},
+  {id:6,name:'Thần Kỵ',earned:r=>(r.mounts?.list||[]).some(m=>m.grade>=100&&m.quality>=3)},
+  {id:7,name:'Bang Chủ',earned:r=>r.guildData?.members?.some(m=>m.id===r.id&&m.rank===1)===true},
+  {id:8,name:'Thần Tiên Quyến Lữ',earned:r=>!!r.wedding?.spouse},
+  {id:9,name:'Độc Cô Cầu Bại',earned:r=>(r.dugu?.learned||[]).length>=9},
+  // Operator-only.
+  {id:10,name:'Nhất Đại Tông Sư'},
+  {id:11,name:'Thiên Hạ Đệ Nhất'},
+  {id:12,name:'Hiệp Khách Hành'},
+  {id:13,name:'Lão Ngoan Đồng'},
+  {id:14,name:'Minh Chủ Võ Lâm'},
 ];
-// Who holds one title right now: flag-based ones read the role, rankings read the whole roster.
-// `role.titlesGranted` is the admin override, so a ranking title can also be handed out by hand.
+// Who holds one title right now. A thrown error inside an `earned` predicate must not take the sync
+// loop down, because those read optional role state written by modules that may not be wired yet.
+const safe=(fn,r)=>{try{return fn(r)===true;}catch{return false;}};
 const holders=(d,all)=>{
-  const own=d.holders
-    ? [...all].filter(d.holders)
-    : [...all].sort((a,b)=>d.value(b)-d.value(a)||a.id-b.id).slice(0,10);
+  const own=d.value
+    ? [...all].sort((a,b)=>d.value(b)-d.value(a)||a.id-b.id).slice(0,10)
+    : d.flag ? [...all].filter(r=>r[d.flag]===true)
+    : d.earned ? [...all].filter(r=>safe(d.earned,r))
+    : [];
   return new Set([...own,...[...all].filter(r=>r.titlesGranted?.includes(d.id))].map(r=>r.id));
 };
 module.exports=({send,roles,clients,save})=>{

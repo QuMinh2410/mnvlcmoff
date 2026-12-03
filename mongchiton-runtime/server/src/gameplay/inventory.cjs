@@ -54,7 +54,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     send(ws, 241, w => {
       w.u8(2).u8(inv.pages).u16(inv.slots.filter(it=>it.slot>=100).length);
       for(const it of inv.slots.filter(it=>it.slot>=100)) w.i16(it.slot).i32(it.id).i32(it.count).u8(0).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);
+        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
     });
   }
   function body(ws) {
@@ -62,7 +62,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     send(ws,241,w=>{
       w.u8(1).u8(1).u16(worn.length);
       for(const it of worn) w.i16(it.slot).i32(it.id).i32(1).u8(0).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);
+        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
     });
   }
   function bonuses(r) {
@@ -276,7 +276,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     inv.slots=inv.slots.filter(it=>it.count>0);
     save();snapshot(ws);return true;
   }
-  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(0).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);}
+  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(0).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);}
   function mountGear(ws,m,slot,equip){
     const r=ws.role;init(r);const inv=r.inventory;
     if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defs.find(v=>v.id===it?.id);

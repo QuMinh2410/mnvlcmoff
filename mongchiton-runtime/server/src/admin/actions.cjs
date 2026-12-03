@@ -547,12 +547,18 @@ function title(r, b) {
   }
   if (b.owned !== undefined) {
     const d = def(b.titleId), owned = b.owned === true;
-    if (d.holders) r.vipTitle = owned; // the flag title has its own field
+    if (d.flag) r[d.flag] = owned; // Võ Lâm Chí Tôn keeps its own long-standing field
     else {
       r.titlesGranted = (r.titlesGranted || []).filter(id => id !== d.id);
       if (owned) r.titlesGranted.push(d.id);
     }
     done.push(`${d.name} → ${owned ? 'đã trao' : 'đã gỡ'}`);
+  }
+  if (b.all !== undefined) {
+    const grant = b.all === true;
+    for (const d of titleDefinitions) if (d.flag) r[d.flag] = grant;
+    r.titlesGranted = grant ? titleDefinitions.filter(d => !d.flag).map(d => d.id) : [];
+    done.push(grant ? `đã trao cả ${titleDefinitions.length} danh hiệu` : 'đã gỡ mọi danh hiệu quản trị trao');
   }
   if (b.showAll !== undefined) {
     const s = (r.titles ||= { showAll: true, hidden: [] });

@@ -111,16 +111,46 @@ Other client-side behaviour worth matching:
   `prestige.cjs` uses FNV-1a over each row's `id`, `item` and `price`, and only answers `same`
   when the incoming hash is non-zero and matches.
 - `u8 n` caps a tab at 255 rows; the captured table's largest tab is 12.
-- Every item id in `prestige.json` (`102301`, `9114`, `3003`, `723281`, …) is **absent** from the
-  local item catalog (`inventory.cjs` `itemDefinitions`), so `inventory.grant` fails and the module
-  refuses the purchase in Vietnamese without charging. Purchases start working the moment those
-  definitions are captured; nothing in the protocol has to change.
+- All 18 distinct item ids in `prestige.json` (`102301`, `102302`, `107301`–`112301`,
+  `121301`–`124301`, `9114`, `723281`, `3003`–`3006`) now have definitions in
+  `server/data/original-items.json`, generated from this very table (name, icon, iconBig
+  verbatim; `limitGrade 40` read out of the captured `desc`; the equip slot from the id prefix;
+  only the stat magnitudes sampled). Once the coordinator splices that file into
+  `inventory.cjs`'s `defs`, `inventory.grant` succeeds and the purchases work. Until then the
+  module still refuses in Vietnamese without charging.
 - Local balance, clearly labelled in the module: the weekly reset boundary uses UTC+7 (the same
-  offset the mall's daily limits use), and `award()` is the only way to gain prestige locally
-  because neither Công Thành Chiến nor Luận Kiếm is implemented. The level-60 gate inside it comes
-  from the client's own shop hint, not from a table.
+  offset the mall's daily limits use). The level-60 gate inside `award()` comes from the client's
+  own shop hint, not from a table — it is a level gate, not a quest gate, so it stays.
 - `validate()` in `network/codec.cjs` must learn the fixed inbound sizes, or a mismatch closes the
   socket.
+
+## Earning danh vọng
+
+Neither Công Thành Chiến Tương Dương nor Hoa Sơn Luận Kiếm exists on this server, so nothing
+earns danh vọng by playing. Where the original would have paid it out, and the **sampled** amount
+`prestige.cjs` hands out for each (all local balance — no per-event table was captured):
+
+| hook | sale | sampled | what it stands for in the original |
+|---|---|---|---|
+| `siegeJoin` | 1 | 50 | turning up for the siege window at all |
+| `siegeKill` | 1 | 2 | one enemy player down inside the siege map |
+| `siegeHold` | 1 | 100 | holding a siege objective for a scoring tick |
+| `siegeWin` | 1 | 300 | the guild that ends the siege holding Tương Dương |
+| `arenaWin` | 2 | 20 | one Hoa Sơn Luận Kiếm round won |
+| `arenaLoss` | 2 | 5 | consolation for a round lost |
+| `arenaRank` | 2 | 200 | the weekly cross-server ladder payout |
+
+Both paths are on the module surface:
+
+- `award(ws, sale, amount)` — the raw credit. Validates `sale`, requires a positive integer,
+  enforces the level-60 hint, then pushes the right balance packet (1210 via `onChange` for
+  Thành Chiến, 936 for Luận Kiếm).
+- `awardEvent(ws, event, times = 1)` — the named hook a future siege or arena module should call,
+  so the sampled numbers live in exactly one place. `module.exports.earn` and
+  `module.exports.earnSale` expose the table; the keys, not the numbers, are the contract.
+
+The siege has no captured entry requirement beyond the level-60 hint, and the arena's is a
+scheduled cross-server window, so **neither path has a quest gate** and none is added.
 
 ## Integration checklist
 

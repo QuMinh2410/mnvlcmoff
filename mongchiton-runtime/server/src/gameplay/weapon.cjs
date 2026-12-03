@@ -187,6 +187,17 @@ module.exports = function createWeapon({
       for (const id of BAG_IDS) w.i32(id).i32(bagCount(ws.role, id));
     });
   }
+  // The original handed the first ám khí out through a Trưởng Lão quest ("Nhiệm vụ ở [Trưởng Lão]
+  // nhận được", hidden[].method). This server has one captured quest, so that gate would make the
+  // whole system unreachable; opening the panel at the captured level gate grants grade 1 instead.
+  // The level gate itself still applies — the caller checks it before any other op.
+  function openHidden(r) {
+    const s = init(r);
+    if (s.hidden.id || (r.level || 1) < NEED_LEVEL.hidden) return false;
+    s.hidden.id = 1;
+    save();
+    return true;
+  }
   function hiddenState(ws) {
     const s = init(ws.role),
       row = hiddenRow(s);
@@ -307,6 +318,7 @@ module.exports = function createWeapon({
     const s = init(ws.role),
       op = b[0];
     if (op === 1) {
+      openHidden(ws.role);
       bag(ws);
       hiddenState(ws);
       return true;

@@ -126,6 +126,7 @@ const SLOT_NAMES = { 1: 'Vũ khí', 2: 'Kỳ binh', 3: 'Áo', 4: 'Hộ thủ', 5
 // The skill window's own tabs: 1 = phái, 2 = Giang Hồ, the rest grouped as "khác", 5 = phu thê.
 const TAB_NAMES = { 1: 'Phái', 2: 'Giang Hồ', 3: 'Cơ bản', 4: 'Bang hội', 5: 'Phu thê', 9: 'Tuyệt kỹ', 13: 'Bang hội', 14: 'Dịch Cân Kinh' };
 const QUALITY = ['Thường', 'Tốt', 'Hiếm', 'Thần'];
+const TITLE_KIND = { ranked: 'Xếp hạng', earned: 'Tự đạt', granted: 'Quản trị' };
 const fmt = n => Number(n || 0).toLocaleString('vi-VN');
 const slotName = pos => SLOT_NAMES[pos] || (pos >= 21 ? `Ô thú ${pos}` : `Ô ${pos}`);
 const partyName = p => p ? `Phái ${p}` : 'Chung';
@@ -469,18 +470,22 @@ function extraTab(r) {
     ...catalog.trainingStances.map(n => h('option', { value: String(n), text: `Thức ${n}`, selected: n === r.training.stance }))]);
   return h('div', {},
     h('div', { class: 'card' }, h('h2', { text: `Danh hiệu (${r.titles.filter(t => t.owned).length} / ${r.titles.length})` }),
-      h('table', {},
-        h('thead', {}, h('tr', {}, h('th', { text: 'Danh hiệu' }), h('th', { text: 'Sở hữu' }), h('th', { text: 'Trên đầu' }), h('th'))),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: `Trao cả ${r.titles.length} danh hiệu`, onclick: () => act('title', { all: true }) }),
+        h('button', { type: 'button', class: 'danger', text: 'Gỡ mọi danh hiệu đã trao', onclick: () => act('title', { all: false }, `Gỡ mọi danh hiệu quản trị đã trao cho ${r.name}?`) })),
+      h('div', { class: 'tbl-wrap' }, h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { text: 'Danh hiệu' }), h('th', { text: 'Nguồn' }), h('th', { text: 'Sở hữu' }), h('th', { text: 'Trên đầu' }), h('th'))),
         h('tbody', {}, r.titles.map(t => h('tr', {},
           h('td', { text: t.name }),
-          h('td', { class: t.owned ? '' : 'muted', text: !t.owned ? 'Không' : t.granted ? 'Có (quản trị trao)' : 'Có (theo xếp hạng)' }),
+          h('td', { class: 'muted', text: TITLE_KIND[t.kind] || t.kind }),
+          h('td', { class: t.owned ? '' : 'muted', text: !t.owned ? 'Không' : t.granted ? 'Có (quản trị trao)' : t.kind === 'earned' ? 'Có (tự đạt)' : 'Có (theo xếp hạng)' }),
           h('td', { class: 'muted', text: !t.owned ? '—' : t.hidden ? 'Ẩn' : 'Hiện' }),
           h('td', { class: 'actions' },
             h('button', { type: 'button', class: t.granted ? 'danger' : '', text: t.granted ? 'Gỡ' : 'Trao', onclick: () => act('title', { titleId: t.id, owned: !t.granted }) }),
-            t.owned ? h('button', { type: 'button', text: t.hidden ? 'Hiện' : 'Ẩn', onclick: () => act('title', { titleId: t.id, shown: t.hidden }) }) : null))))),
+            t.owned ? h('button', { type: 'button', text: t.hidden ? 'Hiện' : 'Ẩn', onclick: () => act('title', { titleId: t.id, shown: t.hidden }) }) : null)))))),
       h('div', { class: 'row' },
         h('label', {}, h('input', { type: 'checkbox', checked: r.titleShowAll, onchange: e => act('title', { showAll: e.target.checked }) }), ' Hiện danh hiệu trên đầu nhân vật')),
-      h('p', { class: 'muted', text: 'Trao danh hiệu là cho nhân vật giữ nó bất kể xếp hạng. Hai danh hiệu Top 10 vẫn tự xếp hạng lại mỗi 2 giây theo cấp và số đồng, nên "Gỡ" chỉ bỏ phần quản trị trao: nếu nhân vật thật sự nằm trong Top 10 thì vẫn giữ danh hiệu.' })),
+      h('p', { class: 'muted', text: 'Client không giữ danh sách danh hiệu — server gửi tên qua gói 580, nên toàn bộ danh hiệu là của server, giống như công thức EXP. "Xếp hạng" tự tính lại mỗi 2 giây theo cấp và số đồng; "tự đạt" mở ra khi nhân vật đủ điều kiện (kinh mạch đại thành, cảnh giới võ học, thú cấp 100 phẩm Thần, bang chủ, có phối ngẫu, đủ 9 chiêu Độc Cô); "quản trị" chỉ trao tay. Trao tay giữ danh hiệu bất kể điều kiện, và "Gỡ" chỉ bỏ phần trao tay — nếu nhân vật thật sự đủ điều kiện thì vẫn giữ.' })),
     h('div', { class: 'card' }, h('h2', { text: 'Kinh mạch' }),
       h('div', { class: 'stats' },
         stat('Tầng', r.meridian.tier === 1 ? 'Chân Long' : 'Thường'),

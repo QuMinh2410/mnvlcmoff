@@ -299,7 +299,7 @@ test('admin titles: hand any title over, take it back, choose what shows above t
   const r = role({ level: 1, copper: 0 });
   // Eleven characters, all stronger, so r misses both Top 10 lists on merit.
   const roster = [r, ...Array.from({ length: 11 }, (_, i) => role({ id: 10 + i, name: 'B' + i, level: 200, copper: 1e9 }))];
-  const ranked = definitions.find(d => !d.holders), flag = definitions.find(d => d.holders);
+  const ranked = definitions.find(d => d.value), flag = definitions.find(d => d.flag);
 
   run('title', r, { titleId: flag.id, owned: true });
   assert.equal(r.vipTitle, true);
@@ -322,6 +322,32 @@ test('admin titles: hand any title over, take it back, choose what shows above t
   assert.equal(r.vipTitle, false);
   assert.throws(() => run('title', r, { titleId: 99, owned: true }), /Không có danh hiệu/);
   assert.throws(() => run('title', r, {}), /Không có thay đổi/);
+});
+
+test('admin titles: every kind is grantable in bulk and earned ones unlock from role state', () => {
+  const { definitions, holders } = require('../src/gameplay/titles.cjs');
+  const r = role();
+  assert.ok(definitions.length >= 14, `only ${definitions.length} titles`);
+  // Three kinds, each represented.
+  for (const kind of [d => d.value, d => d.earned, d => !d.value && !d.earned && !d.flag])
+    assert.ok(definitions.some(kind), 'a title kind is missing');
+
+  run('title', r, { all: true });
+  assert.equal(r.vipTitle, true);
+  assert.deepEqual(r.titlesGranted.sort((a, b) => a - b), definitions.filter(d => !d.flag).map(d => d.id));
+  for (const d of definitions) assert.ok(holders(d, [r]).has(r.id), `${d.name} not held after granting all`);
+  run('title', r, { all: false });
+  assert.equal(r.vipTitle, false);
+  assert.deepEqual(r.titlesGranted, []);
+
+  // An earned title unlocks from the state it reads, with no hand-out at all.
+  const bangChu = definitions.find(d => d.name === 'Bang Chủ');
+  const leader = role({ id: 9, guildData: { id: 9, members: [{ id: 9, rank: 1 }] } });
+  assert.ok(holders(bangChu, [leader]).has(leader.id));
+  assert.ok(!holders(bangChu, [role({ id: 8 })]).has(8));
+
+  // Predicates read optional state from modules that may not be wired, so a bare role is safe.
+  for (const d of definitions) holders(d, [{ id: 1, level: 1, copper: 0 }]);
 });
 
 test('admin materials: every upgrade item the server consumes lands in the bag', () => {

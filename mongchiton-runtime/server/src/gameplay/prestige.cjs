@@ -22,6 +22,25 @@ const MIN_LEVEL = 60;
 const SALE_NAMES = { [SIEGE]: "Danh vọng Thành Chiến", [ARENA]: "Danh vọng Luận Kiếm" };
 const FIELD = { [SIEGE]: "siege", [ARENA]: "arena" };
 
+// Local balance: the original earns danh vọng inside Công Thành Chiến Tương Dương (sale 1)
+// and Hoa Sơn Luận Kiếm (sale 2), and neither event exists on this server yet. No per-event
+// table was captured, so these amounts are sampled — flagged the same way the EXP and
+// respawn curves are — and `awardEvent()` is the single hook a future siege or arena module
+// calls. docs/PROTOCOL-DANH-VONG.md lists what each one stands for in the original.
+const EARN = Object.freeze({
+  siegeJoin: 50, //  showing up for the siege at all
+  siegeKill: 2, //   one enemy player down inside the siege
+  siegeHold: 100, //  holding an objective for a tick
+  siegeWin: 300, //  the guild that takes Tương Dương
+  arenaWin: 20, //   one Luận Kiếm round won
+  arenaLoss: 5, //   consolation for a round lost
+  arenaRank: 200, // the weekly ladder payout
+});
+const EARN_SALE = Object.freeze({
+  siegeJoin: SIEGE, siegeKill: SIEGE, siegeHold: SIEGE, siegeWin: SIEGE,
+  arenaWin: ARENA, arenaLoss: ARENA, arenaRank: ARENA,
+});
+
 const rowsOf = (sale, goods) =>
   shop.filter((r) => r.sale === sale && r.type === goods);
 function hashOf(sale, goods) {
@@ -138,6 +157,13 @@ module.exports = function createPrestige({
     push(ws, sale);
     return null;
   }
+  // The named hook a siege/arena module uses, so the sampled numbers live in one place.
+  function awardEvent(ws, event, times = 1) {
+    const sale = EARN_SALE[event];
+    if (!sale) return "Danh vọng không hợp lệ.";
+    if (!Number.isInteger(times) || times < 1) return "Danh vọng không hợp lệ.";
+    return award(ws, sale, EARN[event] * times);
+  }
   function handle(ws, id, b) {
     if (id !== C_LIST && id !== C_BUY) return false;
     if (b.length !== 6) throw Error("prestige packet length");
@@ -159,6 +185,8 @@ module.exports = function createPrestige({
     list,
     buy,
     award,
+    awardEvent,
+    earn: { ...EARN },
     balance,
     siege: (r) => balance(r, SIEGE),
     arena: (r) => balance(r, ARENA),
@@ -183,3 +211,6 @@ module.exports.packets = {
   sizes: { [C_LIST]: 6, [C_BUY]: 6 },
 };
 module.exports.constants = { SIEGE, ARENA, GOODS, MAX_COUNT, MIN_LEVEL };
+// Sampled local balance, not captured data. See docs/PROTOCOL-DANH-VONG.md.
+module.exports.earn = EARN;
+module.exports.earnSale = EARN_SALE;

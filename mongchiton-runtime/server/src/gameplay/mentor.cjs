@@ -23,11 +23,17 @@ const MAX_DISCIPLES = data.maxSlot;          // 3
 const ANSU_ID = data.anSu.id;                // 2007 "Lệnh Ân Sư"
 const REWARD_STEP = 5;                       // the panel text: rewards every 5 disciple levels
 const ASK_MS = 60000;                        // local balance: how long a bái sư/thu đồ ask lives
+// Cường Thân Dược (ops 12/13). mentor.json carries no item or buff id for the tonic, so the
+// id is a local one from server/data/original-items.json and overridable by the host. The
+// prestige the master earns for handing it out is local balance too.
+const MEDICINE_ID_DEFAULT = 900003;
+const MEDICINE_PRESTIGE = 10;
 const T = key => data.text[key] || '';
 const day = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
 
 module.exports = function ({ send, clients, roles, save, stats = () => ({}),
-  writeItem = () => {}, grant = () => false, changed = () => {} }) {
+  writeItem = () => {}, grant = () => false, changed = () => {},
+  medicineItemId = MEDICINE_ID_DEFAULT }) {
   const online = id => [...clients].find(p => p.ready && p.role?.id === id);
   const role = id => roles().find(r => r.id === id);
   const asks = new Map();                    // `${targetId}:${fromId}` -> { kind, until }
@@ -43,7 +49,13 @@ module.exports = function ({ send, clients, roles, save, stats = () => ({}),
     r.mentor ??= {};
     const m = r.mentor;
     m.master ??= 0; m.disciples ??= []; m.prestige ??= 0; m.auto ??= false;
-    m.usedAnSu ??= false; m.medicineDay ??= ''; m.pending ??= { exp: 0, prestige: 0 };
+    m.usedAnSu ??= false; m.pending ??= { exp: 0, prestige: 0 };
+    // craftDay (master handed one out) and takeDay (disciple took one) are separate, because
+    // a role can be both a master and a disciple. Saves from before the split carry one
+    // shared `medicineDay`; fold it into both.
+    m.craftDay ??= m.medicineDay || ''; m.takeDay ??= m.medicineDay || '';
+    m.medicineFrom ??= '';               // the day my sư phụ last handed the tonic out
+    delete m.medicineDay;
     m.level ??= r.level || 1;
     return m;
   }
@@ -237,18 +249,35 @@ module.exports = function ({ send, clients, roles, save, stats = () => ({}),
       save(); changed(ws); self(ws);
       candidates(ws, view(r), 1, 10);
     }
-    else if (op === C.CraftMedicine || op === C.TakeMedicine) {
+    else if (op === C.CraftMedicine) {
+      // Master: phát Cường Thân Dược, once a day. Hands the dose to every disciple's bag and
+      // keeps one. The item id and the +prestige are local balance (see MEDICINE_ID_DEFAULT).
       q.end();
       const today = day();
-      if (m.medicineDay === today) return notice(ws, 'Hôm nay đã dùng Cường Thân Dược.'), true;
-      if (op === C.CraftMedicine && !m.disciples.length) return notice(ws, 'Chưa có đồ đệ.'), true;
-      if (op === C.TakeMedicine && !m.master) return notice(ws, 'Chưa có sư phụ.'), true;
-      m.medicineDay = today;
-      // The Cường Thân Dược buff/item id is not in the captured data (mentor.json only carries
-      // anSu and the prestige shop), so only the master's prestige gain is applied here.
-      if (op === C.CraftMedicine) m.prestige += 10;            // local balance
-      save(); self(ws);
-      notice(ws, op === C.CraftMedicine ? T('#师傅每天可发放次强身药剂') : T('#徒弟每天可领取次强身药剂'));
+      if (!m.disciples.length) return notice(ws, 'Chưa có đồ đệ.'), true;
+      if (m.craftDay === today) return notice(ws, 'Hôm nay đã phát Cường Thân Dược.'), true;
+      if (!grant(r, medicineItemId, 1)) return notice(ws, 'Túi đồ đã đầy.'), true;
+      m.craftDay = today;
+      m.prestige += MEDICINE_PRESTIGE;
+      for (const d of m.disciples) {
+        const a = role(d.id);
+        if (a) st(a).medicineFrom = today;
+      }
+      save(); changed(ws); self(ws);
+      notice(ws, T('#师傅每天可发放次强身药剂') || 'Đã phát Cường Thân Dược cho đồ đệ.');
+    }
+    else if (op === C.TakeMedicine) {
+      // Disciple: nhận Cường Thân Dược, once a day, after the sư phụ has handed it out.
+      q.end();
+      const today = day();
+      if (!m.master) return notice(ws, 'Chưa có sư phụ.'), true;
+      if (m.takeDay === today) return notice(ws, 'Hôm nay đã nhận Cường Thân Dược.'), true;
+      if (m.medicineFrom !== today)
+        return notice(ws, 'Sư phụ chưa phát Cường Thân Dược hôm nay.'), true;
+      if (!grant(r, medicineItemId, 1)) return notice(ws, 'Túi đồ đã đầy.'), true;
+      m.takeDay = today;
+      save(); changed(ws); self(ws);
+      notice(ws, T('#徒弟每天可领取次强身药剂') || 'Đã nhận Cường Thân Dược từ sư phụ.');
     }
     else if (op === C.UseAnSu) {
       q.end();
@@ -301,6 +330,7 @@ module.exports = function ({ send, clients, roles, save, stats = () => ({}),
 
   return {
     handle, bind, state: st,
+    medicine: { id: medicineItemId, prestige: MEDICINE_PRESTIGE },
     login(ws) {
       const m = st(ws.role);
       if (accrue(ws.role)) save();
@@ -321,3 +351,5 @@ module.exports = function ({ send, clients, roles, save, stats = () => ({}),
     logout(ws) { syncPair(ws.role); },
   };
 };
+module.exports.constants = { LEVEL_MIN, MAX_DISCIPLES, ANSU_ID, REWARD_STEP, TITLE_MAX,
+  SHOP_KIND, MEDICINE_ID_DEFAULT, MEDICINE_PRESTIGE };

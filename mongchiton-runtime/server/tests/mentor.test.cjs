@@ -171,6 +171,59 @@ test('the level gate, self-targeting and malformed bodies are refused', () => {
   assert.equal(api.handle(a, 877, body(w => w.u8(1))), false, 'other packets pass through');
 });
 
+test('Cường Thân Dược: the master hands it out daily and the disciple takes it', () => {
+  const a = peer(1, 'Master'), b = peer(2, 'Disciple');
+  const granted = [];
+  const { api, packets } = harness([a, b], { grant: (r, id, n) => (granted.push([r.id, id, n]), true) });
+  const id = create.constants.MEDICINE_ID_DEFAULT;
+  const notices = who => packets.filter(x => x.id === 112 && x.p === who).length;
+  // The item exists in the local catalog, so a splice of server/data/original-items.json
+  // makes the grant land in a real bag slot.
+  assert.ok(require('../data/original-items.json').items.some(d => d.id === id));
+
+  // Without a disciple there is nothing to hand out; without a sư phụ nothing to take.
+  api.handle(a, 878, body(w => w.u8(12)));
+  api.handle(b, 878, body(w => w.u8(13)));
+  assert.deepEqual(granted, []);
+
+  api.bind(a.role, b.role);
+  // The disciple cannot take it before the master has made it.
+  api.handle(b, 878, body(w => w.u8(13)));
+  assert.deepEqual(granted, []);
+  assert.ok(notices(b) >= 2, 'refusals are explained in Vietnamese');
+
+  api.handle(a, 878, body(w => w.u8(12)));
+  assert.deepEqual(granted, [[1, id, 1]], 'the master keeps one dose');
+  assert.equal(api.state(a.role).prestige, create.constants.MEDICINE_PRESTIGE);
+  api.handle(a, 878, body(w => w.u8(12)));
+  assert.equal(granted.length, 1, 'once a day only');
+
+  api.handle(b, 878, body(w => w.u8(13)));
+  assert.deepEqual(granted.at(-1), [2, id, 1]);
+  api.handle(b, 878, body(w => w.u8(13)));
+  assert.equal(granted.length, 2, 'once a day only');
+
+  // The daily locks are separate, so a master who is also a disciple is not blocked.
+  const m = api.state(a.role);
+  assert.ok(m.craftDay && !m.takeDay);
+  assert.equal(m.medicineDay, undefined, 'the pre-split field is folded away');
+  // A full bag refuses without consuming the day.
+  const c = peer(3, 'Full'), d = peer(4, 'Pupil');
+  const full = harness([c, d], { grant: () => false });
+  full.api.bind(c.role, d.role);
+  full.api.handle(c, 878, body(w => w.u8(12)));
+  assert.equal(full.api.state(c.role).craftDay, '');
+});
+
+test('a pre-split save keeps its Cường Thân Dược day', () => {
+  const a = peer(1, 'Old');
+  const { api } = harness([a]);
+  a.role.mentor = { medicineDay: '2026-12-04' };
+  const m = api.state(a.role);
+  assert.equal(m.craftDay, '2026-12-04');
+  assert.equal(m.takeDay, '2026-12-04');
+});
+
 test('Info answers with the client Ot layout and the mentor Info op', () => {
   const a = peer(1, 'Viewer'), b = peer(2, 'Shown', { look: [], inventory: { pages: 1, slots: [{ slot: 1, id: 2001, count: 1 }] } });
   const { api, last } = harness([a, b]);
