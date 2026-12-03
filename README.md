@@ -9,14 +9,17 @@ Không cần cài gì trước, kể cả Node.js. Script tự lo hết rồi m�
 **Windows** (PowerShell hoặc CMD):
 
 ```powershell
-git clone https://github.com/zhaduchanhzz/vlcm.git; cd vlcm; .\run.bat
+git clone https://github.com/zhaduchanhzz/Vo-lam-chi-mong-Offline.git  \
+cd vlcm; .\run.bat
 ```
+HOẶC CHẠY FILE RUN.BAT
 
 **Linux / macOS:**
 
 ```bash
-git clone https://github.com/zhaduchanhzz/vlcm.git && cd vlcm && ./run.sh
+git clone https://github.com/zhaduchanhzz/Vo-lam-chi-mong-Offline.git && cd vlcm && ./run.sh
 ```
+HOẶC CHẠY FILE RUN.SH
 
 Đã có sẵn mã nguồn thì chỉ cần chạy lệnh cuối. Trên Windows có thể bấm đúp vào `run.bat`. Không có git thì tải ZIP từ GitHub (**Code → Download ZIP**), giải nén rồi chạy `run.bat` hoặc `./run.sh` trong thư mục đó.
 
