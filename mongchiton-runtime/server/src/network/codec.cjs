@@ -50,7 +50,10 @@ function frames(data) {
 }
 // Imported rather than copied so a module and its validator cannot drift apart.
 const arenaSizes = require('../gameplay/arena.cjs').SIZES;
+const huashanSizes = require('../gameplay/huashan.cjs').SIZES;
 const duguSizes = require('../gameplay/dugu.cjs').packets.sizes;
+const dantianSizes = require('../gameplay/dantian.cjs').packets.sizes;
+const jingjieSizes = require('../gameplay/jingjie.cjs').packets.sizes;
 function validate(id, b) {
   const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
@@ -61,8 +64,11 @@ function validate(id, b) {
   // Fixed-size packets of the systems read out of the client; each module's doc carries the table.
   const systemSizes = {
     ...arenaSizes,                                   // Đấu trường C 900–910
+    ...huashanSizes,                                 // Hoa Sơn Luận Kiếm C 2600–2610 (2607 varies)
     ...duguSizes,                                    // Độc Cô C 762–765
-    1123: 2, 1124: 3,                                // Đồ Đằng
+    ...dantianSizes, ...jingjieSizes,                // Đan Điền C 740/742, Cảnh giới C 740/743
+    1123: 2, 1124: 3,                                // Đồ Đằng thẻ
+    700: 7, 707: 7, 708: 4,                          // Đồ Đằng khắc thuộc tính
     2160: 6, 2161: 6,                                // Danh vọng
     880: 4, 882: 0, 884: 4, 885: 8, 887: 9, 889: 0, 893: 5, 897: 4, // Kết hôn (891/895 vary)
   };

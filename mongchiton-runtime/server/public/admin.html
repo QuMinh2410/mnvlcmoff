@@ -124,7 +124,9 @@ const KEY = 'vlcm-admin-token';
 // Worn positions 1–14 as named by the repository's own gear data; 21–24 from the client slot table.
 const SLOT_NAMES = { 1: 'Vũ khí', 2: 'Kỳ binh', 3: 'Áo', 4: 'Hộ thủ', 5: 'Đai lưng', 6: 'Giày', 7: 'Mũ', 8: 'Dây chuyền', 9: 'Nhẫn', 10: 'Vòng tay', 11: 'Ngọc bội', 12: 'Phi phong', 13: 'Bảo phù', 14: 'Thần khí', 21: 'Yên', 22: 'Dây cương', 23: 'Bàn đạp', 24: 'Móng sắt' };
 // The skill window's own tabs: 1 = phái, 2 = Giang Hồ, the rest grouped as "khác", 5 = phu thê.
-const TAB_NAMES = { 1: 'Phái', 2: 'Giang Hồ', 3: 'Cơ bản', 4: 'Bang hội', 5: 'Phu thê', 9: 'Tuyệt kỹ', 13: 'Bang hội', 14: 'Dịch Cân Kinh' };
+// Tab 9 is the Đan Điền book set: all eight are needLevel 65 and their desc opens with
+// "[Đan Điền cấp N có thể học thông qua mật tịch]".
+const TAB_NAMES = { 1: 'Phái', 2: 'Giang Hồ', 3: 'Cơ bản', 4: 'Bang hội', 5: 'Phu thê', 9: 'Đan Điền', 13: 'Bang hội', 14: 'Dịch Cân Kinh' };
 const QUALITY = ['Thường', 'Tốt', 'Hiếm', 'Thần'];
 const TITLE_KIND = { ranked: 'Xếp hạng', earned: 'Tự đạt', granted: 'Quản trị' };
 const fmt = n => Number(n || 0).toLocaleString('vi-VN');

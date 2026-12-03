@@ -183,8 +183,8 @@ these opcodes. Recovered from `main.js` for whoever implements it next:
   `u8 onRank` · `u8 count` as S933.
 - Its text table is `data/hslk.json`.
 
-`arena.cjs` deliberately does not claim 2600…2630, so the Hoa Sơn tab stays empty until a sibling
-module registers them.
+`arena.cjs` deliberately does not claim 2600…2630: `server/src/gameplay/huashan.cjs` owns that range
+now, and `docs/PROTOCOL-HOA-SON.md` carries its full field tables.
 
 ## Integration checklist
 

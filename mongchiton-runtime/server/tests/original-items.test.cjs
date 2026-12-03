@@ -42,19 +42,30 @@ test("every id is unique", () => {
   assert.equal(ids.size, items.length);
 });
 
-test("no id collides with the existing catalog except the 2001-2003 replacement", () => {
-  const existing = new Set(catalog.map((d) => d.id));
-  const clashes = items.filter((d) => existing.has(d.id)).map((d) => d.id);
-  assert.deepEqual(clashes.sort((a, b) => a - b), REPLACES);
-  // And the three it does replace really are the local starter gear it is meant to displace.
+test("the 2001-2003 replacement is resolved: the originals own those ids", () => {
+  // inventory.cjs splices this file in, so the catalog read here is the resolved one. The local
+  // starter gear has moved to 900101-900103 and the mentor pills hold 2001-2003.
   for (const id of REPLACES) {
-    assert.match(catalog.find((d) => d.id === id).name, /\(local\)$/);
-    assert.ok(mentor.shop.some((row) => row.item === id), id + " is a captured mentor row");
+    const row = catalog.find((d) => d.id === id);
+    assert.ok(row, id + " missing from the catalog");
+    assert.doesNotMatch(row.name, /\(local\)$/, id + " is still the local starter gear");
+    assert.ok(mentor.shop.some((r) => r.item === id), id + " is a captured mentor row");
+    assert.equal(row.name, items.find((d) => d.id === id).name);
   }
+  for (const [moved, to] of [[2001, 900101], [2002, 900102], [2003, 900103]]) {
+    const starter = catalog.find((d) => d.id === to);
+    assert.ok(starter, to + " missing: the starter piece displaced from " + moved);
+    assert.match(starter.name, /\(local\)$/);
+    assert.equal(starter.kind, 2, to + " should still be wearable gear");
+  }
+  // Every id is now defined exactly once across the whole catalog.
+  const all = catalog.map((d) => d.id);
+  assert.equal(new Set(all).size, all.length, "duplicate id in the spliced catalog");
   // Nothing the catalog already covers is duplicated here.
+  const existing = new Set(catalog.map((d) => d.id));
   for (const id of ALREADY) {
     assert.ok(existing.has(id), id + " should already be catalogued");
-    assert.equal(ids.has(id), false, id + " must not be repeated");
+    assert.equal(items.filter((d) => d.id === id).length, 0, id + " must not be repeated");
   }
 });
 

@@ -55,10 +55,10 @@ test('admin basic: bag cannot shrink below occupied slots', () => {
 
 test('admin items: equip swaps the worn piece into the bag; non-gear cannot be worn', () => {
   const r = role();
-  run('item-add', r, { itemId: 2001, equip: true });
+  run('item-add', r, { itemId: 900101, equip: true });
   run('item-add', r, { itemId: 101999, equip: true });
   assert.deepEqual(r.inventory.slots.find(it => it.slot === 1), { slot: 1, id: 101999, count: 1 });
-  assert.equal(r.inventory.slots.find(it => it.id === 2001).slot, 100);
+  assert.equal(r.inventory.slots.find(it => it.id === 900101).slot, 100);
   assert.throws(() => run('item-add', r, { itemId: 900001, equip: true }), /không mặc trực tiếp/);
   assert.throws(() => run('item-add', r, { itemId: 999999999 }), /danh mục/);
   assert.throws(() => run('item-add', r, { itemId: 900001, count: 10000 }), AdminError);
@@ -74,7 +74,7 @@ test('admin items: equip swaps the worn piece into the bag; non-gear cannot be w
 test('admin items: a full bag refuses additions and equip swaps', () => {
   const r = role();
   for (let s = 100; s < 130; s++) r.inventory.slots.push({ slot: s, id: 900001, count: 99 });
-  r.inventory.slots.push({ slot: 1, id: 2001, count: 1 });
+  r.inventory.slots.push({ slot: 1, id: 900101, count: 1 });
   assert.throws(() => run('item-add', r, { itemId: 2011, equip: true }), /Túi đầy/);
   assert.throws(() => run('item-add', r, { itemId: 900002, count: 1 }), /không đủ chỗ/);
 });
@@ -110,11 +110,11 @@ test('admin skills: one group at a time, couple skills only on request', () => {
 
 test('admin gear: the Chí Tôn set fills every worn slot and can be stripped back', () => {
   const r = role();
-  run('item-add', r, { itemId: 2001, equip: true });
+  run('item-add', r, { itemId: 900101, equip: true });
   const message = run('gear-set', r, {});
   assert.match(message, /14 trang bị/);
   assert.equal(r.inventory.slots.filter(it => it.slot < 21).length, 14);
-  assert.equal(r.inventory.slots.find(it => it.id === 2001).slot, 100);
+  assert.equal(r.inventory.slots.find(it => it.id === 900101).slot, 100);
   assert.throws(() => run('gear-set', r, {}), /đã mặc đủ bộ/);
   run('gear-set', r, { clear: true });
   assert.equal(r.inventory.slots.filter(it => it.slot < 21).length, 0);
@@ -122,9 +122,9 @@ test('admin gear: the Chí Tôn set fills every worn slot and can be stripped ba
   // A bag with no room must not leave the swap half done.
   const full = role();
   for (let s = 100; s < 130; s++) full.inventory.slots.push({ slot: s, id: 900001, count: 99 });
-  full.inventory.slots.push({ slot: 1, id: 2001, count: 1 });
+  full.inventory.slots.push({ slot: 1, id: 900101, count: 1 });
   assert.throws(() => run('gear-set', full, {}), /ô trống/);
-  assert.equal(full.inventory.slots.find(it => it.slot === 1).id, 2001);
+  assert.equal(full.inventory.slots.find(it => it.slot === 1).id, 900101);
 });
 
 test('admin mounts: max one or all, stable size, mount gear fitted and removed', () => {

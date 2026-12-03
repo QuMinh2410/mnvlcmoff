@@ -372,6 +372,7 @@ wss.on("connection", (ws) => {
   ws.on("close", () => {
     clients.delete(ws);
     if(ws.role)gameplay.social.logout(ws);
+    if(ws.role)for(const m of [gameplay.mentor,gameplay.wedding,gameplay.arena,gameplay.huashan])m.logout(ws);
     gameplay.meditation.stop(ws);
     gameplay.jump.stop(ws);
     gameplay.death.stop(ws);
@@ -497,6 +498,10 @@ wss.on("connection", (ws) => {
           titles.ready(ws);
           gameplay.social.login(ws);
           gameplay.guild.login(ws);
+          // Systems read out of the original client; each answers the panel's "request" op.
+          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+            gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
+            gameplay.arena, gameplay.huashan]) m.login(ws);
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;
         }
