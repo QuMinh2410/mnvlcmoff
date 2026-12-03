@@ -47,6 +47,27 @@ const checkpoint = new Checkpoint(store, () => db, {
   onError: (error) => { console.error("checkpoint", error.code || "failed"); },
 });
 function save() { checkpoint.dirty(); }
+// The one place a character is born, shared by /api/role/create and the admin panel.
+function createRole({ account, name, party, head, sex }) {
+  const role = {
+    id: db.next++,
+    name: String(name || "Thiếu Hiệp").slice(0, 24),
+    party: party || 1,
+    head: head || 10,
+    sex: sex || 0,
+    body: 158,
+    level: 1,
+    scene: 20001,
+    x: 85,
+    y: 92,
+    account: account || "local",
+  };
+  db.roles.push(role);
+  return role;
+}
+function removeRole(role) {
+  db.roles = db.roles.filter((r) => r !== role);
+}
 const scenes = new Map(
   fs.readdirSync(path.join(ROOT, "resolved-data/scene")).map((f) => {
     let s = JSON.parse(
@@ -165,20 +186,7 @@ const server = http.createServer(async (req, res) => {
       if (p.endsWith("/random-name"))
         return json({ ok: true, name: "Thiếu Hiệp" + db.next });
       if (p.endsWith("/role/create")) {
-        let role = {
-          id: db.next++,
-          name: String(b.name || "Thiếu Hiệp").slice(0, 24),
-          party: b.party || 1,
-          head: b.head || 10,
-          sex: 0,
-          body: 158,
-          level: 1,
-          scene: 20001,
-          x: 85,
-          y: 92,
-          account: a || "local",
-        };
-        db.roles.push(role);
+        const role = createRole({ account: a || "local", name: b.name, party: b.party, head: b.head });
         save();
         await checkpoint.flush();
         return json({
@@ -328,6 +336,7 @@ const admin = require("./admin/http.cjs")({
   notice: (ws, text) => send(ws, 112, w => w.u8(1).str(text)),
   kick: ws => ws.close(4000, "Admin update"),
   transfer: transferScene, landing: landingPoint, accounts: () => accounts,
+  createRole, removeRole,
 });
 if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN is shorter than 16 characters: admin panel disabled");
 if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 is ignored together with ADMIN_REMOTE=1: the admin panel needs ADMIN_TOKEN");
@@ -363,6 +372,7 @@ wss.on("connection", (ws) => {
   ws.on("close", () => {
     clients.delete(ws);
     if(ws.role)gameplay.social.logout(ws);
+    if(ws.role)for(const m of [gameplay.mentor,gameplay.wedding,gameplay.arena,gameplay.huashan])m.logout(ws);
     gameplay.meditation.stop(ws);
     gameplay.jump.stop(ws);
     gameplay.death.stop(ws);
@@ -488,6 +498,10 @@ wss.on("connection", (ws) => {
           titles.ready(ws);
           gameplay.social.login(ws);
           gameplay.guild.login(ws);
+          // Systems read out of the original client; each answers the panel's "request" op.
+          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+            gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
+            gameplay.arena, gameplay.huashan]) m.login(ws);
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;
         }

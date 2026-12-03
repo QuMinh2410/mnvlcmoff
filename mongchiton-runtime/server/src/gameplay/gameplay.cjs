@@ -114,7 +114,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     mana,
     self,
     sheet,
-    useMount:(ws,item)=>mounts.use(ws,item),
+    // Items that open a panel or grant a weapon, tried before the generic buff rules.
+    useMount:(ws,item)=>mounts.use(ws,item)||tuteng.use(ws,item)||weapon.use(ws,item),
     useBuff: (ws,item,def,desc,count,notice) => require('../movement/jump-appearance.cjs').use(ws,item,count,{notify:notice,save,changed:syncJumpAppearance}) || itemBuffs.use(ws,item,def,desc,count,notice),
     transfer,
     resources,
@@ -141,6 +142,34 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     onChange:ws=>{sheet(ws);self(ws);resources(ws);jump.state(ws);send(ws,614,w=>w.u16(movementSpeed(ws)));if(ws.entity)for(const peer of world.observers(ws.entity)){send(peer,116,w=>{w.u32(ws.role.id);require("./appearance.cjs").write(w,ws.role)});}}
   });
   const tasks = require("./tasks.cjs")({send,save,scenes,reward,inventory,onChange:ws=>{sheet(ws);self(ws);}});
+  // Systems read out of the original client; each one's protocol and provenance is in docs/PROTOCOL-*.md.
+  const refreshAll = ws => { sheet(ws); self(ws); inventory.snapshot(ws); };
+  const roleById = id => roles().find(r => r.id === id);
+  const weapon = require("./weapon.cjs")({send,save,inventory,world,roleById,onChange:refreshAll});
+  const dugu = require("./dugu.cjs")({send,save,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
+  const dantian = require("./dantian.cjs")({send,save,onChange:refreshAll,
+    learnSkill:(ws,id)=>{const r=ws.role;r.known[id] ||= {level:1,slot:0};state(ws);}});
+  const jingjie = require("./jingjie.cjs")({send,save,onChange:refreshAll});
+  const tuteng = require("./tuteng.cjs")({send,save,inventory});
+  const prestige = require("./prestige.cjs")({send,save,inventory,onChange:ws=>sheet(ws),
+    arenaPool:{get:r=>arena.state(r).prestige,set:(r,v)=>{arena.state(r).prestige=v;}}});
+  const mentor = require("./mentor.cjs")({send,clients,roles,save,stats,
+    writeItem:inventory.writeItem,grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);state(ws);}});
+  const wedding = require("./wedding.cjs")({send,clients,roles,save,scenes,stats,
+    grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);state(ws);},
+    warp:(ws,scene,x,y)=>{if(!transfer?.(ws,scene))return false;Object.assign(ws.role,{x,y});return true;}});
+  const arena = require("./arena.cjs")({send,clients,roles,save,
+    writeItem:inventory.writeItem,snapshot:inventory.snapshot,self,sheet,resources,
+    transfer:(ws,scene)=>transfer?.(ws,scene)});
+  const huashan = require("./huashan.cjs")({send,clients,roles,save,world,
+    transfer:(ws,scene)=>transfer?.(ws,scene),
+    earn:(role,gain)=>{const a=arena.state(role);a.pending.exp+=gain.exp||0;a.pending.prestige+=gain.prestige||0;},
+    hurt:(ws,amount)=>{const max=stats(ws.role);ws.role.combat.hp=Math.max(0,currentHp(ws.role)-amount);
+      for(const peer of world.observers(ws.entity))send(peer,110,w=>w.u32(ws.role.id).i32(ws.role.combat.hp).i32(max.hp));
+      if(ws.role.combat.hp===0){auto.stop(ws);meditation.stop(ws);death.died(ws,{id:0,name:'Hỏa Pháo Chiến Trường'});}
+      self(ws);resources(ws);save();},
+    maxHp:ws=>stats(ws.role).hp,
+    grant:(r,id,n)=>inventory.grant(r,id,n)});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -151,6 +180,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     mounts.init(r);
     inventory.init(r);
     meridian.init(r);
+    // weapon spends r.zhenqi, so it has to see the meridian state first.
+    weapon.init(r);
+    dugu.init(r);
+    dantian.init(r);
+    jingjie.init(r);
     r.points ||= [0, 0, 0, 0];
     r.free ??= 10;
     r.copper ??= 10000;
@@ -173,26 +207,33 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const passive = passiveStats(r);
     passive.mp+=pet[1];passive.pp+=pet[2];passive.crit+=pet[5];passive.dodge+=pet[6];
     const meridianAdd = status(r,58004) ? Array(7).fill(0) : meridian.add(r);
+    // Độc Cô, Đan Điền and Cảnh giới use the same [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add;
+    // Binh khí reports the equipped bow/flute lines in its own named shape.
+    const systems = [dugu.add(r), dantian.add(r), jingjie.add(r)]
+      .reduce((sum, add) => sum.map((v, i) => v + (add[i] || 0)), Array(7).fill(0));
+    const bk = weapon.bonuses(r);
+    gear.hp += bk.hp; gear.atk += bk.atk; gear.def += bk.def;
+    passive.mp += bk.mp; passive.pp += bk.sp; passive.crit += bk.crit;
     const active = (id) => (r.combat.buffs[id]?.until || 0) > Date.now();
     return itemBuffRules.modify(r, {
       hp: Math.floor(
-        (1000 + (r.level - 1) * 40 + gear.hp + r.points[3] * 8 + passive.hp + meridianAdd[4]) *
+        (1000 + (r.level - 1) * 40 + gear.hp + r.points[3] * 8 + passive.hp + meridianAdd[4] + systems[4]) *
           (active(58002) ? 1.25 : 1),
       ),
-      mp: 500 + (r.level - 1) * 10 + r.points[3] * 4 + passive.mp + meridianAdd[5],
-      pp: 100 + r.points[3] + passive.pp + meridianAdd[6],
+      mp: 500 + (r.level - 1) * 10 + r.points[3] * 4 + passive.mp + meridianAdd[5] + systems[5],
+      pp: 100 + r.points[3] + passive.pp + meridianAdd[6] + systems[6],
       atk: Math.floor(
-        (50 + (r.level - 1) * 5 + gear.atk + r.points[0] * 2 + passive.atk + meridianAdd[0]) *
+        (50 + (r.level - 1) * 5 + gear.atk + r.points[0] * 2 + passive.atk + meridianAdd[0] + systems[0]) *
           (active(52008) ? 1+Math.min(1,(r.known[52008]?.level||0)*.01) : 1) *
           (active(58001) ? 1.5 : 1),
       ),
       def: Math.floor(
-        (10 + (r.level - 1) * 2 + gear.def + r.points[1] * 2 + passive.def + meridianAdd[1]) *
+        (10 + (r.level - 1) * 2 + gear.def + r.points[1] * 2 + passive.def + meridianAdd[1] + systems[1]) *
           (active(52009) ? 1+Math.min(1,(r.known[52009]?.level||0)*.01) : 1) *
           (active(58001) ? 0.75 : 1),
       ),
-      crit: Math.floor((r.points[2] + passive.crit + meridianAdd[2])*(status(r,53025)?.8:1)),
-      dodge: Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3])*(status(r,53023)?.8:1)*(active(58002)?.75:1)),
+      crit: Math.floor((r.points[2] + passive.crit + meridianAdd[2] + systems[2])*(status(r,53025)?.8:1)),
+      dodge: Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3])*(status(r,53023)?.8:1)*(active(58002)?.75:1)),
     });
   }
   function resources(ws) {
@@ -317,7 +358,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         .i32(s.mp)
         .i32(jump.pp(ws))
         .i32(s.pp)
-        .i32(0)
+        // 12th field: DV Thành Chiến, the siege half of Danh vọng (the arena half rides packet 936).
+        .i32(prestige.siege(r))
         .u8(0),
     );
   }
@@ -444,6 +486,18 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (tasks.handle(ws, id, b)) return true;
     if (mounts.handle(ws, id, b)) return true;
     if (meridian.handle(ws, id, b)) return true;
+    // Đan Điền and Cảnh giới share packet 740 and tell each other apart by its `system` byte, so
+    // either order works; both return false for the other's system.
+    if (dantian.handle(ws, id, b)) return true;
+    if (jingjie.handle(ws, id, b)) return true;
+    if (dugu.handle(ws, id, b)) return true;
+    if (weapon.handle(ws, id, b)) return true;
+    if (tuteng.handle(ws, id, b)) return true;
+    if (prestige.handle(ws, id, b)) return true;
+    if (mentor.handle(ws, id, b)) return true;
+    if (wedding.handle(ws, id, b)) return true;
+    if (arena.handle(ws, id, b)) return true;
+    if (huashan.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -611,7 +665,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     return false;
   }
   function tick(ws) {
-    if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);}
+    if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);}
     if (!ws.role || !ws.ready) return;
     const actors=dummies.get(ws.role.scene);
     if(actors)monsterAI.tick(ws.role.scene,actors);
@@ -652,6 +706,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     mounts,
     tasks,
     meridian,
+    weapon, dugu, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan,
     resources,
     runtime, movementSpeed, jump,
   };

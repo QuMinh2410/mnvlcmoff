@@ -121,11 +121,20 @@
 <script>
 'use strict';
 const KEY = 'vlcm-admin-token';
-const SLOT_NAMES = { 1: 'Vũ khí', 2: 'Kỳ binh', 3: 'Áo', 4: 'Hộ thủ', 5: 'Đai lưng', 6: 'Giày', 7: 'Mũ', 8: 'Dây chuyền', 9: 'Nhẫn', 10: 'Vòng tay', 11: 'Ngọc bội', 12: 'Phi phong', 13: 'Bảo phù', 14: 'Thần khí' };
-const QUALITY = ['Thường', 'Tốt', 'Hiếm', 'Cực phẩm'];
+// Worn positions 1–14 as named by the repository's own gear data; 21–24 from the client slot table.
+const SLOT_NAMES = { 1: 'Vũ khí', 2: 'Kỳ binh', 3: 'Áo', 4: 'Hộ thủ', 5: 'Đai lưng', 6: 'Giày', 7: 'Mũ', 8: 'Dây chuyền', 9: 'Nhẫn', 10: 'Vòng tay', 11: 'Ngọc bội', 12: 'Phi phong', 13: 'Bảo phù', 14: 'Thần khí', 21: 'Yên', 22: 'Dây cương', 23: 'Bàn đạp', 24: 'Móng sắt' };
+// The skill window's own tabs: 1 = phái, 2 = Giang Hồ, the rest grouped as "khác", 5 = phu thê.
+// Tab 9 is the Đan Điền book set: all eight are needLevel 65 and their desc opens with
+// "[Đan Điền cấp N có thể học thông qua mật tịch]".
+const TAB_NAMES = { 1: 'Phái', 2: 'Giang Hồ', 3: 'Cơ bản', 4: 'Bang hội', 5: 'Phu thê', 9: 'Đan Điền', 13: 'Bang hội', 14: 'Dịch Cân Kinh' };
+const QUALITY = ['Thường', 'Tốt', 'Hiếm', 'Thần'];
+const TITLE_KIND = { ranked: 'Xếp hạng', earned: 'Tự đạt', granted: 'Quản trị' };
 const fmt = n => Number(n || 0).toLocaleString('vi-VN');
-const slotName = pos => SLOT_NAMES[pos] || (pos >= 21 ? `Đồ thú cưỡi (ô ${pos})` : `Ô ${pos}`);
+const slotName = pos => SLOT_NAMES[pos] || (pos >= 21 ? `Ô thú ${pos}` : `Ô ${pos}`);
 const partyName = p => p ? `Phái ${p}` : 'Chung';
+const tabName = tab => TAB_NAMES[tab] || `Nhóm ${tab}`;
+const isCharGear = d => d.kind === 2 && d.position >= 1 && d.position < 21;
+const isMountGear = d => d.kind === 2 && d.position >= 21 && d.position <= 31;
 
 let token = sessionStorage.getItem(KEY) || '';
 let catalog = null, current = null, tab = 'info', searchTimer = 0;
@@ -213,7 +222,8 @@ function stat(k, v) { return h('div', { class: 'stat' }, h('div', { class: 'k', 
 
 function render() {
   const r = current;
-  const tabs = [['info', 'Thông tin'], ['items', 'Trang bị & vật phẩm'], ['skills', 'Kỹ năng'], ['mounts', 'Thú cưỡi'], ['extra', 'Kinh mạch & VIP']];
+  const tabs = [['info', 'Thông tin'], ['items', 'Trang bị & vật phẩm'], ['skills', 'Kỹ năng'], ['mounts', 'Thú cưỡi'],
+    ['extra', 'Danh hiệu, kinh mạch & rèn luyện'], ['social', 'Nhiệm vụ & bang hội'], ['account', 'Tài khoản']];
   $('main').replaceChildren(...[
     h('div', { class: 'title-row' },
       h('h2', { text: r.name }),
@@ -224,9 +234,9 @@ function render() {
       stat('Cấp', `${r.level} / ${catalog.maxLevel}`), stat('EXP', `${fmt(r.exp)} / ${fmt(r.expNext)}`),
       stat('Đồng', fmt(r.copper)), stat('TPoint', fmt(r.gold)), stat('TPoint khóa', fmt(r.locked)),
       stat('Điểm tiềm năng', fmt(r.free)), stat('Bản đồ', r.scene ? `${r.sceneName || r.scene} (${r.x}, ${r.y})` : 'Chưa vào game')),
-    r.online ? h('div', { class: 'note', text: 'Nhân vật đang online. Cấp, tiền, vật phẩm và trang bị cập nhật ngay trong game. Đổi tên, kỹ năng, thú cưỡi, kinh mạch và gói VIP sẽ đưa người chơi ra để vào lại game.' }) : null,
+    r.online ? h('div', { class: 'note', text: 'Nhân vật đang online. Cấp, tiền, vật phẩm và trang bị nhân vật cập nhật ngay trong game. Đổi tên, kỹ năng, thú cưỡi, trang bị thú, kinh mạch, rèn luyện và gói VIP sẽ đưa người chơi ra để vào lại game.' }) : null,
     h('nav', { class: 'tabs' }, tabs.map(([id, label]) => h('button', { type: 'button', class: tab === id ? 'active' : '', text: label, onclick: () => { tab = id; render(); } }))),
-    ({ info: infoTab, items: itemsTab, skills: skillsTab, mounts: mountsTab, extra: extraTab })[tab](r),
+    ({ info: infoTab, items: itemsTab, skills: skillsTab, mounts: mountsTab, extra: extraTab, social: socialTab, account: accountTab })[tab](r),
   ].filter(Boolean));
 }
 
@@ -251,18 +261,40 @@ function infoTab(r) {
     h('div', { class: 'row' }, h('button', { class: 'primary', type: 'submit', text: 'Lưu thay đổi' }),
       h('span', { class: 'muted', text: 'Đổi cấp sẽ tính lại điểm tiềm năng: 10 điểm ở cấp 1, thêm 5 điểm mỗi cấp.' })));
 
+  // Potential points: four inputs plus a live total against the level's allowance.
+  const allowance = r.free + r.points.reduce((a, n) => a + n, 0);
+  const pointInputs = catalog.pointNames.map((name, i) =>
+    h('input', { type: 'number', class: 'small', value: String(r.points[i]), min: '0', max: String(allowance) }));
+  const left = h('span', { class: 'muted' });
+  const refreshLeft = () => {
+    const used = pointInputs.reduce((a, el) => a + (Number(el.value) || 0), 0);
+    left.textContent = `đã phân bổ ${fmt(used)} / ${fmt(allowance)} điểm của cấp ${r.level}`;
+    left.className = used > allowance ? '' : 'muted';
+  };
+  for (const el of pointInputs) el.addEventListener('input', refreshLeft);
+  refreshLeft();
+
   const scene = h('select', {}, catalog.scenes.map(s => h('option', { value: String(s.id), text: `${s.name} (${s.id})`, selected: s.id === r.scene })));
-  const password = h('input', { type: 'password', class: 'grow', placeholder: 'Mật khẩu mới (8–128 ký tự)', autocomplete: 'new-password' });
+  const head = h('input', { type: 'number', class: 'small', value: String(r.head), min: String(catalog.head.min), max: String(catalog.head.max) });
+  const sex = h('select', {}, [[0, 'Nam'], [1, 'Nữ']].map(([v, t]) => h('option', { value: String(v), text: t, selected: v === (r.sex || 0) })));
   return h('div', {},
     h('div', { class: 'card' }, h('h2', { text: 'Chỉ số và tiền' }), form),
+    h('div', { class: 'card' }, h('h2', { text: 'Điểm tiềm năng' }),
+      h('div', { class: 'grid-form' }, catalog.pointNames.map((name, i) =>
+        h('label', {}, name[0].toUpperCase() + name.slice(1), pointInputs[i]))),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: 'Lưu phân bổ', onclick: () => act('points', { points: pointInputs.map(el => Number(el.value) || 0) }) }),
+        h('button', { type: 'button', text: 'Trả lại toàn bộ', onclick: () => act('points-reset', {}, 'Trả lại toàn bộ điểm tiềm năng đã phân bổ?') }),
+        left)),
+    h('div', { class: 'card' }, h('h2', { text: 'Ngoại hình' }),
+      h('div', { class: 'row' }, h('span', { text: `Kiểu đầu (${catalog.head.min}–${catalog.head.max})` }), head,
+        h('span', { text: 'Giới tính' }), sex,
+        h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('appearance', { head: Number(head.value), sex: Number(sex.value) }) }))),
     h('div', { class: 'card' }, h('h2', { text: 'Thao tác khác' }),
       h('div', { class: 'row' }, h('span', { text: 'Dịch chuyển tới' }), scene, h('button', { type: 'button', text: 'Dịch chuyển', onclick: () => act('teleport', { scene: Number(scene.value) }) })),
       h('div', { class: 'row' },
-        h('button', { type: 'button', text: 'Trả lại điểm tiềm năng', onclick: () => act('points-reset', {}, 'Trả lại toàn bộ điểm tiềm năng đã phân bổ?') }),
-        h('button', { type: 'button', text: r.vipTitle ? 'Gỡ danh hiệu Võ Lâm Chí Tôn' : 'Trao danh hiệu Võ Lâm Chí Tôn', onclick: () => act('title', { vip: !r.vipTitle }) }),
-        h('button', { type: 'button', class: 'danger', text: 'Đưa ra khỏi game', disabled: !r.online, onclick: () => act('kick', {}, `Đưa ${r.name} ra khỏi game?`) })),
-      h('div', { class: 'row' }, h('span', { text: `Mật khẩu tài khoản ${r.account}` }), password,
-        h('button', { type: 'button', text: 'Đặt mật khẩu', onclick: () => { const pw = password.value; if (pw) act('password', { password: pw }, `Đặt mật khẩu mới cho tài khoản ${r.account}?`); } }))));
+        h('button', { type: 'button', text: `Đặt lại giới hạn Kỳ Trân Các${r.mall.rows ? ` (${r.mall.rows} mục)` : ''}`, disabled: !r.mall.rows, onclick: () => act('mall-reset', {}) }),
+        h('button', { type: 'button', class: 'danger', text: 'Đưa ra khỏi game', disabled: !r.online, onclick: () => act('kick', {}, `Đưa ${r.name} ra khỏi game?`) }))));
 }
 
 function itemTable(rows, worn) {
@@ -278,34 +310,60 @@ function itemTable(rows, worn) {
 }
 
 function itemsTab(r) {
-  const kind = h('select', {}, [['gear', 'Trang bị nhân vật'], ['mount', 'Trang bị thú cưỡi'], ['other', 'Vật phẩm khác'], ['all', 'Tất cả']].map(([v, t]) => h('option', { value: v, text: t })));
+  const upgrade = new Set(catalog.upgradeItems);
+  const FILTERS = [
+    ['all', 'Tất cả', () => true],
+    ['gear', 'Trang bị nhân vật', isCharGear],
+    ['mount', 'Trang bị thú cưỡi', isMountGear],
+    ['upgrade', 'Vật phẩm nâng cấp', d => upgrade.has(d.id)],
+    ['other', 'Vật phẩm khác', d => d.kind !== 2],
+  ];
+  const kind = h('select', {}, FILTERS.map(([v, t, test]) =>
+    h('option', { value: v, text: `${t} (${catalog.items.filter(test).length})` })));
   const search = h('input', { type: 'search', placeholder: 'Lọc theo tên hoặc mã…' });
-  const pick = h('select', { class: 'grow', size: 8, style: 'width:100%' });
+  const pick = h('select', { class: 'grow', size: 10, style: 'width:100%' });
+  const found = h('span', { class: 'muted' });
   const count = h('input', { type: 'number', class: 'small', value: '1', min: '1', max: '9999' });
   const wear = h('button', { type: 'button', text: 'Mặc ngay' });
   const add = h('button', { type: 'button', class: 'primary', text: 'Thêm vào túi' });
-  const isGear = d => d.kind === 2 && d.position >= 1 && d.position < 21;
+  const packCount = h('input', { type: 'number', class: 'small', placeholder: 'đầy ô', min: '1', max: '9999' });
   function fill() {
-    const q = search.value.trim().toLowerCase(), k = kind.value;
-    const list = catalog.items.filter(d => (k === 'all' || (k === 'gear' ? isGear(d) : k === 'mount' ? d.kind === 2 && d.position >= 21 : d.kind !== 2))
-      && (!q || d.name.toLowerCase().includes(q) || String(d.id) === q));
+    const q = search.value.trim().toLowerCase();
+    const test = FILTERS.find(([v]) => v === kind.value)[2];
+    const list = catalog.items.filter(d => test(d) && (!q || d.name.toLowerCase().includes(q) || String(d.id) === q));
     pick.replaceChildren(...list.map(d => h('option', { value: String(d.id), text: `${d.name} · ${d.kind === 2 ? slotName(d.position) : 'tối đa ' + d.stack + '/ô'} · #${d.id}` })));
     if (list.length) pick.selectedIndex = 0;
+    found.textContent = `${list.length} / ${catalog.items.length} vật phẩm`;
     sync();
   }
   function sync() {
     const d = catalog.items.find(d => String(d.id) === pick.value);
-    add.disabled = !d; wear.disabled = !d || !isGear(d);
+    add.disabled = !d; wear.disabled = !d || !isCharGear(d);
   }
   kind.addEventListener('change', fill); search.addEventListener('input', fill); pick.addEventListener('change', sync);
   add.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), count: Number(count.value) }));
   wear.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), equip: true }));
   fill();
   return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: 'Mặc nguyên bộ' }),
+      h('p', { class: 'muted', text: 'Mỗi bộ lấy ra từ chính danh mục vật phẩm, một món cho mỗi ô, trùng ô thì chọn món mạnh hơn — nên trang bị mới thêm vào danh mục sẽ tự vào bộ của nó. Món đang mặc ở cùng ô chuyển vào túi, nên túi cần đủ ô trống.' }),
+      h('div', { class: 'row' }, catalog.gearSets.map(s =>
+        h('button', {
+          type: 'button', class: s.key === 'vip' ? 'primary' : '', disabled: !s.slots,
+          text: `${s.name} (${s.slots} ô)`, onclick: () => act('gear-set', { set: s.key }),
+        }))),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'danger', text: 'Cởi hết trang bị vào túi', disabled: !r.worn.length, onclick: () => act('gear-set', { clear: true }, `Cởi toàn bộ ${r.worn.length} trang bị của ${r.name} vào túi?`) }))),
+    h('div', { class: 'card' }, h('h2', { text: `Vật phẩm nâng cấp (${catalog.upgradeItems.length} loại)` }),
+      h('p', { class: 'muted', text: 'Toàn bộ nguyên liệu mà server local thật sự tiêu hao khi nâng cấp: kinh mạch (Kinh Mạch Đồng Nhân, Long Châu, Chân Long, Bế Quan), thú cưỡi (Tư Chất Đơn, Luyện Cốt Đơn, Tiến Cấp Phù, Đá May Mắn, Kỹ Năng Đơn, Mộng Huyễn Đơn, Thông Linh Đơn…), bùa mở rương, Đá Mài, lệnh bài bang hội, Ấn Lăng Ba và thuốc hồi phục. Thêm vào túi rồi tự nâng cấp trong game.' }),
+      h('div', { class: 'row' }, h('span', { text: 'Số lượng mỗi loại' }), packCount,
+        h('button', { type: 'button', class: 'primary', text: 'Thêm toàn bộ vật phẩm nâng cấp', onclick: () => act('material-pack', packCount.value ? { count: Number(packCount.value) } : {}) }),
+        h('span', { class: 'muted', text: 'Để trống là xếp đầy một ô mỗi loại.' }))),
     h('div', { class: 'card' }, h('h2', { text: 'Thêm trang bị / vật phẩm' }),
-      h('div', { class: 'row' }, kind, search), h('div', { class: 'row' }, pick),
+      h('div', { class: 'row' }, kind, search, found), h('div', { class: 'row' }, pick),
       h('div', { class: 'row' }, h('span', { text: 'Số lượng' }), count, add, wear,
-        h('span', { class: 'muted', text: '"Mặc ngay" thay trang bị đang mặc ở cùng vị trí; món cũ chuyển vào túi.' }))),
+        h('span', { class: 'muted', text: '"Mặc ngay" thay trang bị đang mặc ở cùng vị trí; món cũ chuyển vào túi. Trang bị thú cưỡi gắn trực tiếp ở tab Thú cưỡi.' })),
+      h('p', { class: 'muted', text: `Danh sách là toàn bộ ${catalog.items.length} vật phẩm server local có định nghĩa (vật phẩm local, toàn bộ Kỳ Trân Các gốc và vật phẩm thú cưỡi). Vật phẩm gốc nào chưa quan sát được thì server chưa có, nên không thể thêm.` })),
     h('div', { class: 'card' }, h('h2', { text: `Đang mặc (${r.worn.length})` }), itemTable(r.worn, true)),
     h('div', { class: 'card' }, h('h2', { text: `Túi đồ (${r.bag.length} / ${r.pages * 30} ô)` }), itemTable(r.bag, false)));
 }
@@ -313,50 +371,297 @@ function itemsTab(r) {
 function skillsTab(r) {
   const known = new Map(r.skills.map(s => [s.id, s]));
   const rows = catalog.skills.filter(s => r.learnable.includes(s.id));
+  const groups = catalog.skillGroups.map(g => ({ ...g, rows: rows.filter(s => g.tabs.includes(s.tab)) }));
+  const bulk = groups.filter(g => g.key !== 'couple').reduce((n, g) => n + g.rows.length, 0);
   const all = h('input', { type: 'number', class: 'small', value: String(catalog.maxLevel), min: '1', max: String(catalog.maxLevel) });
+  const level = () => Number(all.value) || catalog.maxLevel;
+  const filter = h('select', {}, [h('option', { value: '', text: `Tất cả (${rows.length})` }),
+    ...groups.filter(g => g.rows.length).map(g => h('option', { value: g.key, text: `${g.name[0].toUpperCase() + g.name.slice(1)} (${g.rows.length})` }))]);
+  const body = h('tbody');
+  function fill() {
+    const g = groups.find(g => g.key === filter.value);
+    body.replaceChildren(...(g ? g.rows : rows).map(s => {
+      const k = known.get(s.id);
+      const input = h('input', { type: 'number', class: 'small', value: String(k?.level || 0), min: '0', max: String(catalog.maxLevel) });
+      return h('tr', {}, h('td', { text: s.name }), h('td', { class: 'muted', text: tabName(s.tab) }),
+        h('td', { class: 'muted', text: partyName(s.party) }),
+        h('td', { class: 'num' }, input),
+        h('td', { class: 'actions' },
+          h('button', { type: 'button', text: k ? 'Lưu' : 'Học', onclick: () => act('skills', { skillId: s.id, level: Number(input.value) || 1 }) }),
+          k ? h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('skills', { skillId: s.id, level: 0 }, `Xóa kỹ năng ${s.name}?`) }) : null));
+    }));
+  }
+  filter.addEventListener('change', fill);
+  fill();
   return h('div', {},
-    h('div', { class: 'card' }, h('h2', { text: 'Học nhanh' }),
-      h('div', { class: 'row' }, h('span', { text: `Học toàn bộ ${rows.length} kỹ năng của ${partyName(r.party)} và kỹ năng chung ở cấp` }), all,
-        h('button', { type: 'button', class: 'primary', text: 'Học tất cả', onclick: () => act('skills', { level: Number(all.value) }) }))),
-    h('div', { class: 'card' }, h('h2', { text: 'Từng kỹ năng' }), h('div', { class: 'tbl-wrap' }, h('table', {},
-      h('thead', {}, h('tr', {}, h('th', { text: 'Kỹ năng' }), h('th', { text: 'Loại' }), h('th', { class: 'num', text: 'Cấp' }), h('th'))),
-      h('tbody', {}, rows.map(s => {
-        const k = known.get(s.id);
-        const level = h('input', { type: 'number', class: 'small', value: String(k?.level || 0), min: '0', max: String(catalog.maxLevel) });
-        return h('tr', {}, h('td', { text: s.name }), h('td', { class: 'muted', text: partyName(s.party) }),
-          h('td', { class: 'num' }, level),
-          h('td', { class: 'actions' },
-            h('button', { type: 'button', text: k ? 'Lưu' : 'Học', onclick: () => act('skills', { skillId: s.id, level: Number(level.value) || 1 }) }),
-            k ? h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('skills', { skillId: s.id, level: 0 }, `Xóa kỹ năng ${s.name}?`) }) : null));
-      }))))));
+    h('div', { class: 'card' }, h('h2', { text: 'Học max kỹ năng' }),
+      h('div', { class: 'row' }, h('span', { text: 'Cấp kỹ năng' }), all,
+        h('button', { type: 'button', class: 'primary', text: `Học tất cả (${bulk} kỹ năng)`, onclick: () => act('skills', { level: level() }) })),
+      h('div', { class: 'row' }, groups.map(g => h('button', {
+        type: 'button', text: `${g.name[0].toUpperCase() + g.name.slice(1)} (${g.rows.length})`, disabled: !g.rows.length,
+        onclick: () => act('skills', { group: g.key, level: level() }),
+      }))),
+      h('p', { class: 'muted', text: `"Học tất cả" gồm kỹ năng phái, Giang Hồ và khác của ${partyName(r.party)}. Phu thê (Thủ Hộ, Hợp Bích) phải trao riêng: chúng cần phối ngẫu nên vẫn chưa thi triển được trên server local.` })),
+    h('div', { class: 'card' }, h('h2', { text: 'Từng kỹ năng' }),
+      h('div', { class: 'row' }, h('span', { text: 'Nhóm' }), filter),
+      h('div', { class: 'tbl-wrap' }, h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { text: 'Kỹ năng' }), h('th', { text: 'Nhóm' }), h('th', { text: 'Phái' }), h('th', { class: 'num', text: 'Cấp' }), h('th'))),
+        body))));
+}
+
+// One stable row plus its mount-gear slots, so gear can be fitted without going through the game UI.
+function mountCard(m) {
+  const gearItems = catalog.items.filter(isMountGear);
+  const pick = h('select', { class: 'grow' }, gearItems.map(d => h('option', { value: String(d.id), text: `${d.name} · ${slotName(d.position)} · #${d.id}` })));
+  const worn = new Map(m.gear.map(it => [it.slot, it]));
+  return h('div', { class: 'card' },
+    h('h2', {}, m.name, h('span', { class: 'muted', text: ` · #${m.id}${m.riding ? ' · đang cưỡi' : ''}${m.fighting ? ' · trợ chiến' : ''}` })),
+    h('div', { class: 'stats' },
+      stat('Cấp', `${m.grade} / ${catalog.mountGrade}`), stat('Phẩm chất', QUALITY[m.quality] ?? String(m.quality)),
+      stat('Tư chất', fmt(m.savvy)), stat('Mộng Huyễn', fmt(m.dream)), stat('Kỹ năng', fmt(m.skillCount))),
+    h('div', { class: 'row' },
+      h('button', { type: 'button', class: 'primary', text: 'Nuôi tối đa', onclick: () => act('mount-max', { mountId: m.id }) }),
+      h('button', { type: 'button', text: m.riding ? 'Xuống ngựa' : 'Cho cưỡi', onclick: () => act('mount-state', { rideId: m.riding ? 0 : m.id }) }),
+      h('button', { type: 'button', text: m.fighting ? 'Cất trợ chiến' : 'Cho trợ chiến', onclick: () => act('mount-state', { fightId: m.fighting ? 0 : m.id }) }),
+      h('button', { type: 'button', text: 'Gắn đủ bộ trang bị Chí Tôn', onclick: () => act('mount-gear-add', { mountId: m.id, set: true }) }),
+      h('button', { type: 'button', text: 'Tháo hết trang bị', disabled: !m.gear.length, onclick: () => act('mount-gear-remove', { mountId: m.id, all: true }) }),
+      h('button', { type: 'button', class: 'danger', text: 'Xóa thú', onclick: () => act('mount-remove', { mountId: m.id }, `Xóa thú cưỡi ${m.name}? Trang bị của thú sẽ về túi.`) })),
+    h('h3', { text: 'Trang bị thú cưỡi' }),
+    h('table', {},
+      h('thead', {}, h('tr', {}, h('th', { text: 'Ô' }), h('th', { text: 'Trang bị' }), h('th'))),
+      h('tbody', {}, [21, 22, 23, 24].map(slot => {
+        const it = worn.get(slot);
+        return h('tr', {}, h('td', { text: slotName(slot) }),
+          it ? h('td', { text: it.name }) : h('td', { class: 'muted', text: 'trống' }),
+          h('td', { class: 'actions' }, it ? h('button', { type: 'button', class: 'danger', text: 'Tháo', onclick: () => act('mount-gear-remove', { mountId: m.id, slot }) }) : null));
+      }))),
+    h('div', { class: 'row' }, pick,
+      h('button', { type: 'button', text: 'Gắn', disabled: !gearItems.length, onclick: () => act('mount-gear-add', { mountId: m.id, itemId: Number(pick.value) }) })));
 }
 
 function mountsTab(r) {
   const model = h('select', { class: 'grow' }, catalog.mounts.map(m => h('option', { value: String(m.id), text: `${m.name} · #${m.id}` })));
   const max = h('input', { type: 'checkbox', checked: true });
+  const slots = h('input', { type: 'number', class: 'small', value: String(r.mountSlots), min: '1', max: String(catalog.mountSlotMax) });
+  const skinOptions = () => catalog.mounts.map(m => h('option', { value: String(m.id), text: `${m.name} · #${m.id}` }));
+  const rideSkin = h('select', { class: 'grow' }, skinOptions());
+  const fightSkin = h('select', { class: 'grow' }, skinOptions());
   return h('div', {},
     h('div', { class: 'card' }, h('h2', { text: 'Thêm thú cưỡi' }),
-      h('div', { class: 'row' }, model, h('label', {}, max, ' Nuôi tối đa (cấp, tư chất, kỹ năng)'),
+      h('div', { class: 'row' }, model, h('label', {}, max, ' Nuôi tối đa (cấp, phẩm chất, tư chất, kỹ năng)'),
         h('button', { type: 'button', class: 'primary', text: 'Thêm', disabled: r.mounts.length >= r.mountSlots, onclick: () => act('mount-add', { horseId: Number(model.value), max: max.checked }) })),
-      r.mounts.length >= r.mountSlots ? h('p', { class: 'muted', text: 'Chuồng thú đã đầy.' }) : null),
-    h('div', { class: 'card' }, h('h2', { text: `Chuồng thú (${r.mounts.length} / ${r.mountSlots})` }),
-      !r.mounts.length ? h('p', { class: 'muted', text: 'Chưa có thú cưỡi.' }) : h('table', {},
-        h('thead', {}, h('tr', {}, h('th', { text: 'Thú cưỡi' }), h('th', { class: 'num', text: 'Cấp' }), h('th', { text: 'Phẩm chất' }), h('th', { class: 'num', text: 'Trang bị' }), h('th'))),
-        h('tbody', {}, r.mounts.map(m => h('tr', {},
-          h('td', {}, m.name, m.riding ? h('span', { class: 'muted', text: ' · đang cưỡi' }) : null),
-          h('td', { class: 'num', text: String(m.grade) }), h('td', { text: QUALITY[m.quality] ?? String(m.quality) }),
-          h('td', { class: 'num', text: String(m.gear.length) }),
-          h('td', { class: 'actions' }, h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('mount-remove', { mountId: m.id }, `Xóa thú cưỡi ${m.name}? Trang bị của thú sẽ về túi.`) }))))))));
+      r.mounts.length >= r.mountSlots ? h('p', { class: 'muted', text: 'Chuồng thú đã đầy, hãy mở thêm ô bên dưới.' }) : null,
+      h('div', { class: 'row' }, h('span', { text: `Số ô chuồng thú (tối đa ${catalog.mountSlotMax})` }), slots,
+        h('button', { type: 'button', text: 'Lưu số ô', onclick: () => act('mount-slots', { slots: Number(slots.value) }) }),
+        h('button', { type: 'button', text: 'Nuôi tối đa tất cả', disabled: !r.mounts.length, onclick: () => act('mount-max', { all: true }, `Nuôi tối đa toàn bộ ${r.mounts.length} thú cưỡi?`) }))),
+    h('div', { class: 'card' }, h('h2', { text: 'Ảo hóa thú cưỡi' }),
+      h('div', { class: 'stats' },
+        stat('Mẫu đã mở', `${r.mountSkins.unlocked} / ${catalog.mounts.length}`),
+        stat('Ảo hóa khi cưỡi', r.mountSkins.ride ? (catalog.mounts.find(m => m.id === r.mountSkins.ride)?.name || `#${r.mountSkins.ride}`) : 'tắt'),
+        stat('Ảo hóa khi trợ chiến', r.mountSkins.fight ? (catalog.mounts.find(m => m.id === r.mountSkins.fight)?.name || `#${r.mountSkins.fight}`) : 'tắt')),
+      h('div', { class: 'row' }, rideSkin,
+        h('button', { type: 'button', text: 'Đặt ảo hóa khi cưỡi', onclick: () => act('mount-state', { rideSkin: Number(rideSkin.value) }) }),
+        h('button', { type: 'button', text: 'Tắt', onclick: () => act('mount-state', { rideSkin: 0 }) })),
+      h('div', { class: 'row' }, fightSkin,
+        h('button', { type: 'button', text: 'Đặt ảo hóa khi trợ chiến', onclick: () => act('mount-state', { fightSkin: Number(fightSkin.value) }) }),
+        h('button', { type: 'button', text: 'Tắt', onclick: () => act('mount-state', { fightSkin: 0 }) })),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: `Mở khóa toàn bộ ${catalog.mounts.length} mẫu ảo hóa`, onclick: () => act('mount-state', { unlockSkins: true }) }))),
+    h('h3', { text: `Chuồng thú (${r.mounts.length} / ${r.mountSlots})` }),
+    !r.mounts.length ? h('p', { class: 'muted', text: 'Chưa có thú cưỡi.' }) : h('div', {}, r.mounts.map(mountCard)));
 }
 
 function extraTab(r) {
+  const stance = h('select', {}, [h('option', { value: '0', text: 'Chưa luyện', selected: !r.training.stance }),
+    ...catalog.trainingStances.map(n => h('option', { value: String(n), text: `Thức ${n}`, selected: n === r.training.stance }))]);
   return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: `Danh hiệu (${r.titles.filter(t => t.owned).length} / ${r.titles.length})` }),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: `Trao cả ${r.titles.length} danh hiệu`, onclick: () => act('title', { all: true }) }),
+        h('button', { type: 'button', class: 'danger', text: 'Gỡ mọi danh hiệu đã trao', onclick: () => act('title', { all: false }, `Gỡ mọi danh hiệu quản trị đã trao cho ${r.name}?`) })),
+      h('div', { class: 'tbl-wrap' }, h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { text: 'Danh hiệu' }), h('th', { text: 'Nguồn' }), h('th', { text: 'Sở hữu' }), h('th', { text: 'Trên đầu' }), h('th'))),
+        h('tbody', {}, r.titles.map(t => h('tr', {},
+          h('td', { text: t.name }),
+          h('td', { class: 'muted', text: TITLE_KIND[t.kind] || t.kind }),
+          h('td', { class: t.owned ? '' : 'muted', text: !t.owned ? 'Không' : t.granted ? 'Có (quản trị trao)' : t.kind === 'earned' ? 'Có (tự đạt)' : 'Có (theo xếp hạng)' }),
+          h('td', { class: 'muted', text: !t.owned ? '—' : t.hidden ? 'Ẩn' : 'Hiện' }),
+          h('td', { class: 'actions' },
+            h('button', { type: 'button', class: t.granted ? 'danger' : '', text: t.granted ? 'Gỡ' : 'Trao', onclick: () => act('title', { titleId: t.id, owned: !t.granted }) }),
+            t.owned ? h('button', { type: 'button', text: t.hidden ? 'Hiện' : 'Ẩn', onclick: () => act('title', { titleId: t.id, shown: t.hidden }) }) : null)))))),
+      h('div', { class: 'row' },
+        h('label', {}, h('input', { type: 'checkbox', checked: r.titleShowAll, onchange: e => act('title', { showAll: e.target.checked }) }), ' Hiện danh hiệu trên đầu nhân vật')),
+      h('p', { class: 'muted', text: 'Client không giữ danh sách danh hiệu — server gửi tên qua gói 580, nên toàn bộ danh hiệu là của server, giống như công thức EXP. "Xếp hạng" tự tính lại mỗi 2 giây theo cấp và số đồng; "tự đạt" mở ra khi nhân vật đủ điều kiện (kinh mạch đại thành, cảnh giới võ học, thú cấp 100 phẩm Thần, bang chủ, có phối ngẫu, đủ 9 chiêu Độc Cô); "quản trị" chỉ trao tay. Trao tay giữ danh hiệu bất kể điều kiện, và "Gỡ" chỉ bỏ phần trao tay — nếu nhân vật thật sự đủ điều kiện thì vẫn giữ.' })),
     h('div', { class: 'card' }, h('h2', { text: 'Kinh mạch' }),
-      h('p', { text: `Tầng ${r.meridian.tier} · Khí Hải ${r.meridian.qihaiDone}/${r.meridian.qihaiTotal}` }),
-      h('button', { type: 'button', text: 'Mở toàn bộ kinh mạch', onclick: () => act('meridian', {}, 'Mở toàn bộ kinh mạch và Khí Hải cho nhân vật này?') })),
+      h('div', { class: 'stats' },
+        stat('Tầng', r.meridian.tier === 1 ? 'Chân Long' : 'Thường'),
+        stat('Khí Hải', `${r.meridian.qihaiDone} / ${r.meridian.qihaiTotal}`),
+        stat('Long Châu', `${fmt(r.meridian.longChauUsed)} / ${fmt(catalog.longChauMax)}`),
+        stat('Hộ Thể', r.meridian.hoThe ? 'Đã mở' : 'Chưa mở')),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: 'Mở toàn bộ kinh mạch', onclick: () => act('meridian', {}, 'Mở toàn bộ kinh mạch, Khí Hải, Long Châu và Hộ Thể cho nhân vật này?') }),
+        h('button', { type: 'button', class: 'danger', text: 'Xóa toàn bộ kinh mạch', onclick: () => act('meridian', { reset: true }, `Xóa toàn bộ kinh mạch của ${r.name}? Chân khí đã dùng không được hoàn lại.`) }))),
+    h('div', { class: 'card' }, h('h2', { text: 'Rèn luyện (Dịch Cân Kinh)' }),
+      h('div', { class: 'row' }, h('span', { text: 'Thức hiện tại' }), stance,
+        h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('training', { stance: Number(stance.value) }) })),
+      h('p', { class: 'muted', text: 'Thức Dịch Cân Kinh quyết định thời gian miễn nhiễm Miên Cốt Đại Pháp của kỹ năng Dịch Cân Hoạt Huyết (thức 6 → 1 giây, thức 12 → 8 giây). Chỉ các thức đã quan sát được từ client gốc mới nhận, nên danh sách dừng ở thức 12.' })),
+    h('div', { class: 'card' }, h('h2', { text: `Buff vật phẩm (${r.buffs.length} / ${catalog.buffs.length} đang chạy)` }),
+      h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { text: 'Thuốc' }), h('th', { text: 'Thời lượng' }), h('th', { text: 'Còn lại' }), h('th'))),
+        h('tbody', {}, catalog.buffs.map(d => {
+          const on = r.buffs.find(v => v.id === d.id);
+          const left = on ? Math.max(0, Math.round((on.until - Date.now()) / 1000)) : 0;
+          return h('tr', {}, h('td', { text: d.name }),
+            h('td', { class: 'muted', text: `${Math.round(d.duration / 1000)} giây` }),
+            h('td', { class: on ? '' : 'muted', text: on ? `${left} giây` : '—' }),
+            h('td', { class: 'actions' }, h('button', {
+              type: 'button', class: on ? 'danger' : '', text: on ? 'Gỡ' : 'Bật',
+              onclick: () => act('buffs', { itemId: d.id, on: !on }),
+            })));
+        }))),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: 'Bật tất cả', onclick: () => act('buffs', { all: true }) }),
+        h('button', { type: 'button', class: 'danger', text: 'Gỡ tất cả', disabled: !r.buffs.length, onclick: () => act('buffs', { clear: true }) }),
+        h('span', { class: 'muted', text: 'Thời lượng lấy đúng từ resolved-data/original-mall.json, giống hệt khi người chơi tự uống thuốc.' }))),
+    h('div', { class: 'card' }, h('h2', { text: 'Ấn Lăng Ba' }),
+      h('div', { class: 'stats' },
+        stat('Ấn Lăng Ba', r.seals.foot > Date.now() ? `còn ${Math.ceil((r.seals.foot - Date.now()) / 86400000)} ngày` : 'hết hạn'),
+        stat('Ấn Lăng Ba – Thú cưỡi', r.seals.mount > Date.now() ? `còn ${Math.ceil((r.seals.mount - Date.now()) / 86400000)} ngày` : 'hết hạn')),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: 'Gia hạn 3 ngày (cả hai)', onclick: () => act('seals', { days: 3 }) }),
+        h('button', { type: 'button', text: 'Gia hạn 30 ngày', onclick: () => act('seals', { days: 30 }) }),
+        h('button', { type: 'button', class: 'danger', text: 'Gỡ cả hai', onclick: () => act('seals', { days: 0 }) })),
+      !r.seals.learned ? h('p', { class: 'muted', text: 'Hiệu ứng Lăng Ba chỉ hiện khi nhân vật đã học kỹ năng Lăng Ba Vi Bộ (nhóm Khác).' }) : null),
+    h('div', { class: 'card' }, h('h2', { text: 'Binh khí và Chiến hồn' }),
+      h('p', { class: 'muted', text: 'Hai hệ thống này server local chưa chạy, nên chưa có thao tác quản trị: sửa gì ở đây cũng không hiện trong game.' }),
+      h('p', { class: 'muted', text: 'Binh khí (Ám khí, Cung và tên, Ống Tiêu) đã có sẵn dữ liệu gốc trong resolved-data/client-data/weapon.json: 28 bậc ám khí, 8 bậc cung, 18 loại tên, 28 bậc ống tiêu kèm kỹ năng và nguyên liệu. Chỉ còn thiếu module server (trạng thái trên nhân vật và các gói tin) là làm được.' }),
+      h('p', { class: 'muted', text: 'Chiến hồn thì client có hẳn module m-chien-hon và bộ giao diện riêng, nhưng resolved-data chưa có bảng dữ liệu chiến hồn nào, nên cần bắt dữ liệu từ server gốc trước.' })),
     h('div', { class: 'card' }, h('h2', { text: 'Gói VIP' }),
-      h('p', { class: 'muted', text: 'Cấp tối đa, toàn bộ kỹ năng của phái ở cấp tối đa, kinh mạch đầy đủ, bộ trang bị VIP (trang bị đang mặc chuyển vào túi), túi 10 trang, 5 thú cưỡi tối đa kèm trang bị thú, danh hiệu Võ Lâm Chí Tôn, tiền và vật phẩm tiêu hao.' }),
+      h('p', { class: 'muted', text: 'Cấp tối đa, toàn bộ kỹ năng phái/Giang Hồ/khác ở cấp tối đa, kinh mạch đầy đủ, bộ trang bị VIP (trang bị đang mặc chuyển vào túi), túi 10 trang, 5 thú cưỡi tối đa kèm trang bị thú, danh hiệu Võ Lâm Chí Tôn, tiền và vật phẩm tiêu hao.' }),
       h('button', { type: 'button', class: 'primary', text: 'Trao gói VIP', onclick: () => act('vip', {}, `Trao gói VIP cho ${r.name}? Thao tác này ghi đè cấp, tiền, kinh mạch và trang bị đang mặc.`) })));
+}
+
+function socialTab(r) {
+  const active = new Set(r.tasks.active), completed = new Set(r.tasks.completed);
+  const g = r.guild;
+  const joinable = catalog.tasks.length
+    ? h('div', { class: 'tbl-wrap' }, h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { text: 'Nhiệm vụ' }), h('th', { class: 'num', text: 'Cấp' }), h('th', { text: 'Trạng thái' }), h('th'))),
+        h('tbody', {}, catalog.tasks.map(d => {
+          const state = active.has(d.id) ? 'Đang làm' : completed.has(d.id) ? 'Đã hoàn thành' : 'Chưa nhận';
+          return h('tr', {}, h('td', { text: d.name }), h('td', { class: 'num', text: String(d.level) }),
+            h('td', { class: active.has(d.id) || completed.has(d.id) ? '' : 'muted', text: state }),
+            h('td', { class: 'actions' },
+              h('button', { type: 'button', text: 'Giao', onclick: () => act('task', { taskId: d.id, state: 'active' }) }),
+              h('button', { type: 'button', text: 'Xong mục tiêu', onclick: () => act('task', { taskId: d.id, state: 'ready' }) }),
+              h('button', { type: 'button', text: 'Đánh dấu hoàn thành', onclick: () => act('task', { taskId: d.id, state: 'completed' }) }),
+              active.has(d.id) || completed.has(d.id)
+                ? h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('task', { taskId: d.id, state: 'clear' }) })
+                : null));
+        }))))
+    : h('p', { class: 'muted', text: `Danh mục nhiệm vụ gốc hiện chỉ bắt được ${catalog.tasks.length} nhiệm vụ, nên chưa có gì để giao.` });
+
+  // Guild editing, with whichever guild this character belongs to.
+  const name = h('input', { placeholder: 'Tên bang (2–6 ký tự)' });
+  const flag = h('input', { placeholder: 'Tên cờ (2–6 ký tự)' });
+  const flagImg = h('select', {}, [1, 2, 3, 4].map(n => h('option', { value: String(n), text: `Mẫu cờ ${n}` })));
+  const pickGuild = h('select', { class: 'grow' }, r.guilds.map(x => h('option', { value: String(x.id), text: `${x.name} · ${x.members} thành viên · #${x.id}` })));
+  const rank = h('select', {}, catalog.guildRanks.map((t, i) => h('option', { value: String(i), text: t, selected: i === g?.rank })));
+  const gong = h('input', { type: 'number', class: 'small', value: String(g?.gong || 0), min: '0' });
+  const treasury = h('input', { type: 'number', value: String(g?.copper || 0), min: '0' });
+  const guildTitle = h('input', { class: 'small', value: g?.title || '', placeholder: 'chức danh' });
+  const notice = h('input', { class: 'grow', value: g?.notice || '', placeholder: 'Thông báo bang (tối đa 200 ký tự)' });
+
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: `Nhiệm vụ (${r.tasks.active.length} đang làm, ${r.tasks.completed.length} đã xong)` }),
+      joinable,
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'danger', text: 'Xóa toàn bộ nhiệm vụ', disabled: !r.tasks.active.length && !r.tasks.completed.length, onclick: () => act('task', { clearAll: true }, `Xóa toàn bộ nhiệm vụ của ${r.name}?`) }),
+        h('span', { class: 'muted', text: '"Xong mục tiêu" chỉ đánh dấu các mục tiêu server tự đếm; mục tiêu nộp vật phẩm hoặc thú cưỡi vẫn tính theo túi đồ và chuồng thú. "Đánh dấu hoàn thành" không trao thưởng.' }))),
+    g
+      ? h('div', {},
+          h('div', { class: 'card' }, h('h2', { text: `Bang ${g.name}` }),
+            h('div', { class: 'stats' },
+              stat('Chức vụ', catalog.guildRanks[g.rank] || String(g.rank)),
+              stat('Bang chủ', g.leader || '—'), stat('Thành viên', `${g.members} / 50`),
+              stat('Bang cống', fmt(g.gong)), stat('Quỹ bang', fmt(g.copper))),
+            h('div', { class: 'row' }, h('span', { text: 'Chức vụ' }), rank,
+              h('button', { type: 'button', text: 'Lưu', onclick: () => act('guild', { mode: 'rank', rank: Number(rank.value) }) }),
+              h('span', { text: 'Chức danh' }), guildTitle,
+              h('button', { type: 'button', text: 'Lưu', onclick: () => act('guild', { mode: 'title', title: guildTitle.value }) })),
+            h('div', { class: 'row' }, h('span', { text: 'Bang cống' }), gong,
+              h('button', { type: 'button', text: 'Lưu', onclick: () => act('guild', { mode: 'gong', gong: Number(gong.value) }) }),
+              h('span', { text: 'Quỹ bang' }), treasury,
+              h('button', { type: 'button', text: 'Lưu', onclick: () => act('guild', { mode: 'treasury', copper: Number(treasury.value) }) })),
+            h('div', { class: 'row' }, notice,
+              h('button', { type: 'button', text: 'Lưu thông báo', onclick: () => act('guild', { mode: 'notice', notice: notice.value }) })),
+            h('div', { class: 'row' },
+              h('label', {}, h('input', { type: 'checkbox', checked: g.autoJoin, onchange: e => act('guild', { mode: 'auto-join', autoJoin: e.target.checked }) }), ' Tự duyệt người xin vào bang')),
+            h('div', { class: 'row' },
+              h('button', { type: 'button', text: 'Rời bang', onclick: () => act('guild', { mode: 'leave' }, `Cho ${r.name} rời bang ${g.name}?`) }),
+              h('button', { type: 'button', class: 'danger', text: 'Giải tán bang', onclick: () => act('guild', { mode: 'disband' }, `Giải tán bang ${g.name} (${g.members} thành viên)? Mọi thành viên sẽ mất bang.`) }))))
+      : h('div', {},
+          h('div', { class: 'card' }, h('h2', { text: 'Lập bang' }),
+            h('p', { class: 'muted', text: 'Lập bang từ trang quản trị không cần cấp 30, 1.000.000 đồng hay Bang Chủ Lệnh như trong game.' }),
+            h('div', { class: 'row' }, name, flag, flagImg,
+              h('button', { type: 'button', class: 'primary', text: 'Lập bang', onclick: () => act('guild', { mode: 'create', name: name.value, flagName: flag.value || name.value, flagImg: Number(flagImg.value) }) }))),
+          r.guilds.length
+            ? h('div', { class: 'card' }, h('h2', { text: 'Vào bang có sẵn' }),
+                h('div', { class: 'row' }, pickGuild,
+                  h('button', { type: 'button', text: 'Đưa vào bang', onclick: () => act('guild', { mode: 'join', guildId: Number(pickGuild.value) }) })))
+            : h('div', { class: 'card' }, h('p', { class: 'muted', text: 'Trên máy chủ này chưa có bang nào.' }))));
+}
+
+function accountTab(r) {
+  const password = h('input', { type: 'password', class: 'grow', placeholder: 'Mật khẩu mới (8–128 ký tự)', autocomplete: 'new-password' });
+  const confirmName = h('input', { class: 'grow', placeholder: `Nhập đúng "${r.name}" để xác nhận` });
+  const newName = h('input', { placeholder: 'Tên nhân vật mới' });
+  const party = h('select', {}, [1, 2, 3, 4].map(n => h('option', { value: String(n), text: `Phái ${n}` })));
+  const newHead = h('input', { type: 'number', class: 'small', value: String(catalog.head.min), min: String(catalog.head.min), max: String(catalog.head.max) });
+  const newSex = h('select', {}, [[0, 'Nam'], [1, 'Nữ']].map(([v, t]) => h('option', { value: String(v), text: t })));
+  return h('div', {},
+    h('div', { class: 'card' }, h('h2', { text: `Tài khoản ${r.account}` }),
+      h('div', { class: 'stats' },
+        stat('Mật khẩu', r.accountKnown ? 'Đã đặt' : 'Chưa đặt'),
+        stat('Trạng thái', r.accountLocked ? 'Đang khóa' : 'Bình thường')),
+      h('div', { class: 'row' }, h('span', { text: 'Mật khẩu mới' }), password,
+        h('button', { type: 'button', text: 'Đặt mật khẩu', onclick: () => { const pw = password.value; if (pw) act('password', { password: pw }, `Đặt mật khẩu mới cho tài khoản ${r.account}?`); } })),
+      h('div', { class: 'row' },
+        h('button', {
+          type: 'button', class: r.accountLocked ? '' : 'danger',
+          text: r.accountLocked ? 'Mở khóa tài khoản' : 'Khóa tài khoản',
+          onclick: () => act('account-lock', { locked: !r.accountLocked }, r.accountLocked ? null : `Khóa tài khoản ${r.account}? Mọi nhân vật của tài khoản này sẽ không đăng nhập được.`),
+        }),
+        h('span', { class: 'muted', text: 'Khóa chặn cả đăng nhập bằng mật khẩu lẫn phiên đã lưu, và hủy phiên đang mở.' })),
+      !r.accountKnown ? h('p', { class: 'muted', text: 'Tài khoản này chưa có mật khẩu nên chưa đăng nhập được; đặt mật khẩu trước khi cần khóa.' }) : null),
+    h('div', { class: 'card' }, h('h2', { text: 'Tạo nhân vật mới cho tài khoản này' }),
+      h('div', { class: 'row' }, newName, party, h('span', { text: 'Kiểu đầu' }), newHead, newSex,
+        h('button', { type: 'button', class: 'primary', text: 'Tạo', onclick: () => createCharacter(r.account, newName.value, Number(party.value), Number(newHead.value), Number(newSex.value)) }))),
+    h('div', { class: 'card' }, h('h2', { text: 'Xóa nhân vật' }),
+      h('p', { class: 'muted', text: 'Xóa vĩnh viễn, không hoàn tác được. Nếu nhân vật là bang chủ sáng lập thì bang cũng bị giải tán.' }),
+      h('div', { class: 'row' }, confirmName,
+        h('button', { type: 'button', class: 'danger', text: `Xóa ${r.name}`, onclick: () => deleteCharacter(r, confirmName.value) }))));
+}
+
+async function createCharacter(account, name, party, head, sex) {
+  if (!name.trim()) return toast('Cần tên nhân vật mới.', false);
+  try {
+    const data = await api('role-create', { account, name, party, head, sex });
+    toast(data.message);
+    current = data.role; tab = 'info'; render(); loadRoles();
+  } catch (e) { toast(e.message, false); }
+}
+
+async function deleteCharacter(r, confirmName) {
+  if (confirmName.trim() !== r.name) return toast(`Hãy nhập đúng tên "${r.name}" để xác nhận xóa.`, false);
+  if (!confirm(`Xóa vĩnh viễn nhân vật ${r.name} (ID ${r.id})? Không hoàn tác được.`)) return;
+  try {
+    const data = await api(`roles/${r.id}/delete`, { confirmName });
+    toast(data.message);
+    current = null; tab = 'info';
+    $('main').replaceChildren(h('p', { class: 'empty', text: 'Chọn một nhân vật ở danh sách bên trái.' }));
+    loadRoles();
+  } catch (e) { toast(e.message, false); }
 }
 
 $('login-form').addEventListener('submit', e => { e.preventDefault(); token = $('token').value.trim(); start(); });

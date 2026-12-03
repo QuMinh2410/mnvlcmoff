@@ -11,8 +11,20 @@ const MOUNTS = [12662, 20041, 20067, 20076, 30006]; // Long Lân (Truyền Thuy�
 const MOUNT_SKILLS = [54004, 54005, 54006, 54007, 54008, 55002, 55005];
 const BAG = [[1201, 999], [900001, 99], [900002, 99], [1010, 999], [1011, 999], [1007, 999], [1008, 999], [1009, 99], [1230, 99], [2022, 99]];
 
-// Skills a character may learn: its sect's plus the shared ones (couple skills, tab 5, need a spouse).
-const learnable = r => skills.filter(s => (s.party === 0 || s.party === r.party) && s.tab !== 5);
+// The skill window's own groups: tab 1 is 门派绝学 (phái), tab 2 is 江湖绝学 (Giang Hồ), the rest are
+// 其他绝学 (khác: cơ bản, bang hội, tuyệt kỹ, Dịch Cân Kinh). Tab 5 is the couple pair, kept apart
+// because casting those needs a spouse the local server has no data for.
+const SKILL_GROUPS = [
+  { key: 'party', name: 'phái', tabs: [1] },
+  { key: 'jianghu', name: 'Giang Hồ', tabs: [2] },
+  { key: 'other', name: 'khác', tabs: [3, 4, 9, 13, 14] },
+  { key: 'couple', name: 'phu thê', tabs: [5] },
+];
+
+// Every skill a character may hold: its sect's plus the shared ones.
+const grantable = r => skills.filter(s => s.party === 0 || s.party === r.party);
+// Skills a character may learn in bulk; couple skills stay out (see SKILL_GROUPS).
+const learnable = r => grantable(r).filter(s => s.tab !== 5);
 
 // Both tiers opened, all eight Khí Hải done, Long Châu and Hộ Thể maxed.
 function maxMeridian(r) {
@@ -25,12 +37,13 @@ function maxMeridian(r) {
   };
 }
 
-// Fully grown, best quality, all mount skills. Keeps the mount's id, horseId and gear.
+// Fully grown, best quality, all mount skills. Keeps the mount's id, horseId, gear and any
+// potential/aptitude it already earned, so maxing an existing mount never takes stats away.
 function growMount(m) {
   growth.prepare(m);
   Object.assign(m, {
     grade: growth.rules.maxGrade, exp: 0, quality: 3, savvy: growth.rules.maxSavvy,
-    pots: Array(4).fill(growth.rules.maxPot), potMax: Array(4).fill(growth.rules.maxPot), extra: [0, 0, 0, 0], apt: [0, 0, 0, 0],
+    pots: Array(4).fill(growth.rules.maxPot), potMax: Array(4).fill(growth.rules.maxPot),
     dream: growth.rules.maxDream, spirit: 100, skills: MOUNT_SKILLS.slice(), skillVersion: 1,
   });
   return m;
@@ -84,4 +97,4 @@ function makeVip(r) {
   return r;
 }
 
-module.exports = { makeVip, maxMeridian, growMount, learnable };
+module.exports = { makeVip, maxMeridian, growMount, learnable, grantable, SKILL_GROUPS, VIP_GEAR: vipGear };

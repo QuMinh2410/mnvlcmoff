@@ -1,19 +1,19 @@
-# Mộng Chí Tôn — local runtime
+# Mộng Chí Tôn — runtime local
 
-A self-hosted server for the Mộng Chí Tôn H5 client (build `7c1bebf98598`). It has three parts:
+Server tự dựng cho client H5 Mộng Chí Tôn (bản build `7c1bebf98598`). Gồm ba phần:
 
-| Directory | Contents |
+| Thư mục | Nội dung |
 |---|---|
-| `server/` | Node.js backend: HTTP API, static/CDN serving, binary WebSocket protocol, gameplay |
-| `client/` | Mirrored original web client, served as-is (do not edit) |
-| `resolved-data/` | World data the server needs: scenes, terrain, monsters, spawn spots, tasks, mall, mounts |
+| `server/` | Backend Node.js: HTTP API, phục vụ file tĩnh/CDN, giao thức WebSocket nhị phân, gameplay |
+| `client/` | Bản sao client web gốc, phục vụ nguyên trạng (không sửa) |
+| `resolved-data/` | Dữ liệu thế giới mà server cần: scene, địa hình, quái, bãi quái, nhiệm vụ, mall, thú cưỡi |
 
-For architecture and internals, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (Vietnamese) and [`server/README.md`](server/README.md) (Vietnamese).
+Kiến trúc và chi tiết bên trong: xem [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (tiếng Việt) và [`server/README.md`](server/README.md) (tiếng Việt).
 
-## Requirements
+## Yêu cầu
 
-- **Linux, macOS or Windows.** `deploy/setup-stack.sh` targets Ubuntu 22.04. For a local run on any of them, the repository root has `run.sh` and `run.bat`, which go from zero to a running server (see the root `README.md`). On Windows, one test (`multiplayer.test.cjs`) is skipped because it needs POSIX `SIGTERM`.
-- **Node.js 20 or newer.** `redis`, `playwright` and `@redis/*` declare `engines: >=20`. Ubuntu 22.04's own `nodejs` package (v12) is too old. One way to get Node 24 LTS is the NodeSource apt repository:
+- **Linux, macOS hoặc Windows.** `deploy/setup-stack.sh` viết cho Ubuntu 22.04. Muốn chạy trên máy cá nhân với hệ nào cũng được thì ở gốc repo có `run.sh` và `run.bat`, lo từ con số không tới lúc server lên (xem `README.md` ở gốc repo). Trên Windows, một test (`multiplayer.test.cjs`) bị bỏ qua vì cần `SIGTERM` của POSIX.
+- **Node.js 20 trở lên.** `redis`, `playwright` và `@redis/*` khai báo `engines: >=20`. Gói `nodejs` sẵn có của Ubuntu 22.04 (v12) quá cũ. Một cách lấy Node 24 LTS là dùng apt repository của NodeSource:
 
   ```bash
   curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
@@ -23,235 +23,254 @@ For architecture and internals, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.m
   sudo apt-get update && sudo apt-get install -y nodejs
   ```
 
-- **MySQL 8, Redis 6, nginx** (Ubuntu packages). None is strictly required: without MySQL and Redis the server falls back to a JSON state file and in-memory sessions. For production, `deploy/setup-stack.sh` provisions all three (see below).
+- **MySQL 8, Redis 6, nginx** (gói của Ubuntu). Không cái nào là bắt buộc hẳn: thiếu MySQL và Redis thì server lùi về dùng một file state JSON và session trong bộ nhớ. Với production, `deploy/setup-stack.sh` dựng cả ba (xem bên dưới).
 
-## Install and run locally
+## Cài đặt và chạy trên máy
 
 ```bash
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci   # Playwright browsers are not needed (see note below)
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci   # không cần browser của Playwright (xem ghi chú bên dưới)
 npm start                                   # http://127.0.0.1:3100/choi/
 ```
 
-`playwright` and `acorn` are still listed in `package.json`, but nothing in this tree requires them. They belonged to the data-capture scripts (`capture-*.cjs`, `smoke-*.cjs`), which are not in the repository.
+`playwright` và `acorn` vẫn còn trong `package.json`, nhưng không có gì trong cây mã này cần tới chúng. Hai gói đó thuộc về các script thu thập dữ liệu (`capture-*.cjs`, `smoke-*.cjs`) — những script không có trong repo.
 
-Players register at `/dang-ky/` and log in with a password through the portal at `/` (see [Accounts and login](#accounts-and-login)). For local experiments, `OPEN_LOGIN=1` restores the old name-only login in the game's dev lobby.
+Người chơi đăng ký ở `/dang-ky/` rồi đăng nhập bằng mật khẩu qua portal ở `/` (xem [Tài khoản và đăng nhập](#accounts-and-login)). Để thử nghiệm trên máy, `OPEN_LOGIN=1` trả lại kiểu đăng nhập chỉ cần tên trong dev lobby của game.
 
-Without `MYSQL_URL`, game state is stored in `server/storage/state.json`. To run a separate instance that doesn't touch it:
+Không có `MYSQL_URL` thì dữ liệu game được lưu vào `server/storage/state.json`. Muốn chạy một instance riêng không đụng tới file đó:
 
 ```bash
 PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs
 ```
 
-Environment variables are listed in `.env.example`. Nothing loads them automatically, so export them yourself or put them in `/etc/mongchiton.env` for the service.
+Danh sách biến môi trường nằm trong `.env.example`. Không có gì tự nạp chúng, nên phải tự export, hoặc đặt vào `/etc/mongchiton.env` cho service đọc.
 
-## Production stack
+<a id="production-stack"></a>
+
+## Hệ thống production
 
 ```
 Internet ──:80──▶ nginx ──▶ 127.0.0.1:3100 game server (systemd: mongchiton)
-                                   ├──▶ 127.0.0.1:3306 MySQL  (characters, authoritative)
-                                   └──▶ 127.0.0.1:6379 Redis  (login sessions, db 1)
+                                   ├──▶ 127.0.0.1:3306 MySQL  (nhân vật, nguồn chuẩn)
+                                   └──▶ 127.0.0.1:6379 Redis  (session đăng nhập, db 1)
 ```
 
-- **Public entry:** nginx on port 80 serves the login portal at `/`, registration at `/dang-ky/` and the game at `/choi/`. MySQL, Redis and the game server bind to loopback only, so only SSH (22) and nginx (80) need to be reachable from outside.
-- **`/healthz`** is restricted to localhost by nginx. Check it with `curl http://127.0.0.1/healthz`.
-- **Characters live in MySQL** (`mongchiton.characters`, one JSON document per role). `server/storage/state.json` is no longer written. It is kept only as the pre-migration snapshot, and editing it has no effect. Back up with `MYSQL_URL=... BACKUP_STATE_FILE=/path/new.json node server/scripts/backup-state.cjs`.
-- **Secrets are not in git.** The generated MySQL and Redis passwords live in `/etc/mongchiton.env` (0600, read by the service) and `/etc/redis/mongchiton-secret.conf` (`requirepass`). `deploy/mongchiton.env.example` is the template.
+- **Cổng vào công khai:** nginx ở cổng 80 phục vụ portal đăng nhập ở `/`, trang đăng ký ở `/dang-ky/` và game ở `/choi/`. MySQL, Redis và game server chỉ bind vào loopback, nên từ bên ngoài chỉ cần với tới được SSH (22) và nginx (80).
+- **`/healthz`** bị nginx giới hạn chỉ cho localhost. Kiểm tra bằng `curl http://127.0.0.1/healthz`.
+- **Nhân vật nằm trong MySQL** (`mongchiton.characters`, mỗi role một tài liệu JSON). `server/storage/state.json` không còn được ghi nữa; file đó chỉ giữ lại như bản chụp trước khi chuyển sang MySQL, sửa nó không có tác dụng gì. Sao lưu bằng `MYSQL_URL=... BACKUP_STATE_FILE=/path/new.json node server/scripts/backup-state.cjs`.
+- **Khoá bí mật không nằm trong git.** Mật khẩu MySQL và Redis sinh tự động nằm ở `/etc/mongchiton.env` (quyền 0600, do service đọc) và `/etc/redis/mongchiton-secret.conf` (`requirepass`). `deploy/mongchiton.env.example` là file mẫu.
 
-### Provisioning (`deploy/`)
+### Dựng hệ thống (`deploy/`)
 
-| File | Installed to | Purpose |
+| File | Cài vào | Mục đích |
 |---|---|---|
-| `setup-stack.sh` | — | Idempotent provisioning: installs packages, generates secrets once, applies configs, creates the DB and user, runs migrations, imports the JSON state once (only while the DB is empty, with a backup in `server/storage/backups/`), installs the service and nginx site, and refreshes `mysql/schema.sql` |
-| `mongchiton.service` | `/etc/systemd/system/` | Game server unit (sandboxed; starts after MySQL and Redis) |
-| `mongchiton.env.example` | `/etc/mongchiton.env` | Environment template (`PORT`, `MYSQL_URL`, `REDIS_URL`, ...) |
-| `mysql/mongchiton.cnf` | `/etc/mysql/mysql.conf.d/zz-mongchiton.cnf` | Loopback bind, X Protocol off, utf8mb4, sizing |
-| `mysql/create-database.sql` | — | Database `mongchiton` and least-privilege user `mongchiton@localhost` (password substituted at run time) |
-| `mysql/schema.sql` | — | Reference dump of the live schema. The source of truth is `server/migrations/*.sql` |
-| `redis/mongchiton.conf` | `/etc/redis/mongchiton.conf` (included from `redis.conf`) | Loopback bind, 128 MB cap with `volatile-ttl` eviction, password via an include |
-| `nginx/mongchiton.conf` | `/etc/nginx/sites-available/mongchiton` (default site) | Reverse proxy for HTTP and the `/ws` WebSocket, 64 KiB body limit, gzip, `/healthz` restricted to localhost |
+| `setup-stack.sh` | — | Dựng hệ thống theo kiểu idempotent: cài các gói, sinh khoá bí mật một lần, áp các cấu hình, tạo DB và user, chạy migration, nạp state JSON một lần (chỉ khi DB còn trống, có sao lưu vào `server/storage/backups/`), cài service và site nginx, rồi làm mới `mysql/schema.sql` |
+| `mongchiton.service` | `/etc/systemd/system/` | Unit của game server (chạy trong sandbox; khởi động sau MySQL và Redis) |
+| `mongchiton.env.example` | `/etc/mongchiton.env` | File mẫu biến môi trường (`PORT`, `MYSQL_URL`, `REDIS_URL`, ...) |
+| `mysql/mongchiton.cnf` | `/etc/mysql/mysql.conf.d/zz-mongchiton.cnf` | Bind loopback, tắt X Protocol, utf8mb4, kích thước bộ đệm |
+| `mysql/create-database.sql` | — | Database `mongchiton` và user `mongchiton@localhost` với quyền tối thiểu (mật khẩu được thay vào lúc chạy) |
+| `mysql/schema.sql` | — | Bản dump tham chiếu của schema đang chạy. Nguồn chuẩn là `server/migrations/*.sql` |
+| `redis/mongchiton.conf` | `/etc/redis/mongchiton.conf` (được include từ `redis.conf`) | Bind loopback, giới hạn 128 MB với chính sách xoá `volatile-ttl`, mật khẩu nạp qua một include |
+| `nginx/mongchiton.conf` | `/etc/nginx/sites-available/mongchiton` (site mặc định) | Reverse proxy cho HTTP và WebSocket `/ws`, giới hạn body 64 KiB, gzip, `/healthz` chỉ cho localhost |
 
 ```bash
-sudo deploy/setup-stack.sh   # safe to re-run after changing any file in deploy/
+sudo deploy/setup-stack.sh   # chạy lại bao nhiêu lần cũng được sau khi sửa bất kỳ file nào trong deploy/
 ```
 
-New schema changes go in a new `server/migrations/NNN_*.sql` file. Then run `set -a; . /etc/mongchiton.env; set +a; npm run db:migrate`, or simply re-run `setup-stack.sh`.
+Mỗi thay đổi schema mới đi vào một file `server/migrations/NNN_*.sql` mới. Sau đó chạy `set -a; . /etc/mongchiton.env; set +a; npm run db:migrate`, hoặc đơn giản là chạy lại `setup-stack.sh`.
 
-## Accounts and login
+<a id="accounts-and-login"></a>
 
-The shipped client already contains the publisher's full portal flow. It only needed a server that answers it, which `server/src/auth/` now provides:
+## Tài khoản và đăng nhập
+
+Client đi kèm đã có sẵn trọn bộ luồng portal của nhà phát hành. Nó chỉ thiếu một server trả lời, và `server/src/auth/` giờ làm việc đó:
 
 ```
-/dang-ky/ ──POST /lapi/register──▶ accounts (MySQL `accounts`, scrypt hashes)
-/  (portal) ─POST /lapi/login {account,password}──▶ portal session (32 hex)
-            ─GET /lapi/servers ─POST /lapi/ticket──▶ single-use ticket v1.… (2 min)
-/choi/#t=… ─POST /lapi/resolve─POST /api/login {ticket}──▶ game token (48 hex) ─▶ WebSocket
+/dang-ky/ ──POST /lapi/register──▶ tài khoản (MySQL `accounts`, hash scrypt)
+/  (portal) ─POST /lapi/login {account,password}──▶ session portal (32 hex)
+            ─GET /lapi/servers ─POST /lapi/ticket──▶ ticket dùng một lần v1.… (2 phút)
+/choi/#t=… ─POST /lapi/resolve─POST /api/login {ticket}──▶ token game (48 hex) ─▶ WebSocket
 ```
 
-- **Endpoints:** `/lapi/register`, `/lapi/login` (password, or a remembered 64-hex token valid for 30 days), `/lapi/forget`, `/lapi/servers`, `/lapi/ticket`, `/lapi/resolve`, `/lapi/wallet` (disabled), `/lapi/logout`. Field names and token formats follow the obfuscated client (`chunk-NP2TEURA` / `chunk-7L5GGQ6D`); the comments in `server/src/auth/portal.cjs` cite them.
-- **`/api/login` takes a ticket only.** Name-only login is refused unless `OPEN_LOGIN=1`, which the spawning tests use.
-- **Account names** are 4–32 characters `[a-z0-9_]`, normalized to lowercase. Passwords are 8–128 characters and may not contain the account name.
-- **Names that already own characters cannot be registered**, for example accounts whose characters were created before registration existed. Give such an account a password with `set-password.cjs` (or from the admin panel):
+- **Các endpoint:** `/lapi/register`, `/lapi/login` (bằng mật khẩu, hoặc bằng token ghi nhớ 64 hex có hiệu lực 30 ngày), `/lapi/forget`, `/lapi/servers`, `/lapi/ticket`, `/lapi/resolve`, `/lapi/wallet` (đã tắt), `/lapi/logout`. Tên field và định dạng token lấy theo client đã bị làm rối (`chunk-NP2TEURA` / `chunk-7L5GGQ6D`); các comment trong `server/src/auth/portal.cjs` dẫn lại chúng.
+- **`/api/login` chỉ nhận ticket.** Đăng nhập chỉ bằng tên bị từ chối, trừ khi đặt `OPEN_LOGIN=1` — cờ mà các test có spawn server dùng.
+- **Tên tài khoản** dài 4–32 ký tự `[a-z0-9_]`, được chuẩn hoá về chữ thường. Mật khẩu dài 8–128 ký tự và không được chứa tên tài khoản.
+- **Tên đã có nhân vật thì không đăng ký được**, ví dụ những tài khoản có nhân vật được tạo từ trước khi chức năng đăng ký ra đời. Hãy đặt mật khẩu cho tài khoản đó bằng `set-password.cjs` (hoặc từ trang admin):
 
   ```bash
   set -a; . /etc/mongchiton.env; set +a
-  read -rs PW && printf %s "$PW" | node server/scripts/set-password.cjs <account>   # --allow-weak skips the 8-char rule
+  read -rs PW && printf %s "$PW" | node server/scripts/set-password.cjs <account>   # --allow-weak bỏ qua luật 8 ký tự
   ```
 
-- **Rate limits** (in memory, per process): 10 failed logins per account+IP and 60 per IP per 15 minutes, then HTTP 429 with `Retry-After`. Registration is limited to 5 per IP per hour. The client IP comes from nginx's `X-Real-IP`, trusted only when the request arrives from loopback.
-- **Where tokens live:** portal sessions, remembered logins and tickets are stored in Redis under `mct:portal:`, `mct:remember:` and `mct:ticket:` (keys are SHA-256 of the token), or in memory when Redis is not configured.
-- **Absolute URLs:** the client only follows absolute portal and game URLs, so `vlcm.client.json` (`portal`) and the portal's server entries (`page`, `http`) are built from the request's `Host` and `X-Forwarded-Proto` headers.
-- **Register button:** the portal's built-in "Đăng ký" button pointed at the publisher's site. The server swaps that literal in the obfuscated string table (`server/src/auth/client-strings.cjs`) for `/dang-ky/` while serving the JS. The files under `client/` are unchanged.
+- **Giới hạn tần suất** (trong bộ nhớ, theo từng process): 10 lần đăng nhập sai cho mỗi cặp tài khoản+IP và 60 lần cho mỗi IP trong 15 phút, sau đó trả HTTP 429 kèm `Retry-After`. Đăng ký bị giới hạn 5 lần mỗi IP mỗi giờ. IP của client lấy từ `X-Real-IP` của nginx, và chỉ được tin khi request đến từ loopback.
+- **Token nằm ở đâu:** session portal, đăng nhập được ghi nhớ và ticket được lưu trong Redis dưới tiền tố `mct:portal:`, `mct:remember:` và `mct:ticket:` (key là SHA-256 của token), hoặc lưu trong bộ nhớ khi không cấu hình Redis.
+- **URL tuyệt đối:** client chỉ đi theo URL tuyệt đối của portal và của game, nên `vlcm.client.json` (`portal`) và các mục server trong portal (`page`, `http`) được dựng từ header `Host` và `X-Forwarded-Proto` của request.
+- **Nút đăng ký:** nút "Đăng ký" có sẵn trong portal trỏ về trang của nhà phát hành. Server thay đúng chuỗi đó trong bảng chuỗi đã bị làm rối (`server/src/auth/client-strings.cjs`) thành `/dang-ky/` ngay khi phục vụ file JS. Các file trong `client/` không bị sửa.
 
-## Scripts
+## Script
 
-All scripts live in `server/scripts/`. `migrate`, `import-state` and `backup-state` require `MYSQL_URL`. `set-password` and `make-vip` use MySQL when `MYSQL_URL` is set and the JSON state file (`STATE_FILE`) otherwise. Export `/etc/mongchiton.env` first on the production host.
+Mọi script đều nằm trong `server/scripts/`. `migrate`, `import-state` và `backup-state` cần `MYSQL_URL`. `set-password` và `make-vip` dùng MySQL khi có `MYSQL_URL`, còn không thì dùng file state JSON (`STATE_FILE`). Trên máy production, export `/etc/mongchiton.env` trước đã.
 
-| Script | Purpose |
+| Script | Mục đích |
 |---|---|
-| `migrate.cjs` (`npm run db:migrate`) | Applies `server/migrations/*.sql` in order, tracked in `schema_migrations` |
-| `import-state.cjs` (`npm run db:import`) | Copies a JSON state file into MySQL (dry run unless `--apply`) |
-| `backup-state.cjs` | Dumps characters to a JSON file (`BACKUP_STATE_FILE`) |
-| `set-password.cjs <account>` | Sets an account password, read from stdin (`--allow-weak` skips the rules) |
-| `make-vip.cjs <account-or-name>` | Gives one character the admin VIP package (see below) |
-| `client-data.cjs [table.json]` | Decrypts the client's `.vres` data tables into `resolved-data/client-data/` |
+| `migrate.cjs` (`npm run db:migrate`) | Áp dụng `server/migrations/*.sql` theo thứ tự, ghi lại trong `schema_migrations` |
+| `import-state.cjs` (`npm run db:import`) | Sao một file state JSON vào MySQL (chạy thử nếu không có `--apply`) |
+| `backup-state.cjs` | Xuất nhân vật ra một file JSON (`BACKUP_STATE_FILE`) |
+| `set-password.cjs <account>` | Đặt mật khẩu cho một tài khoản, đọc từ stdin (`--allow-weak` bỏ qua các luật) |
+| `make-vip.cjs <account-or-name>` | Cấp cho một nhân vật gói VIP của admin (xem bên dưới) |
+| `client-data.cjs [table.json]` | Giải mã các bảng dữ liệu `.vres` của client ra `resolved-data/client-data/` |
+| `decode-chunk.cjs <chunk.js> [n]` | Giải mã bảng chuỗi của một chunk client đã bị làm rối, in ra JSON chỉ số → chuỗi (xem [`docs/CLIENT-CHUNKS.md`](docs/CLIENT-CHUNKS.md)) |
 
-## Admin panel
+<a id="admin-panel"></a>
 
-`/admin/` is a character editor for operators (`server/src/admin/`, page `server/public/admin.html`). For any character it can:
+## Trang admin
 
-- set the name, level (potential points are recomputed: 10 at level 1, +5 per level), EXP, unspent points, copper, TPoint, locked TPoint, zhenqi and bag pages; give back all spent points;
-- add items to the bag or wear gear directly (the worn piece moves to the bag), remove items or part of a stack;
-- learn every skill of the sect at a chosen level, or set or forget single skills;
-- add mounts (optionally fully grown) or remove them (their gear returns to the bag);
-- open all meridians, grant the VIP package (same as `make-vip.cjs`), toggle the "Võ Lâm Chí Tôn" title;
-- teleport the character, kick it from the game, set the account's password.
+`/admin/` là trình sửa nhân vật dành cho người vận hành (`server/src/admin/`, trang `server/public/admin.html`). Với bất kỳ nhân vật nào, nó có thể:
 
-Edits run inside the game server on the live character, are saved immediately, and are written to the log as `[admin] <ip> <action> role=<id> ...`. If the player is online, level, money, items, gear and title changes appear in the game right away; renames, skills, mounts, meridians and the VIP package disconnect the player (close code 4000) so the client reloads everything on the next login.
+- đặt tên, cấp (điểm tiềm năng được tính lại: 10 điểm ở cấp 1, mỗi cấp thêm 5), kinh nghiệm, điểm tiềm năng chưa dùng, Đồng, TPoint, TPoint bị khoá, Chân khí và số trang túi; hoàn lại toàn bộ điểm đã cộng;
+- thêm vật phẩm vào túi hoặc mặc trang bị trực tiếp (món đang mặc chuyển vào túi), xoá vật phẩm hoặc một phần của chồng; mặc liền cả bộ Chí Tôn 14 ô cho nhân vật, hoặc tháo toàn bộ trang bị đang mặc vào túi. Bảng chọn liệt kê toàn bộ danh mục vật phẩm của server, lọc theo trang bị nhân vật, trang bị thú cưỡi, nguyên liệu nâng cấp hoặc tất cả phần còn lại;
+- nhồi vào túi mọi nguyên liệu nâng cấp mà server thực sự tiêu thụ, dành cho người chơi muốn tự tay nâng cấp. Danh sách này suy ra từ chính các config đang chạy (`meridian.json`, `mount-rules.json` và các id mà `inventory.cjs`, `guild.cjs` và `jump-appearance.cjs` đọc), nên không thể lệch khỏi những gì gameplay chấp nhận;
+- học kỹ năng ở một cấp chọn trước, học hết một lượt hoặc học theo từng nhóm. Các nhóm lấy đúng theo cửa sổ kỹ năng của game: phái (tab 1, 门派绝学), Giang Hồ (tab 2, 江湖绝学) và khác (tab 3, 4, 9, 13, 14, 其他绝学). Phu thê (tab 5) là nhóm thứ tư được để riêng, vì các kỹ năng đó cần có bạn đời mà server local không có dữ liệu, nên vẫn không dùng được; "học tất cả" chỉ gồm ba nhóm đầu. Cũng có thể đặt hoặc xoá từng kỹ năng lẻ;
+- thêm thú cưỡi (có thể cho trưởng thành hẳn) hoặc xoá đi (trang bị của thú trở về túi); nuôi một thú hoặc cả chuồng lên mức trần của luật trưởng thành local; nới chuồng tối đa 10 ô; gắn hoặc tháo trang bị thú từng món, hoặc cả bộ thú cưỡi Chí Tôn 4 ô, không cần qua cửa sổ thú cưỡi trong game;
+- khai mở toàn bộ kinh mạch (cả hai tầng, đủ tám Khí Hải, Long Châu và Hộ Thể) hoặc xoá hết; đặt thức rèn luyện Dịch Cân Kinh — trường rèn luyện duy nhất mà gameplay đọc (kỹ năng 90001 Dịch Cân Hoạt Huyết: thức 6 → miễn thương 1 giây, thức 12 → 8 giây). Thức nhận vào bị chặn trong khoảng 6–12, đúng dải đã quan sát được thời lượng;
+- quản lý danh hiệu: cấp bất kỳ danh hiệu nào cho nhân vật hoặc thu lại, ẩn hoặc hiện từng danh hiệu đang có trên đầu, và tắt hẳn phần hiển thị trên đầu. "Võ Lâm Chí Tôn" dùng `role.vipTitle`, đúng cờ mà `make-vip.cjs` vẫn đặt; hai danh hiệu Top 10 được tính lại từ bảng xếp hạng đang chạy mỗi hai giây, nên khi cấp tay thì ghi vào `role.titlesGranted` — `titles.cjs` coi đó là nhân vật nắm hẳn danh hiệu;
+- cộng trực tiếp bốn loại điểm tiềm năng (tên của chúng đặt theo đúng thứ mà `stats()` dùng điểm đó cho, vì tên thuộc tính gốc không có trong dữ liệu đã thu thập) và đặt kiểu đầu (10–39, đúng khoảng mà gói tin 1200 nhận) cùng giới tính;
+- giao nhiệm vụ, đánh dấu hoàn thành các mục tiêu do server đếm, đánh dấu nhiệm vụ đã xong (không trả thưởng) hoặc xoá đi. Những mục tiêu được đếm từ túi hoặc từ chuồng thú vẫn là giá trị suy ra, vì `tasks.cjs` tính lại chúng;
+- lập bang hội cho nhân vật (không cần cấp, không cần Đồng, không cần Bang Chủ Lệnh), cho vào một bang có sẵn, đặt chức vụ, hiệu bang và bang cống, đặt quỹ bang, thông báo bang và chế độ tự gia nhập, cho rời bang, hoặc giải tán bang. Bang hội nằm trên role của người lập bang, nên mọi thay đổi đều đi qua role đang giữ bang đó;
+- chọn thú nào để cưỡi và thú nào trợ chiến, mở hết các skin ảo hóa và chọn skin khi cưỡi / khi trợ chiến;
+- bật và tắt buff vật phẩm với đúng thời lượng gốc lấy từ `resolved-data/original-mall.json`, gia hạn hoặc bỏ hai Ấn Lăng Ba, và reset giới hạn mua Kỳ Trân Các trong ngày;
+- cấp gói VIP (giống `make-vip.cjs`);
+- dịch chuyển nhân vật, đuổi khỏi game, đặt mật khẩu cho tài khoản, khoá hoặc mở khoá tài khoản, tạo thêm một nhân vật trên tài khoản đó, hoặc xoá vĩnh viễn nhân vật này (phải gõ lại đúng tên; xoá bang chủ sáng lập thì bang hội bị giải tán).
 
-**Access.** The panel is off unless `ADMIN_TOKEN` (16 characters or more) or `ADMIN_LOCAL=1` is set. It only answers loopback clients, because the site is plain HTTP and the token would otherwise cross the network in clear text; nginx denies `/admin` and `/admin-api` from outside as well. Every API request must carry the `X-VLCM-Admin: 1` header, which a page on another site cannot add (CSRF). Ten wrong tokens from one IP block it for 15 minutes.
+**Tài khoản bị khoá.** Khoá sẽ ghi `locked_at` (MySQL, migration `003_account_lock.sql`) hoặc `lockedAt` (state JSON), rồi `portal.cjs` từ chối đăng nhập bằng mật khẩu, đăng nhập bằng token ghi nhớ và mọi request trên một session đang mở — đồng thời xoá session đó. Nhân vật đang online vào lúc khoá bị ngắt kết nối để không vào lại được. Tài khoản không có bản ghi mật khẩu thì vốn đã không đăng nhập được, nên khoá nó sẽ bị từ chối.
 
-- **Local (`run.sh` / `run.bat`):** these set `ADMIN_LOCAL=1`, so `http://localhost:3100/admin/` opens without a token. In this mode the request's `Host` must also be `localhost`, `127.0.0.1` or `[::1]`, which stops DNS-rebinding pages. `ADMIN_LOCAL` is ignored when `ADMIN_REMOTE=1` is set; never set it on a shared server.
-- **Production:** `setup-stack.sh` appends a generated `ADMIN_TOKEN` to `/etc/mongchiton.env` (restart the service after the first run). Read it with `sudo grep ADMIN_TOKEN /etc/mongchiton.env`, open an SSH tunnel and browse locally:
+Binh khí và Chiến hồn không có thao tác admin nào, vì server không chạy cả hai hệ thống này, nên sửa gì cũng sẽ không thấy trong game. Trang admin nói rõ như vậy thay vì đưa ra một cái nút vô tác dụng. Thứ mỗi hệ còn thiếu lại khác nhau: Binh khí (Ám khí, Cung và mũi tên, Ống Tiêu) đã có dữ liệu gốc thu thập được trong `resolved-data/client-data/weapon.json` — 28 bậc Ám khí, 8 bậc Cung, 18 loại mũi tên, 28 bậc Ống Tiêu kèm kỹ năng và nguyên liệu — và chỉ còn thiếu một module server (state trên role cùng các handler gói tin). Chiến hồn có module client (`m-chien-hon-*.js`) và phần đồ hoạ riêng, nhưng chưa có bảng dữ liệu nào trong `resolved-data/`, nên phải quan sát dữ liệu của nó từ server gốc trước đã.
+
+Các thay đổi chạy ngay trong game server, trên chính nhân vật đang sống, được lưu lại tức thì và ghi vào log dưới dạng `[admin] <ip> <action> role=<id> ...`. Nếu người chơi đang online, cấp, tiền, vật phẩm, trang bị nhân vật, điểm tiềm năng, buff, danh hiệu và giới hạn mua trong mall hiện ra trong game ngay lập tức; còn đổi tên, kỹ năng, thú cưỡi, trang bị thú, kinh mạch, rèn luyện, ngoại hình, nhiệm vụ, bang hội, Ấn Lăng Ba, khoá tài khoản và gói VIP sẽ ngắt kết nối người chơi (close code 4000) để client nạp lại mọi thứ ở lần đăng nhập sau.
+
+**Truy cập.** Trang admin bị tắt nếu không đặt `ADMIN_TOKEN` (từ 16 ký tự trở lên) hoặc `ADMIN_LOCAL=1`. Nó chỉ trả lời client ở loopback, vì site chạy HTTP thuần và nếu không thì token sẽ đi qua mạng dưới dạng rõ; nginx cũng chặn `/admin` và `/admin-api` từ bên ngoài. Mọi request API đều phải mang header `X-VLCM-Admin: 1` — header mà một trang ở site khác không thể tự thêm vào (CSRF). Mười lần sai token từ cùng một IP sẽ khoá IP đó 15 phút.
+
+- **Chạy trên máy (`run.sh` / `run.bat`):** hai script này đặt `ADMIN_LOCAL=1`, nên `http://localhost:3100/admin/` mở được mà không cần token. Ở chế độ này, `Host` của request còn phải là `localhost`, `127.0.0.1` hoặc `[::1]`, điều này chặn các trang tấn công kiểu DNS rebinding. `ADMIN_LOCAL` bị bỏ qua khi có `ADMIN_REMOTE=1`; đừng bao giờ đặt nó trên server dùng chung.
+- **Production:** `setup-stack.sh` thêm một `ADMIN_TOKEN` sinh tự động vào `/etc/mongchiton.env` (restart service sau lần chạy đầu). Đọc nó bằng `sudo grep ADMIN_TOKEN /etc/mongchiton.env`, mở một SSH tunnel rồi truy cập từ máy mình:
 
   ```bash
-  ssh -L 3100:127.0.0.1:3100 <user>@<server>   # then open http://localhost:3100/admin/
+  ssh -L 3100:127.0.0.1:3100 <user>@<server>   # rồi mở http://localhost:3100/admin/
   ```
 
-`ADMIN_REMOTE=1` lifts the loopback rule. Use it only behind HTTPS.
+`ADMIN_REMOTE=1` bỏ luật chỉ-cho-loopback. Chỉ dùng khi đã có HTTPS phía trước.
 
-## VIP characters (admin)
+## Nhân vật VIP (admin)
 
-`server/scripts/make-vip.cjs <account-or-name>` gives one character the admin VIP package: level 200, every skill of its sect at level 200, both meridian tiers and all Khí Hải complete, the local VIP gear set (`server/data/vip-gear.json`, 14 worn slots plus 4 mount-gear slots), five top mounts at grade 100 with VIP mount gear, the exclusive title "Võ Lâm Chí Tôn" (`titles.cjs` id 3, flag `role.vipTitle`), currency and consumables. VIP stats are local balance, not original data. With the server running, use the admin panel's "Gói VIP" button instead. The script edits storage directly, and the server rewrites every character on each checkpoint, so stop it first:
+`server/scripts/make-vip.cjs <account-or-name>` cấp cho một nhân vật gói VIP của admin: cấp 200, toàn bộ kỹ năng của phái ở cấp 200, cả hai tầng kinh mạch và đủ Khí Hải, bộ trang bị VIP local (`server/data/vip-gear.json`, 14 ô mặc trên người cộng 4 ô trang bị thú cưỡi), năm thú cưỡi hàng đầu ở bậc 100 kèm trang bị thú VIP, danh hiệu độc quyền "Võ Lâm Chí Tôn" (`titles.cjs` id 3, cờ `role.vipTitle`), tiền và vật phẩm tiêu hao. Chỉ số VIP là cân bằng tự làm, không phải dữ liệu gốc. Khi server đang chạy, hãy dùng nút "Gói VIP" trên trang admin thay cho script. Script sửa trực tiếp vào bộ lưu trữ, mà server thì ghi lại mọi nhân vật ở mỗi lần checkpoint, nên phải tắt server trước:
 
 ```bash
 systemctl stop mongchiton && (set -a; . /etc/mongchiton.env; node server/scripts/make-vip.cjs <account>); systemctl start mongchiton
 ```
 
-## Client data files
+## File dữ liệu client
 
-The client loads about 25 data tables (`data/*.json`) as encrypted `.vres` files from the CDN. `server/scripts/client-data.cjs` decrypts them into `resolved-data/client-data/`, using the key in `server/config/resources.json` and the client's own `resenc` scheme (ChaCha with SHA-256-derived file names; details in the script header). Files missing from the mirror are fetched from the upstream CDN and cached.
+Client tải 27 bảng dữ liệu (`data/*.json`) từ CDN dưới dạng file `.vres` đã mã hoá. `server/scripts/client-data.cjs` giải mã chúng ra `resolved-data/client-data/`, dùng khoá trong `server/config/resources.json` và chính cơ chế `resenc` của client (ChaCha, tên file dẫn ra từ SHA-256; chi tiết ở phần đầu script). File nào thiếu trong bản sao thì được tải từ CDN gốc rồi lưu lại.
 
 ```bash
-node server/scripts/client-data.cjs              # all known tables
-node server/scripts/client-data.cjs kungfu.json  # one table
+node server/scripts/client-data.cjs              # tất cả các bảng đã biết
+node server/scripts/client-data.cjs kungfu.json  # một bảng
 ```
 
-The tables hold client-side data only: system tables (kungfu, hidden weapons, bows, amulets, wedding, collections), shop lists with item descriptions, skill and mount tooltips, the tutorial guide, and UI strings. They contain **no quest definitions and no full item catalog**; in the original game the server sends both over the socket. `world.json`, `mobs.json`, `audio.json` and `target.json` are identical to the copies already in `resolved-data/`.
+Các bảng này chỉ chứa dữ liệu phía client: bảng của các hệ thống (võ công, ám khí, cung, hộ phù, kết hôn, bộ sưu tập), danh sách cửa hàng kèm mô tả vật phẩm, tooltip kỹ năng và thú cưỡi, phần hướng dẫn cho người mới, và các chuỗi hiển thị trên giao diện. Chúng **không có định nghĩa nhiệm vụ và không có danh mục vật phẩm đầy đủ**; trong game gốc, server gửi cả hai thứ đó qua socket. `world.json`, `mobs.json`, `audio.json` và `target.json` giống y bản đã có trong `resolved-data/`.
 
-## Run as a service (systemd)
+## Chạy như một service (systemd)
 
-The unit file and an installer live in `deploy/`:
+File unit và script cài đặt nằm trong `deploy/`:
 
 ```bash
-sudo deploy/install-service.sh --start    # copy the unit, daemon-reload, enable, (re)start
+sudo deploy/install-service.sh --start    # copy unit, daemon-reload, enable, rồi (re)start
 sudo systemctl status mongchiton
 sudo systemctl restart mongchiton
 journalctl -u mongchiton -f
 ```
 
 `deploy/mongchiton.service`:
-- Runs `node server/index.cjs` from `/root/vlcm/mongchiton-runtime` on port 3100. It reads optional overrides from `/etc/mongchiton.env`.
-- Allows 30 s to stop (`TimeoutStopSec=30`). On SIGTERM the server drains connections for up to 5 s, then writes its final save.
-- Restarts on failure.
-- Runs as root, because the checkout sits under `/root` (mode 0700). It is sandboxed (`ProtectSystem=strict`, `ProtectHome=read-only`, `NoNewPrivileges`, ...). The only writable paths are `server/storage/` (state) and `client/cdn-mct.tepaylink.vn/h5/` (the server caches CDN assets that are missing locally there).
-- If you move the checkout, for example to `/opt/mongchiton` with a dedicated user, update `WorkingDirectory` and `ReadWritePaths` in the unit.
+- Chạy `node server/index.cjs` từ `/root/vlcm/mongchiton-runtime` ở cổng 3100. Nó đọc các giá trị ghi đè tuỳ chọn từ `/etc/mongchiton.env`.
+- Cho 30 giây để dừng (`TimeoutStopSec=30`). Khi nhận SIGTERM, server rút dần kết nối trong tối đa 5 giây rồi ghi lần lưu cuối.
+- Tự khởi động lại khi lỗi.
+- Chạy bằng root, vì bản checkout nằm trong `/root` (quyền 0700). Service chạy trong sandbox (`ProtectSystem=strict`, `ProtectHome=read-only`, `NoNewPrivileges`, ...). Chỉ hai đường dẫn được phép ghi: `server/storage/` (state) và `client/cdn-mct.tepaylink.vn/h5/` (server cache vào đó những file CDN còn thiếu trên máy).
+- Nếu chuyển bản checkout sang chỗ khác, ví dụ `/opt/mongchiton` với một user riêng, nhớ sửa `WorkingDirectory` và `ReadWritePaths` trong file unit.
 
-If nginx is used, proxy both HTTP and the WebSocket path `/ws` to `127.0.0.1:3100`.
+Nếu dùng nginx, hãy proxy cả HTTP và đường dẫn WebSocket `/ws` về `127.0.0.1:3100`.
 
-## Checks
+## Kiểm tra
 
 ```bash
-curl http://127.0.0.1:3100/healthz     # 200 when healthy; 503 while draining or after a failed save
-npm test                               # 133 tests in 41 files (node:test); spawning tests set OPEN_LOGIN=1 themselves
-node --test server/tests/jump.test.cjs # a single test file
+curl http://127.0.0.1:3100/healthz     # 200 khi khoẻ; 503 khi đang rút kết nối hoặc sau một lần lưu thất bại
+npm test                               # 291 test trong 52 file (node:test); các test có spawn server tự đặt OPEN_LOGIN=1
+node --test server/tests/jump.test.cjs # chạy một file test
 ```
 
-The MySQL and Redis integration tests (`server/tests/*.integration.cjs`) are not part of `npm test`. Run them only against throwaway databases, never the `mongchiton` DB or Redis db 1:
+Các test tích hợp MySQL và Redis (`server/tests/*.integration.cjs`) không nằm trong `npm test`. Chỉ chạy chúng trên database dùng xong bỏ, tuyệt đối không chạy trên DB `mongchiton` hay Redis db 1:
 
 ```bash
 MYSQL_TEST_URL=mysql://USER:PASS@127.0.0.1:3306/scratch_db REDIS_TEST_URL=redis://:PASS@127.0.0.1:6379/15 \
   node --test server/tests/mysql.integration.cjs server/tests/redis.integration.cjs
 ```
 
-## MySQL (manual setup elsewhere)
+## MySQL (cài thủ công ở nơi khác)
 
-`setup-stack.sh` already does these steps. Setting `MYSQL_URL` makes MySQL the authoritative store, so run the migrations and import the JSON state first:
+`setup-stack.sh` đã làm sẵn các bước này. Đặt `MYSQL_URL` là MySQL trở thành nơi lưu trữ chuẩn, nên hãy chạy migration và nạp state JSON vào trước:
 
 ```bash
 MYSQL_URL=mysql://USER:PASS@127.0.0.1:3306/mct npm run db:migrate
-MYSQL_URL=... IMPORT_STATE_FILE=server/storage/state.json npm run db:import            # dry run
+MYSQL_URL=... IMPORT_STATE_FILE=server/storage/state.json npm run db:import            # chạy thử
 MYSQL_URL=... IMPORT_STATE_FILE=server/storage/state.json node server/scripts/import-state.cjs --apply
 ```
 
-Stop the game server and back up the state file before you import.
+Tắt game server và sao lưu file state trước khi nạp.
 
-## Security notes
+## Lưu ý bảo mật
 
-- **Login requires a password** (since 2026-11-30). Before that, anyone could log in as any account name. The registration form has no CAPTCHA or email verification, so per-IP rate limits are the only defence against bulk sign-ups.
-- **Traffic is unencrypted.** The site is plain HTTP and has no TLS, because a certificate needs a domain name. Passwords therefore cross the network in clear text until HTTPS is set up.
-- **Firewall.** `setup-stack.sh` does not configure one. Every service except SSH and nginx binds to loopback; a host firewall that allows only ports 22 and 80 adds defence in depth.
-- **Admin panel** is reachable from localhost only (app check plus nginx rule). The token is a bearer secret: keep it in `/etc/mongchiton.env`, don't set `ADMIN_REMOTE=1` without HTTPS, and keep `ADMIN_LOCAL=1` to developer machines.
-- **This GitHub repository is public.** `server/config/resources.json` (the client resource key) and `server/storage/` (character state and backups) are committed and therefore public.
+- **Đăng nhập cần mật khẩu** (từ 2026-11-30). Trước đó, ai cũng có thể đăng nhập bằng bất kỳ tên tài khoản nào. Form đăng ký không có CAPTCHA và không xác minh email, nên giới hạn tần suất theo IP là lớp phòng vệ duy nhất trước việc đăng ký hàng loạt.
+- **Lưu lượng không được mã hoá.** Site chạy HTTP thuần và không có TLS, vì muốn có chứng chỉ thì phải có tên miền. Vì vậy mật khẩu đi qua mạng dưới dạng rõ cho tới khi dựng được HTTPS.
+- **Firewall.** `setup-stack.sh` không cấu hình firewall. Mọi service trừ SSH và nginx đều bind vào loopback; một firewall trên máy chỉ mở cổng 22 và 80 sẽ thêm một lớp phòng vệ nữa.
+- **Trang admin** chỉ vào được từ localhost (ứng dụng tự kiểm tra, cộng với luật của nginx). Token là một bearer secret: giữ nó trong `/etc/mongchiton.env`, không đặt `ADMIN_REMOTE=1` khi chưa có HTTPS, và chỉ dùng `ADMIN_LOCAL=1` trên máy của người phát triển.
+- **Repo GitHub này công khai.** `server/config/resources.json` (khoá tài nguyên của client) và `server/storage/` (dữ liệu nhân vật và các bản sao lưu) đều đã được commit, nên là công khai.
 
 ## Changelog
 
-**2026-12-02: admin without a token for local runs; host details removed from the docs**
-- `ADMIN_LOCAL=1` opens the admin panel without a token, still for loopback clients only, and only when the `Host` is `localhost`/`127.0.0.1`/`[::1]`. It is ignored together with `ADMIN_REMOTE=1`. `run.sh`/`run.bat` set it instead of generating `.local/admin-token`.
-- Every admin API request now needs the `X-VLCM-Admin: 1` header (CSRF guard).
-- Removed the production server's address, account names, installed versions and other host-specific details from the documentation and examples.
-- Verified: `npm test` 133 tests, 132 passed and 1 skipped on Windows (new test for `ADMIN_LOCAL`: no token needed, header/Host/remote checks still refuse).
+**2026-12-02: admin không cần token khi chạy local; bỏ thông tin về máy chủ khỏi tài liệu**
+- `ADMIN_LOCAL=1` mở trang admin mà không cần token, vẫn chỉ cho client ở loopback, và chỉ khi `Host` là `localhost`/`127.0.0.1`/`[::1]`. Cờ này bị bỏ qua khi đi cùng `ADMIN_REMOTE=1`. `run.sh`/`run.bat` đặt nó thay vì sinh `.local/admin-token`.
+- Mọi request API admin giờ cần header `X-VLCM-Admin: 1` (chống CSRF).
+- Đã bỏ địa chỉ server production, tên tài khoản, phiên bản đã cài và các chi tiết riêng của máy chủ khỏi tài liệu và các ví dụ.
+- Đã kiểm chứng: `npm test` 133 test, 132 đạt và 1 bỏ qua trên Windows (test mới cho `ADMIN_LOCAL`: không cần token, các kiểm tra header/Host/remote vẫn từ chối).
 
-**2026-12-02: admin panel**
-- Added `/admin/` with its API `/admin-api/*` (`server/src/admin/`, `server/public/admin.html`): edit level, EXP, points, money, bag pages, name; add/remove items and wear gear; skills; mounts; meridians; VIP package and title; teleport; kick; account password.
-- Access: `ADMIN_TOKEN` (off when unset), loopback clients only (`ADMIN_REMOTE=1` to override), 10 failures per IP per 15 minutes. nginx denies `/admin*` from outside; `setup-stack.sh` generates the token.
-- `make-vip.cjs` now uses the shared `server/src/admin/vip.cjs`, and no longer runs when required as a module.
-- Verified: `npm test` 132 tests, 131 passed and 1 skipped on Windows (8 new admin tests, including an online player receiving a live level update and being re-logged after a skill change). The page was checked in Chrome: login, character list, info, items and mounts tabs, adding an item.
+**2026-12-02: trang admin**
+- Thêm `/admin/` cùng API `/admin-api/*` (`server/src/admin/`, `server/public/admin.html`): sửa cấp, kinh nghiệm, điểm, tiền, số trang túi, tên; thêm/xoá vật phẩm và mặc trang bị; kỹ năng; thú cưỡi; kinh mạch; gói VIP và danh hiệu; dịch chuyển; đuổi khỏi game; mật khẩu tài khoản.
+- Truy cập: `ADMIN_TOKEN` (không đặt thì tắt), chỉ client ở loopback (`ADMIN_REMOTE=1` để bỏ luật này), 10 lần sai mỗi IP trong 15 phút. nginx chặn `/admin*` từ bên ngoài; `setup-stack.sh` sinh token.
+- `make-vip.cjs` giờ dùng chung `server/src/admin/vip.cjs`, và không còn tự chạy khi được require như một module.
+- Đã kiểm chứng: `npm test` 132 test, 131 đạt và 1 bỏ qua trên Windows (8 test admin mới, trong đó có một người chơi đang online nhận cập nhật cấp ngay tức thì và bị buộc đăng nhập lại sau khi đổi kỹ năng). Trang đã được kiểm tra trên Chrome: đăng nhập, danh sách nhân vật, tab thông tin, tab vật phẩm và tab thú cưỡi, thêm vật phẩm.
 
-**2026-12-02: documentation refresh**
-- Rewrote the repository root `README.md` (it held only a title).
-- Added `run.sh` (Linux/macOS) and `run.bat` + `run.ps1` (Windows) at the repository root: they find or download a portable Node.js, run `npm ci`, and start the server on `.local/state.json`.
-- Windows support: `persistence/checkpoint.cjs` no longer fsyncs the state directory on Windows (that fails with `EPERM` there) and retries the rename briefly when antivirus or OneDrive holds the file. `multiplayer.test.cjs` is skipped on Windows because it needs POSIX `SIGTERM`.
-- Updated this README: test count (124), a scripts table, supported platforms, and the unused `playwright`/`acorn` dependencies.
-- Fixed stale lines in `CLAUDE.md`, `server/README.md`, `docs/ARCHITECTURE.md` and `.env.example` (name-only login, missing scripts, files described as "not in git").
-- Verified: Windows 11 (Node 22 and a downloaded Node 24) passes 123 tests with 1 skipped. Before the fix, 6 tests failed there. Ubuntu 24.04 with no Node.js installed (`run.sh` downloaded Node 24) passes 124/124. On both, register → portal login → ticket → game login → character creation worked and was saved.
+**2026-12-02: làm mới tài liệu**
+- Viết lại `README.md` ở gốc repo (trước đó chỉ có một dòng tiêu đề).
+- Thêm `run.sh` (Linux/macOS) và `run.bat` + `run.ps1` (Windows) ở gốc repo: chúng tìm hoặc tải Node.js dạng portable, chạy `npm ci`, rồi khởi động server với `.local/state.json`.
+- Hỗ trợ Windows: `persistence/checkpoint.cjs` không còn fsync thư mục state trên Windows (ở đó việc này lỗi `EPERM`) và thử lại việc đổi tên file trong thời gian ngắn khi phần mềm diệt virus hoặc OneDrive đang giữ file. `multiplayer.test.cjs` bị bỏ qua trên Windows vì cần `SIGTERM` của POSIX.
+- Cập nhật README này: số lượng test (124), bảng các script, các nền tảng được hỗ trợ, và hai dependency không dùng là `playwright`/`acorn`.
+- Sửa các dòng đã lỗi thời trong `CLAUDE.md`, `server/README.md`, `docs/ARCHITECTURE.md` và `.env.example` (đăng nhập chỉ bằng tên, các script không còn tồn tại, các file bị mô tả là "không có trong git").
+- Đã kiểm chứng: Windows 11 (Node 22 và một bản Node 24 tải về) đạt 123 test với 1 bỏ qua. Trước khi sửa, 6 test ở đó bị lỗi. Ubuntu 24.04 chưa cài Node.js (`run.sh` tải Node 24) đạt 124/124. Trên cả hai: đăng ký → đăng nhập portal → ticket → đăng nhập game → tạo nhân vật đều chạy và được lưu lại.
 
-**2026-11-30: account registration and password login**
-- Added the registration page `/dang-ky/` (`server/public/dang-ky.html`), which matches the portal's style and works on mobile.
-- Added the portal API `/lapi/*` and the `accounts` table (`server/migrations/002_accounts.sql`, applied). Passwords are hashed with scrypt.
-- Closed name-only login: `/api/login` now takes a single-use ticket. `OPEN_LOGIN=1` is for tests and dev only.
-- `vlcm.client.json` now sets `api: "/lapi"` and an absolute `portal`, which switches the shipped client from its "dev login" screen to the real portal flow.
-- Added `server/scripts/set-password.cjs` for legacy accounts. Added `X-Forwarded-Proto` to the nginx config.
-- Verified: `npm test` passes 119/119 (7 new auth tests). A headless Chromium run through nginx went through register → portal login → server list → ticket → game channel select → character-creation screen.
+**2026-11-30: đăng ký tài khoản và đăng nhập bằng mật khẩu**
+- Thêm trang đăng ký `/dang-ky/` (`server/public/dang-ky.html`), theo đúng phong cách của portal và dùng được trên điện thoại.
+- Thêm API portal `/lapi/*` và bảng `accounts` (`server/migrations/002_accounts.sql`, đã áp dụng). Mật khẩu được hash bằng scrypt.
+- Đóng kiểu đăng nhập chỉ bằng tên: `/api/login` giờ nhận một ticket dùng một lần. `OPEN_LOGIN=1` chỉ dành cho test và phát triển.
+- `vlcm.client.json` giờ đặt `api: "/lapi"` và một `portal` tuyệt đối, chuyển client đi kèm từ màn hình "dev login" của nó sang luồng portal thật.
+- Thêm `server/scripts/set-password.cjs` cho các tài khoản cũ. Thêm `X-Forwarded-Proto` vào cấu hình nginx.
+- Đã kiểm chứng: `npm test` đạt 119/119 (7 test auth mới). Một lượt chạy Chromium headless qua nginx đã đi hết: đăng ký → đăng nhập portal → danh sách server → ticket → chọn kênh trong game → màn hình tạo nhân vật.
 
-**2026-11-30: MySQL, Redis and nginx**
-- Added `deploy/setup-stack.sh` together with the MySQL, Redis and nginx configs, the env template and a schema reference dump (`deploy/mysql/schema.sql`).
-- Character storage moved from `server/storage/state.json` to MySQL: `setup-stack.sh` imports the JSON state once, while the database is empty, after a backup in `server/storage/backups/`. Sessions moved to Redis.
-- nginx serves the game on port 80.
-- `mongchiton.service` now starts after MySQL and Redis.
-- Verified: `npm test` passes 112/112; the MySQL and Redis integration tests pass against a throwaway DB; an end-to-end run through nginx (HTTP login, role create, WebSocket hello, scene enter) wrote to MySQL and Redis as expected. Re-running `setup-stack.sh` does not re-import data.
+**2026-11-30: MySQL, Redis và nginx**
+- Thêm `deploy/setup-stack.sh` cùng các cấu hình MySQL, Redis và nginx, file mẫu biến môi trường và một bản dump schema tham chiếu (`deploy/mysql/schema.sql`).
+- Nơi lưu nhân vật chuyển từ `server/storage/state.json` sang MySQL: `setup-stack.sh` nạp state JSON một lần, khi database còn trống, sau khi đã sao lưu vào `server/storage/backups/`. Session chuyển sang Redis.
+- nginx phục vụ game ở cổng 80.
+- `mongchiton.service` giờ khởi động sau MySQL và Redis.
+- Đã kiểm chứng: `npm test` đạt 112/112; các test tích hợp MySQL và Redis đạt trên một DB dùng xong bỏ; một lượt chạy đầu-cuối qua nginx (đăng nhập HTTP, tạo role, WebSocket hello, vào scene) ghi vào MySQL và Redis đúng như mong đợi. Chạy lại `setup-stack.sh` không nạp lại dữ liệu.
 
-**2026-11-30: runtime environment set up**
-- Added `deploy/mongchiton.service` and `deploy/install-service.sh`. The `mongchiton` service, which this README already referenced but which didn't exist, runs the server on port 3100.
-- Added `node_modules/` to the repository `.gitignore`.
-- Added `docs/ARCHITECTURE.md`, a full architecture and operations write-up.
-- Verified: `npm test` passes 112/112; `/healthz` returns 200; `/choi/`, CSS/JS bundles and scene data are served, with original domains rewritten; `/api/login` works.
+**2026-11-30: dựng môi trường chạy**
+- Thêm `deploy/mongchiton.service` và `deploy/install-service.sh`. Service `mongchiton` — thứ mà README này đã nhắc tới nhưng trước đó chưa tồn tại — chạy server ở cổng 3100.
+- Thêm `node_modules/` vào `.gitignore` của repo.
+- Thêm `docs/ARCHITECTURE.md`, một bản mô tả đầy đủ về kiến trúc và vận hành.
+- Đã kiểm chứng: `npm test` đạt 112/112; `/healthz` trả về 200; `/choi/`, các bundle CSS/JS và dữ liệu scene đều được phục vụ, domain gốc đã được viết lại; `/api/login` chạy được.

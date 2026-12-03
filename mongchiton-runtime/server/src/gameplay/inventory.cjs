@@ -2,9 +2,9 @@
 const MAX_PAGES = 10;
 const originalMall = require('../../../resolved-data/original-mall.json');
 const gear = [
-  {id:2001,name:'Kiếm Tân Thủ (local)',position:1,attack:20,icon:3138,buyPrice:1000},
-  {id:2002,name:'Áo Tân Thủ (local)',position:3,defence:12,icon:3312,buyPrice:800},
-  {id:2003,name:'Nhẫn Tân Thủ (local)',position:9,hp:150,icon:4000,buyPrice:600},
+  {id:900101,name:'Kiếm Tân Thủ (local)',position:1,attack:20,icon:3138,buyPrice:1000},
+  {id:900102,name:'Áo Tân Thủ (local)',position:3,defence:12,icon:3312,buyPrice:800},
+  {id:900103,name:'Nhẫn Tân Thủ (local)',position:9,hp:150,icon:4000,buyPrice:600},
   {id:2011,name:'Kiếm Tinh Luyện (local)',position:1,attack:40,icon:3138,mallPrice:100},
   {id:2012,name:'Áo Tinh Luyện (local)',position:3,defence:25,icon:3312,mallPrice:80},
 ].map(d=>({...d,kind:2,stack:1,drugType:0,value:0,salePrice:100,shopType:d.position===1?1:3}));
@@ -20,16 +20,40 @@ const localDefs = [...gear,...vipGear,
 ];
 const originalIds = new Set(originalMall.items.map(d=>d.id));
 const mountItems=require('../../../resolved-data/mount-items.json');
-const defs = [...localDefs.filter(d=>!originalIds.has(d.id)),...originalMall.items,...mountItems.filter(d=>!originalIds.has(d.id)&&!localDefs.some(v=>v.id===d.id))];
+// Definitions generated from the captured tables (weapon/wedding/prestige/mentor) plus the ones the
+// Độc Cô, Đan Điền and Cảnh giới modules need. Each source keeps its own provenance; see
+// server/data/original-items.json and the PROTOCOL-*.md docs.
+const systemItems=[
+  ...require('../../data/original-items.json').items,
+  ...require('./dugu.cjs').items,
+  ...require('../../data/dantian.json').items,
+  ...require('../../data/jingjie.json').items,
+];
+const base=[...localDefs.filter(d=>!originalIds.has(d.id)),...originalMall.items,...mountItems.filter(d=>!originalIds.has(d.id)&&!localDefs.some(v=>v.id===d.id))];
+// First definition of an id wins, so nothing already in the catalog is silently replaced.
+const taken=new Set(base.map(d=>d.id));
+const defs=[...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))];
 module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources }) {
   const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
+  // Ids the local catalog once used and later had to give back to the originals. Each bump remaps
+  // what a saved character is carrying, or the item silently becomes whatever now owns that id.
+  const CATALOG_VERSION = 2;
+  const remaps = {
+    1: { 1001: 900001, 1002: 900002, 1013: 900013 },
+    // mentor.json's shop sells Sơ/Trung/Cao Tu Đơn on 2001-2003; the starter gear moved aside.
+    2: { 2001: 900101, 2002: 900102, 2003: 900103 },
+  };
   function init(r) {
-    if (r.inventory && !r.inventory.originalCatalogVersion) {
-      for(const it of r.inventory.slots) if([1001,1002,1013].includes(it.id)) it.id=({1001:900001,1002:900002,1013:900013})[it.id];
-      r.inventory.originalCatalogVersion=1;
+    if (r.inventory) {
+      const from = r.inventory.originalCatalogVersion || 0;
+      for (let v = from + 1; v <= CATALOG_VERSION; v++) {
+        const map = remaps[v];
+        if (map) for (const it of r.inventory.slots) if (map[it.id]) it.id = map[it.id];
+      }
+      r.inventory.originalCatalogVersion = CATALOG_VERSION;
     }
     r.wallet ??= {gold:1000,locked:0};
-    r.inventory ??= { pages: 1, slots: [ { slot: 100, id: 900001, count: 20 }, { slot: 101, id: 900002, count: 20 } ], cooldown: 0, originalCatalogVersion:1 };
+    r.inventory ??= { pages: 1, slots: [ { slot: 100, id: 900001, count: 20 }, { slot: 101, id: 900002, count: 20 } ], cooldown: 0, originalCatalogVersion: CATALOG_VERSION };
   }
   function definitions(ws) {
     send(ws, 240, w => {
@@ -54,7 +78,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     send(ws, 241, w => {
       w.u8(2).u8(inv.pages).u16(inv.slots.filter(it=>it.slot>=100).length);
       for(const it of inv.slots.filter(it=>it.slot>=100)) w.i16(it.slot).i32(it.id).i32(it.count).u8(0).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);
+        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
     });
   }
   function body(ws) {
@@ -62,7 +86,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     send(ws,241,w=>{
       w.u8(1).u8(1).u16(worn.length);
       for(const it of worn) w.i16(it.slot).i32(it.id).i32(1).u8(0).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);
+        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
     });
   }
   function bonuses(r) {
@@ -276,7 +300,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     inv.slots=inv.slots.filter(it=>it.count>0);
     save();snapshot(ws);return true;
   }
-  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(0).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8(0).u8(0).u8(0);}
+  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(0).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);}
   function mountGear(ws,m,slot,equip){
     const r=ws.role;init(r);const inv=r.inventory;
     if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defs.find(v=>v.id===it?.id);
