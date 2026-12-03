@@ -5,16 +5,59 @@
 // Callers run gameplay.init(role) first, then persist with save() and refresh or kick the client.
 const { MAX_LEVEL, requiredExp } = require('../gameplay/progression.cjs');
 const growth = require('../gameplay/mount-growth.cjs');
+const meridianState = require('../gameplay/meridian.cjs');
+const meridianCfg = require('../../data/meridian.json');
+const tasksState = require('../gameplay/tasks.cjs');
+const itemBuffRules = require('../gameplay/item-buffs.cjs');
+const { definitions: titleDefinitions } = require('../gameplay/titles.cjs');
 const skills = require('../../data/skills.json');
 const mountModels = require('../../data/mount-models.json');
 const { itemDefinitions } = require('../gameplay/inventory.cjs');
-const { makeVip, maxMeridian, growMount, learnable } = require('./vip.cjs');
+const { makeVip, maxMeridian, growMount, learnable, grantable, SKILL_GROUPS, VIP_GEAR } = require('./vip.cjs');
 
 const MONEY_MAX = 1e12;
 const MAX_PAGES = 10;
 const MAX_COUNT = 9999;
+// Worn character gear sits in slots 1..20; mount gear in 21..31 (inventory.mountGear).
+const CHAR_SLOTS = 21;
+const MOUNT_SLOT_MAX = 31;
+// Verified stances of the Dịch Cân Kinh training table (server/config/skill-effects.json, 90001).
+const TRAINING_STANCES = [6, 7, 8, 9, 10, 11, 12];
+// The four potential points, named for what gameplay/progression actually spends them on, because
+// the original attribute names are not in the captured data.
+const POINT_NAMES = ['tấn công', 'phòng thủ', 'chí mạng và né tránh', 'sinh lực, nội lực và thể lực'];
+const HEAD_MIN = 10, HEAD_MAX = 39; // packet 1200 accepts exactly this range
+const GUILD_RANKS = ['Bang chúng', 'Bang chủ', 'Phó bang chủ', 'Đường chủ', 'Hộ pháp', 'Tinh anh'];
+const GUILD_MAX_MEMBERS = 50;
+const GUILD_NAME = /^[\p{L}\p{N} ]{2,6}$/u;
+const taskDefinitions = (() => {
+  try { return require('../../data/tasks.json'); } catch { return []; }
+})();
+const taskById = new Map(taskDefinitions.map(d => [d.id, d]));
 const skillById = new Map(skills.map(s => [s.id, s]));
 const itemById = new Map(itemDefinitions.map(d => [d.id, d]));
+const groupByKey = new Map(SKILL_GROUPS.map(g => [g.key, g]));
+// The VIP set, resolved through the item catalog so every piece carries its kind and position.
+const vipSet = range => VIP_GEAR.filter(g => range(g.position)).map(g => itemById.get(g.id)).filter(Boolean);
+const charSet = vipSet(p => p >= 1 && p < CHAR_SLOTS);
+const mountSet = vipSet(p => p >= CHAR_SLOTS && p <= MOUNT_SLOT_MAX);
+
+// Vật phẩm nâng cấp: exactly the items this server consumes when a player upgrades by hand. Taken
+// from the live configs, so the list cannot drift away from what gameplay actually accepts.
+const upgradeItems = [...new Set([
+  // Kinh mạch (meridian.cjs): node rewards, luck stones, Long Châu, Chân Long Hộ Thể, Bế Quan.
+  ...meridianCfg.items.map(i => i.id),
+  meridianCfg.itemLuck, meridianCfg.itemLuckDragon, meridianCfg.itemLongChau, meridianCfg.itemHoThe,
+  // Thú cưỡi (mounts.cjs): practice materials, advance charm, luck stones, pills and feed.
+  ...Object.values(growth.rules.materials), growth.rules.advanceCharm, growth.rules.luckyItem,
+  growth.rules.spiritCraftItem, 1218, 1224, 9120, 1227, 900020, 900025,
+  // Túi, độ bền, hồi thành (inventory.cjs).
+  1013, 9249, 1018, 1019,
+  // Bang hội (guild.cjs): Bang Chủ Lệnh plus the four contribution tokens.
+  1209, 2031, 2032, 2033, 2034,
+  // Ấn Lăng Ba (jump-appearance.cjs) and the recovery drugs used by auto-supply.
+  990403, 990404, 900001, 900002, 2014, 2015, 2016,
+])].map(id => itemById.get(id)).filter(Boolean);
 
 class AdminError extends Error {}
 
@@ -30,6 +73,27 @@ function freeSlot(r) {
   return null;
 }
 const itemName = id => itemById.get(id)?.name || `#${id}`;
+// Text off the admin panel, normalized like every string guild.cjs and friends read off the wire.
+const text = value => String(value ?? '').normalize('NFC').trim();
+const mountName = horseId => mountModels[horseId]?.[0] || `#${horseId}`;
+// Free bag slots. Checked before a multi-piece move so a full bag cannot leave it half done.
+const room = r => bagEnd(r) - 100 - r.inventory.slots.filter(it => it.slot >= 100).length;
+function needRoom(r, count) {
+  if (room(r) < count) throw new AdminError(`Túi cần ${count} ô trống để nhận trang bị cũ.`);
+}
+// Moves an item to the first free bag slot. Throws when the bag has no room left.
+function toBag(r, it) {
+  const slot = freeSlot(r);
+  if (slot === null) throw new AdminError('Túi đầy, không còn chỗ để nhận vật phẩm.');
+  it.slot = slot;
+  return it;
+}
+function findMount(r, value, label = 'Mã thú') {
+  const m = r.mounts.list.find(v => v.id === int(value, 1, 2 ** 31 - 1, label));
+  if (!m) throw new AdminError('Không tìm thấy thú cưỡi này.');
+  growth.prepare(m);
+  return m;
+}
 
 // Level, experience, potential points, money, zhenqi, bag pages, name.
 function basic(r, b, ctx) {
@@ -78,6 +142,139 @@ function resetPoints(r) {
   return `Đã trả lại toàn bộ điểm tiềm năng (${r.free} điểm).`;
 }
 
+// Spend the four potential points directly instead of only handing them back.
+function setPoints(r, b) {
+  if (!Array.isArray(b.points) || b.points.length !== 4) throw new AdminError('Cần đủ 4 giá trị điểm tiềm năng.');
+  const allowance = pointsAllowance(r.level);
+  const values = b.points.map((v, i) => int(v, 0, allowance, `Điểm ${POINT_NAMES[i]}`));
+  const total = values.reduce((a, n) => a + n, 0);
+  if (total > allowance) throw new AdminError(`Cấp ${r.level} chỉ có ${allowance} điểm tiềm năng, đã phân bổ ${total}.`);
+  r.points = values;
+  r.free = allowance - total;
+  return `Điểm tiềm năng → ${values.map((n, i) => `${POINT_NAMES[i]} ${n}`).join(', ')}; còn ${r.free} chưa dùng.`;
+}
+
+// Ngoại hình: the head avatar the client accepts (packet 1200) and the character's sex.
+function appearance(r, b) {
+  const done = [];
+  if (b.head !== undefined) { r.head = int(b.head, HEAD_MIN, HEAD_MAX, 'Kiểu đầu'); done.push(`kiểu đầu → ${r.head}`); }
+  if (b.sex !== undefined) {
+    const sex = int(b.sex, 0, 1, 'Giới tính');
+    if (sex !== r.sex) { r.sex = sex; done.push(`giới tính → ${sex === 0 ? 'nam' : 'nữ'}`); }
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi nào.');
+  return 'Đã cập nhật ngoại hình: ' + done.join(', ') + '.';
+}
+
+// Nhiệm vụ: hand a quest out, mark its objectives done, complete it or clear it. Objectives counted
+// from the bag (kind 3) or the stable (kind 8) are recomputed by tasks.cjs, so they are not forced.
+function task(r, b) {
+  const s = tasksState.init(r);
+  if (b.clearAll) {
+    const n = Object.keys(s.active).length + Object.keys(s.completed).length;
+    if (!n) throw new AdminError('Nhân vật chưa nhận nhiệm vụ nào.');
+    r.tasks = { active: {}, completed: {} };
+    return `Đã xóa toàn bộ ${n} nhiệm vụ đang làm và đã hoàn thành.`;
+  }
+  const d = taskById.get(int(b.taskId, 1, 2 ** 31 - 1, 'Mã nhiệm vụ'));
+  if (!d) throw new AdminError(`Không có nhiệm vụ này trong danh mục gốc (${taskDefinitions.length} nhiệm vụ đã bắt được).`);
+  const state = String(b.state || '');
+  if (state === 'active' || state === 'ready') {
+    delete s.completed[d.id];
+    s.active[d.id] = { counts: d.objectives.map(v => state === 'ready' ? v.need : 0) };
+    return state === 'ready'
+      ? `Đã giao ${d.name} và đánh dấu xong mục tiêu${d.objectives.some(v => [3, 8].includes(v.kind)) ? ' (trừ mục tiêu nộp vật phẩm hoặc thú cưỡi, server tự đếm lại)' : ''}.`
+      : `Đã giao nhiệm vụ ${d.name}.`;
+  }
+  if (state === 'completed') {
+    delete s.active[d.id];
+    s.completed[d.id] = Date.now();
+    return `Đã đánh dấu ${d.name} là hoàn thành (không trao thưởng).`;
+  }
+  if (state === 'clear') {
+    if (!s.active[d.id] && !s.completed[d.id]) throw new AdminError(`Nhân vật chưa nhận ${d.name}.`);
+    delete s.active[d.id]; delete s.completed[d.id];
+    return `Đã xóa nhiệm vụ ${d.name} khỏi nhân vật.`;
+  }
+  throw new AdminError('Trạng thái nhiệm vụ không hợp lệ.');
+}
+
+// Bang hội: guild.cjs keeps a guild on its founder's role and members by role id, so every edit here
+// goes through whichever role owns the guild this character belongs to.
+function guild(r, b, { roles }) {
+  const all = () => roles().map(v => v.guildData).filter(Boolean);
+  const own = () => all().find(g => g.members.some(m => m.id === r.id));
+  const g = own(), me = g?.members.find(m => m.id === r.id);
+  const mode = String(b.mode || '');
+
+  if (mode === 'create') {
+    if (g) throw new AdminError(`${r.name} đang ở bang ${g.name}, hãy rời bang trước.`);
+    // guild.cjs normalizes every string it reads off the wire, so an accented name counts the same
+    // here as it does in game: "Thiên" is five letters, not five letters plus a combining mark.
+    const name = text(b.name), flagName = b.flagName === undefined ? name : text(b.flagName);
+    if (!GUILD_NAME.test(name)) throw new AdminError('Tên bang: 2–6 ký tự chữ, số hoặc khoảng trắng.');
+    if (!GUILD_NAME.test(flagName)) throw new AdminError('Tên cờ: 2–6 ký tự chữ, số hoặc khoảng trắng.');
+    if (all().some(x => x.name === name)) throw new AdminError(`Bang "${name}" đã tồn tại.`);
+    r.guildData = {
+      id: r.id, name, notice: text(b.notice).slice(0, 200), flagName,
+      flagImg: int(b.flagImg ?? 1, 1, 4, 'Mẫu cờ'), at: Date.now(), autoJoin: b.autoJoin === true,
+      copper: 0, applies: [], members: [{ id: r.id, rank: 1, title: '', gong: 0, copper: 0, at: Date.now() }],
+    };
+    return `Đã lập bang ${name} với ${r.name} làm bang chủ (miễn phí, không tốn Bang Chủ Lệnh).`;
+  }
+
+  if (mode === 'join') {
+    if (g) throw new AdminError(`${r.name} đang ở bang ${g.name}, hãy rời bang trước.`);
+    const target = all().find(x => x.id === int(b.guildId, 1, 2 ** 31 - 1, 'Mã bang'));
+    if (!target) throw new AdminError('Không tìm thấy bang này.');
+    if (target.members.length >= GUILD_MAX_MEMBERS) throw new AdminError(`Bang ${target.name} đã đủ ${GUILD_MAX_MEMBERS} thành viên.`);
+    target.applies = target.applies.filter(a => a.id !== r.id);
+    target.members.push({ id: r.id, rank: 0, title: '', gong: 0, copper: 0, at: Date.now() });
+    return `Đã đưa ${r.name} vào bang ${target.name}.`;
+  }
+
+  if (!g) throw new AdminError(`${r.name} chưa vào bang nào.`);
+
+  if (mode === 'disband') {
+    const name = g.name, count = g.members.length;
+    for (const v of roles()) if (v.guildData?.id === g.id) delete v.guildData;
+    return `Đã giải tán bang ${name} (${count} thành viên).`;
+  }
+  if (mode === 'leave') {
+    g.members = g.members.filter(m => m.id !== r.id);
+    if (!g.members.length) { for (const v of roles()) if (v.guildData?.id === g.id) delete v.guildData; return `${r.name} đã rời bang ${g.name}; bang không còn ai nên đã giải tán.`; }
+    if (me.rank === 1) g.members[0].rank = 1;
+    return `${r.name} đã rời bang ${g.name}${me.rank === 1 ? `; chức bang chủ chuyển cho nhân vật #${g.members[0].id}` : ''}.`;
+  }
+  if (mode === 'rank') {
+    const rank = int(b.rank, 0, 5, 'Chức vụ');
+    if (rank === 1) for (const m of g.members) if (m.rank === 1 && m !== me) m.rank = 0; // one leader only
+    me.rank = rank;
+    return `${r.name} → ${GUILD_RANKS[rank]} của bang ${g.name}.`;
+  }
+  if (mode === 'title') {
+    me.title = text(b.title).slice(0, 6);
+    return me.title ? `Chức danh trong bang → ${me.title}.` : 'Đã xóa chức danh trong bang.';
+  }
+  if (mode === 'gong') {
+    me.gong = int(b.gong, 0, 1_000_000, 'Bang cống');
+    return `Bang cống của ${r.name} → ${me.gong.toLocaleString('vi-VN')}.`;
+  }
+  if (mode === 'treasury') {
+    g.copper = int(b.copper, 0, MONEY_MAX, 'Quỹ bang');
+    return `Quỹ bang ${g.name} → ${g.copper.toLocaleString('vi-VN')} đồng.`;
+  }
+  if (mode === 'notice') {
+    g.notice = text(b.notice).slice(0, 200);
+    return `Đã cập nhật thông báo bang ${g.name}.`;
+  }
+  if (mode === 'auto-join') {
+    g.autoJoin = b.autoJoin === true;
+    return `Bang ${g.name} → ${g.autoJoin ? 'tự duyệt người xin vào' : 'duyệt tay người xin vào'}.`;
+  }
+  throw new AdminError('Thao tác bang hội không hợp lệ.');
+}
+
 // Into the bag (stacking like a purchase), or worn directly for character gear.
 function addItem(r, b, { grant }) {
   const d = itemById.get(int(b.itemId, 1, 2 ** 31 - 1, 'Mã vật phẩm'));
@@ -98,6 +295,19 @@ function addItem(r, b, { grant }) {
   return `Đã thêm ${count} × ${d.name} vào túi.`;
 }
 
+// Fills the bag with every upgrade material, so the player can do the upgrading by hand in game.
+function addMaterials(r, b, { grant }) {
+  const asked = b.count === undefined ? 0 : int(b.count, 1, MAX_COUNT, 'Số lượng');
+  const given = [], missing = [];
+  for (const d of upgradeItems) {
+    const count = Math.min(asked || (d.stack || 99), MAX_COUNT);
+    if (grant(r, d.id, count)) given.push(d); else missing.push(d);
+  }
+  if (!given.length) throw new AdminError('Túi đồ không còn chỗ cho vật phẩm nâng cấp.');
+  return `Đã thêm ${given.length} loại vật phẩm nâng cấp vào túi` +
+    (missing.length ? `; túi hết chỗ cho ${missing.length} loại (${missing.slice(0, 3).map(d => d.name).join(', ')}${missing.length > 3 ? '…' : ''})` : '') + '.';
+}
+
 // Remove a bag or worn item, or only `count` of a stack.
 function removeItem(r, b) {
   const slot = int(b.slot, 0, 10_000, 'Ô');
@@ -109,22 +319,190 @@ function removeItem(r, b) {
   return `Đã xóa ${count} × ${itemName(it.id)}.`;
 }
 
-// All learnable skills at one level, one skill's level, or forget one skill (level 0).
+// One whole group of skills at one level (default: every group but phu thê), one skill's level, or
+// forget one skill (level 0).
 function setSkills(r, b) {
   if (b.skillId === undefined) {
-    const level = int(b.level ?? MAX_LEVEL, 1, MAX_LEVEL, 'Cấp kỹ năng'), list = learnable(r);
+    const level = int(b.level ?? MAX_LEVEL, 1, MAX_LEVEL, 'Cấp kỹ năng');
+    const key = b.group === undefined ? 'all' : String(b.group);
+    const group = groupByKey.get(key);
+    if (!group && key !== 'all') throw new AdminError('Nhóm kỹ năng không hợp lệ.');
+    const list = group ? grantable(r).filter(s => group.tabs.includes(s.tab)) : learnable(r);
+    if (!list.length) throw new AdminError('Nhóm này không có kỹ năng nào cho nhân vật.');
     for (const s of list) r.known[s.id] = { level, slot: r.known[s.id]?.slot || 0 };
-    return `Đã học ${list.length} kỹ năng của phái ở cấp ${level}.`;
+    return `Đã học ${list.length} kỹ năng ${group ? group.name : 'phái, Giang Hồ và khác'} ở cấp ${level}.`;
   }
   const s = skillById.get(int(b.skillId, 1, 2 ** 31 - 1, 'Mã kỹ năng'));
-  if (!s || !learnable(r).includes(s)) throw new AdminError('Kỹ năng này không thuộc phái của nhân vật.');
+  if (!s || !grantable(r).includes(s)) throw new AdminError('Kỹ năng này không thuộc phái của nhân vật.');
   const level = int(b.level, 0, MAX_LEVEL, 'Cấp kỹ năng');
   if (level === 0) { delete r.known[s.id]; return `Đã xóa kỹ năng ${s.name}.`; }
   r.known[s.id] = { level, slot: r.known[s.id]?.slot || 0 };
   return `${s.name} → cấp ${level}.`;
 }
 
-function meridian(r) { maxMeridian(r); return 'Đã mở toàn bộ kinh mạch và Khí Hải.'; }
+// Wears the whole Chí Tôn set across the 14 character slots, or strips every worn piece into the bag.
+function charGear(r, b) {
+  const inv = r.inventory;
+  if (b.clear) {
+    const worn = inv.slots.filter(it => it.slot < CHAR_SLOTS);
+    if (!worn.length) throw new AdminError('Nhân vật chưa mặc trang bị nào.');
+    needRoom(r, worn.length);
+    for (const it of worn) toBag(r, it);
+    return `Đã cởi ${worn.length} trang bị vào túi.`;
+  }
+  const pending = charSet.filter(g => inv.slots.find(it => it.slot === g.position)?.id !== g.id);
+  needRoom(r, pending.filter(g => inv.slots.some(it => it.slot === g.position)).length);
+  let worn = 0, moved = 0;
+  for (const g of pending) {
+    const old = inv.slots.find(it => it.slot === g.position);
+    if (old) { toBag(r, old); moved++; }
+    inv.slots.push({ slot: g.position, id: g.id, count: 1 });
+    worn++;
+  }
+  if (!worn) throw new AdminError('Nhân vật đã mặc đủ bộ trang bị Chí Tôn.');
+  return `Đã mặc ${worn} trang bị nhân vật Chí Tôn${moved ? `; ${moved} món cũ chuyển vào túi` : ''}.`;
+}
+
+// Mount gear: one piece straight from the catalog, or the whole Chí Tôn mount set.
+function addMountGear(r, b) {
+  const m = findMount(r, b.mountId);
+  const pieces = b.set ? mountSet : [itemById.get(int(b.itemId, 1, 2 ** 31 - 1, 'Mã trang bị thú'))];
+  if (pieces.some(d => !d)) throw new AdminError('Không có vật phẩm này trong danh mục.');
+  if (pieces.some(d => d.kind !== 2 || !(d.position >= CHAR_SLOTS && d.position <= MOUNT_SLOT_MAX)))
+    throw new AdminError('Vật phẩm này không phải trang bị thú cưỡi.');
+  const pending = pieces.filter(d => m.gear.find(v => v.slot === d.position)?.id !== d.id);
+  needRoom(r, pending.filter(d => m.gear.some(v => v.slot === d.position)).length);
+  let put = 0, moved = 0;
+  for (const d of pending) {
+    const old = m.gear.find(v => v.slot === d.position);
+    if (old) { m.gear = m.gear.filter(v => v !== old); r.inventory.slots.push(toBag(r, { ...old })); moved++; }
+    m.gear.push({ slot: d.position, id: d.id, count: 1 });
+    put++;
+  }
+  if (!put) throw new AdminError(`${mountName(m.horseId)} đã mang đủ bộ trang bị này.`);
+  return `Đã gắn ${put} trang bị cho ${mountName(m.horseId)}${moved ? `; ${moved} món cũ về túi` : ''}.`;
+}
+
+function removeMountGear(r, b) {
+  const m = findMount(r, b.mountId);
+  const gear = b.all ? m.gear.slice() : m.gear.filter(v => v.slot === int(b.slot, CHAR_SLOTS, MOUNT_SLOT_MAX, 'Ô trang bị thú'));
+  if (!gear.length) throw new AdminError('Thú cưỡi này không có trang bị ở ô đã chọn.');
+  needRoom(r, gear.length);
+  for (const it of gear) r.inventory.slots.push(toBag(r, { ...it }));
+  m.gear = m.gear.filter(v => !gear.includes(v));
+  return `Đã tháo ${gear.length} trang bị của ${mountName(m.horseId)} vào túi.`;
+}
+
+// Grows one mount, or every mount in the stable, to the ceiling of the local growth rules.
+function maxMount(r, b) {
+  const list = b.all ? r.mounts.list : [findMount(r, b.mountId)];
+  if (!list.length) throw new AdminError('Chuồng thú đang trống.');
+  for (const m of list) growMount(m);
+  return b.all
+    ? `Đã nuôi tối đa ${list.length} thú cưỡi (cấp ${growth.rules.maxGrade}, phẩm Thần, tư chất và kỹ năng đầy đủ).`
+    : `Đã nuôi tối đa ${mountName(list[0].horseId)} (cấp ${growth.rules.maxGrade}, phẩm Thần, tư chất và kỹ năng đầy đủ).`;
+}
+
+// Which mount is ridden or fighting, and the illusion skins. guild/mount packets are only resent on
+// login, so these are relogin actions like the rest of the stable edits.
+function mountState(r, b) {
+  const s = r.mounts, done = [];
+  if (b.rideId !== undefined) {
+    const id = int(b.rideId, 0, 2 ** 31 - 1, 'Mã thú cưỡi');
+    if (id === 0) { s.rideId = 0; done.push('xuống ngựa'); }
+    else { const m = findMount(r, id); if (s.fightId === m.id) s.fightId = 0; s.rideId = m.id; done.push(`đang cưỡi ${mountName(m.horseId)}`); }
+  }
+  if (b.fightId !== undefined) {
+    const id = int(b.fightId, 0, 2 ** 31 - 1, 'Mã thú trợ chiến');
+    if (id === 0) { s.fightId = 0; done.push('cất thú trợ chiến'); }
+    else { const m = findMount(r, id); if (s.rideId === m.id) s.rideId = 0; s.fightId = m.id; done.push(`trợ chiến ${mountName(m.horseId)}`); }
+  }
+  if (b.unlockSkins === true) {
+    s.skins ||= {};
+    for (const id of Object.keys(mountModels)) s.skins[id] = true;
+    done.push(`mở khóa ${Object.keys(mountModels).length} ảo hóa thú`);
+  }
+  for (const [key, label] of [['rideSkin', 'ảo hóa khi cưỡi'], ['fightSkin', 'ảo hóa khi trợ chiến']]) {
+    if (b[key] === undefined) continue;
+    const id = int(b[key], 0, 2 ** 31 - 1, 'Mã ảo hóa');
+    if (id && !mountModels[id]) throw new AdminError('Không có mẫu thú này để ảo hóa.');
+    if (id) { s.skins ||= {}; s.skins[id] = true; }
+    s[key] = id;
+    done.push(`${label} → ${id ? mountName(id) : 'tắt'}`);
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi nào.');
+  return 'Đã cập nhật thú cưỡi: ' + done.join(', ') + '.';
+}
+
+// Buff vật phẩm: the durations and effects come from item-buffs.cjs, which reads them off the role,
+// so writing the expiry here is exactly what using the item in game does.
+function buffs(r, b) {
+  r.combat ||= { cooldowns: {}, castUntil: 0 };
+  const state = (r.combat.effects ||= {});
+  if (b.clear) {
+    const ids = Object.keys(state).filter(id => itemBuffRules.rules[id]);
+    if (!ids.length) throw new AdminError('Nhân vật không có buff vật phẩm nào đang chạy.');
+    for (const id of ids) delete state[id];
+    return `Đã gỡ ${ids.length} buff vật phẩm.`;
+  }
+  if (b.all) {
+    const now = Date.now();
+    for (const [id, rule] of Object.entries(itemBuffRules.rules)) {
+      const d = itemById.get(Number(id));
+      state[id] = { ...state[id], id: Number(id), icon: d?.icon || 0, name: d?.name || `#${id}`, desc: '', duration: rule.duration, status: 0, flags: 5, itemBuff: true, until: now + rule.duration };
+    }
+    return `Đã bật ${Object.keys(itemBuffRules.rules).length} buff vật phẩm (hết hạn theo đúng thời lượng gốc của từng thuốc).`;
+  }
+  const id = int(b.itemId, 1, 2 ** 31 - 1, 'Mã vật phẩm');
+  const rule = itemBuffRules.rules[id];
+  if (!rule) throw new AdminError('Vật phẩm này không có hiệu ứng buff trên server local.');
+  const d = itemById.get(id);
+  if (b.on === false) { delete state[id]; return `Đã gỡ buff ${itemName(id)}.`; }
+  state[id] = { ...state[id], id, icon: d?.icon || 0, name: d?.name || `#${id}`, desc: '', duration: rule.duration, status: 0, flags: 5, itemBuff: true, until: Date.now() + rule.duration };
+  return `Đã bật buff ${itemName(id)} trong ${Math.round(rule.duration / 1000)} giây.`;
+}
+
+// Ấn Lăng Ba: the two seals jump-appearance.cjs reads, each sold as a 3-day item.
+function seals(r, b) {
+  const days = b.days === undefined ? 3 : int(b.days, 0, 3650, 'Số ngày');
+  const until = days ? Date.now() + days * 86400_000 : 0;
+  r.langbaSeals ||= {};
+  const keys = b.kind === 'foot' ? ['footUntil'] : b.kind === 'mount' ? ['mountUntil'] : ['footUntil', 'mountUntil'];
+  for (const key of keys) r.langbaSeals[key] = until;
+  const names = keys.map(k => k === 'footUntil' ? 'Ấn Lăng Ba' : 'Ấn Lăng Ba – Thú cưỡi').join(' và ');
+  if (!days) return `Đã gỡ ${names}.`;
+  if (!r.known?.[58007]) return `Đã gia hạn ${names} ${days} ngày. Hiệu ứng chỉ hiện khi nhân vật đã học Lăng Ba Vi Bộ.`;
+  return `Đã gia hạn ${names} ${days} ngày.`;
+}
+
+function resetMall(r) {
+  if (!r.mallPurchases) throw new AdminError('Nhân vật chưa mua gì ở Kỳ Trân Các hôm nay.');
+  const rows = Object.keys(r.mallPurchases.rows || {}).length;
+  delete r.mallPurchases;
+  return `Đã đặt lại giới hạn mua Kỳ Trân Các trong ngày (${rows} mục đã mua được trả về 0).`;
+}
+
+function setMountSlots(r, b) {
+  const slots = int(b.slots, 1, growth.rules.maxSlots, 'Số ô chuồng thú');
+  if (slots < r.mounts.list.length) throw new AdminError(`Chuồng đang có ${r.mounts.list.length} thú, không thu nhỏ được.`);
+  r.mounts.maxSlot = slots;
+  return `Chuồng thú → ${slots} ô.`;
+}
+
+function meridian(r, b) {
+  if (b.reset) { delete r.meridian; meridianState.init(r); return 'Đã xóa toàn bộ kinh mạch, Khí Hải, Long Châu và Hộ Thể.'; }
+  maxMeridian(r);
+  return 'Đã mở toàn bộ kinh mạch và Khí Hải.';
+}
+
+// Rèn luyện: the Dịch Cân Kinh stance. Only this field of the training system is read by gameplay
+// (skill 90001 Dịch Cân Hoạt Huyết), and only the stances with observed durations are accepted.
+function training(r, b) {
+  if (b.stance === 0) { delete r.training?.dichCanKinhStance; return 'Đã xóa thức Dịch Cân Kinh.'; }
+  const stance = int(b.stance, TRAINING_STANCES[0], TRAINING_STANCES.at(-1), 'Thức Dịch Cân Kinh');
+  r.training = { ...r.training, dichCanKinhStance: stance };
+  return `Thức Dịch Cân Kinh → ${stance} (Dịch Cân Hoạt Huyết miễn nhiễm Miên Cốt Đại Pháp).`;
+}
 
 function addMount(r, b) {
   const horseId = int(b.horseId, 1, 2 ** 31 - 1, 'Mã thú cưỡi');
@@ -143,11 +521,8 @@ function removeMount(r, b) {
   const s = r.mounts, m = s.list.find(v => v.id === int(b.mountId, 1, 2 ** 31 - 1, 'Mã thú'));
   if (!m) throw new AdminError('Không tìm thấy thú cưỡi này.');
   const gear = m.gear || [];
-  for (const it of gear) {
-    const slot = freeSlot(r);
-    if (slot === null) throw new AdminError('Túi đầy, không trả được trang bị của thú về túi.');
-    r.inventory.slots.push({ ...it, slot });
-  }
+  needRoom(r, gear.length);
+  for (const it of gear) r.inventory.slots.push(toBag(r, { ...it }));
   s.list = s.list.filter(v => v !== m);
   if (s.rideId === m.id) s.rideId = 0;
   if (s.fightId === m.id) s.fightId = 0;
@@ -156,22 +531,73 @@ function removeMount(r, b) {
 
 function vip(r) { makeVip(r); return 'Đã trao gói VIP: cấp tối đa, kỹ năng, kinh mạch, trang bị VIP, 5 thú cưỡi, danh hiệu và tiền.'; }
 
+// Danh hiệu: hand any title to the character or take it back, and set what shows above the head.
+// Võ Lâm Chí Tôn keeps using role.vipTitle, the flag make-vip.cjs and the VIP package already set;
+// the ranking titles use role.titlesGranted, which titles.cjs treats as holding them outright.
 function title(r, b) {
-  r.vipTitle = b.vip === true;
-  return r.vipTitle ? 'Đã trao danh hiệu Võ Lâm Chí Tôn.' : 'Đã gỡ danh hiệu Võ Lâm Chí Tôn.';
+  const done = [];
+  const def = id => {
+    const d = titleDefinitions.find(d => d.id === int(id, 1, 2 ** 31 - 1, 'Mã danh hiệu'));
+    if (!d) throw new AdminError('Không có danh hiệu này.');
+    return d;
+  };
+  if (b.vip !== undefined) {
+    r.vipTitle = b.vip === true;
+    done.push(r.vipTitle ? 'đã trao Võ Lâm Chí Tôn' : 'đã gỡ Võ Lâm Chí Tôn');
+  }
+  if (b.owned !== undefined) {
+    const d = def(b.titleId), owned = b.owned === true;
+    if (d.holders) r.vipTitle = owned; // the flag title has its own field
+    else {
+      r.titlesGranted = (r.titlesGranted || []).filter(id => id !== d.id);
+      if (owned) r.titlesGranted.push(d.id);
+    }
+    done.push(`${d.name} → ${owned ? 'đã trao' : 'đã gỡ'}`);
+  }
+  if (b.showAll !== undefined) {
+    const s = (r.titles ||= { showAll: true, hidden: [] });
+    s.showAll = b.showAll === true;
+    done.push(s.showAll ? 'hiện danh hiệu trên đầu' : 'ẩn toàn bộ danh hiệu trên đầu');
+  }
+  if (b.shown !== undefined) {
+    const s = (r.titles ||= { showAll: true, hidden: [] });
+    s.hidden = (s.hidden || []).filter(id => id !== def(b.titleId).id);
+    if (b.shown !== true) s.hidden.push(def(b.titleId).id);
+    done.push(`${def(b.titleId).name} → ${b.shown === true ? 'hiện' : 'ẩn'}`);
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi nào.');
+  return 'Đã cập nhật danh hiệu: ' + done.join(', ') + '.';
 }
 
 const ACTIONS = {
   basic: { run: basic, live: true },
   'points-reset': { run: resetPoints, live: true },
+  points: { run: setPoints, live: true },
   'item-add': { run: addItem, live: true },
   'item-remove': { run: removeItem, live: true },
+  'material-pack': { run: addMaterials, live: true },
+  'gear-set': { run: charGear, live: true },
+  buffs: { run: buffs, live: true },
+  'mall-reset': { run: resetMall, live: true },
   skills: { run: setSkills, live: false },
   meridian: { run: meridian, live: false },
+  training: { run: training, live: false },
+  appearance: { run: appearance, live: false },
+  task: { run: task, live: false },
+  guild: { run: guild, live: false },
+  seals: { run: seals, live: false },
   'mount-add': { run: addMount, live: false },
   'mount-remove': { run: removeMount, live: false },
+  'mount-max': { run: maxMount, live: false },
+  'mount-slots': { run: setMountSlots, live: false },
+  'mount-state': { run: mountState, live: false },
+  'mount-gear-add': { run: addMountGear, live: false },
+  'mount-gear-remove': { run: removeMountGear, live: false },
   vip: { run: vip, live: false },
   title: { run: title, live: true },
 };
 
-module.exports = { ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT };
+module.exports = {
+  ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems,
+  POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions,
+};

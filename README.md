@@ -36,7 +36,7 @@ Khi server lên, màn hình in ra:
 |---|---|
 | `http://localhost:3100/dang-ky/` | Đăng ký tài khoản (tên 4–32 ký tự `a-z 0-9 _`, mật khẩu từ 8 ký tự) |
 | `http://localhost:3100/` | Đăng nhập, chọn server rồi vào game |
-| `http://localhost:3100/admin/` | Trang quản trị nhân vật: sửa cấp, tiền, vật phẩm, trang bị, kỹ năng, thú cưỡi, kinh mạch, gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
+| `http://localhost:3100/admin/` | Trang quản trị nhân vật: sửa cấp, tiền, vật phẩm, trang bị nhân vật, kỹ năng (phái / Giang Hồ / khác), thú cưỡi và trang bị thú, kinh mạch, rèn luyện, danh hiệu, gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
 
 Dừng server bằng **Ctrl+C**. Lần chạy sau dùng lại đúng lệnh `run.bat` / `./run.sh`, nhân vật vẫn còn.
 

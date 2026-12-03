@@ -92,6 +92,254 @@ test('admin skills: whole sect, single skill, forget; other sects refused', () =
   assert.throws(() => run('skills', r, { skillId: foreign.id, level: 10 }), /không thuộc phái/);
 });
 
+test('admin skills: one group at a time, couple skills only on request', () => {
+  const groups = require('../src/admin/vip.cjs').SKILL_GROUPS;
+  const all = role(), each = role();
+  run('skills', all, { level: 50 });
+  for (const g of groups) run('skills', each, { group: g.key, level: 50 });
+  // "Học tất cả" covers every group but phu thê, so the per-group runs add exactly those four.
+  assert.equal(Object.keys(each.known).length, Object.keys(all.known).length + 4);
+  assert.ok(Object.keys(each.known).includes('6003'));
+  assert.ok(!Object.keys(all.known).includes('6003'));
+  assert.ok(Object.values(each.known).every(k => k.level === 50));
+  // Couple skills are editable one by one, foreign sects still are not.
+  run('skills', all, { skillId: 6003, level: 7 });
+  assert.equal(all.known[6003].level, 7);
+  assert.throws(() => run('skills', all, { group: 'nope', level: 1 }), /Nhóm kỹ năng/);
+});
+
+test('admin gear: the Chí Tôn set fills every worn slot and can be stripped back', () => {
+  const r = role();
+  run('item-add', r, { itemId: 2001, equip: true });
+  const message = run('gear-set', r, {});
+  assert.match(message, /14 trang bị/);
+  assert.equal(r.inventory.slots.filter(it => it.slot < 21).length, 14);
+  assert.equal(r.inventory.slots.find(it => it.id === 2001).slot, 100);
+  assert.throws(() => run('gear-set', r, {}), /đã mặc đủ bộ/);
+  run('gear-set', r, { clear: true });
+  assert.equal(r.inventory.slots.filter(it => it.slot < 21).length, 0);
+  assert.throws(() => run('gear-set', r, { clear: true }), /chưa mặc trang bị/);
+  // A bag with no room must not leave the swap half done.
+  const full = role();
+  for (let s = 100; s < 130; s++) full.inventory.slots.push({ slot: s, id: 900001, count: 99 });
+  full.inventory.slots.push({ slot: 1, id: 2001, count: 1 });
+  assert.throws(() => run('gear-set', full, {}), /ô trống/);
+  assert.equal(full.inventory.slots.find(it => it.slot === 1).id, 2001);
+});
+
+test('admin mounts: max one or all, stable size, mount gear fitted and removed', () => {
+  const r = role();
+  run('mount-add', r, { horseId: 12662 });
+  run('mount-add', r, { horseId: 12101 });
+  const [first, second] = r.mounts.list;
+  assert.equal(first.grade, 1);
+  run('mount-max', r, { mountId: first.id });
+  assert.equal(first.grade, growth.rules.maxGrade);
+  assert.equal(first.quality, 3);
+  run('mount-max', r, { all: true });
+  assert.equal(second.grade, growth.rules.maxGrade);
+  assert.throws(() => run('mount-max', r, { mountId: 999 }), /Không tìm thấy/);
+
+  run('mount-slots', r, { slots: 10 });
+  assert.equal(r.mounts.maxSlot, 10);
+  assert.throws(() => run('mount-slots', r, { slots: 1 }), /không thu nhỏ/);
+  assert.throws(() => run('mount-slots', r, { slots: 11 }), /Số ô chuồng thú/);
+
+  run('mount-gear-add', r, { mountId: first.id, set: true });
+  assert.deepEqual(first.gear.map(it => it.slot).sort((a, b) => a - b), [21, 22, 23, 24]);
+  assert.throws(() => run('mount-gear-add', r, { mountId: first.id, set: true }), /đã mang đủ/);
+  assert.throws(() => run('mount-gear-add', r, { mountId: first.id, itemId: 900001 }), /không phải trang bị thú/);
+  run('mount-gear-add', r, { mountId: first.id, itemId: 900021 });
+  assert.equal(first.gear.find(it => it.slot === 21).id, 900021);
+  assert.equal(r.inventory.slots.find(it => it.id === 121999).slot, 100);
+  run('mount-gear-remove', r, { mountId: first.id, slot: 21 });
+  assert.ok(!first.gear.some(it => it.slot === 21));
+  assert.throws(() => run('mount-gear-remove', r, { mountId: first.id, slot: 21 }), /không có trang bị/);
+  run('mount-gear-remove', r, { mountId: first.id, all: true });
+  assert.equal(first.gear.length, 0);
+});
+
+test('admin training: only the observed Dịch Cân Kinh stances are accepted', () => {
+  const r = role();
+  assert.throws(() => run('training', r, { stance: 5 }), /Thức Dịch Cân Kinh/);
+  assert.throws(() => run('training', r, { stance: 13 }), /Thức Dịch Cân Kinh/);
+  run('training', r, { stance: 12 });
+  assert.equal(r.training.dichCanKinhStance, 12);
+  run('training', r, { stance: 0 });
+  assert.equal(r.training.dichCanKinhStance, undefined);
+});
+
+test('admin meridian: max then reset back to a fresh state', () => {
+  const r = role();
+  run('meridian', r, {});
+  assert.equal(r.meridian.tier, 1);
+  assert.ok(r.meridian.qihai.every(q => q.done));
+  run('meridian', r, { reset: true });
+  assert.equal(r.meridian.tier, 0);
+  assert.ok(r.meridian.qihai.every(q => !q.done));
+  assert.equal(r.meridian.hoThe, false);
+});
+
+test('admin points and appearance: allowance is enforced, head stays in the client range', () => {
+  const r = role({ level: 10, points: [0, 0, 0, 0], free: 55 });
+  run('points', r, { points: [20, 10, 5, 20] });
+  assert.deepEqual(r.points, [20, 10, 5, 20]);
+  assert.equal(r.free, 0);
+  assert.throws(() => run('points', r, { points: [20, 10, 5, 21] }), /chỉ có 55 điểm/);
+  assert.throws(() => run('points', r, { points: [1, 2, 3] }), /đủ 4 giá trị/);
+  run('appearance', r, { head: 25, sex: 1 });
+  assert.equal(r.head, 25);
+  assert.equal(r.sex, 1);
+  for (const head of [9, 40]) assert.throws(() => run('appearance', r, { head }), /Kiểu đầu/);
+  assert.throws(() => run('appearance', r, {}), /Không có thay đổi/);
+});
+
+test('admin tasks: hand out, mark objectives done, complete and clear', () => {
+  const { taskDefinitions } = require('../src/admin/actions.cjs');
+  if (!taskDefinitions.length) return; // nothing captured yet; the action is still covered by its guards
+  const d = taskDefinitions[0], r = role();
+  run('task', r, { taskId: d.id, state: 'active' });
+  assert.deepEqual(r.tasks.active[d.id].counts, d.objectives.map(() => 0));
+  run('task', r, { taskId: d.id, state: 'ready' });
+  assert.deepEqual(r.tasks.active[d.id].counts, d.objectives.map(v => v.need));
+  run('task', r, { taskId: d.id, state: 'completed' });
+  assert.equal(r.tasks.active[d.id], undefined);
+  assert.ok(r.tasks.completed[d.id] > 0);
+  run('task', r, { taskId: d.id, state: 'clear' });
+  assert.equal(r.tasks.completed[d.id], undefined);
+  assert.throws(() => run('task', r, { taskId: d.id, state: 'clear' }), /chưa nhận/);
+  assert.throws(() => run('task', r, { taskId: 999999, state: 'active' }), /danh mục gốc/);
+  assert.throws(() => run('task', r, { taskId: d.id, state: 'nope' }), /không hợp lệ/);
+  assert.throws(() => run('task', r, { clearAll: true }), /chưa nhận nhiệm vụ nào/);
+  run('task', r, { taskId: d.id, state: 'active' });
+  run('task', r, { clearAll: true });
+  assert.deepEqual(r.tasks, { active: {}, completed: {} });
+});
+
+test('admin guild: found, staff, fund and disband a guild across roles', () => {
+  const leader = role({ id: 1, name: 'Leader' }), member = role({ id: 2, name: 'Member' });
+  const ctx = { roles: () => [leader, member] };
+  const g = (r, body) => ACTIONS.guild.run(r, body, { ...ctx, grant });
+
+  assert.throws(() => g(leader, { mode: 'create', name: 'x' }), /Tên bang/);
+  g(leader, { mode: 'create', name: 'Thiên', flagName: 'Cờ Bay' });
+  assert.equal(leader.guildData.members[0].rank, 1);
+  assert.throws(() => g(member, { mode: 'create', name: 'Thiên' }), /đã tồn tại/);
+  assert.throws(() => g(leader, { mode: 'create', name: 'Khac' }), /đang ở bang/);
+
+  g(member, { mode: 'join', guildId: leader.guildData.id });
+  assert.equal(leader.guildData.members.length, 2);
+  g(member, { mode: 'rank', rank: 2 });
+  g(member, { mode: 'gong', gong: 5000 });
+  g(member, { mode: 'title', title: 'Hộ Vệ' });
+  const row = leader.guildData.members.find(m => m.id === member.id);
+  assert.deepEqual([row.rank, row.gong, row.title], [2, 5000, 'Hộ Vệ']);
+  // Promoting to leader must leave exactly one leader.
+  g(member, { mode: 'rank', rank: 1 });
+  assert.equal(leader.guildData.members.filter(m => m.rank === 1).length, 1);
+
+  g(member, { mode: 'treasury', copper: 1_000_000 });
+  assert.equal(leader.guildData.copper, 1_000_000);
+  g(member, { mode: 'leave' });
+  assert.equal(leader.guildData.members.length, 1);
+  g(leader, { mode: 'disband' });
+  assert.equal(leader.guildData, undefined);
+  assert.throws(() => g(leader, { mode: 'rank', rank: 1 }), /chưa vào bang/);
+});
+
+test('admin mount state: ride, fight and skins never conflict', () => {
+  const r = role({ mounts: { maxSlot: 4, rideId: 0, fightId: 0, nextId: 1, list: [] } });
+  run('mount-add', r, { horseId: 12662 });
+  run('mount-add', r, { horseId: 12101 });
+  const [a, b] = r.mounts.list;
+  run('mount-state', r, { rideId: a.id });
+  assert.equal(r.mounts.rideId, a.id);
+  // The same mount cannot both carry and fight for its owner.
+  run('mount-state', r, { fightId: a.id });
+  assert.equal(r.mounts.rideId, 0);
+  assert.equal(r.mounts.fightId, a.id);
+  run('mount-state', r, { rideId: b.id });
+  assert.equal(r.mounts.fightId, a.id);
+  run('mount-state', r, { unlockSkins: true });
+  assert.ok(Object.keys(r.mounts.skins).length > 50);
+  run('mount-state', r, { rideSkin: 12662 });
+  assert.equal(r.mounts.rideSkin, 12662);
+  run('mount-state', r, { rideSkin: 0 });
+  assert.equal(r.mounts.rideSkin, 0);
+  assert.throws(() => run('mount-state', r, { fightSkin: 1 }), /ảo hóa/);
+  assert.throws(() => run('mount-state', r, {}), /Không có thay đổi/);
+});
+
+test('admin buffs, seals and mall limits', () => {
+  const itemBuffs = require('../src/gameplay/item-buffs.cjs');
+  const r = role();
+  assert.throws(() => run('buffs', r, { clear: true }), /không có buff/);
+  assert.throws(() => run('buffs', r, { itemId: 900001 }), /không có hiệu ứng buff/);
+  run('buffs', r, { all: true });
+  for (const id of Object.keys(itemBuffs.rules)) assert.ok(itemBuffs.active(r, Number(id)), `buff ${id} not active`);
+  run('buffs', r, { itemId: 2018, on: false });
+  assert.equal(itemBuffs.active(r, 2018), false);
+  run('buffs', r, { clear: true });
+  assert.equal(Object.keys(r.combat.effects).length, 0);
+
+  run('seals', r, { days: 3 });
+  assert.ok(r.langbaSeals.footUntil > Date.now() && r.langbaSeals.mountUntil > Date.now());
+  run('seals', r, { kind: 'foot', days: 0 });
+  assert.equal(r.langbaSeals.footUntil, 0);
+  assert.ok(r.langbaSeals.mountUntil > Date.now());
+
+  assert.throws(() => run('mall-reset', r), /chưa mua gì/);
+  r.mallPurchases = { day: '2026-01-01', rows: { 7: 3 } };
+  run('mall-reset', r);
+  assert.equal(r.mallPurchases, undefined);
+});
+
+test('admin titles: hand any title over, take it back, choose what shows above the head', () => {
+  const { definitions, holders } = require('../src/gameplay/titles.cjs');
+  const r = role({ level: 1, copper: 0 });
+  // Eleven characters, all stronger, so r misses both Top 10 lists on merit.
+  const roster = [r, ...Array.from({ length: 11 }, (_, i) => role({ id: 10 + i, name: 'B' + i, level: 200, copper: 1e9 }))];
+  const ranked = definitions.find(d => !d.holders), flag = definitions.find(d => d.holders);
+
+  run('title', r, { titleId: flag.id, owned: true });
+  assert.equal(r.vipTitle, true);
+  // A ranking title granted by hand is held outright, however the rankings fall.
+  assert.equal(holders(ranked, roster).has(r.id), false);
+  run('title', r, { titleId: ranked.id, owned: true });
+  assert.deepEqual(r.titlesGranted, [ranked.id]);
+  assert.equal(holders(ranked, roster).has(r.id), true);
+  run('title', r, { titleId: ranked.id, owned: false });
+  assert.deepEqual(r.titlesGranted, []);
+  assert.equal(holders(ranked, roster).has(r.id), false);
+
+  run('title', r, { titleId: flag.id, shown: false });
+  assert.deepEqual(r.titles.hidden, [flag.id]);
+  run('title', r, { titleId: flag.id, shown: true });
+  assert.deepEqual(r.titles.hidden, []);
+  run('title', r, { showAll: false });
+  assert.equal(r.titles.showAll, false);
+  run('title', r, { vip: false });
+  assert.equal(r.vipTitle, false);
+  assert.throws(() => run('title', r, { titleId: 99, owned: true }), /Không có danh hiệu/);
+  assert.throws(() => run('title', r, {}), /Không có thay đổi/);
+});
+
+test('admin materials: every upgrade item the server consumes lands in the bag', () => {
+  const { upgradeItems } = require('../src/admin/actions.cjs');
+  const r = role({ inventory: { pages: 10, slots: [], cooldown: 0, originalCatalogVersion: 1 } });
+  assert.ok(upgradeItems.length >= 20, `only ${upgradeItems.length} upgrade items`);
+  // The ones gameplay reads by id must all be there, or hand-upgrading stalls.
+  const rules = require('../data/mount-rules.json'), meridian = require('../data/meridian.json');
+  for (const id of [...Object.values(rules.materials), rules.advanceCharm, rules.luckyItem, meridian.itemLuck, meridian.itemLongChau, meridian.itemHoThe])
+    assert.ok(upgradeItems.some(d => d.id === id), `missing upgrade item ${id}`);
+  run('material-pack', r, {});
+  for (const d of upgradeItems) assert.ok(r.inventory.slots.some(it => it.id === d.id), `${d.name} not granted`);
+  const small = role({ inventory: { pages: 10, slots: [], cooldown: 0, originalCatalogVersion: 1 } });
+  run('material-pack', small, { count: 3 });
+  assert.ok(small.inventory.slots.every(it => it.count === 3));
+  assert.throws(() => run('material-pack', small, { count: 0 }), AdminError);
+});
+
 test('admin mounts: add respects stable size, remove returns mount gear to the bag', () => {
   const r = role();
   run('mount-add', r, { horseId: 12662, max: true });
@@ -160,6 +408,57 @@ test('ADMIN_LOCAL: no token on this machine, still guarded against other sites a
   const remote = await startServer(32195, { ADMIN_LOCAL: '1', ADMIN_REMOTE: '1', ADMIN_TOKEN: '' });
   try { assert.equal((await fetch('http://127.0.0.1:32195/admin/')).status, 404); }
   finally { await remote.stop(); }
+});
+
+test('admin HTTP: create and delete characters, lock an account out of the portal', { timeout: 20000 }, async () => {
+  const port = 32196, base = `http://127.0.0.1:${port}`;
+  const server = await startServer(port, { ADMIN_TOKEN: TOKEN });
+  const admin = async (route, body) => {
+    const res = await fetch(`${base}/admin-api/${route}`, {
+      method: body ? 'POST' : 'GET',
+      headers: { authorization: 'Bearer ' + TOKEN, 'x-vlcm-admin': '1', 'content-type': 'application/json' },
+      body: body && JSON.stringify(body),
+    });
+    return { status: res.status, body: await res.json() };
+  };
+  const portal = async (route, body) => {
+    const res = await fetch(`${base}/lapi/${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    return { status: res.status, body: await res.json() };
+  };
+  try {
+    const account = 'lockme', password = 'correct-horse-battery';
+    assert.equal((await portal('register', { account, password })).status, 200);
+
+    // Create a character on that account straight from the panel.
+    const created = await admin('role-create', { account, name: 'Tân Nhân', party: 2, head: 12, sex: 1 });
+    assert.equal(created.status, 200, created.body.error);
+    assert.equal(created.body.role.party, 2);
+    assert.equal(created.body.role.head, 12);
+    assert.equal((await admin('role-create', { account, name: 'Tân Nhân' })).status, 400); // name taken
+    assert.equal((await admin('role-create', { account: 'nosuch', name: 'Ai Đó' })).status, 400);
+    assert.equal((await admin('role-create', { account, name: '' })).status, 400);
+
+    // The portal works until the account is locked, then stops on both paths.
+    assert.equal((await portal('login', { account, password })).status, 200);
+    assert.equal((await admin(`roles/${created.body.role.id}/account-lock`, { locked: true })).status, 200);
+    assert.equal((await admin(`roles/${created.body.role.id}`)).body.role.accountLocked, true);
+    const blocked = await portal('login', { account, password });
+    assert.equal(blocked.status, 403);
+    assert.match(blocked.body.error, /bị khóa/);
+    assert.equal((await admin(`roles/${created.body.role.id}/account-lock`, { locked: false })).status, 200);
+    assert.equal((await portal('login', { account, password })).status, 200);
+
+    // Deleting needs the exact name and really removes the character.
+    const id = created.body.role.id;
+    assert.equal((await admin(`roles/${id}/delete`, { confirmName: 'wrong' })).status, 400);
+    const gone = await admin(`roles/${id}/delete`, { confirmName: 'Tân Nhân' });
+    assert.equal(gone.status, 200, gone.body.error);
+    assert.equal(gone.body.deleted, true);
+    assert.equal((await admin(`roles/${id}`)).status, 404);
+    const saved = JSON.parse(await fs.readFile(server.state));
+    assert.ok(!saved.roles.some(r => r.id === id));
+    assert.ok(saved.accounts[account]);
+  } finally { await server.stop(); }
 });
 
 test('admin HTTP: auth, loopback only, edits persist, online player refreshed or re-logged', { timeout: 20000 }, async () => {
