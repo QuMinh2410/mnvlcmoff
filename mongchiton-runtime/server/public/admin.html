@@ -345,10 +345,14 @@ function itemsTab(r) {
   wear.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), equip: true }));
   fill();
   return h('div', {},
-    h('div', { class: 'card' }, h('h2', { text: 'Trang bị nhân vật' }),
-      h('p', { class: 'muted', text: 'Bộ Chí Tôn gồm 14 món cho đủ 14 ô trang bị nhân vật. Món đang mặc ở cùng ô sẽ chuyển vào túi, nên túi cần đủ ô trống.' }),
+    h('div', { class: 'card' }, h('h2', { text: 'Mặc nguyên bộ' }),
+      h('p', { class: 'muted', text: 'Mỗi bộ lấy ra từ chính danh mục vật phẩm, một món cho mỗi ô, trùng ô thì chọn món mạnh hơn — nên trang bị mới thêm vào danh mục sẽ tự vào bộ của nó. Món đang mặc ở cùng ô chuyển vào túi, nên túi cần đủ ô trống.' }),
+      h('div', { class: 'row' }, catalog.gearSets.map(s =>
+        h('button', {
+          type: 'button', class: s.key === 'vip' ? 'primary' : '', disabled: !s.slots,
+          text: `${s.name} (${s.slots} ô)`, onclick: () => act('gear-set', { set: s.key }),
+        }))),
       h('div', { class: 'row' },
-        h('button', { type: 'button', class: 'primary', text: 'Mặc đủ bộ Chí Tôn', onclick: () => act('gear-set', {}) }),
         h('button', { type: 'button', class: 'danger', text: 'Cởi hết trang bị vào túi', disabled: !r.worn.length, onclick: () => act('gear-set', { clear: true }, `Cởi toàn bộ ${r.worn.length} trang bị của ${r.name} vào túi?`) }))),
     h('div', { class: 'card' }, h('h2', { text: `Vật phẩm nâng cấp (${catalog.upgradeItems.length} loại)` }),
       h('p', { class: 'muted', text: 'Toàn bộ nguyên liệu mà server local thật sự tiêu hao khi nâng cấp: kinh mạch (Kinh Mạch Đồng Nhân, Long Châu, Chân Long, Bế Quan), thú cưỡi (Tư Chất Đơn, Luyện Cốt Đơn, Tiến Cấp Phù, Đá May Mắn, Kỹ Năng Đơn, Mộng Huyễn Đơn, Thông Linh Đơn…), bùa mở rương, Đá Mài, lệnh bài bang hội, Ấn Lăng Ba và thuốc hồi phục. Thêm vào túi rồi tự nâng cấp trong game.' }),

@@ -21,7 +21,7 @@ const growth = require('../gameplay/mount-growth.cjs');
 const { definitions: titleDefinitions, holders: titleHolders } = require('../gameplay/titles.cjs');
 const meridianCfg = require('../../data/meridian.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
-const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions } = require('./actions.cjs');
+const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets } = require('./actions.cjs');
 const { grantable, SKILL_GROUPS } = require('./vip.cjs');
 
 const PAGE = path.join(__dirname, '../../public/admin.html');
@@ -50,6 +50,7 @@ module.exports = function createAdmin({
     skills: skills.map(s => ({ id: s.id, name: s.name, party: s.party, tab: s.tab })),
     skillGroups: SKILL_GROUPS.map(g => ({ key: g.key, name: g.name, tabs: g.tabs })),
     upgradeItems: upgradeItems.map(d => d.id),
+    gearSets: [...gearSets.values()].map(s => ({ key: s.key, name: s.name, slots: s.rows.length })),
     titles: titleDefinitions.map(d => ({ id: d.id, name: d.name, kind: d.value ? 'ranked' : d.earned ? 'earned' : 'granted' })),
     pointNames: POINT_NAMES,
     head: { min: HEAD_MIN, max: HEAD_MAX },

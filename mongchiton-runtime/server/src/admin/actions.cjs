@@ -42,6 +42,26 @@ const vipSet = range => VIP_GEAR.filter(g => range(g.position)).map(g => itemByI
 const charSet = vipSet(p => p >= 1 && p < CHAR_SLOTS);
 const mountSet = vipSet(p => p >= CHAR_SLOTS && p <= MOUNT_SLOT_MAX);
 
+// Wearable sets the catalog actually contains, each derived from it rather than listed by hand, so
+// new definitions join their set on their own. One piece per slot: when a set offers several for the
+// same slot, the strongest wins.
+const wearable = d => d.kind === 2 && d.position >= 1 && d.position < CHAR_SLOTS;
+const power = d => (d.attack || 0) + (d.defence || 0) + (d.hp || 0) + (d.crit || 0) + (d.dodge || 0);
+function bySlot(rows) {
+  const best = new Map();
+  for (const d of rows) if (power(d) > power(best.get(d.position) ?? { })) best.set(d.position, d);
+  return [...best.values()].sort((a, b) => a.position - b.position);
+}
+const GEAR_SETS = [
+  { key: 'vip', name: 'Chí Tôn', pick: () => charSet },
+  // Danh vọng gear: the prestige shop's rows, which the capture marks as cấp 40.
+  { key: 'prestige', name: 'Danh vọng (cấp 40)', pick: defs => bySlot(defs.filter(d => wearable(d) && d.limitGrade === 40)) },
+  // Ngọc bội cưới: wedding.json's jades are the only definitions in slots 15 and 16.
+  { key: 'jade', name: 'Ngọc bội phu thê', pick: defs => bySlot(defs.filter(d => d.kind === 2 && [15, 16].includes(d.position))) },
+  { key: 'starter', name: 'Tân thủ (local)', pick: defs => bySlot(defs.filter(d => wearable(d) && /\(local\)$/.test(d.name))) },
+];
+const gearSets = new Map(GEAR_SETS.map(s => [s.key, { ...s, rows: s.pick(itemDefinitions) }]));
+
 // Vật phẩm nâng cấp: exactly the items this server consumes when a player upgrades by hand. Taken
 // from the live configs, so the list cannot drift away from what gameplay actually accepts.
 const upgradeItems = [...new Set([
@@ -350,7 +370,10 @@ function charGear(r, b) {
     for (const it of worn) toBag(r, it);
     return `Đã cởi ${worn.length} trang bị vào túi.`;
   }
-  const pending = charSet.filter(g => inv.slots.find(it => it.slot === g.position)?.id !== g.id);
+  const set = gearSets.get(b.set === undefined ? 'vip' : String(b.set));
+  if (!set) throw new AdminError('Không có bộ trang bị này.');
+  if (!set.rows.length) throw new AdminError(`Bộ ${set.name} chưa có trang bị nào trong danh mục.`);
+  const pending = set.rows.filter(g => inv.slots.find(it => it.slot === g.position)?.id !== g.id);
   needRoom(r, pending.filter(g => inv.slots.some(it => it.slot === g.position)).length);
   let worn = 0, moved = 0;
   for (const g of pending) {
@@ -359,8 +382,8 @@ function charGear(r, b) {
     inv.slots.push({ slot: g.position, id: g.id, count: 1 });
     worn++;
   }
-  if (!worn) throw new AdminError('Nhân vật đã mặc đủ bộ trang bị Chí Tôn.');
-  return `Đã mặc ${worn} trang bị nhân vật Chí Tôn${moved ? `; ${moved} món cũ chuyển vào túi` : ''}.`;
+  if (!worn) throw new AdminError(`Nhân vật đã mặc đủ bộ ${set.name}.`);
+  return `Đã mặc ${worn} trang bị bộ ${set.name}${moved ? `; ${moved} món cũ chuyển vào túi` : ''}.`;
 }
 
 // Mount gear: one piece straight from the catalog, or the whole Chí Tôn mount set.
@@ -605,5 +628,5 @@ const ACTIONS = {
 
 module.exports = {
   ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems,
-  POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions,
+  POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets,
 };

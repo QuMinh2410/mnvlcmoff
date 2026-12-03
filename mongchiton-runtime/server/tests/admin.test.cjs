@@ -108,6 +108,24 @@ test('admin skills: one group at a time, couple skills only on request', () => {
   assert.throws(() => run('skills', all, { group: 'nope', level: 1 }), /Nhóm kỹ năng/);
 });
 
+test('admin gear: every set the catalog contains can be worn whole', () => {
+  const { gearSets } = require('../src/admin/actions.cjs');
+  assert.ok(gearSets.size >= 4, `only ${gearSets.size} sets`);
+  for (const [key, set] of gearSets) {
+    const r = role({ inventory: { pages: 10, slots: [], cooldown: 0, originalCatalogVersion: 2 } });
+    assert.ok(set.rows.length, `${key} has no rows`);
+    // One piece per slot, and every piece really is wearable character gear.
+    const slots = set.rows.map(d => d.position);
+    assert.equal(new Set(slots).size, slots.length, `${key} offers two pieces for one slot`);
+    for (const d of set.rows) assert.equal(d.kind, 2, `${key}: ${d.name} is not gear`);
+    const message = run('gear-set', r, { set: key });
+    assert.match(message, new RegExp(`${set.rows.length} trang bị`));
+    assert.equal(r.inventory.slots.filter(it => it.slot < 21).length, set.rows.length);
+    assert.throws(() => run('gear-set', r, { set: key }), /đã mặc đủ bộ/);
+  }
+  assert.throws(() => run('gear-set', role(), { set: 'nope' }), /Không có bộ trang bị/);
+});
+
 test('admin gear: the Chí Tôn set fills every worn slot and can be stripped back', () => {
   const r = role();
   run('item-add', r, { itemId: 900101, equip: true });
