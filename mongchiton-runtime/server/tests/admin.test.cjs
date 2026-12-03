@@ -553,9 +553,16 @@ test('admin HTTP: auth, loopback only, edits persist, online player refreshed or
     await until(() => packets.some(p => p.readInt32BE(2) === 241));
     assert.equal(ws.readyState, WebSocket.OPEN);
 
-    // Structural edit: the player is sent back to log in again.
-    const closed = once(ws, 'close');
+    // A structural edit now lands live too: refresh() re-pushes the skill list (211/1212) instead of
+    // kicking, so the socket has to stay open.
+    packets.length = 0;
     assert.equal((await admin(`roles/${role.id}/skills`, { level: 30 })).status, 200);
+    await until(() => packets.some(p => p.readInt32BE(2) === 211));
+    assert.equal(ws.readyState, WebSocket.OPEN, 'a skill edit must not disconnect the player');
+
+    // A rename is the one case that still does, because the client caches entity names.
+    const closed = once(ws, 'close');
+    assert.equal((await admin(`roles/${role.id}/basic`, { name: 'Admin Renamed' })).status, 200);
     const [code] = await closed;
     assert.equal(code, 4000);
 

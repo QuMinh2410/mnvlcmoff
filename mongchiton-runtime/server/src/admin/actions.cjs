@@ -1,7 +1,8 @@
 // Admin edits on one character. Each action validates its input, mutates the role in place and
-// returns a Vietnamese summary for the panel. `live: true` actions only touch data the client can be
-// refreshed with while playing (level, money, bag, worn gear); the others, and any action that sets
-// ctx.relogin, need the player to re-login.
+// returns a Vietnamese summary for the panel. Every action is `live`: app.cjs's refresh() re-pushes
+// every state packet the client holds, using the same pushes each subsystem already makes when the
+// player changes that thing themselves, so an edit lands in a running game. Only an action that sets
+// ctx.relogin still kicks — today that is a rename alone, because the client caches entity names.
 // Callers run gameplay.init(role) first, then persist with save() and refresh or kick the client.
 const { MAX_LEVEL, requiredExp } = require('../gameplay/progression.cjs');
 const growth = require('../gameplay/mount-growth.cjs');
@@ -608,21 +609,21 @@ const ACTIONS = {
   'gear-set': { run: charGear, live: true },
   buffs: { run: buffs, live: true },
   'mall-reset': { run: resetMall, live: true },
-  skills: { run: setSkills, live: false },
-  meridian: { run: meridian, live: false },
-  training: { run: training, live: false },
-  appearance: { run: appearance, live: false },
-  task: { run: task, live: false },
-  guild: { run: guild, live: false },
-  seals: { run: seals, live: false },
-  'mount-add': { run: addMount, live: false },
-  'mount-remove': { run: removeMount, live: false },
-  'mount-max': { run: maxMount, live: false },
-  'mount-slots': { run: setMountSlots, live: false },
-  'mount-state': { run: mountState, live: false },
-  'mount-gear-add': { run: addMountGear, live: false },
-  'mount-gear-remove': { run: removeMountGear, live: false },
-  vip: { run: vip, live: false },
+  skills: { run: setSkills, live: true },
+  meridian: { run: meridian, live: true },
+  training: { run: training, live: true },
+  appearance: { run: appearance, live: true },
+  task: { run: task, live: true },
+  guild: { run: guild, live: true },
+  seals: { run: seals, live: true },
+  'mount-add': { run: addMount, live: true },
+  'mount-remove': { run: removeMount, live: true },
+  'mount-max': { run: maxMount, live: true },
+  'mount-slots': { run: setMountSlots, live: true },
+  'mount-state': { run: mountState, live: true },
+  'mount-gear-add': { run: addMountGear, live: true },
+  'mount-gear-remove': { run: removeMountGear, live: true },
+  vip: { run: vip, live: true },
   title: { run: title, live: true },
 };
 

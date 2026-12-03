@@ -697,6 +697,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     sheet,
     self,
     catalog,
+    state,
     dummy,
     handle,
     auto,

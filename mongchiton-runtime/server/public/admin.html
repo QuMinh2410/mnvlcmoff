@@ -234,7 +234,7 @@ function render() {
       stat('Cấp', `${r.level} / ${catalog.maxLevel}`), stat('EXP', `${fmt(r.exp)} / ${fmt(r.expNext)}`),
       stat('Đồng', fmt(r.copper)), stat('TPoint', fmt(r.gold)), stat('TPoint khóa', fmt(r.locked)),
       stat('Điểm tiềm năng', fmt(r.free)), stat('Bản đồ', r.scene ? `${r.sceneName || r.scene} (${r.x}, ${r.y})` : 'Chưa vào game')),
-    r.online ? h('div', { class: 'note', text: 'Nhân vật đang online. Cấp, tiền, vật phẩm và trang bị nhân vật cập nhật ngay trong game. Đổi tên, kỹ năng, thú cưỡi, trang bị thú, kinh mạch, rèn luyện và gói VIP sẽ đưa người chơi ra để vào lại game.' }) : null,
+    r.online ? h('div', { class: 'note', text: 'Nhân vật đang online. Mọi thay đổi ở đây cập nhật thẳng vào game, không phải đăng nhập lại. Riêng đổi tên vẫn đưa người chơi ra, vì client lưu sẵn tên nhân vật trong bộ nhớ.' }) : null,
     h('nav', { class: 'tabs' }, tabs.map(([id, label]) => h('button', { type: 'button', class: tab === id ? 'active' : '', text: label, onclick: () => { tab = id; render(); } }))),
     ({ info: infoTab, items: itemsTab, skills: skillsTab, mounts: mountsTab, extra: extraTab, social: socialTab, account: accountTab })[tab](r),
   ].filter(Boolean));

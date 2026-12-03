@@ -326,10 +326,24 @@ const admin = require("./admin/http.cjs")({
   init: r => gameplay.init(r), grant: (r, id, count) => gameplay.inventory.grant(r, id, count),
   online: r => { const ws = owners.get(r.id); return ws?.readyState === 1 ? ws : null; },
   // Same packets the game sends after a purchase or an equipment change.
+  // Re-push every piece of state the client holds, so an admin edit lands in a running game instead
+  // of kicking the player out to reload it. Each call here is the same state push the subsystem
+  // already makes when the player changes that thing themselves, so none of it is new behaviour.
   refresh: ws => {
-    gameplay.self(ws); gameplay.sheet(ws);
+    const r = ws.role;
+    gameplay.self(ws); gameplay.sheet(ws); gameplay.resources(ws);
     gameplay.inventory.snapshot(ws); gameplay.inventory.body(ws); gameplay.inventory.wallet(ws);
-    const r = ws.role, look = w => { w.u32(r.id); appearance.write(w, r); };
+    gameplay.state(ws);                                  // 211/1212: known skills and their levels
+    send(ws, 1211, w => w.u8(r.head));                   // head avatar, as packet 1200 answers in game
+    gameplay.meridian.login(ws);
+    gameplay.mounts.login(ws);
+    gameplay.tasks.sync(ws);
+    gameplay.guild.login(ws);
+    gameplay.jump.state(ws);                             // Ấn Lăng Ba and the jump pool
+    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+      gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
+      gameplay.arena, gameplay.huashan]) m.login(ws);
+    const look = w => { w.u32(r.id); appearance.write(w, r); };
     if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look);
     else send(ws, 116, look);
   },
