@@ -260,10 +260,11 @@ S2628 with empty hurt/dead lists so the panel's explosion animation plays.
 
 Two more deliberate gaps:
 
-- **The carried-sword appearance is not applied.** The client marks a carrier by looking for avatar
-  `10131 / 10133 / 10135 / 10137` in the player's `look` (client `wC`); `appearance.cjs` owns that
-  and is not touched here. The ids are recorded in `huashan.json` as `swords[].look` for whoever
-  wires it.
+- **The carried-sword appearance is applied.** The client spots a carrier by one of the avatars
+  `10131 / 10133 / 10135 / 10137` in look **kind 1** — that kind is `chunk-IHQ6HGSG`'s first look
+  constant (`_ = 1`), which is what main.js's carrier check `wC` reads. `appearance.cjs` pushes it from
+  `role.huashan.sword` through `huashan.json`'s `swords[].look`, and clears the slot when the sword is
+  put down.
 - **C2609 Honor is implemented but unreachable from this build.** It claims the day's Lệnh Bài Vinh
   Dự, records them on the role and re-sends S2630. Set `options.honorItem` and pass `grant` to turn
   the claim into a real item once its id turns up.

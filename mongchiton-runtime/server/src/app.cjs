@@ -338,8 +338,8 @@ const admin = require("./admin/http.cjs")({
   transfer: transferScene, landing: landingPoint, accounts: () => accounts,
   createRole, removeRole,
 });
-if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN is shorter than 16 characters: admin panel disabled");
-if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 is ignored together with ADMIN_REMOTE=1: the admin panel needs ADMIN_TOKEN");
+if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN ngắn hơn 16 ký tự: trang quản trị bị tắt");
+if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 bị bỏ qua khi có ADMIN_REMOTE=1: trang quản trị cần ADMIN_TOKEN");
 function writeEntity(w, r) {
   w.u32(r.id)
     .u8(1)
@@ -608,12 +608,13 @@ async function bootstrap() {
     sessions: portalSessions, remember: rememberTokens, tickets, server: sv, roles: () => db.roles,
   });
   server.listen(Number(process.env.PORT || 3100), "127.0.0.1", () => {
-    console.log("Local client: http://localhost:" + (process.env.PORT || 3100) + "/choi/");
-    if (admin.enabled) console.log("Admin panel: http://localhost:" + (process.env.PORT || 3100) + "/admin/" + (admin.open ? " (no token, this machine only)" : ""));
+    const port = process.env.PORT || 3100;
+    console.log("Client local: http://localhost:" + port + "/choi/");
+    if (admin.enabled) console.log("Trang quản trị: http://localhost:" + port + "/admin/" + (admin.open ? " (không cần mã, chỉ từ máy này)" : ""));
   });
 }
 bootstrap().catch(async () => {
-  console.error("Startup failed: check storage connectivity and migrations");
+  console.error("Khởi động thất bại: kiểm tra kết nối lưu trữ và các migration");
   clearInterval(pingTimer);
   clearInterval(autoTimer); clearInterval(checkpoint.timer);
   await sqlStore?.close(); await sessions.close?.(); process.exitCode = 1;

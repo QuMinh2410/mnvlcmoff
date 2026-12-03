@@ -10,6 +10,11 @@ if(role.pveComboUntil>Date.now()&&!look.some(e=>e.kind===6))look.push({kind:6,av
 const fighting=role.mounts?.list.find(m=>m.id===role.mounts.fightId);const fi=look.findIndex(e=>e.kind===30);if(fi>=0)look.splice(fi,1);if(fighting)look.push({kind:30,avatar:fighting.horseId});
 const skinIndex=look.findIndex(e=>e.kind===56);if(skinIndex>=0)look.splice(skinIndex,1);if(fighting&&role.mounts.fightSkin)look.push({kind:56,avatar:role.mounts.fightSkin});
 const langba=require('../movement/jump-appearance.cjs').flags(role);const li=look.findIndex(e=>e.kind===53);if(li>=0)look.splice(li,1);if(langba)look.push({kind:53,avatar:langba});
+// Hoa Sơn Luận Kiếm: the client marks a sword carrier by looking for one of the four avatars in
+// look kind 1 (chunk-IHQ6HGSG `_` = 1, read by main.js's carrier check `wC`). role.huashan.sword
+// holds the sword type, 0 when empty.
+const carried=role.huashan?.sword&&require('../../data/huashan.json').swords.find(s=>s.type===role.huashan.sword);
+const wi=look.findIndex(e=>e.kind===1);if(wi>=0)look.splice(wi,1);if(carried)look.push({kind:1,avatar:carried.look});
 if(role.meditating)look.push({kind:7,avatar:1});
 return look}
 function write(w,role){const look=entries(role);w.u8(look.length);for(const e of look)w.u8(e.kind).i32(e.avatar);return w}
