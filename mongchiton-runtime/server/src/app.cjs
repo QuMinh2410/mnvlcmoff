@@ -30,6 +30,9 @@ const { encodeLiteral } = require("./auth/client-strings.cjs");
 const REGISTER_LINK = [encodeLiteral("https://id.tpl.vn/register?utm_source=MCT"), encodeLiteral("/dang-ky/")];
 // Exact-string patches applied to mirrored client files at serve time (CLIENT_PATCHES=0 disables).
 const clientPatches = require("./client-patches.cjs").createPatcher();
+// Monster speech tables: merged data/mobtalk.json (+ mobs.json without its talks), re-encrypted with
+// the client's resenc key (MOBTALK_EXTRA=0 or CLIENT_PATCHES=0 serves the originals). docs/MOBTALK.md.
+const mobtalk = require("./mobtalk.cjs").createMobtalk();
 // Public origin of this request (behind nginx: Host + X-Forwarded-Proto). The client only
 // accepts absolute URLs for the portal and game page links.
 function publicOrigin(req) {
@@ -264,7 +267,9 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(404);
       return res.end("Not found");
     }
-    let data = fs.readFileSync(file),
+    // A table this server re-encrypted (src/mobtalk.cjs) replaces the mirrored bytes.
+    const generated = file.startsWith(CDN + path.sep) ? mobtalk.serve(path.relative(CDN, file).split(path.sep).join("/")) : null;
+    let data = generated ? generated.data : fs.readFileSync(file),
       ext = path.extname(file);
     const mime = {
       ".html": "text/html",
@@ -277,7 +282,7 @@ const server = http.createServer(async (req, res) => {
       ".svg": "image/svg+xml",
       ".webmanifest": "application/manifest+json",
     };
-    let etag = null;
+    let etag = generated ? generated.etag : null;
     if ([".html", ".js", ".css", ".json"].includes(ext)) {
       let text = data
         .toString()
@@ -407,6 +412,10 @@ function writeEntity(w, r) {
 }
 const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},50);
 autoTimer.unref();
+// Monster speech bubbles (S825 MonsterSay) for what each player can see; rate and caps in the module.
+const mobSpeech = require("./gameplay/mob-speech.cjs")({ send, world, table: mobtalk.table });
+const mobSpeechTimer = setInterval(() => { for (const ws of clients) { try { mobSpeech.tick(ws); } catch (e) { console.error("mob speech", e.message); } } }, 500);
+mobSpeechTimer.unref();
 const pingTimer = setInterval(() => {
   for (const peer of clients)
     if (peer.role) send(peer, 10002, (w) => w.f64(Date.now()).u16(0));
@@ -673,7 +682,7 @@ async function bootstrap() {
 bootstrap().catch(async () => {
   console.error("Khởi động thất bại: kiểm tra kết nối lưu trữ và các migration");
   clearInterval(pingTimer);
-  clearInterval(autoTimer); clearInterval(checkpoint.timer);
+  clearInterval(autoTimer); clearInterval(mobSpeechTimer); clearInterval(checkpoint.timer);
   await sqlStore?.close(); await sessions.close?.(); process.exitCode = 1;
 });
 
@@ -682,6 +691,7 @@ function shutdown() {
   draining = true;
   clearInterval(pingTimer);
   clearInterval(autoTimer);
+  clearInterval(mobSpeechTimer);
   gameplay.effects.close();
   gameplay.jump.close();
   const deadline = setTimeout(() => { for (const ws of clients) ws.terminate(); server.closeAllConnections(); }, 5000);

@@ -1,0 +1,23 @@
+{
+  "about": "Extra monster speech lines (local content, not from the original game). poolA ~30% on every map; poolB (cheerful) is mixed with each monster's original lines for the other ~70%.",
+  "shareA": 0.3,
+  "poolA": [
+    "Chúc bạn chơi Mộng Chí Tôn offline thật vui vẻ!",
+    "Chơi offline mà vui như online nha!",
+    "Biết Hà Đức Hạnh không?",
+    "pandownloader.com",
+    "Ghé pandownloader.com chơi nhé!",
+    "Nhớ ghé thăm pandownloader.com!",
+    "pandownloader.com — nhớ lấy cái tên này!"
+  ],
+  "poolB": [
+    "Ui da! Đau quá đi mất!",
+    "Ta chỉ đi dạo thôi mà…",
+    "Luyện công chăm chỉ, cấp lên vù vù!",
+    "Hôm nay trời đẹp, đánh nhẹ tay thôi nha!",
+    "Hì hì, có giỏi thì bắt ta đi!",
+    "Đánh xong nhớ nghỉ ngơi uống chén trà nhé!",
+    "Hẹn gặp lại ở bãi quái sau!",
+    "Giang hồ hiểm ác, cẩn thận đó nha!"
+  ]
+}
