@@ -119,8 +119,13 @@ const weapon = table('weapon');
 for (const r of weapon.items) put(r.id, T('weapon.json#items'), { name: r.name, icon: r.icon });
 for (const r of weapon.arrows) put(r.id, T('weapon.json#arrows'), { name: r.name, icon: r.icon, grade: r.grade });
 for (const r of weapon.bowSkills) put(r.id, T('weapon.json#bowSkills'), { name: r.bookName, icon: r.bookIcon });
-for (const r of weapon.bow) put(r.itemId, T('weapon.json#bow'), { name: r.name, model: r.avatar, attack: r.atk, defence: r.def, crit: r.crit, hp: r.hp, attackSpeed: r.atkSpeed, desc: r.history });
-for (const r of weapon.dongxiao) put(r.itemId, T('weapon.json#dongxiao'), { name: r.name, model: r.avatar, desc: r.des });
+// The bow/flute avatar is the only item->model link any table gives. The client never maps an item
+// to a look kind, but kind 5 (riding-aware back layer) is the one kind whose file signature matches
+// these items: it draws clothes/mid<n> standing and clothes/midm<n> riding, and the mirror holds
+// both files for every bow and flute, whereas a kind-1 hand weapon (the Hoa Sơn swords) ships mid
+// only. So the look kind is inferred 5, the avatar is the captured model (docs/ITEM-ASSETS.md §2).
+for (const r of weapon.bow) put(r.itemId, T('weapon.json#bow'), { name: r.name, model: r.avatar, look: { kind: 5, avatar: r.avatar }, attack: r.atk, defence: r.def, crit: r.crit, hp: r.hp, attackSpeed: r.atkSpeed, desc: r.history }, ['look']);
+for (const r of weapon.dongxiao) put(r.itemId, T('weapon.json#dongxiao'), { name: r.name, model: r.avatar, look: { kind: 5, avatar: r.avatar }, desc: r.des }, ['look']);
 for (const r of table('amulet').amulets.concat(table('amulet').special)) put(r.id, T('amulet.json#amulets'), { grade: r.grade, position: Number(String(r.id).slice(1, 3)), kind: 2 }, ['position', 'kind']);
 for (const r of table('amulet').relics) put(r.id, T('amulet.json#relics'), { grade: r.grade });
 for (const s of table('shouji').sets) for (const g of s.goods) put(g.id, T('shouji.json#sets.goods'), { name: g.name, collectSet: s.id });
