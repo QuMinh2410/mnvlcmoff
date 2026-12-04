@@ -67,6 +67,112 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
   }
   const npcHome = () => ({ scene: npc.scene, ...walkable(npc.scene, scenes.get(npc.scene)?.npcs?.find(n => n.id === npc.id) || { x: 0, y: 0 }, [], 0) });
 
+  // ── Borrowed floors (LOCAL rule, see `floorMonsters` in instances.json) ──────────────────────────
+  // A floor the verified data leaves empty takes the monster mix of another floor: `from` is either a
+  // floor of the same chain (verified or itself borrowed) or, for a chain with no data at all, a
+  // verified scene in the same level band. Only cfgId/name/model and the mix come from the source
+  // (via the verified gameplay/monsters.cjs pipeline); counts follow the walkable area, positions are
+  // a BFS over the target floor's own VMAP, and the difficulty ramp is local.
+  const borrowSpecs = new Map();
+  for (const d of defs) for (const [scene, spec] of Object.entries(d.floorMonsters || {}))
+    if (spec?.source === 'local-borrowed' && d.floors.includes(Number(scene))) borrowSpecs.set(Number(scene), { def: d, spec });
+  const walkCache = new Map(), borrowCache = new Map();
+  function walkArea(sceneId) {
+    if (!walkCache.has(sceneId)) {
+      const g = collision?.maps?.get(sceneId); let n = 0;
+      if (g) for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) if (!g.solid(x, y)) n++;
+      walkCache.set(sceneId, n);
+    }
+    return walkCache.get(sceneId);
+  }
+  // `ramp` on the dungeon wins over the shared `borrowRamp`; 0 / null / false turns it off.
+  const rampOf = def => { const r = def.ramp !== undefined ? def.ramp : data.borrowRamp; return r && typeof r === 'object' ? r : null; };
+  // The source's mix: one template per distinct verified monster, with how many the source spawns.
+  function mixOf(rows) {
+    const mix = new Map();
+    for (const r of rows) {
+      if (!r.cfgId || GUARDS.has(r.cfgId) || !r.model || !(r.maxHp > 0)) continue;
+      const key = [r.cfgId, r.name, r.model, r.level, r.maxHp].join('|');
+      if (mix.has(key)) mix.get(key).count++;
+      else mix.set(key, { row: { cfgId: r.cfgId, name: r.name, model: r.model, level: r.level ?? 0, maxHp: r.maxHp, direction: 0 }, count: 1 });
+    }
+    return [...mix.values()];
+  }
+  // { mix, steps, root, from } for a borrowed floor, before the ramp. `steps` counts the floors walked
+  // forward from an EARLIER source floor (a later source or another chain adds none).
+  function lineage(sceneId, seen = new Set()) {
+    const entry = borrowSpecs.get(sceneId);
+    if (!entry || seen.has(sceneId)) return null;
+    seen.add(sceneId);
+    const { def, spec } = entry, from = Number(spec.from);
+    let base;
+    if (borrowSpecs.has(from)) base = lineage(from, seen);
+    else {
+      const grid = collision?.maps?.get(from);
+      base = grid ? { mix: mixOf(require('./monsters.cjs').spawns(from, grid)), steps: 0, root: from } : null;
+    }
+    if (!base?.mix.length || !walkArea(sceneId) || !walkArea(from)) return null;
+    const i = def.floors.indexOf(sceneId), j = def.floors.indexOf(from);
+    const area = data.borrowArea || {}, ratio = walkArea(sceneId) / walkArea(from);
+    const scale = Math.min(area.maxScale ?? 2, Math.max(area.minScale ?? 0.5, ratio));
+    return { mix: base.mix.map(m => ({ row: m.row, count: Math.max(1, Math.round(m.count * scale)) })),
+      steps: base.steps + (j >= 0 && j < i ? i - j : 0), root: base.root, from };
+  }
+  // Reachable ground of the target floor, the way monsters.cjs places local-walkable spawns: BFS
+  // with canStep from the arrival point, three tiles in from the edge, five clear of every portal,
+  // NPC and the next-floor gate, eight clear of where players arrive.
+  function borrowGround(def, sceneId) {
+    const grid = collision.maps.get(sceneId), scene = scenes.get(sceneId), index = def.floors.indexOf(sceneId);
+    const next = nextAt(def, index), entry = arrival(def, sceneId, next);
+    const anchors = [...(scene.trans || []), ...(scene.npcs || []), ...(next ? [next] : [])];
+    if (grid.solid(entry.x, entry.y)) return [];
+    const queue = [entry], seen = new Set([entry.y * grid.w + entry.x]), result = [];
+    for (let k = 0; k < queue.length; k++) {
+      const p = queue[k];
+      if (p.x > 2 && p.y > 2 && p.x < grid.w - 3 && p.y < grid.h - 3 && !near(p, entry.x, entry.y, 7)
+        && !anchors.some(t => near(p, t.x, t.y, 4))) result.push(p);
+      for (const [dx, dy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
+        const x = p.x + dx, y = p.y + dy, key = y * grid.w + x;
+        if (!seen.has(key) && grid.canStep(p.x, p.y, x, y)) { seen.add(key); queue.push({ x, y }); }
+      }
+    }
+    return result;
+  }
+  function borrowRows(sceneId) {
+    const entry = borrowSpecs.get(sceneId), info = entry && lineage(sceneId);
+    if (!info || !collision?.maps?.get(sceneId) || !scenes.get(sceneId)) return null;
+    const ramp = rampOf(entry.def), n = ramp ? Math.min(info.steps, ramp.maxFloors ?? Infinity) : 0;
+    const rewards = require('./monsters.cjs').rewards;
+    const wanted = info.mix.map(m => ({
+      row: { ...m.row, level: m.row.level > 0 ? m.row.level + Math.round((ramp?.levelsPerFloor || 0) * n) : m.row.level,
+        maxHp: Math.round(m.row.maxHp * (1 + (ramp?.hpPerFloor || 0) * n)) },
+      count: m.count + Math.round((ramp?.countPerFloor || 0) * n) }));
+    const positions = borrowGround(entry.def, sceneId), totalWanted = wanted.reduce((s, m) => s + m.count, 0), result = [];
+    if (!positions.length) return null;
+    // Spread across the reachable component (same stepping as monsters.cjs), three tiles apart.
+    let step = Math.max(1, Math.floor(positions.length / Math.max(1, totalWanted)));
+    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    while (gcd(step, positions.length) !== 1) step++;
+    let cursor = 0;
+    for (const m of wanted) {
+      let missing = m.count;
+      for (let attempts = 0; missing > 0 && attempts < positions.length; attempts++) {
+        const p = positions[(cursor++ * step) % positions.length];
+        if (result.some(r => near(r, p.x, p.y, 2))) continue;
+        result.push(rewards({ ...m.row, x: p.x, y: p.y, id: 10000000 + sceneId * 1000 + result.length,
+          placement: 'local-borrowed', borrowedFrom: info.from, borrowedRoot: info.root, rampSteps: n }));
+        missing--;
+      }
+    }
+    return result.length ? result : null;
+  }
+  // Fresh rows for one copy of a borrowed floor, or null when the floor keeps its verified spawns.
+  function spawns(sceneId) {
+    if (!borrowSpecs.has(sceneId)) return null;
+    if (!borrowCache.has(sceneId)) borrowCache.set(sceneId, borrowRows(sceneId));
+    return borrowCache.get(sceneId)?.map(r => ({ ...r })) || null;
+  }
+
   function warp(ws, scene, point, place) {
     stop(ws);
     if (ws.entity) world.remove(ws.entity);
@@ -279,8 +385,9 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
     if (ws?.ready && ws.place && !ws.placeAnnounced && runs.has(ws.place.run)) {
       ws.placeAnnounced = true;
       const run = runs.get(ws.place.run), f = floor(run, ws.place.floor);
-      // A floor the verified data leaves empty is already clear on arrival: open its gate, and on the
-      // final floor finish the run, so data-less chains (e.g. Tàng Kinh Các) still complete.
+      // Every catalogued floor now spawns monsters (verified or borrowed), so its gate opens only when
+      // they are all dead. Fallback only: a floor that still ends up with none (terrain missing,
+      // placement found no ground) is clear on arrival, and on the final floor finishes the run.
       total(f);
       if (!f.resolved && f.total === 0) { f.resolved = true; clear(run, f); }
       state(ws); ports(ws);
@@ -309,5 +416,5 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
     if (id === OP.travel && floorScenes.has(b.readInt32BE(0))) { notice(ws, 'Hãy vào phó bản qua Truyền Tống ở Tương Dương.'); return true; }
     return false;
   }
-  return { handle, tick, sweep, login, killed, runs, asks, floorScenes, catalog: data };
+  return { handle, tick, sweep, login, killed, spawns, runs, asks, floorScenes, catalog: data };
 };

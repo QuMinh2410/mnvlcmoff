@@ -521,7 +521,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (r.scene === 20001 && trainingDummy) spawn({ id: 500001, x: 91, y: 94, name: "Mộc Nhân Luyện Công", maxHp: DUMMY_MAX_HP });
     const scene = scenes.get(r.scene), grid = collision?.maps?.get(r.scene);
     if (!scene || !grid) return;
-    for (const row of require("./monsters.cjs").spawns(r.scene, grid)) spawn(row);
+    // A dungeon floor without verified monsters borrows them from another floor (instances.cjs, LOCAL).
+    for (const row of (place !== r.scene && instances.spawns(r.scene)) || require("./monsters.cjs").spawns(r.scene, grid)) spawn(row);
   }
 
   function notice(ws, text) {
