@@ -9,6 +9,8 @@ const ROOT = path.resolve(__dirname, "../.."),
 // OFFLINE=1: never contact the original CDN; a file missing from the mirror is a 404 (fill the
 // mirror with server/scripts/fetch-assets.cjs). Default: fetch it once and cache it in the mirror.
 const OFFLINE = process.env.OFFLINE === "1";
+// Every MISS and every on-demand CDN fetch is remembered (batched writes, docs/ASSET-AUDIT.md).
+const cdnMisses = require("./assets/miss-log.cjs").fromEnv();
 const config = require("./config/index.cjs");
 const { Budget } = require("./network/budget.cjs");
 const { Sessions } = require("./session/sessions.cjs");
@@ -240,10 +242,12 @@ const server = http.createServer(async (req, res) => {
       if (upstream.ok) {
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, Buffer.from(await upstream.arrayBuffer()));
+        cdnMisses.record(rel, "fetched");
       }
     }
     if (!fs.existsSync(file)) {
       console.log("MISS", p);
+      if (rel !== null) cdnMisses.record(rel, "miss");
       res.writeHead(404);
       return res.end("Not found");
     }
@@ -670,6 +674,7 @@ function shutdown() {
   deadline.unref();
   for (const ws of clients) ws.close(1001, "Server shutdown");
   server.close(async () => {
+    cdnMisses.close();
     try { save(); await checkpoint.close(); } catch { process.exitCode = 1; console.error("shutdown save failed"); }
     finally { await sqlStore?.close(); await sessions.close?.(); clearTimeout(deadline); }
   });

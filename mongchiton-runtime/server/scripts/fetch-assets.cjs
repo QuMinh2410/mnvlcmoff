@@ -6,6 +6,7 @@
 //   --dry-run   HEAD every missing file and report count and size per category; writes nothing
 //   --verify    no network; list what is still missing locally (known CDN 404s are listed apart)
 //   --only=     restrict to categories: code data map avatar bgm sfx ico ui art
+//   --from-misses  only the paths the running server logged in resolved-data/cdn-runtime-misses.json
 //
 // How the client names its resources (decoded string tables; see docs/CLIENT-CHUNKS.md):
 //   chunk-XLVHUKE3 "resenc": a logical name n is normalised (\ -> /, leading / and "res/" dropped,
@@ -31,6 +32,8 @@
 // families the client numbers with a level/grade counter (res/ui/jingjie/<n>.png, res/data/mc/
 // dantian/<n>.swf, ...) are swept over 0..SWEEP. --verify exits 1 while anything is missing.
 // CDN 404s are remembered in resolved-data/cdn-absent.json so a resumed run does not ask again.
+// asset-sources.cjs adds what the static audit found these rules miss (docs/ASSET-AUDIT.md): art tick
+// rules, templated families, bounded probe ranges around known ids, and the runtime miss log.
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -51,6 +54,8 @@ const MODE = flag('dry-run') ? 'dry' : flag('verify') ? 'verify' : 'fetch';
 const ONLY = new Set(opt('only', CATS.join(',')).split(','));
 const CONCURRENCY = Math.max(1, Math.min(6, Number(opt('concurrency', 6)) || 6));
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const SRC = require('./asset-sources.cjs');
+const FROM_MISSES = flag('from-misses');
 
 // ---------- resenc names ----------
 const RES = readJson(path.join(ROOT, 'server/config/resources.json'));
@@ -68,7 +73,8 @@ function add(cat, rel, name) {
   rel = rel.replace(/^\/+/, '');
   if (!entries.has(rel)) entries.set(rel, { cat, name: name || rel });
 }
-const addEnc = (cat, type, logical) => ENC.has(type) ? add(cat, (logical.startsWith('@data/') ? VER : '') + reseName(logical), logical) : add(cat, 'res/' + logical.replace(/^@/, ''), logical);
+const encRel = (type, logical) => ENC.has(type) ? (logical.startsWith('@data/') ? VER : '') + reseName(logical) : 'res/' + logical.replace(/^@/, '');
+const addEnc = (cat, type, logical) => add(cat, encRel(type, logical), logical);
 
 // ---------- client strings (decoded string tables + plain literals) ----------
 function walk(dir, ext) {
@@ -259,8 +265,9 @@ function artFiles(strings) {
   for (let n = 0; n <= SWEEP; n++) {
     for (const f of [`anqi/${n}`, `gongjian/gongjian${n}`, `dongxiao/${n}`, `zhanhun/${n}`, `dantian/${n}`, `gugu9jian/${n}`, `18zhang/long${n}`, `flag/lv${n}flag`]) files.add(`res/data/mc/${f}.swf`);
     for (const f of [`huodong/${n}`, `huodong/jiangli/${n}`, `ynHuodong/${n}`]) files.add(`res/ui/${f}.swf`);
-    if (n <= 12) for (let m = 0; m <= 12; m++) { files.add(`res/data/mc/dantian/${n}/${m}.swf`); files.add(`res/data/mc/biaoche/${n}/${m}.swf`); }
+    if (n <= 12) for (let m = 0; m <= 12; m++) files.add(`res/data/mc/dantian/${n}/${m}.swf`);
   }
+  for (const f of SRC.artFiles()) { files.add(f); NAMED_ART.add(f); }
   return files;
 }
 function artImages(file, index) {
@@ -272,9 +279,8 @@ function artImages(file, index) {
     add('art', base + key + '.png');
     for (let f = 2; f <= (im.frames || 1); f++) add('art', `${base}${key}@${f}.png`);
     for (const st of im.states || []) if (st !== 'up') add('art', `${base}${key}@${encodeURIComponent(st)}.png`);
-    const ticks = im.live && im.live.ticks;
     // Live sprites also have @t<tick> files when they have @<frame> ones (e.g. mc/gugu9jian/3.swf/0@t5.png).
-    if (ticks > 1 && ticks <= 120) for (let t = 0; t < ticks; t++) add('art', `${base}${key}@t${t}.png`);
+    for (let t = 0, n = SRC.tickCount(file, im); t < n; t++) add('art', `${base}${key}@t${t}.png`);
   }
 }
 
@@ -327,16 +333,21 @@ async function main() {
   const scenes = [...byId.values()];
   const tables = [...new Set(strings.filter(s => /^data\/[\w-]+\.json$/.test(s)).map(s => s.slice(5)))].filter(t => t !== 'boot.json');
 
-  enumerateStatic(strings);
-  enumerateData(scenes, tables);
-  const mapSizes = enumerateMaps(scenes, vdat);
-  enumerateAvatars(strings);
-  enumerateSound(scenes, strings);
-  enumerateIcons(strings);
-  enumerateUi(strings);
+  let mapSizes = new Map(), probes = {};
+  if (FROM_MISSES) for (const [rel, cat] of SRC.missEntries(ROOT)) add(cat, rel);
+  else {
+    enumerateStatic(strings);
+    enumerateData(scenes, tables);
+    mapSizes = enumerateMaps(scenes, vdat);
+    enumerateAvatars(strings);
+    enumerateSound(scenes, strings);
+    enumerateIcons(strings);
+    enumerateUi(strings);
+    probes = SRC.enumerate({ add, addEnc, encRel, ids, root: ROOT, h5: H5, scenes, exists: rel => fs.existsSync(localPath(rel)) });
+  }
 
   // Art indexes: read local ones, fetch missing ones (kept in memory on a dry run).
-  const arts = ONLY.has('art') ? [...artFiles(strings)] : [];
+  const arts = ONLY.has('art') && !FROM_MISSES ? [...artFiles(strings)] : [];
   const indexes = new Map();
   // A movie without an index is still drawn from its root timeline, <file>/0.png.
   const noIndex = file => { if (NAMED_ART.has(file)) add('art', 'art/' + file.split('/').map(encodeURIComponent).join('/') + '/0.png'); };
@@ -351,7 +362,8 @@ async function main() {
     if (MODE === 'fetch') save(rel, r.body);
   });
   for (const [file, index] of indexes) artImages(file, index);
-  add('art', 'art/skin.json');
+  for (const file of arts) for (const rel of SRC.artLeaves(file, indexes.has(file))) add('art', rel);
+  if (!FROM_MISSES) add('art', 'art/skin.json');
 
   // Missing set.
   const stats = Object.fromEntries(CATS.map(c => [c, { listed: 0, present: 0, presentBytes: 0, missing: 0, absent: 0, bytes: 0, fetched: 0, failed: 0 }]));
@@ -364,6 +376,7 @@ async function main() {
     if (absent.has(rel)) { st.absent++; continue; }
     missing.push(rel);
   }
+  for (const [k, p] of Object.entries(probes)) console.log(`probe ${k}: ${p.probes} ids in ${p.ranges.map(r => r.join('..')).join(' ')}`);
   console.log(`enumerated ${entries.size} paths; ${scenes.length} scenes over ${mapSizes.size} maps; ${arts.length} art files (${indexes.size} indexed); ${missing.length} missing locally`);
 
   if (MODE === 'verify') {
