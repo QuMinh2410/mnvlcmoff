@@ -47,6 +47,27 @@ const checkpoint = new Checkpoint(store, () => db, {
   onError: (error) => { console.error("checkpoint", error.code || "failed"); },
 });
 function save() { checkpoint.dirty(); }
+// The one place a character is born, shared by /api/role/create and the admin panel.
+function createRole({ account, name, party, head, sex }) {
+  const role = {
+    id: db.next++,
+    name: String(name || "Thiếu Hiệp").slice(0, 24),
+    party: party || 1,
+    head: head || 10,
+    sex: sex || 0,
+    body: 158,
+    level: 1,
+    scene: 20001,
+    x: 85,
+    y: 92,
+    account: account || "local",
+  };
+  db.roles.push(role);
+  return role;
+}
+function removeRole(role) {
+  db.roles = db.roles.filter((r) => r !== role);
+}
 const scenes = new Map(
   fs.readdirSync(path.join(ROOT, "resolved-data/scene")).map((f) => {
     let s = JSON.parse(
@@ -165,20 +186,7 @@ const server = http.createServer(async (req, res) => {
       if (p.endsWith("/random-name"))
         return json({ ok: true, name: "Thiếu Hiệp" + db.next });
       if (p.endsWith("/role/create")) {
-        let role = {
-          id: db.next++,
-          name: String(b.name || "Thiếu Hiệp").slice(0, 24),
-          party: b.party || 1,
-          head: b.head || 10,
-          sex: 0,
-          body: 158,
-          level: 1,
-          scene: 20001,
-          x: 85,
-          y: 92,
-          account: a || "local",
-        };
-        db.roles.push(role);
+        const role = createRole({ account: a || "local", name: b.name, party: b.party, head: b.head });
         save();
         await checkpoint.flush();
         return json({
@@ -287,6 +295,7 @@ const world = new World({
   leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
 });
 const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"));
+const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send });
 const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint });
 // Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
 function landingPoint(sceneId) {
@@ -318,20 +327,36 @@ const admin = require("./admin/http.cjs")({
   init: r => gameplay.init(r), grant: (r, id, count) => gameplay.inventory.grant(r, id, count),
   online: r => { const ws = owners.get(r.id); return ws?.readyState === 1 ? ws : null; },
   // Same packets the game sends after a purchase or an equipment change.
+  // Re-push every piece of state the client holds, so an admin edit lands in a running game instead
+  // of kicking the player out to reload it. Each call here is the same state push the subsystem
+  // already makes when the player changes that thing themselves, so none of it is new behaviour.
   refresh: ws => {
-    gameplay.self(ws); gameplay.sheet(ws);
+    const r = ws.role;
+    gameplay.self(ws); gameplay.sheet(ws); gameplay.resources(ws);
     gameplay.inventory.snapshot(ws); gameplay.inventory.body(ws); gameplay.inventory.wallet(ws);
-    const r = ws.role, look = w => { w.u32(r.id); appearance.write(w, r); };
+    gameplay.state(ws);                                  // 211/1212: known skills and their levels
+    send(ws, 1211, w => w.u8(r.head));                   // head avatar, as packet 1200 answers in game
+    gameplay.meridian.login(ws);
+    gameplay.mounts.login(ws);
+    gameplay.tasks.sync(ws);
+    gameplay.guild.login(ws);
+    gameplay.jump.state(ws);                             // Ấn Lăng Ba and the jump pool
+    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+      gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
+      gameplay.arena, gameplay.huashan]) m.login(ws);
+    const look = w => { w.u32(r.id); appearance.write(w, r); };
     if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look);
     else send(ws, 116, look);
   },
   notice: (ws, text) => send(ws, 112, w => w.u8(1).str(text)),
   kick: ws => ws.close(4000, "Admin update"),
   transfer: transferScene, landing: landingPoint, accounts: () => accounts,
+  createRole, removeRole,
 });
-if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN is shorter than 16 characters: admin panel disabled");
-if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 is ignored together with ADMIN_REMOTE=1: the admin panel needs ADMIN_TOKEN");
+if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN ngắn hơn 16 ký tự: trang quản trị bị tắt");
+if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 bị bỏ qua khi có ADMIN_REMOTE=1: trang quản trị cần ADMIN_TOKEN");
 function writeEntity(w, r) {
+  const [hp, maxHp] = gameplay.pvp.vitals(r);
   w.u32(r.id)
     .u8(1)
     .str(r.name)
@@ -342,9 +367,9 @@ function writeEntity(w, r) {
     .i16(r.x)
     .i16(r.y)
     .u8(0)
-    .i32(1000)
-    .i32(1000)
-    .u8(0);
+    .i32(hp)
+    .i32(maxHp)
+    .u8(hp <= 0 ? 1 : 0); // dead flag: a fallen player enters AOI as a corpse
   appearance.write(w,r).u16(0);
 }
 const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},50);
@@ -363,6 +388,7 @@ wss.on("connection", (ws) => {
   ws.on("close", () => {
     clients.delete(ws);
     if(ws.role)gameplay.social.logout(ws);
+    if(ws.role)for(const m of [gameplay.mentor,gameplay.wedding,gameplay.arena,gameplay.huashan])m.logout(ws);
     gameplay.meditation.stop(ws);
     gameplay.jump.stop(ws);
     gameplay.death.stop(ws);
@@ -488,6 +514,11 @@ wss.on("connection", (ws) => {
           titles.ready(ws);
           gameplay.social.login(ws);
           gameplay.guild.login(ws);
+          // Systems read out of the original client; each answers the panel's "request" op.
+          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+            gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
+            gameplay.arena, gameplay.huashan]) m.login(ws);
+          gameplay.pvp.login(ws);
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;
         }
@@ -505,6 +536,7 @@ wss.on("connection", (ws) => {
           if (!ws.ready) continue;
           const x = b.readInt16BE(0), y = b.readInt16BE(2), scene = scenes.get(r.scene);
           if (x < 0 || y < 0 || x >= scene.w || y >= scene.h) continue;
+          if (!walkGuard.stop(ws, x, y)) continue;
           r.x = x; r.y = y;
           world.move(ws.entity, x, y);
           for (const peer of world.observers(ws.entity))
@@ -533,6 +565,7 @@ wss.on("connection", (ws) => {
             x += dx[d];
             y += dy[d];
           }
+          if (!walkGuard.walk(ws, b)) continue;
           let s = scenes.get(r.scene);
           if (x >= 0 && y >= 0 && x < s.w && y < s.h) {
             r.x = x;
@@ -594,12 +627,13 @@ async function bootstrap() {
     sessions: portalSessions, remember: rememberTokens, tickets, server: sv, roles: () => db.roles,
   });
   server.listen(Number(process.env.PORT || 3100), "127.0.0.1", () => {
-    console.log("Local client: http://localhost:" + (process.env.PORT || 3100) + "/choi/");
-    if (admin.enabled) console.log("Admin panel: http://localhost:" + (process.env.PORT || 3100) + "/admin/" + (admin.open ? " (no token, this machine only)" : ""));
+    const port = process.env.PORT || 3100;
+    console.log("Client local: http://localhost:" + port + "/choi/");
+    if (admin.enabled) console.log("Trang quản trị: http://localhost:" + port + "/admin/" + (admin.open ? " (không cần mã, chỉ từ máy này)" : ""));
   });
 }
 bootstrap().catch(async () => {
-  console.error("Startup failed: check storage connectivity and migrations");
+  console.error("Khởi động thất bại: kiểm tra kết nối lưu trữ và các migration");
   clearInterval(pingTimer);
   clearInterval(autoTimer); clearInterval(checkpoint.timer);
   await sqlStore?.close(); await sessions.close?.(); process.exitCode = 1;

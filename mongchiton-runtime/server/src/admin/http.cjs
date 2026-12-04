@@ -17,8 +17,12 @@ const { requiredExp, MAX_LEVEL } = require('../gameplay/progression.cjs');
 const { itemDefinitions } = require('../gameplay/inventory.cjs');
 const skills = require('../../data/skills.json');
 const mountModels = require('../../data/mount-models.json');
-const { ACTIONS, AdminError, int } = require('./actions.cjs');
-const { learnable } = require('./vip.cjs');
+const growth = require('../gameplay/mount-growth.cjs');
+const { definitions: titleDefinitions, holders: titleHolders } = require('../gameplay/titles.cjs');
+const meridianCfg = require('../../data/meridian.json');
+const itemBuffRules = require('../gameplay/item-buffs.cjs');
+const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets } = require('./actions.cjs');
+const { grantable, SKILL_GROUPS } = require('./vip.cjs');
 
 const PAGE = path.join(__dirname, '../../public/admin.html');
 const MIN_TOKEN = 16;
@@ -32,7 +36,7 @@ const itemById = new Map(itemDefinitions.map(d => [d.id, d]));
 
 module.exports = function createAdmin({
   token, allowRemote = false, local = false, roles, save, flush, init, grant, online, refresh, kick, notice,
-  transfer, landing, scenes, accounts, log = console.log,
+  transfer, landing, scenes, accounts, createRole, removeRole, log = console.log,
 }) {
   const open = local === true && !allowRemote;
   const hasToken = typeof token === 'string' && token.length >= MIN_TOKEN;
@@ -44,7 +48,22 @@ module.exports = function createAdmin({
     maxLevel: MAX_LEVEL,
     items: itemDefinitions.map(d => ({ id: d.id, name: d.name, kind: d.kind ?? 1, position: d.position || 0, stack: d.stack || 99, limitGrade: d.limitGrade ?? 1, icon: d.iconBig ?? d.icon })),
     skills: skills.map(s => ({ id: s.id, name: s.name, party: s.party, tab: s.tab })),
+    skillGroups: SKILL_GROUPS.map(g => ({ key: g.key, name: g.name, tabs: g.tabs })),
+    upgradeItems: upgradeItems.map(d => d.id),
+    gearSets: [...gearSets.values()].map(s => ({ key: s.key, name: s.name, slots: s.rows.length })),
+    titles: titleDefinitions.map(d => ({ id: d.id, name: d.name, kind: d.value ? 'ranked' : d.earned ? 'earned' : 'granted' })),
+    pointNames: POINT_NAMES,
+    head: { min: HEAD_MIN, max: HEAD_MAX },
+    guildRanks: GUILD_RANKS,
+    tasks: taskDefinitions.map(d => ({ id: d.id, name: d.name, level: d.level, objectives: d.objectives.length })),
+    buffs: Object.entries(itemBuffRules.rules).map(([id, rule]) => ({
+      id: Number(id), name: itemById.get(Number(id))?.name || `#${id}`, duration: rule.duration,
+    })),
     mounts: Object.entries(mountModels).map(([id, [name]]) => ({ id: Number(id), name })),
+    mountSlotMax: growth.rules.maxSlots,
+    mountGrade: growth.rules.maxGrade,
+    trainingStances: TRAINING_STANCES,
+    longChauMax: meridianCfg.longChauMax,
     scenes: [...scenes.values()].map(s => ({ id: s.id, name: s.name })).sort((a, b) => a.id - b.id),
   };
 
@@ -54,6 +73,18 @@ module.exports = function createAdmin({
   function itemRow(it) {
     const d = itemById.get(it.id);
     return { slot: it.slot, id: it.id, count: it.count || 1, name: d?.name || `#${it.id}`, kind: d?.kind ?? 1, position: d?.position || 0, icon: d ? d.iconBig ?? d.icon : 0 };
+  }
+  // The guild this character belongs to, read the same way guild.cjs reads it.
+  function guildOf(r) {
+    const g = roles().map(v => v.guildData).filter(Boolean).find(g => g.members.some(m => m.id === r.id));
+    if (!g) return null;
+    const me = g.members.find(m => m.id === r.id);
+    const leader = roles().find(v => v.id === g.members.find(m => m.rank === 1)?.id);
+    return {
+      id: g.id, name: g.name, notice: g.notice || '', flagName: g.flagName || '', autoJoin: g.autoJoin === true,
+      members: g.members.length, copper: g.copper || 0, leader: leader?.name || '',
+      rank: me.rank, title: me.title || '', gong: me.gong || 0,
+    };
   }
   function detail(r) {
     init(r);
@@ -68,10 +99,39 @@ module.exports = function createAdmin({
       worn: inv.slots.filter(it => it.slot < 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       bag: inv.slots.filter(it => it.slot >= 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       skills: Object.entries(r.known).map(([id, k]) => ({ id: Number(id), level: k.level, name: skillById.get(Number(id))?.name || `#${id}` })).sort((a, b) => a.id - b.id),
-      learnable: learnable(r).map(s => s.id),
-      mounts: r.mounts.list.map(m => ({ id: m.id, horseId: m.horseId, name: mountModels[m.horseId]?.[0] || `#${m.horseId}`, grade: m.grade, quality: m.quality, riding: r.mounts.rideId === m.id, gear: (m.gear || []).map(itemRow) })),
+      learnable: grantable(r).map(s => s.id),
+      mounts: r.mounts.list.map(m => ({
+        id: m.id, horseId: m.horseId, name: mountModels[m.horseId]?.[0] || `#${m.horseId}`,
+        grade: m.grade, quality: m.quality, savvy: m.savvy, dream: m.dream, skillCount: (m.skills || []).length,
+        riding: r.mounts.rideId === m.id, fighting: r.mounts.fightId === m.id, gear: (m.gear || []).map(itemRow),
+      })),
       mountSlots: r.mounts.maxSlot,
-      meridian: { tier: r.meridian.tier, qihaiDone: r.meridian.qihai.filter(q => q.done).length, qihaiTotal: r.meridian.qihai.length },
+      mountSkins: { unlocked: Object.keys(r.mounts.skins || {}).length, ride: r.mounts.rideSkin || 0, fight: r.mounts.fightSkin || 0 },
+      meridian: {
+        tier: r.meridian.tier, qihaiDone: r.meridian.qihai.filter(q => q.done).length, qihaiTotal: r.meridian.qihai.length,
+        longChauUsed: r.meridian.longChauUsed || 0, hoThe: r.meridian.hoThe === true,
+      },
+      training: { stance: r.training?.dichCanKinhStance || 0 },
+      tasks: {
+        active: Object.keys(r.tasks?.active || {}).map(Number),
+        completed: Object.keys(r.tasks?.completed || {}).map(Number),
+      },
+      guild: guildOf(r),
+      guilds: roles().map(v => v.guildData).filter(Boolean).map(g => ({ id: g.id, name: g.name, members: g.members.length })),
+      buffs: Object.entries(r.combat?.effects || {})
+        .filter(([id]) => itemBuffRules.rules[id])
+        .map(([id, e]) => ({ id: Number(id), name: itemById.get(Number(id))?.name || `#${id}`, until: e.until || 0 })),
+      seals: { foot: r.langbaSeals?.footUntil || 0, mount: r.langbaSeals?.mountUntil || 0, learned: !!r.known?.[58007] },
+      mall: { day: r.mallPurchases?.day || '', rows: Object.keys(r.mallPurchases?.rows || {}).length },
+      titleShowAll: r.titles?.showAll !== false,
+      // `owned` is what the game shows (ranking, earned or granted); `granted` is the hand-out itself.
+      titles: titleDefinitions.map(d => ({
+        id: d.id, name: d.name,
+        kind: d.value ? 'ranked' : d.earned ? 'earned' : 'granted',
+        owned: titleHolders(d, roles()).has(r.id),
+        granted: d.flag ? r[d.flag] === true : (r.titlesGranted || []).includes(d.id),
+        hidden: (r.titles?.hidden || []).includes(d.id),
+      })),
     };
   }
 
@@ -109,6 +169,17 @@ module.exports = function createAdmin({
       if (!validPassword(b.password)) throw new AdminError('Mật khẩu cần 8–128 ký tự.');
       await accounts().setPassword(r.account, await hashPassword(b.password));
       message = `Đã đặt mật khẩu mới cho tài khoản ${r.account}.`;
+    } else if (action === 'account-lock') {
+      const store = accounts();
+      if (typeof store.setLocked !== 'function') throw new AdminError('Kho tài khoản không hỗ trợ khóa.');
+      const lock = b.locked !== false;
+      if (lock && !await store.get(r.account)) throw new AdminError(`Tài khoản ${r.account} chưa có mật khẩu nên chưa đăng nhập được; không cần khóa.`);
+      await store.setLocked(r.account, lock);
+      // Locking takes a player offline: the session is dead, so the client cannot come back.
+      if (lock) ctx.relogin = true;
+      message = lock
+        ? `Đã khóa tài khoản ${r.account}: không đăng nhập được cho tới khi mở khóa.`
+        : `Đã mở khóa tài khoản ${r.account}.`;
     } else {
       const spec = ACTIONS[action];
       if (!spec) throw new AdminError('Thao tác không hợp lệ.');
@@ -124,6 +195,52 @@ module.exports = function createAdmin({
       else if (action !== 'teleport') { refresh(ws); notice(ws, 'Nhân vật vừa được quản trị viên cập nhật.'); }
     }
     return message;
+  }
+
+  // Creates a character on an existing account, the same shape /api/role/create builds.
+  async function create(b, ip) {
+    if (typeof createRole !== 'function') throw new AdminError('Máy chủ không hỗ trợ tạo nhân vật từ trang quản trị.');
+    const account = String(b.account ?? '').trim().toLowerCase();
+    if (!account) throw new AdminError('Cần tên tài khoản sở hữu nhân vật.');
+    if (!roles().some(v => String(v.account).toLowerCase() === account) && !await accounts().get(account))
+      throw new AdminError(`Tài khoản ${account} không tồn tại. Hãy đăng ký trước ở trang /dang-ky/.`);
+    const name = String(b.name ?? '').trim();
+    if (!name || name.length > 24 || [...name].some(c => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127))
+      throw new AdminError('Tên: 1–24 ký tự, không chứa ký tự điều khiển.');
+    if (roles().some(v => v.name.toLowerCase() === name.toLowerCase())) throw new AdminError(`Tên "${name}" đã có nhân vật khác dùng.`);
+    const role = createRole({
+      account, name,
+      party: int(b.party ?? 1, 1, 4, 'Phái'),
+      head: int(b.head ?? 10, HEAD_MIN, HEAD_MAX, 'Kiểu đầu'),
+      sex: int(b.sex ?? 0, 0, 1, 'Giới tính'),
+    });
+    init(role);
+    save();
+    await flush();
+    log(`[admin] ${ip} role-create role=${role.id} (${role.name}) account=${account}`);
+    return { message: `Đã tạo nhân vật ${role.name} (ID ${role.id}) cho tài khoản ${account}.`, role: detail(role) };
+  }
+
+  // Deletes a character for good. The name must be retyped, so a stray click cannot do it.
+  async function destroy(r, b, ip) {
+    if (typeof removeRole !== 'function') throw new AdminError('Máy chủ không hỗ trợ xóa nhân vật từ trang quản trị.');
+    if (String(b.confirmName ?? '').trim() !== r.name) throw new AdminError(`Hãy nhập đúng tên "${r.name}" để xác nhận xóa.`);
+    const ws = online(r);
+    if (ws) { notice(ws, 'Nhân vật đã bị quản trị viên xóa.'); kick(ws); }
+    // A guild lives on its founder's role, so deleting the founder would take the guild with it.
+    const own = roles().map(v => v.guildData).filter(Boolean).find(g => g.members.some(m => m.id === r.id));
+    const founder = !!r.guildData;
+    if (own) {
+      if (founder) { for (const v of roles()) if (v.guildData?.id === own.id) delete v.guildData; }
+      else own.members = own.members.filter(m => m.id !== r.id);
+    }
+    const { id, name, account } = r;
+    removeRole(r);
+    save();
+    await flush();
+    log(`[admin] ${ip} delete role=${id} (${name}) account=${account}`);
+    return `Đã xóa vĩnh viễn nhân vật ${name} (ID ${id}) của tài khoản ${account}` +
+      (own ? (founder ? `; bang ${own.name} do nhân vật này lập nên đã giải tán` : `; đã rút khỏi bang ${own.name}`) : '') + '.';
   }
 
   async function api(req, res, route, ip) {
@@ -146,13 +263,26 @@ module.exports = function createAdmin({
         const list = roles().filter(r => !q || String(r.id) === q || r.name.toLowerCase().includes(q) || String(r.account).toLowerCase().includes(q));
         return json({ ok: true, total: list.length, roles: list.slice(0, 200).map(summary) });
       }
+      if (req.method === 'POST' && route === 'role-create') {
+        const { message, role } = await create(await body(req), ip);
+        return json({ ok: true, message, role });
+      }
       const m = /^roles\/(\d+)(?:\/([a-z-]+))?$/.exec(route);
       const r = m && roles().find(v => v.id === Number(m[1]));
       if (m && !r) return json({ ok: false, error: 'Không tìm thấy nhân vật.' }, 404);
-      if (m && req.method === 'GET' && !m[2]) return json({ ok: true, role: detail(r) });
+      if (m && req.method === 'GET' && !m[2]) {
+        const row = await accounts().get(String(r.account).toLowerCase());
+        return json({ ok: true, role: { ...detail(r), accountKnown: !!row, accountLocked: !!row?.lockedAt } });
+      }
+      // Deleting removes the character, so there is no detail to send back afterwards.
+      if (m && req.method === 'POST' && m[2] === 'delete') {
+        const message = await destroy(r, await body(req), ip);
+        return json({ ok: true, message, deleted: true });
+      }
       if (m && req.method === 'POST' && m[2]) {
         const message = await act(r, m[2], await body(req), ip);
-        return json({ ok: true, message, role: detail(r) });
+        const row = await accounts().get(String(r.account).toLowerCase());
+        return json({ ok: true, message, role: { ...detail(r), accountKnown: !!row, accountLocked: !!row?.lockedAt } });
       }
       return json({ ok: false, error: 'Không có API này.' }, 404);
     } catch (error) {

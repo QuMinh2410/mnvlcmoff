@@ -26,17 +26,17 @@ HOẶC CHẠY FILE RUN.SH
 Khi server lên, màn hình in ra:
 
 ```
-[vlcm] Register: http://localhost:3100/dang-ky/
-[vlcm] Login:    http://localhost:3100/
-[vlcm] Admin:    http://localhost:3100/admin/  (no token needed on this machine)
-[vlcm] Stop with Ctrl+C.
+[vlcm] Đăng ký:   http://localhost:3100/dang-ky/
+[vlcm] Đăng nhập: http://localhost:3100/
+[vlcm] Quản trị:  http://localhost:3100/admin/  (không cần mã trên máy này)
+[vlcm] Nhấn Ctrl+C để dừng.
 ```
 
 | Địa chỉ | Dùng để |
 |---|---|
 | `http://localhost:3100/dang-ky/` | Đăng ký tài khoản (tên 4–32 ký tự `a-z 0-9 _`, mật khẩu từ 8 ký tự) |
 | `http://localhost:3100/` | Đăng nhập, chọn server rồi vào game |
-| `http://localhost:3100/admin/` | Trang quản trị nhân vật: sửa cấp, tiền, vật phẩm, trang bị, kỹ năng, thú cưỡi, kinh mạch, gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
+| `http://localhost:3100/admin/` | Trang quản trị nhân vật: cấp, tiền, điểm tiềm năng, ngoại hình, vật phẩm và vật phẩm nâng cấp, mặc nguyên bộ trang bị, kỹ năng (phái / Giang Hồ / khác), thú cưỡi kèm trang bị và ảo hóa, kinh mạch, rèn luyện, 14 danh hiệu, nhiệm vụ, bang hội, buff, tài khoản (khoá, tạo/xoá nhân vật), gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
 
 Dừng server bằng **Ctrl+C**. Lần chạy sau dùng lại đúng lệnh `run.bat` / `./run.sh`, nhân vật vẫn còn.
 
@@ -65,9 +65,9 @@ Thêm vào sau lệnh chạy, ví dụ `.\run.bat -Port 3200 -OpenLogin` hoặc 
 
 ### Gặp lỗi
 
-- **`Port 3100 is in use`:** cổng đang bị chương trình khác dùng, có thể là một server cũ chưa tắt. Tắt nó đi, hoặc chạy với `-Port 3200` / `--port 3200`.
+- **`Cổng 3100 đang bị chiếm`:** cổng đang bị chương trình khác dùng, có thể là một server cũ chưa tắt. Tắt nó đi, hoặc chạy với `-Port 3200` / `--port 3200`.
 - **`./run.sh: Permission denied`:** chạy `bash run.sh`, hoặc `chmod +x run.sh` một lần.
-- **Linux báo `Need curl or wget to download Node.js`:** máy chưa có Node.js và cũng không có công cụ để tải. Cài một trong hai, ví dụ `sudo apt install curl`.
+- **Linux báo `Cần curl hoặc wget để tải Node.js`:** máy chưa có Node.js và cũng không có công cụ để tải. Cài một trong hai, ví dụ `sudo apt install curl`.
 - **Muốn làm lại từ đầu:** xoá thư mục `.local/` (dữ liệu game) và `.runtime/` (Node.js tải về). Cả hai đã nằm trong `.gitignore`.
 
 ## Cấu trúc repo
@@ -92,14 +92,14 @@ Cần Node.js 20 trở lên:
 cd mongchiton-runtime
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
 OPEN_LOGIN=1 npm start        # http://127.0.0.1:3100/choi/  (vào bằng tên, không cần tài khoản)
-npm test                      # 133 test (node:test)
+npm test                      # 291 test (node:test)
 ```
 
 Không có `OPEN_LOGIN=1` thì người chơi đăng ký ở `/dang-ky/` và đăng nhập bằng mật khẩu ở `/`. Khi chạy thủ công như trên, dữ liệu được ghi vào `server/storage/state.json` của repo. Muốn tách riêng thì đặt `STATE_FILE`, giống cách script làm.
 
 ## Tài liệu
 
-- [`mongchiton-runtime/README.md`](mongchiton-runtime/README.md): cài đặt, hệ thống production, tài khoản và đăng nhập, trang admin, các script, lưu ý bảo mật, changelog (tiếng Anh).
+- [`mongchiton-runtime/README.md`](mongchiton-runtime/README.md): cài đặt, hệ thống production, tài khoản và đăng nhập, trang admin, các script, lưu ý bảo mật, changelog (tiếng Việt).
 - [`mongchiton-runtime/docs/ARCHITECTURE.md`](mongchiton-runtime/docs/ARCHITECTURE.md): tầng HTTP, giao thức, mã gói tin, gameplay, lưu trữ.
 - [`mongchiton-runtime/server/README.md`](mongchiton-runtime/server/README.md): bố cục server và quy tắc dữ liệu quái.
 - [`mongchiton-runtime/CLAUDE.md`](mongchiton-runtime/CLAUDE.md): quy ước khi sửa code (tiếng Anh).

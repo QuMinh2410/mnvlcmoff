@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Zero-to-local-run for Linux and macOS.
-# Finds Node.js >= 20 (or downloads a portable copy into .runtime/), installs the
-# npm packages, then starts the game server on JSON storage in .local/.
-# Windows: use run.bat (or run.ps1) instead.
+# Chạy server ngay trên Linux và macOS, không cần cài gì trước.
+# Tìm Node.js >= 20 (hoặc tải bản gọn vào .runtime/), cài gói npm,
+# rồi khởi động server với dữ liệu JSON trong .local/.
+# Windows: dùng run.bat (hoặc run.ps1).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,17 +15,17 @@ OPEN_BROWSER=1 OPEN_LOGIN_MODE=0 RESET=0 RUN_TESTS=0 PORTABLE_NODE=0
 
 usage() {
   cat <<EOF
-Usage: ./run.sh [options]
+Cách dùng: ./run.sh [tuỳ chọn]
 
-  --port N          HTTP port (default 3100, or \$PORT)
-  --open-login      Name-only dev login at /choi/ (no account or password)
-  --no-browser      Don't open a browser
-  --reset           Delete the local game data (.local/state.json) first
-  --test            Run the test suite instead of the server
-  --portable-node   Use a downloaded Node.js even if one is installed
-  -h, --help        Show this help
+  --port N          Cổng HTTP (mặc định 3100, hoặc \$PORT)
+  --open-login      Vào thẳng bằng tên ở /choi/ (khỏi tài khoản, khỏi mật khẩu)
+  --no-browser      Không tự mở trình duyệt
+  --reset           Xoá dữ liệu game local (.local/state.json) trước khi chạy
+  --test            Chạy bộ test thay vì chạy server
+  --portable-node   Dùng Node.js tải về kể cả khi máy đã có sẵn
+  -h, --help        Hiện trợ giúp này
 
-Environment: NODE_MAJOR (Node.js major version to download, default 24).
+Biến môi trường: NODE_MAJOR (phiên bản Node.js sẽ tải, mặc định 24).
 EOF
 }
 
@@ -39,7 +39,7 @@ while [ $# -gt 0 ]; do
     --test) RUN_TESTS=1 ;;
     --portable-node) PORTABLE_NODE=1 ;;
     -h|--help) usage; exit 0 ;;
-    *) echo "Unknown option: $1" >&2; usage; exit 2 ;;
+    *) echo "Tuỳ chọn không hợp lệ: $1" >&2; usage; exit 2 ;;
   esac
   shift
 done
@@ -47,15 +47,16 @@ done
 log() { printf '\033[36m[vlcm]\033[0m %s\n' "$*"; }
 die() { printf '\033[31m[vlcm] %s\033[0m\n' "$*" >&2; exit 1; }
 
-case "$PORT" in ''|*[!0-9]*) die "Invalid port: $PORT" ;; esac
-[ -d "$APP" ] || die "Missing $APP. Run this script from the repository root."
+case "$PORT" in ''|*[!0-9]*) die "Cổng không hợp lệ: $PORT" ;; esac
+[ "$PORT" -ge 1 ] && [ "$PORT" -le 65535 ] || die "Cổng phải nằm trong khoảng 1–65535: $PORT"
+[ -d "$APP" ] || die "Không thấy $APP. Hãy chạy script này từ thư mục gốc của repo."
 
 node_ok() { "$1" -e 'process.exit(+process.versions.node.split(".")[0] >= 20 ? 0 : 1)' >/dev/null 2>&1; }
 
 download() {
   if command -v curl >/dev/null 2>&1; then curl -fL --retry 3 --progress-bar "$1" -o "$2"
   elif command -v wget >/dev/null 2>&1; then wget -q --show-progress -O "$2" "$1"
-  else die "Need curl or wget to download Node.js."; fi
+  else die "Cần curl hoặc wget để tải Node.js."; fi
 }
 
 sha256() {
@@ -68,30 +69,30 @@ install_portable_node() {
   case "$(uname -s)" in
     Linux) os=linux ;;
     Darwin) os=darwin ;;
-    MINGW*|MSYS*|CYGWIN*) die "On Windows, run run.bat instead." ;;
-    *) die "Unsupported OS: $(uname -s). Install Node.js >= 20 yourself and re-run." ;;
+    MINGW*|MSYS*|CYGWIN*) die "Trên Windows hãy chạy run.bat." ;;
+    *) die "Hệ điều hành không hỗ trợ: $(uname -s). Hãy tự cài Node.js >= 20 rồi chạy lại." ;;
   esac
   case "$(uname -m)" in
     x86_64|amd64) arch=x64 ;;
     aarch64|arm64) arch=arm64 ;;
     armv7l) arch=armv7l ;;
-    *) die "Unsupported CPU: $(uname -m). Install Node.js >= 20 yourself and re-run." ;;
+    *) die "CPU không hỗ trợ: $(uname -m). Hãy tự cài Node.js >= 20 rồi chạy lại." ;;
   esac
   base="https://nodejs.org/dist/latest-v${NODE_MAJOR}.x"
   tmp="$RUNTIME/.download"
   rm -rf "$tmp" && mkdir -p "$tmp"
-  log "Downloading Node.js ${NODE_MAJOR}.x ($os-$arch) into .runtime/ ..."
+  log "Đang tải Node.js ${NODE_MAJOR}.x ($os-$arch) vào .runtime/ ..."
   download "$base/SHASUMS256.txt" "$tmp/SHASUMS256.txt"
   file="$(grep -Eo "node-v[0-9.]+-${os}-${arch}\.tar\.gz$" "$tmp/SHASUMS256.txt" | head -n1 || true)"
-  [ -n "$file" ] || die "No Node.js ${NODE_MAJOR}.x build for $os-$arch."
+  [ -n "$file" ] || die "Không có bản Node.js ${NODE_MAJOR}.x cho $os-$arch."
   expected="$(grep -E "  ${file}\$" "$tmp/SHASUMS256.txt" | cut -d' ' -f1)"
   download "$base/$file" "$tmp/$file"
-  [ "$(sha256 "$tmp/$file")" = "$expected" ] || die "Checksum mismatch for $file. Download aborted."
+  [ "$(sha256 "$tmp/$file")" = "$expected" ] || die "Sai mã kiểm tra của $file. Đã huỷ tải."
   tar -xzf "$tmp/$file" -C "$tmp"
   rm -rf "$RUNTIME/node"
   mv "$tmp/${file%.tar.gz}" "$RUNTIME/node"
   rm -rf "$tmp"
-  node_ok "$RUNTIME/node/bin/node" || die "The downloaded Node.js does not run on this system (musl/Alpine?). Install Node.js >= 20 yourself."
+  node_ok "$RUNTIME/node/bin/node" || die "Bản Node.js vừa tải không chạy được trên máy này (musl/Alpine?). Hãy tự cài Node.js >= 20."
 }
 
 # 1. Node.js
@@ -103,47 +104,47 @@ else
 fi
 log "Node.js $(node -v) ($(command -v node))"
 
-# 2. npm packages (re-installed only when package-lock.json changes)
+# 2. Gói npm (chỉ cài lại khi package-lock.json đổi)
 cd "$APP"
 LOCK_HASH="$(node -e 'process.stdout.write(require("crypto").createHash("sha256").update(require("fs").readFileSync("package-lock.json")).digest("hex"))')"
 STAMP="node_modules/.vlcm-lock-hash"
 if [ ! -f "$STAMP" ] || [ "$(cat "$STAMP")" != "$LOCK_HASH" ]; then
-  log "Installing npm packages ..."
+  log "Đang cài gói npm ..."
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci --no-audit --no-fund
   printf '%s' "$LOCK_HASH" > "$STAMP"
 fi
 
 if [ "$RUN_TESTS" = 1 ]; then
-  log "Running tests ..."
+  log "Đang chạy test ..."
   exec npm test
 fi
 
-# 3. Local storage and environment (never the production MySQL/Redis)
+# 3. Lưu trữ và môi trường local (tuyệt đối không đụng MySQL/Redis production)
 mkdir -p "$DATA"
 if [ "$RESET" = 1 ]; then
   rm -f "$DATA/state.json" "$DATA/state.json.tmp"
-  log "Local game data deleted."
+  log "Đã xoá dữ liệu game local."
 fi
 export PORT STATE_FILE="$DATA/state.json" MYSQL_URL= REDIS_URL=
 if [ "$OPEN_LOGIN_MODE" = 1 ]; then export OPEN_LOGIN=1; URL="http://localhost:$PORT/choi/"
 else unset OPEN_LOGIN; URL="http://localhost:$PORT/"; fi
-# Admin panel without a token: the server only listens on 127.0.0.1 and accepts the panel from this machine.
+# Trang quản trị không cần mã: server chỉ lắng nghe trên 127.0.0.1 và chỉ nhận trang từ chính máy này.
 export ADMIN_LOCAL=1
 unset ADMIN_REMOTE
 
 node -e 'const s=require("net").createServer();s.once("error",()=>process.exit(1));s.listen(+process.argv[1],"127.0.0.1",()=>s.close())' "$PORT" \
-  || die "Port $PORT is in use. Choose another: ./run.sh --port 3200"
+  || die "Cổng $PORT đang bị chiếm. Hãy chọn cổng khác: ./run.sh --port 3200"
 
-# 4. Run
-log "Data:     $STATE_FILE"
+# 4. Khởi động
+log "Dữ liệu:  $STATE_FILE"
 if [ "$OPEN_LOGIN_MODE" = 1 ]; then
-  log "Game:     $URL  (type any account name)"
+  log "Vào game: $URL  (gõ tên tài khoản bất kỳ)"
 else
-  log "Register: http://localhost:$PORT/dang-ky/"
-  log "Login:    $URL"
+  log "Đăng ký:  http://localhost:$PORT/dang-ky/"
+  log "Đăng nhập: $URL"
 fi
-log "Admin:    http://localhost:$PORT/admin/  (no token needed on this machine)"
-log "Stop with Ctrl+C."
+log "Quản trị: http://localhost:$PORT/admin/  (không cần mã trên máy này)"
+log "Nhấn Ctrl+C để dừng."
 
 if [ "$OPEN_BROWSER" = 1 ] && { [ "$(uname -s)" = Darwin ] || [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; }; then
   (

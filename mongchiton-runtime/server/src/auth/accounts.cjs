@@ -47,14 +47,20 @@ class JsonAccounts {
     table[name] = { ...(table[name] || { name, createdAt: new Date().toISOString() }), passwordHash };
     this.save();
   }
+  async setLocked(name, locked) {
+    const table = this.table();
+    const row = table[name] || { name, createdAt: new Date().toISOString() };
+    table[name] = { ...row, lockedAt: locked ? new Date().toISOString() : null };
+    this.save();
+  }
   async touch(name) { const a = this.table()[name]; if (a) { a.lastLoginAt = new Date().toISOString(); this.save(); } }
 }
 
 class MysqlAccounts {
   constructor(pool) { this.pool = pool; }
   async get(name) {
-    const [rows] = await this.pool.execute('SELECT name, password_hash FROM accounts WHERE name = ?', [name]);
-    return rows[0] && { name: rows[0].name, passwordHash: rows[0].password_hash };
+    const [rows] = await this.pool.execute('SELECT name, password_hash, locked_at FROM accounts WHERE name = ?', [name]);
+    return rows[0] && { name: rows[0].name, passwordHash: rows[0].password_hash, lockedAt: rows[0].locked_at };
   }
   async create({ name, passwordHash, createdIp }) {
     try {
@@ -64,6 +70,9 @@ class MysqlAccounts {
   }
   async setPassword(name, passwordHash) {
     await this.pool.execute('INSERT INTO accounts (name, password_hash) VALUES (?, ?) ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash)', [name, passwordHash]);
+  }
+  async setLocked(name, locked) {
+    await this.pool.execute('UPDATE accounts SET locked_at = ? WHERE name = ?', [locked ? new Date() : null, name]);
   }
   async touch(name) { await this.pool.execute('UPDATE accounts SET last_login_at = CURRENT_TIMESTAMP(3) WHERE name = ?', [name]); }
 }

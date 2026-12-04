@@ -53,11 +53,16 @@ function createPortal({ accounts, sessions, remember, tickets, server, roles, no
     return ok({ account: { name } });
   }
 
+  // Admin-locked accounts cannot start a session, whichever way they try to log in.
+  const LOCKED = 'Tài khoản đã bị khóa. Hãy liên hệ quản trị viên.';
+  const locked = account => !!account?.lockedAt;
+
   async function login(b, ip) {
     const name = A.normalizeName(b.account);
     if (typeof b.token === 'string') {
       const owner = await remember.get(b.token);
       if (!name || owner !== name) return fail(401, 'Phiên đã lưu hết hạn, vui lòng nhập mật khẩu.', { forget: true });
+      if (locked(await accounts.get(name))) return fail(403, LOCKED, { forget: true });
       return startSession(name, false);
     }
     if (!name) return fail(400, 'Vui lòng nhập tài khoản.');
@@ -71,6 +76,7 @@ function createPortal({ accounts, sessions, remember, tickets, server, roles, no
       if (!account && ownsRoles(name)) return fail(401, 'Tài khoản này chưa đặt mật khẩu. Hãy liên hệ quản trị viên.');
       return fail(401, 'Sai tài khoản hoặc mật khẩu.');
     }
+    if (locked(account)) return fail(403, LOCKED);
     loginByAccount.clear(key);
     return startSession(name, b.remember === true);
   }
@@ -93,6 +99,8 @@ function createPortal({ accounts, sessions, remember, tickets, server, roles, no
     const name = await authed(token);
     if (route === 'logout' && method === 'POST') { if (name) await sessions.delete(token); return ok({}); }
     if (!name) return fail(401, 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.');
+    // A session opened before the lock must not keep working.
+    if (locked(await accounts.get(name))) { await sessions.delete(token); return fail(403, LOCKED); }
     if (route === 'servers' && method === 'GET') {
       const own = roles().filter(r => r.account === name).map(r => ({ id: r.id, name: r.name, level: r.level, party: r.party }));
       return ok({ servers: [{ ...view(origin), roles: own }], last: server.id, notice: '' });

@@ -1,0 +1,104 @@
+{
+  "source": [
+    "Hoa Sơn Luận Kiếm (cross-server Luận Kiếm Đài) table for server/src/gameplay/huashan.cjs.",
+    "This is NOT a decrypted client table — decrypted tables live in resolved-data/client-data/.",
+    "Provenance, field by field:",
+    "CAPTURED from the original client (build 7c1bebf98598) — main.js `To`/`xo` opcode maps, the readers",
+    "v$/T$/x$/_$/C$/E$/S$/A$, the constants cy/g$/b$/nu/k$/y$/i8t/vC/TC/su/I$/Zlt/M$, resolved-data/scene/20197.json,",
+    "resolved-data/client-data/target.json and the text tables resolved-data/client-data/{hslk,arena}.json:",
+    "  scene, pathName, w, h, portal, registrar.{npc,func,scene}, minLevel, schedule.{days,from,to},",
+    "  cannons[].{npc,ammo,name,x,y,model}, swords[].{type,cfgId,model,name,look}, population[],",
+    "  expFormula, pullRange, cannonRange, interactMs, tileSize.",
+    "COMMUNITY-SOURCED (published write-ups of the original game, never captured — do not present as client data):",
+    "  swords sitting at the four corners of the map, holding a sword being what accrues the accumulated",
+    "  score, the zone-dependent EXP coefficient existing at all, requireMount (Viêm Báo or higher),",
+    "  final.{day,top,tieBreak} (28th-of-the-month top-8 final), swordsAreKept.",
+    "SAMPLED local balance — chosen for this server so the system has a progression curve, exactly like the",
+    "EXP/coin/respawn formulas elsewhere in the tree. Nothing below was observed anywhere:",
+    "  swords[].{x,y,entityId,expRate,score}, zones[], zoneRateDefault, balance.*, honorByRank[],",
+    "  cannons[].{damage,miss,scope,price}, serverName, lineName, minMountModel (12512 = Viêm Báo in",
+    "  server/data/mount-models.json, so \"Viêm Báo or higher\" becomes horseId >= 12512).",
+    "The owner authorised the sampling explicitly: \"phần tỉ lệ chi phí cứ cho sample để có cảm giác nâng cấp là được.\"",
+    "Standing owner rule applied here: no quest/dungeon gate — \"Không cần hoàn thành nhiệm vụ vẫn access được.\""
+  ],
+
+  "scene": 20197,
+  "pathName": "kuafulunjiantai",
+  "w": 160,
+  "h": 160,
+  "portal": { "id": 1301, "x": 17, "y": 42, "target": 20002 },
+  "registrar": { "npc": 1680, "func": 29, "scene": 20002, "name": "Ngự Sứ", "x": 131, "y": 15 },
+
+  "minLevel": 60,
+  "schedule": { "days": [1, 4], "from": 1260, "to": 1320 },
+
+  "expFormula": "level * level * swordRate * zoneRate, per second",
+  "pullRange": 3,
+  "cannonRange": 3,
+  "interactMs": 15000,
+  "tileSize": 25,
+
+  "serverName": "Mộng Chí Tôn",
+  "lineName": "Chiến trường 1",
+
+  "population": [
+    [100, "#【顺畅】", "Thường"],
+    [150, "#【良好】", "Khá"],
+    [200, "#【繁忙】", "Bận"],
+    [250, "#【爆满】", "Đông"],
+    [0, "#【满员】", "Đầy"]
+  ],
+
+  "swords": [
+    { "type": 1, "cfgId": 22401, "model": 4778, "look": 10131, "entityId": 760001,
+      "name": "Hiên Viên Thần Kiếm", "corner": "bắc", "x": 80, "y": 20, "expRate": 5, "score": 4 },
+    { "type": 2, "cfgId": 22301, "model": 4777, "look": 10133, "entityId": 760002,
+      "name": "Hiên Viên Thiên Kiếm", "corner": "đông", "x": 150, "y": 74, "expRate": 4, "score": 3 },
+    { "type": 3, "cfgId": 22201, "model": 4776, "look": 10135, "entityId": 760003,
+      "name": "Hiên Viên Địa Kiếm", "corner": "nam", "x": 80, "y": 130, "expRate": 3, "score": 2 },
+    { "type": 4, "cfgId": 22101, "model": 4775, "look": 10137, "entityId": 760004,
+      "name": "Hiên Viên Nhân Kiếm", "corner": "tây", "x": 8, "y": 74, "expRate": 2, "score": 1 }
+  ],
+
+  "zones": [
+    { "name": "Trung tâm Luận Kiếm Đài", "x": 80, "y": 75, "radius": 12, "rate": 4 },
+    { "name": "Vòng trong", "x": 80, "y": 75, "radius": 30, "rate": 2 }
+  ],
+  "zoneRateDefault": 1,
+
+  "cannons": [
+    { "npc": 1763, "ammo": 501, "name": "Nỏ Pháo Chiến Trường", "x": 142, "y": 73, "model": 10121,
+      "damage": 12, "miss": 2, "scope": 3, "price": 20000 },
+    { "npc": 1764, "ammo": 502, "name": "Hỏa Pháo Chiến Trường", "x": 14, "y": 74, "model": 10122,
+      "damage": 20, "miss": 4, "scope": 5, "price": 50000 }
+  ],
+
+  "honorByRank": [
+    { "rank": 1, "count": 10 },
+    { "rank": 3, "count": 6 },
+    { "rank": 8, "count": 4 },
+    { "rank": 20, "count": 2 }
+  ],
+
+  "final": { "day": 28, "top": 8, "tieBreak": ["wins", "seasonMs"] },
+  "swordsAreKept": true,
+  "requireMount": false,
+  "minMountModel": 12512,
+
+  "balance": {
+    "pullMs": 5000,
+    "pullStealMs": 8000,
+    "killScore": 2,
+    "killPrestige": 3,
+    "holdPrestigePerMinute": 2,
+    "cannonCooldownMs": 6000,
+    "cannonMaxBuy": 99,
+    "ammoCap": 200,
+    "pageSize": 20,
+    "hudEveryMs": 2000,
+    "stepMs": 250,
+    "expScale": 0.005,
+    "expCap": 2000000,
+    "honorItem": 0
+  }
+}
