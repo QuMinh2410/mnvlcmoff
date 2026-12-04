@@ -18,6 +18,7 @@ const { definitions: titleDefinitions } = require('../gameplay/titles.cjs');
 const skills = require('../../data/skills.json');
 const mountModels = require('../../data/mount-models.json');
 const { itemDefinitions } = require('../gameplay/inventory.cjs');
+const equipUpgrade = require('../gameplay/equip-upgrade.cjs');
 const { makeVip, maxMeridian, growMount, learnable, grantable, SKILL_GROUPS, VIP_GEAR } = require('./vip.cjs');
 
 const MONEY_MAX = 1e12;
@@ -601,6 +602,34 @@ function removeMount(r, b) {
   return `Đã xóa thú cưỡi ${mountModels[m.horseId]?.[0] || m.horseId}${gear.length ? `; ${gear.length} trang bị thú về túi` : ''}.`;
 }
 
+// Rèn trang bị: set cường hóa (stars), thiên sinh (innate), thăng cấp (ascend), khảm ngọc (gems) and
+// tẩy luyện (opts) directly on the item in a worn or bag slot. Validated and clamped through the same
+// pure setters the in-game upgrade flows write, so an admin edit can never exceed the LOCAL caps.
+function equipForge(r, b) {
+  const slot = int(b.slot, 1, 10_000, 'Ô trang bị');
+  const it = r.inventory.slots.find(v => v.slot === slot);
+  if (!it) throw new AdminError('Ô này đang trống.');
+  if (!equipUpgrade.wearable(it)) throw new AdminError('Vật phẩm ở ô này không phải trang bị nhân vật.');
+  const done = [];
+  const apply = (err, label) => { if (err) throw new AdminError(err); done.push(label); };
+  const cfg = equipUpgrade.cfg;
+  if (b.stars !== undefined) { const v = int(b.stars, 0, cfg.strengthen.maxLevel, 'Cường hóa'); apply(equipUpgrade.setStars(it, v), `cường hóa → +${v}`); }
+  if (b.innate !== undefined) { const v = int(b.innate, 0, cfg.innate.maxLevel, 'Thiên sinh'); apply(equipUpgrade.setInnate(it, v), `thiên sinh → ${v}`); }
+  if (b.ascend !== undefined) { const v = int(b.ascend, 0, cfg.ascend.maxLevel, 'Thăng cấp'); apply(equipUpgrade.setAscend(it, v), `thăng cấp → ${v}`); }
+  if (b.gems !== undefined) {
+    if (!Array.isArray(b.gems)) throw new AdminError('Danh sách đá quý không hợp lệ.');
+    const ids = b.gems.map((g, i) => int(g?.id ?? g, 1, 2 ** 31 - 1, `Đá quý ${i + 1}`));
+    apply(equipUpgrade.setGems(it, ids.map(id => ({ id }))), ids.length ? `khảm ${ids.length} đá quý` : 'gỡ hết đá quý');
+  }
+  if (b.opts !== undefined) {
+    if (!Array.isArray(b.opts)) throw new AdminError('Danh sách thuộc tính không hợp lệ.');
+    const lines = b.opts.map((o, i) => ({ type: int(o?.type, 1, 7, `Loại thuộc tính ${i + 1}`), val: int(o?.val, 0, 1_000_000, `Giá trị thuộc tính ${i + 1}`) }));
+    apply(equipUpgrade.setOpts(it, lines), lines.length ? `${lines.length} dòng tẩy luyện` : 'xóa thuộc tính tẩy luyện');
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi nào (cần stars, innate, ascend, gems hoặc opts).');
+  return `Đã rèn ${itemName(it.id)} (ô ${slot}): ${done.join(', ')}.`;
+}
+
 function vip(r) { makeVip(r); return 'Đã trao gói VIP: cấp tối đa, kỹ năng, kinh mạch, trang bị VIP, 5 thú cưỡi, danh hiệu và tiền.'; }
 
 // Danh hiệu: hand any title to the character or take it back, and set what shows above the head.
@@ -653,6 +682,7 @@ const ACTIONS = {
   points: { run: setPoints, live: true },
   'item-add': { run: addItem, live: true },
   'item-remove': { run: removeItem, live: true },
+  'equip-forge': { run: equipForge, live: true },
   'material-pack': { run: addMaterials, live: true },
   'gear-set': { run: charGear, live: true },
   buffs: { run: buffs, live: true },

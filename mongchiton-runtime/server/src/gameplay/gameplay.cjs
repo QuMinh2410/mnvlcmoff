@@ -211,6 +211,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   // Hiệu ứng bay (newer build 29ee050459b0, fresh pair C 0xc9e / S 0xc9f). Dormant for the mirrored
   // build 7c1bebf98598, which has no such panel. See docs/BUILD-29ee050459b0.md.
   const flying = require("./flying-effects.cjs")({send,save});
+  // Rèn trang bị: cường hóa / khảm ngọc / tẩy luyện / thiên sinh / thăng cấp on an equipped item.
+  // Mutates the instance record (stars/gems/opts/innate/ascend); bonuses() reaches combat via stats().
+  const equipUpgrade = require("./equip-upgrade.cjs")({send,save,inventory,self,sheet,resources});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -258,6 +261,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const bk = weapon.bonuses(r);
     gear.hp += bk.hp; gear.atk += bk.atk; gear.def += bk.def;
     passive.mp += bk.mp; passive.pp += bk.sp; passive.crit += bk.crit;
+    // Rèn trang bị: enhancement (stars), gems, opts, innate and ascend on worn gear.
+    const equipUp = equipUpgrade.bonuses(r);
+    gear.atk += equipUp.atk; gear.def += equipUp.def; gear.hp += equipUp.hp;
+    passive.crit += equipUp.crit; passive.dodge += equipUp.dodge; passive.mp += equipUp.mp; passive.pp += equipUp.pp;
     const active = (id) => (r.combat.buffs[id]?.until || 0) > Date.now();
     return itemBuffRules.modify(r, {
       hp: Math.floor(
@@ -540,6 +547,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (dugu.handle(ws, id, b) || dck.handle(ws, id, b) || gl18.handle(ws, id, b)) return true;
     if (weapon.handle(ws, id, b)) return true;
     if (tuteng.handle(ws, id, b)) return true;
+    if (equipUpgrade.handle(ws, id, b)) return true;
     if (prestige.handle(ws, id, b)) return true;
     if (mentor.handle(ws, id, b)) return true;
     if (wedding.handle(ws, id, b)) return true;
@@ -781,5 +789,6 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     runtime, movementSpeed, jump,
     drops,
     unlocks,
+    equipUpgrade,
   };
 };
