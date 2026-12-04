@@ -1,4 +1,5 @@
-// Each scene currently owns one instance. Wire scene IDs remain unchanged.
+// Entities are grouped by a place key: the scene ID for shared scenes, or a private dungeon copy's
+// key (entity.place, see gameplay/instances.cjs). Wire scene IDs stay unchanged; copies never mix.
 class World {
   constructor({ cellSize = 32, radius = 2, enter, leave }) {
     this.cellSize = cellSize; this.radius = radius;
@@ -8,6 +9,7 @@ class World {
     if (!this.instances.has(scene)) this.instances.set(scene, { entities: new Map(), cells: new Map() });
     return this.instances.get(scene);
   }
+  key(entity) { return entity.place ?? entity.scene; }
   cell(x, y) { return [Math.floor(x / this.cellSize), Math.floor(y / this.cellSize)]; }
   nearby(scene, x, y) {
     const instance = this.instances.get(scene), result = new Set();
@@ -19,7 +21,9 @@ class World {
     return result;
   }
   add(entity) {
-    const instance = this.instance(entity.scene);
+    // A player's entity joins its socket's dungeon copy while it stands in that copy's scene.
+    if (entity.place === undefined && entity.peer?.place && entity.peer.place.scene === entity.scene) entity.place = entity.peer.place.key;
+    const instance = this.instance(this.key(entity));
     if (instance.entities.has(entity.id)) throw Error('Duplicate entity');
     const [x,y] = this.cell(entity.x,entity.y);
     entity.cell = `${x}:${y}`; entity.visible = new Set();
@@ -39,7 +43,7 @@ class World {
     if (entity.hide) entity.hide(observer.peer); else this.leave(observer.peer,entity);
   }
   reconcile(entity) {
-    const neighbors = this.nearby(entity.scene,entity.x,entity.y);
+    const neighbors = this.nearby(this.key(entity),entity.x,entity.y);
     for (const old of [...entity.visible]) if (!neighbors.has(old)) this.hide(entity,old);
     // Visibility is symmetric in this grid; only former/new neighbors need touching.
     for (const old of entity.previousNeighbors || []) if (!neighbors.has(old)) this.hide(old,entity);
@@ -47,7 +51,7 @@ class World {
     entity.previousNeighbors = neighbors;
   }
   move(entity, x, y) {
-    const instance = this.instance(entity.scene), [cx,cy] = this.cell(x,y), key = `${cx}:${cy}`;
+    const instance = this.instance(this.key(entity)), [cx,cy] = this.cell(x,y), key = `${cx}:${cy}`;
     entity.x = x; entity.y = y;
     if (entity.cell !== key) {
       const old = instance.cells.get(entity.cell); old.delete(entity);
@@ -58,19 +62,19 @@ class World {
     this.reconcile(entity);
   }
   remove(entity) {
-    const instance = this.instances.get(entity.scene);
+    const place = this.key(entity), instance = this.instances.get(place);
     if (!instance || instance.entities.get(entity.id) !== entity) return;
     // Current neighbors plus the cached set cover all viewers without a map scan.
-    for (const other of this.nearby(entity.scene,entity.x,entity.y)) { this.hide(other,entity); this.hide(entity,other); }
+    for (const other of this.nearby(place,entity.x,entity.y)) { this.hide(other,entity); this.hide(entity,other); }
     for (const other of entity.previousNeighbors || []) { this.hide(other,entity); this.hide(entity,other); }
     const cell = instance.cells.get(entity.cell); cell?.delete(entity);
     if (!cell?.size) instance.cells.delete(entity.cell);
     instance.entities.delete(entity.id);
     entity.visible.clear(); entity.previousNeighbors = new Set();
-    if (!instance.entities.size) this.instances.delete(entity.scene);
+    if (!instance.entities.size) this.instances.delete(place);
   }
   observers(entity) {
-    return [...this.nearby(entity.scene,entity.x,entity.y)].filter(e => e.peer && (e === entity || e.visible.has(entity))).map(e => e.peer);
+    return [...this.nearby(this.key(entity),entity.x,entity.y)].filter(e => e.peer && (e === entity || e.visible.has(entity))).map(e => e.peer);
   }
 }
 module.exports = { World };

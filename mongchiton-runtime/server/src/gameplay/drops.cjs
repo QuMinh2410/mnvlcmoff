@@ -75,8 +75,8 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
   }
 
   // Tiles around the corpse, nearest first, that are walkable and free of other drops.
-  function places(scene, x, y, n) {
-    const grid = collision?.maps?.get(scene), taken = new Set([...ground.values()].filter(i => i.scene === scene).map(i => i.x + ':' + i.y));
+  function places(scene, x, y, n, place = scene) {
+    const grid = collision?.maps?.get(scene), taken = new Set([...ground.values()].filter(i => i.place === place).map(i => i.x + ':' + i.y));
     const out = [];
     for (let r = 0; r <= 3 && out.length < n; r++)
       for (let dy = -r; dy <= r && out.length < n; dy++)
@@ -89,16 +89,17 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
     return out;
   }
 
-  function spawn(scene, at, drop, owners) {
-    while (ground.has(nextId) || world.instances?.get(scene)?.entities.has(nextId)) nextId = nextId >= LAST_ID ? FIRST_ID : nextId + 1;
+  // `place` is the world key: the scene id, or a private dungeon copy's key (world.key, instances.cjs).
+  function spawn(scene, at, drop, owners, place = scene) {
+    while (ground.has(nextId) || world.instances?.get(place)?.entities.has(nextId)) nextId = nextId >= LAST_ID ? FIRST_ID : nextId + 1;
     const id = nextId; nextId = nextId >= LAST_ID ? FIRST_ID : nextId + 1;
     const t = now(), def = defs.get(drop.itemId);
-    const item = { id, scene, x: at.x, y: at.y, itemId: drop.itemId, count: drop.count, quality: drop.quality, rare: drop.rare,
+    const item = { id, scene, place, x: at.x, y: at.y, itemId: drop.itemId, count: drop.count, quality: drop.quality, rare: drop.rare,
       category: category(drop.itemId, drop.category), owners: new Set(owners), protectUntil: t + rules.protectMs,
       expires: t + rules.despawnMs, fresh: true,
       label: drop.itemId === MONEY ? drop.count + ' đồng' : (def?.name || String(drop.itemId)) + (drop.count > 1 ? ' x' + drop.count : '') };
     // Ground items share the AOI grid but have their own packets, so the entity carries them.
-    item.entity = { id, scene, x: at.x, y: at.y, ground: item,
+    item.entity = { id, scene, place, x: at.x, y: at.y, ground: item,
       show: peer => { if (now() < item.expires) send(peer, 250, w => { w.u16(1); write(w, item, item.fresh); }); },
       hide: peer => send(peer, 251, w => w.u16(1).u32(id)) };
     ground.set(id, item);
@@ -126,8 +127,8 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
     sweep();
     const list = roll(d, ws.role);
     if (!list.length) return [];
-    const owners = members(ws), scene = d.entity.scene, spots = places(scene, d.x, d.y, list.length);
-    return list.slice(0, spots.length).map((drop, i) => spawn(scene, spots[i], drop, owners));
+    const owners = members(ws), scene = d.entity.scene, place = d.entity.place ?? scene, spots = places(scene, d.x, d.y, list.length, place);
+    return list.slice(0, spots.length).map((drop, i) => spawn(scene, spots[i], drop, owners, place));
   }
 
   function protectedFor(ws, item, t = now()) {
@@ -137,7 +138,7 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
   // Returns null on success, or the Vietnamese reason it failed.
   function pickup(ws, id) {
     const r = ws.role, item = ground.get(id), t = now();
-    if (!item || t >= item.expires || item.scene !== r.scene) {
+    if (!item || t >= item.expires || item.place !== (ws.entity?.place ?? r.scene)) {
       if (item && t >= item.expires) remove(item);
       send(ws, 251, w => w.u16(1).u32(id >>> 0));
       return 'Vật phẩm đã biến mất.';
@@ -189,7 +190,7 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
     const r = ws.role;
     const skip = ws.lootSkip ||= new Set();
     for (const id of skip) if (!ground.has(id)) skip.delete(id);
-    const list = [...ground.values()].filter(item => item.scene === r.scene && t < item.expires && !skip.has(item.id)
+    const list = [...ground.values()].filter(item => item.place === (ws.entity?.place ?? r.scene) && t < item.expires && !skip.has(item.id)
       && !protectedFor(ws, item, t) && (!ws.entity?.visible || ws.entity.visible.has(item.entity))
       && distance(a, item) <= c.afkRangeCount && wanted(c, item, r))
       .sort((x, y) => distance(r, x) - distance(r, y));

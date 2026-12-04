@@ -1,0 +1,25 @@
+{
+  "_source": "Scene IDs, names, floor chains and the next-floor portal (16,15) come from resolved-data/world.json and resolved-data/volamcm/scenes.json (portals with enable:false until a floor is cleared). NPC 1656 'Truyền Tống' (nickname 'Hàng ngày', talk 'Thiếu hiệp muốn ta đưa đến phó bản chăng?') stands in 20002 at (59,67). The NPC function id 16 and the instance type ids 2 (Thiên Quan) come from the client (main.js vU=0x10; ranking labels 'Đua tốc Thiên Quan' id 2). Monsters are whatever gameplay/monsters.cjs already spawns for each floor from verified data.",
+  "_local": "LOCAL RULES, no original table: levelMin, daily, lifeMinutes, askSecs, countdownSecs (the client's own default is 5), closeAfterClearSecs, reward, des, openTime and the ids >= 100. Boss-dungeon levelMin is the 'level' label of the boss's home field map in world.json (e.g. Hoắc Đô / Đại Thắng Quan 'Cấp 10-20').",
+  "npc": { "id": 1656, "scene": 20002, "func": 16, "funcName": "Truyền tống phó bản" },
+  "askSecs": 20,
+  "countdownSecs": 5,
+  "closeAfterClearSecs": 120,
+  "dungeons": [
+    { "id": 2, "name": "Thiên Quan", "floors": [20038, 20039, 20040, 20041, 20042, 20043, 20044, 20045, 20046, 20047, 20048, 20049, 20050],
+      "next": { "x": 16, "y": 15 }, "levelMin": 20, "daily": 1, "lifeMinutes": 60, "reward": { "exp": 20000, "copper": 5000 },
+      "des": "Vượt 13 tầng Thiên Quan. Hạ hết quái trên mỗi tầng để mở cổng sang tầng sau." },
+    { "id": 101, "name": "Xích Doanh", "floors": [20198], "levelMin": 10, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 2000, "copper": 500 }, "des": "Hạ Hoắc Đô trong Xích Doanh." },
+    { "id": 102, "name": "Ngưu Gia Thôn (Ngoài)", "floors": [20199], "levelMin": 20, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 4000, "copper": 1000 }, "des": "Hạ Hồng Lăng Ba ở Ngưu Gia Thôn." },
+    { "id": 103, "name": "Bí Cảnh", "floors": [20200], "levelMin": 30, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 6000, "copper": 1500 }, "des": "Hạ Công Tôn Chỉ trong Bí Cảnh." },
+    { "id": 104, "name": "Thủy Lao", "floors": [20201], "levelMin": 40, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 8000, "copper": 2000 }, "des": "Hạ Phàn Nhất Ông trong Thủy Lao." },
+    { "id": 105, "name": "Độc Quật", "floors": [20202], "levelMin": 40, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 8000, "copper": 2000 }, "des": "Hạ Nhện Chúa trong Độc Quật." },
+    { "id": 106, "name": "Đào Hoa U Cảnh", "floors": [20204], "levelMin": 33, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 7000, "copper": 1700 }, "des": "Hạ Quách Phù ở Đào Hoa U Cảnh." },
+    { "id": 107, "name": "Soái Trướng", "floors": [20205], "levelMin": 50, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 10000, "copper": 2500 }, "des": "Hạ Tướng Mông Cổ trong Soái Trướng." },
+    { "id": 108, "name": "Hang Thần Điêu", "floors": [20206], "levelMin": 60, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 12000, "copper": 3000 }, "des": "Hạ Ni Ma Tinh trong Hang Thần Điêu." },
+    { "id": 109, "name": "Chung Nam Lâm", "floors": [20207], "levelMin": 70, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 14000, "copper": 3500 }, "des": "Hạ Triệu Chí Kính ở Chung Nam Lâm." },
+    { "id": 110, "name": "Cổ Mộ Thất", "floors": [20209], "levelMin": 70, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 14000, "copper": 3500 }, "des": "Hạ Lý Mạc Sầu trong Cổ Mộ Thất." },
+    { "id": 111, "name": "Hang Tuyết Hổ", "floors": [20210], "levelMin": 90, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 18000, "copper": 4500 }, "des": "Hạ Bạch Hổ trong Hang Tuyết Hổ." },
+    { "id": 112, "name": "Hoa Sơn Lâm", "floors": [20211], "levelMin": 90, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 18000, "copper": 4500 }, "des": "Hạ Kim Luân Pháp Vương ở Hoa Sơn Lâm." }
+  ]
+}

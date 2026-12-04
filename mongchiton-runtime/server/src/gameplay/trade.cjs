@@ -29,7 +29,8 @@ module.exports = function trade({ send, clients, save, inventory, refresh = () =
   const invites = new Map();               // `${targetId}:${fromId}` -> expiry
   const gone = p => !clients.has(p) || (p.readyState !== undefined && p.readyState !== 1);
   const dead = p => (p.role.combat?.hp ?? 1) <= 0;
-  const far = (a, b, range) => a.role.scene !== b.role.scene ||
+  // Same scene id is not enough inside dungeons: each private copy has its own world key (entity.place).
+  const far = (a, b, range) => a.role.scene !== b.role.scene || (a.entity?.place ?? a.role.scene) !== (b.entity?.place ?? b.role.scene) ||
     Math.max(Math.abs(a.role.x - b.role.x), Math.abs(a.role.y - b.role.y)) > range;
   const side = ws => ws.trade?.sides.get(ws);
   const peerOf = ws => ws.trade?.ws.find(p => p !== ws);

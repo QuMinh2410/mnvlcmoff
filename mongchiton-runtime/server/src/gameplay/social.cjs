@@ -34,5 +34,5 @@ module.exports = function ({send,clients,roles,save,scenes,stats}) {
   function presence(ws,isOnline){for(const peer of clients)if(peer.ready&&peer!==ws&&peer.role?.friends?.includes(ws.role.id))send(peer,404,w=>w.u32(ws.role.id).u8(isOnline?1:0).u16(ws.role.level).str(isOnline?scenes.get(ws.role.scene)?.name||'':''));}
   // members(roleId) -> team member ids or []; members(ws) -> team member ids, or [own id] when not in a team.
   const members=x=>{if(typeof x==='number')return [...teams.values()].find(t=>t.members.includes(x))?.members.slice()||[];return team(x)?.members.slice()||[x.role.id];};
-  return {handle,info,members,login:ws=>{info(ws);presence(ws,true);},tick:ws=>{if(team(ws)&&Date.now()-(ws.socialUpdated||0)>2000){ws.socialUpdated=Date.now();info(ws);}},logout:ws=>{leave(ws);presence(ws,false);}};
+  return {handle,info,members,team,login:ws=>{info(ws);presence(ws,true);},tick:ws=>{if(team(ws)&&Date.now()-(ws.socialUpdated||0)>2000){ws.socialUpdated=Date.now();info(ws);}},logout:ws=>{leave(ws);presence(ws,false);}};
 };

@@ -227,3 +227,27 @@ test('gameplay wires kills, pickup and auto together', t => {
     assert.equal(packets.some(p => p.id === 200 || p.id === 214), false, 'and does not start a fight first');
   } finally { game.effects.close(); game.jump.close(); }
 });
+
+test('a drop inside a private dungeon copy stays in that copy', () => {
+  const h = setup({ queue: [0.99, 0.99, 0.99, 0, 0.5] });
+  const outside = h.player(1);
+  // A second player at the same tile of the same scene id, but inside a dungeon copy (world key '20001#7').
+  const inside = { ready: true, readyState: 1, role: { id: 2, name: 'P2', party: 1, level: 10, copper: 0, scene: 20001, x: 80, y: 20 } };
+  h.inventory.init(inside.role);
+  inside.entity = { id: 2, scene: 20001, place: '20001#7', x: 80, y: 20, peer: inside };
+  h.world.add(inside.entity);
+  h.packets.length = 0;
+  const [coin] = h.drops.killed(inside, h.monster({ entity: { scene: 20001, place: '20001#7' } }));
+  assert.equal(coin.place, '20001#7');
+  assert.ok(h.world.instances.get('20001#7').entities.has(coin.id), 'ground item lives in the copy');
+  assert.ok(!h.world.instances.get(20001)?.entities.has(coin.id), 'and not in the shared scene');
+  assert.ok(h.packets.some(p => p.id === 250 && p.ws === inside));
+  assert.ok(!h.packets.some(p => p.id === 250 && p.ws === outside), 'the shared scene never sees it');
+  h.advance(rules.protectMs + 1);
+  h.move(outside, coin.x, coin.y);
+  h.pick(outside, coin.id);
+  assert.equal(outside.role.copper, 0, 'a player outside the copy cannot pick it up');
+  h.move(inside, coin.x, coin.y);
+  h.pick(inside, coin.id);
+  assert.equal(inside.role.copper, 25);
+});

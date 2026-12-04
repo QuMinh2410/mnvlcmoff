@@ -444,6 +444,7 @@ wss.on("connection", (ws) => {
           delete r.meditating;
           gameplay.init(r);
           gameplay.death.login(r);
+          gameplay.instances.login(r);
           gameplay.self(ws);
           gameplay.sheet(ws);
           gameplay.catalog(ws);

@@ -42,7 +42,7 @@ module.exports = function pvp({ send, clients, world, scenes, roles, save, notic
   // '' when `ws` may hit `victim` now, otherwise the reason shown to the attacker.
   function reason(ws, victim) {
     const a = ws.role, v = victim?.role;
-    if (!v || victim === ws || !victim.ready || !victim.entity || v.scene !== a.scene || hp(v) <= 0) return "Mục tiêu không hợp lệ.";
+    if (!v || victim === ws || !victim.ready || !victim.entity || v.scene !== a.scene || (victim.entity.place ?? v.scene) !== (ws.entity?.place ?? a.scene) || hp(v) <= 0) return "Mục tiêu không hợp lệ.";
     if (scenes.get(a.scene)?.permitPvp === false) return NO_PK_MAP;
     const m = mode(a);
     if (m === 0) return MODES[0];
@@ -61,7 +61,7 @@ module.exports = function pvp({ send, clients, world, scenes, roles, save, notic
   function victim(ws, id) {
     if (!id || id === ws.role.id) return undefined;
     const peer = online(id);
-    return peer && peer.entity && peer.role.scene === ws.role.scene ? target(peer) : undefined;
+    return peer && peer.entity && peer.role.scene === ws.role.scene && (peer.entity.place ?? peer.role.scene) === (ws.entity?.place ?? ws.role.scene) ? target(peer) : undefined;
   }
   // Players an area skill may also catch: visible to the caster and allowed by the caster's mode and the map.
   function candidates(ws) {
