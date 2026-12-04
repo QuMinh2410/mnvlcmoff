@@ -34,6 +34,9 @@ class World {
   }
   show(observer, entity) {
     if (!observer.peer || observer === entity || observer.visible.has(entity)) return;
+    // A private entity (quest-spawns.cjs) is shown to its one owner observer only; it is never added
+    // to anyone else's visible set, so it stays out of their AOI, combat targets and observers().
+    if (entity.private !== undefined && entity.private !== observer) return;
     observer.visible.add(entity);
     // Entities with their own packets (ground items: S250/S251) bring their own show/hide.
     if (entity.show) entity.show(observer.peer); else this.enter(observer.peer,entity);

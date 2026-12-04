@@ -1,0 +1,29 @@
+{
+  "source": "LOCAL. The welfare protocol (điểm danh / quà online / quà đăng nhập) is decoded from the client (see docs/PROTOCOL-WELFARE.md), but the client ships no reward table: every reward, threshold and duration below is a LOCAL rule, like the EXP/coin/drop curves. All item ids are real catalog ids (inventory.cjs itemDefinitions). Rewards are small consumables/materials on purpose; never VIP gear.",
+  "sign": {
+    "note": "Điểm danh: one check-in per server-local day grants `daily`; the month's accumulated check-in count unlocks the `tiers`. Both reset on the server-local month.",
+    "daily": [{ "id": 900001, "count": 5 }, { "id": 900002, "count": 5 }],
+    "tiers": [
+      { "day": 3, "rewards": [{ "id": 2016, "count": 2 }] },
+      { "day": 7, "rewards": [{ "id": 2014, "count": 2 }] },
+      { "day": 15, "rewards": [{ "id": 9298, "count": 3 }] },
+      { "day": 28, "rewards": [{ "id": 9318, "count": 5 }] }
+    ]
+  },
+  "online": {
+    "note": "Quà online: `tiers` are granted automatically into the bag once the accumulated online time of the server-local day reaches `minutes` (the client says 'tự động đưa vào túi'). `logins` are total-login-day rewards, claimed by hand (LoginClaim).",
+    "tiers": [
+      { "minutes": 15, "rewards": [{ "id": 900001, "count": 10 }] },
+      { "minutes": 30, "rewards": [{ "id": 900002, "count": 10 }] },
+      { "minutes": 60, "rewards": [{ "id": 2016, "count": 3 }] },
+      { "minutes": 120, "rewards": [{ "id": 9298, "count": 2 }] }
+    ],
+    "logins": [
+      { "day": 1, "rewards": [{ "id": 900025, "count": 3 }] },
+      { "day": 2, "rewards": [{ "id": 2015, "count": 2 }] },
+      { "day": 3, "rewards": [{ "id": 2014, "count": 2 }] },
+      { "day": 5, "rewards": [{ "id": 9298, "count": 3 }] },
+      { "day": 7, "rewards": [{ "id": 9318, "count": 5 }] }
+    ]
+  }
+}

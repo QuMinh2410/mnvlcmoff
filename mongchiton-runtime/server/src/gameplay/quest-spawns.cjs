@@ -1,0 +1,127 @@
+// Quái theo nhiệm vụ (quest spawns). When a player holds a kill (kind 1) or collect (kind 3, with a
+// `drop.monsters` source) objective whose target monster is NOT already live on the current scene,
+// spawn that monster next to the player on a walkable tile, visible to that player only, and clean it
+// up when the quest ends, is handed in, the player leaves the scene, or logs out.
+//
+// This is NOT a wire feature — the client has no quest-spawn packet. It reuses the ordinary monster
+// actor (the same S103 row and combat path gameplay.dummy uses), so killing a quest spawn progresses
+// the quest and rolls its drop through the EXISTING pipeline (gameplay.killed → tasks.event → drops):
+// nothing new is added to the kill path.
+//
+// Data fidelity: only monsters with captured data (name/model/maxHp from resolved-data/
+// original-monsters.json) are ever spawned. A target with no verified data is skipped (reported).
+// Per-player visibility uses the entity.private field added to world.cjs (an entity with
+// `private` set to a player entity is shown to that observer alone), so normal spawning, AOI and the
+// entity.place dungeon model are untouched. See docs/PROTOCOL-QUEST-SPAWNS.md.
+const DEFAULT_VERIFY = (() => {
+  const orig = require('../../../resolved-data/original-monsters.json');
+  const byCfg = new Map();
+  for (const row of Object.values(orig.scenes).flat())
+    if (row.cfgId && row.model > 0 && row.maxHp > 0 && !byCfg.has(row.cfgId))
+      byCfg.set(row.cfgId, { cfgId: row.cfgId, name: row.name, level: row.level || 1, model: row.model, maxHp: row.maxHp, direction: row.direction || 0 });
+  return cfgId => byCfg.get(cfgId) || null;
+})();
+const FIRST_ID = 1_800_000_000, LAST_ID = 1_899_999_999;
+
+module.exports = function questSpawns({ send, world, collision, save = () => {}, actors, placeKey,
+  definitions = [], verify = DEFAULT_VERIFY, rewards = require('./monsters.cjs').rewards, effects = null,
+  now = Date.now }) {
+  const byId = new Map(definitions.map(d => [d.id, d]));
+  const removed = [];                 // despawned entities to re-sweep if a respawn timer re-adds them
+  const NONE = Object.freeze({});     // a private marker no observer can ever equal
+  let nextId = FIRST_ID;
+  const held = (r, id) => (r.inventory?.slots || []).filter(it => it.id === id && it.slot >= 100).reduce((n, it) => n + it.count, 0);
+
+  // The cfgIds this player still needs a monster for, gated to the current scene like the objective is.
+  function wanted(ws) {
+    const r = ws.role, active = r.tasks?.active || {}, out = new Map();
+    for (const [tid, t] of Object.entries(active)) {
+      const d = byId.get(Number(tid)); if (!d) continue;
+      d.objectives.forEach((o, i) => {
+        if (o.sceneId && o.sceneId !== r.scene) return;
+        if (o.kind === 1) { if ((t.counts?.[i] || 0) < o.need) out.set(o.id, o); }
+        else if (o.kind === 3 && o.drop?.monsters?.length) { if (held(r, o.id) < o.need) for (const c of o.drop.monsters) out.set(c, o); }
+      });
+    }
+    return out;
+  }
+  // A quest spawn is only needed when the target is not already a normal (non-quest) live monster here.
+  function normallyPresent(key, cfgId) {
+    for (const a of actors(key)?.values() || []) if (a.cfgId === cfgId && !a.questOwner) return true;
+    return false;
+  }
+  function freeTile(scene, x, y) {
+    const grid = collision?.maps?.get(scene); if (!grid) return null;
+    const taken = new Set([...(actors(scene)?.values() || [])].map(a => a.x + ':' + a.y));
+    for (let radius = 1; radius <= 7; radius++)
+      for (let dy = -radius; dy <= radius; dy++)
+        for (let dx = -radius; dx <= radius; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== radius) continue;
+          const px = x + dx, py = y + dy;
+          if (px < 1 || py < 1 || px >= grid.w - 1 || py >= grid.h - 1) continue;
+          if (grid.solid(px, py) || taken.has(px + ':' + py)) continue;
+          return { x: px, y: py };
+        }
+    return null;
+  }
+  function allocId(key) {
+    for (let i = 0; i < LAST_ID - FIRST_ID; i++) {
+      const id = nextId; nextId = nextId >= LAST_ID ? FIRST_ID : nextId + 1;
+      if (!actors(key)?.has(id) && !world.instances?.get(key)?.entities.has(id)) return id;
+    }
+    return nextId++;
+  }
+  function spawnOne(ws, cfgId) {
+    const key = placeKey(ws), r = ws.role, template = verify(cfgId);
+    if (!template) return null;                                   // no verified data → skip (reported)
+    const map = actors(key); if (!map) return null;
+    const spot = freeTile(r.scene, r.x, r.y); if (!spot) return null;
+    const d = rewards({ ...template, x: spot.x, y: spot.y, placement: 'quest-spawn' });
+    d.id = allocId(key); d.spawnX = spot.x; d.spawnY = spot.y; d.hp = d.maxHp; d.questOwner = ws;
+    d.entity = { id: d.id, actor: d, scene: r.scene, place: key, x: spot.x, y: spot.y, private: ws.entity,
+      write: w => w.u32(d.id).u8(3).str(d.name).i32(d.cfgId || 0).i32(d.model || 143).u8(0).u16(d.level ?? 1)
+        .i16(d.x).i16(d.y).u8(d.direction || 0).i32(d.hp).i32(d.maxHp).u8(d.hp <= 0 ? 1 : 0).u8(0).u16(0) };
+    map.set(d.id, d); world.add(d.entity);
+    return d;
+  }
+  function despawn(m) {
+    const key = m.entity.place;
+    actors(key)?.delete(m.id);
+    effects?.clear?.(m.entity);
+    m.entity.private = NONE;                    // a respawn timer re-add stays invisible to everyone
+    try { world.remove(m.entity); } catch { /* already gone */ }
+    removed.push({ m, until: now() + 7000 });
+  }
+
+  function reconcile(ws) {
+    if (!ws.ready || !ws.role || !ws.entity) { clear(ws); return; }
+    const key = placeKey(ws), mobs = (ws.questMobs ||= new Map()), need = wanted(ws);
+    // Drop spawns that are no longer wanted, in a different place, or whose owner entity changed.
+    for (const [cfgId, m] of [...mobs]) {
+      if (!need.has(cfgId) || m.entity.place !== key || normallyPresent(key, cfgId)) { despawn(m); mobs.delete(cfgId); }
+      else m.entity.private = ws.entity;        // keep bound to the current player entity
+    }
+    for (const cfgId of need.keys()) {
+      if (mobs.has(cfgId) || normallyPresent(key, cfgId)) continue;
+      const m = spawnOne(ws, cfgId); if (m) mobs.set(cfgId, m);
+    }
+  }
+  function clear(ws) {
+    for (const m of ws.questMobs?.values() || []) despawn(m);
+    ws.questMobs?.clear();
+  }
+  // If a death-respawn timer in gameplay re-adds a despawned quest mob, take it back out.
+  function sweep() {
+    const t = now();
+    for (let i = removed.length - 1; i >= 0; i--) {
+      const { m, until } = removed[i];
+      const inst = world.instances?.get(m.entity.place);
+      if (inst?.entities.get(m.entity.id) === m.entity) { try { world.remove(m.entity); } catch { /* */ } }
+      if (t >= until) removed.splice(i, 1);
+    }
+  }
+  function tick(ws) { reconcile(ws); sweep(); }
+  function logout(ws) { clear(ws); sweep(); }
+
+  return { tick, logout, reconcile, clear, wanted, spawnOne, despawn, mobs: ws => ws.questMobs };
+};

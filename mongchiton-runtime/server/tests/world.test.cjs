@@ -21,3 +21,17 @@ test('AOI enter/leave, late join, shared monster, scene isolation and removal', 
   assert.throws(()=>world.add(monster));
   world.remove(c);assert.equal(world.instances.has(2),false);
 });
+test('a private entity is shown to its one owner observer only (quest-spawns.cjs)', () => {
+  const events = [];
+  const world = new World({cellSize:10,radius:1,enter:(p,e)=>events.push(['enter',p,e.id]),leave:(p,e)=>events.push(['leave',p,e.id])});
+  const a={id:1,scene:1,x:10,y:10,peer:'a'}, b={id:2,scene:1,x:11,y:10,peer:'b'};
+  world.add(a);world.add(b);
+  const secret={id:9001,scene:1,x:10,y:10,private:a};  // private to observer a
+  world.add(secret);
+  // Only a sees the private entity; b never gets it in its visible set.
+  assert.deepEqual(world.observers(secret),['a']);
+  assert.equal(a.visible.has(secret),true);
+  assert.equal(b.visible.has(secret),false);
+  assert.ok(events.some(e=>e.join()==='enter,a,9001'));
+  assert.ok(!events.some(e=>e.join()==='enter,b,9001'));
+});

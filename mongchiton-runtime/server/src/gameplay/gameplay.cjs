@@ -6,6 +6,7 @@ const { requiredExp, reward } = require("./progression.cjs");
 const itemBuffRules = require("./item-buffs.cjs");
 const DUMMY_MAX_HP = 2_000_000_000;
 const { passiveStats, drainAmount, level: skillLevel } = require("../combat/skill-stats.cjs");
+const combatPower = require("./combat-power.cjs");
 const byId = new Map(definitions.map((d) => [d.id, d]));
 module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, landing = () => null, trainingDummy = !scenes.size, createRole = null }) {
   const dummies = new Map();
@@ -144,6 +145,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     resources,
     // Gear with a known model changes the S116 look (appearance.cjs gearLooks).
     look: ws => { const look = w => { w.u32(ws.role.id); require('./appearance.cjs').write(w, ws.role); }; if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look); else send(ws, 116, look); },
+    // Publisher-authoritative per-scene shop lists when the optional layer is present (docs/PUBLISHER-DATA.md).
+    publisherShops: require("../data/publisher.cjs").shops,
   });
   const meridian = require("./meridian.cjs")({
     send,
@@ -167,7 +170,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     onChange:ws=>{sheet(ws);self(ws);resources(ws);jump.state(ws);send(ws,614,w=>w.u16(movementSpeed(ws)));if(ws.entity)for(const peer of world.observers(ws.entity)){send(peer,116,w=>{w.u32(ws.role.id);require("./appearance.cjs").write(w,ws.role)});}}
   });
   const tasks = require("./tasks.cjs")({send,save,scenes,reward,inventory,onChange:ws=>{sheet(ws);self(ws);}});
-  const drops = require("./drops.cjs")({send,world,save,collision,notice,members:ws=>social.members(ws),grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);inventory.snapshot(ws);}});
+  const drops = require("./drops.cjs")({send,world,save,collision,notice,members:ws=>social.members(ws),grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);inventory.snapshot(ws);},questDrops:require("../data/publisher.cjs").questDrops});
   // Systems read out of the original client; each one's protocol and provenance is in docs/PROTOCOL-*.md.
   const refreshAll = ws => { sheet(ws); self(ws); inventory.snapshot(ws); };
   const roleById = id => roles().find(r => r.id === id);
@@ -237,6 +240,17 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const thienPhu = require("./thien-phu.cjs")({send,save});
   const yuanpan = require("./yuanpan.cjs")({send,save,grant:(r,id,n)=>inventory.grant(r,id,n),onChange:ws=>inventory.snapshot(ws)});
   const vanBao = require("./van-bao.cjs")({send,save});
+  // Bế Quan (biguan): passive seclusion cultivation (mirrored build). Shares packet 740 (system 4)
+  // with the Mạch family; claimed for exp (progression.reward) + chân khí (r.zhenqi). docs/PROTOCOL-BE-QUAN.md.
+  const biguan = require("./biguan.cjs")({send,save,reward,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
+  // Thoại trong game (voice): recorded push-to-talk clips relayed over chat channels. docs/PROTOCOL-THOAI.md.
+  const voice = require("./voice.cjs")({send,clients,save});
+  // Phúc lợi (điểm danh / quà online / giftcode), read out of the client; see docs/PROTOCOL-WELFARE.md.
+  const welfare = require("./welfare.cjs")({send,save,roles,grant:(r,id,n)=>inventory.grant(r,id,n),
+    onChange:ws=>{sheet(ws);self(ws);inventory.snapshot(ws);inventory.wallet(ws);}});
+  // Quái theo nhiệm vụ (server-side only, no client packet); see docs/PROTOCOL-QUEST-SPAWNS.md.
+  const questSpawns = require("./quest-spawns.cjs")({send,world,collision,save,effects,
+    actors:key=>dummies.get(key),placeKey:ws=>where(ws),definitions:tasks.definitions});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -310,6 +324,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       dodge: Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3])*(status(r,53023)?.8:1)*(active(58002)?.75:1)),
     });
   }
+  // Lực chiến (combat power): a single rankable number from the same stats() the server computes,
+  // weighted by a LOCAL formula (combat-power.cjs). Used by the ranking "Lực chiến" board so the client
+  // shows the player's own power and other players' power (inspect). docs/PROTOCOL-LUC-CHIEN.md.
+  function power(r) { return combatPower.compute(r, stats(r)); }
   function resources(ws) {
     send(ws,212,w=>w.i32(mana(ws)).i32(stats(ws.role).mp));
     send(ws,822,w=>w.i32(jump.pp(ws)).i32(stats(ws.role).pp));
@@ -589,6 +607,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (thienPhu.handle(ws, id, b)) return true;
     if (yuanpan.handle(ws, id, b)) return true;
     if (vanBao.handle(ws, id, b)) return true;
+    if (biguan.handle(ws, id, b)) return true;
+    if (voice.handle(ws, id, b)) return true;
+    if (welfare.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -779,6 +800,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     social.tick(ws);
     unlocks.tick(ws);
     combo.tick(ws);
+    welfare.tick(ws);                             // quà online: accrue online time, auto-grant tiers
+    questSpawns.tick(ws);                          // spawn/clean quest monsters absent from the scene
     const langba=require('../movement/jump-appearance.cjs').flags(ws.role);
     if(ws.lastJumpAppearance!==langba)syncJumpAppearance(ws);
     const buffs = ws.role.combat?.buffs;
@@ -823,9 +846,13 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     instances, activity, flying,
     doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao,
     resources,
+    power,
     runtime, movementSpeed, jump,
     drops,
     unlocks,
     equipUpgrade,
+    biguan, voice,
+    welfare,
+    questSpawns,
   };
 };

@@ -1,0 +1,52 @@
+# Quái & đồ rơi theo nhiệm vụ — quest spawns & quest drops
+
+Server module: `server/src/gameplay/quest-spawns.cjs`. There is **no client packet** for this: the
+client has no quest-spawn message. A quest spawn is an ordinary monster actor — the same S103 AOI row
+and combat path `gameplay.dummy` produces — so nothing new rides the wire and nothing new is added to
+the kill path.
+
+## Quest spawns
+
+When a player holds a **kill** (kind 1) or **collect** (kind 3 with a `drop.monsters` source)
+objective whose target monster is **not already live on the current scene**, the server spawns that
+monster next to the player on a walkable tile, visible to that player only, and removes it when the
+quest ends (count met, hand-in, abandon), the player leaves the scene, or logs out.
+
+- **Scene gate.** A spawn is only created when the player stands on the objective's `sceneId` (where a
+  kill or collect actually counts — `tasks.cjs event()` ignores kills on the wrong scene). For the
+  shipped `server/data/tasks.json` this never fires: `story-tasks.test.cjs` asserts every kill/collect
+  target is already a monster of its own scene, so the monster is already there. The feature is the
+  safety net for a quest whose target is missing from its scene; it is proven with synthetic quests in
+  `server/tests/quest-spawns.test.cjs`.
+- **Data fidelity.** Only monsters with captured data (name / model / maxHp, from
+  `resolved-data/original-monsters.json`) are ever spawned, through `monsters.rewards` for the local
+  EXP/coin formula. A target with no verified data is skipped — never invented.
+- **Per-player visibility.** The spawn's entity carries `private = <owner player entity>`. `world.cjs`
+  `show()` was given one additive, backward-compatible guard: an entity whose `private` is set is added
+  to that one observer's visible set only, so it stays out of everyone else's AOI, combat targets and
+  `observers()`. No existing entity sets `private`, so normal spawning, AOI and the `entity.place`
+  dungeon model are untouched (`world.test.cjs` covers the guard).
+- **Ids** use a dedicated range `1_800_000_000 .. 1_899_999_999`, clear of normal monsters
+  (`10_000_000+`), players and ground items (`1.9e9+`).
+- **Lifecycle.** The spawn is a normal actor, so killing it runs the ordinary
+  `gameplay.killed → tasks.event + drops.killed` path (quest progress, EXP, loot) and the ordinary 5 s
+  respawn while the quest is still active. On cleanup the entity is removed from the scene's actor map
+  and the world; if a pending respawn timer re-adds it, its `private` is flipped to a sentinel (nobody
+  sees it) and a short sweep takes it back out.
+
+## Quest drops
+
+Quest drops already exist in the project and are driven entirely by `server/data/tasks.json`'s
+objective `drop` field (`{ "monsters": [cfgId…], "chance": 0..1 }`). `tasks.cjs event()` rolls the
+collect item for the player who lands the kill of a named monster, at the configured chance, on the
+objective's scene — see `tasks.cjs` and the `story-tasks.test.cjs` end-to-end case. A quest spawn
+simply feeds that same mechanism: kill the spawned monster and the collect item rolls for the questing
+player. This task did not rewrite that into a competing ground-item path: the kill hook
+(`gameplay.killed`) is append-only, `event()` has no corpse position to place a ground item at, and the
+existing grant-on-kill behaviour is locked by `tasks.test.cjs` and `story-tasks.test.cjs`.
+
+## Wiring
+
+`quest-spawns.cjs` is a factory wired in `gameplay.cjs` (constructed with `actors`/`placeKey`/the task
+`definitions`, `tick` appended to the per-player tick, exported). `app.cjs` calls `questSpawns.logout`
+on socket close. No codec change (no wire packets).

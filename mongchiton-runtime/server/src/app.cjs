@@ -333,7 +333,12 @@ const world = new World({
   leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
 });
 const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"),sceneMapLayerDirs);
-const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send });
+// Move-speed guard: bounds the walk rate to the player's server-known move speed (gameplay.movementSpeed,
+// read lazily so it sees mounts/slow). walk-guard repositions anything faster. docs/PROTOCOL-MOVE-SPEED.md.
+const speedGuard = require("./movement/move-speed-guard.cjs").createSpeedGuard({ speed: ws => gameplay.movementSpeed(ws) });
+const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send, speedGuard });
+// Dead-actor packet policy: while a player is dead, gameplay mutations are rejected. docs/PROTOCOL-DEAD-ACTOR.md.
+const deadPolicy = require("./gameplay/dead-policy.cjs")({ send });
 const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint, createRole });
 // Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
 function landingPoint(sceneId) {
@@ -356,7 +361,7 @@ function transferScene(ws,sceneId) {
 }
 const titles = require("./gameplay/titles.cjs")({send,roles:()=>db.roles,clients,save});
 const titleTimer=setInterval(()=>titles.sync(),2000);titleTimer.unref();
-const ranking = require("./gameplay/ranking.cjs")({send, roles:()=>db.roles, clients, writeItem:gameplay.inventory.writeItem});
+const ranking = require("./gameplay/ranking.cjs")({send, roles:()=>db.roles, clients, writeItem:gameplay.inventory.writeItem, power:r=>gameplay.power(r)});
 const appearance=require("./gameplay/appearance.cjs");
 let accounts;
 const admin = require("./admin/http.cjs")({
@@ -382,7 +387,8 @@ const admin = require("./admin/http.cjs")({
     for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
       gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
       gameplay.arena, gameplay.huashan, gameplay.flying, gameplay.amulet, gameplay.feast, gameplay.luckycard,
-      gameplay.doiPhai, gameplay.honHoan, gameplay.lucLong, gameplay.thienPhu, gameplay.yuanpan, gameplay.vanBao]) m.login(ws);
+      gameplay.doiPhai, gameplay.honHoan, gameplay.lucLong, gameplay.thienPhu, gameplay.yuanpan, gameplay.vanBao,
+      gameplay.welfare]) m.login(ws);
     const look = w => { w.u32(r.id); appearance.write(w, r); };
     if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look);
     else send(ws, 116, look);
@@ -432,6 +438,7 @@ wss.on("connection", (ws) => {
     clients.delete(ws);
     if(ws.role)gameplay.social.logout(ws);
     if(ws.role)for(const m of [gameplay.mentor,gameplay.wedding,gameplay.arena,gameplay.huashan])m.logout(ws);
+    if(ws.role)gameplay.questSpawns.logout(ws);
     gameplay.meditation.stop(ws);
     gameplay.jump.stop(ws);
     gameplay.death.stop(ws);
@@ -507,6 +514,8 @@ wss.on("connection", (ws) => {
         }
         if (titles.handle(ws, id, b)) continue;
         if (ranking(ws, id, b)) continue;
+        // A dead player may only read/panel/chat/revive: reject gameplay mutations centrally.
+        if (gameplay.death.dead(ws) && deadPolicy.blocks(id)) { deadPolicy.reject(ws, id); continue; }
         if (gameplay.handle(ws, id, b)) continue;
         // Local world travel costs 1 tpoint. Quote and charge use the same fee.
         if (id === 2040) {
@@ -568,6 +577,7 @@ wss.on("connection", (ws) => {
           // Newer-build 29ee050459b0 ADD-SAFE panels; each pushes only if the role uses it (dormant for the mirror).
           for (const m of [gameplay.doiPhai, gameplay.honHoan, gameplay.lucLong, gameplay.thienPhu, gameplay.yuanpan, gameplay.vanBao]) m.login(ws);
           gameplay.inventory.qualities(ws);              // S1442: item quality colours (docs/ITEM-ASSETS.md)
+          gameplay.welfare.login(ws);                    // Phúc lợi: count the login day, push the Hint dots
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;
         }

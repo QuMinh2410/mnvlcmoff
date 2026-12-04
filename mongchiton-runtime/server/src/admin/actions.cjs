@@ -20,6 +20,9 @@ const lucLongState = require('../gameplay/luc-long.cjs');
 const thienPhuState = require('../gameplay/thien-phu.cjs');
 const yuanpanState = require('../gameplay/yuanpan.cjs');
 const vanBaoState = require('../gameplay/van-bao.cjs');
+// Mirrored-build features read out of this client's chunks.
+const biguanState = require('../gameplay/biguan.cjs');
+const voiceState = require('../gameplay/voice.cjs');
 const partyChangeRules = require('../../data/party-change.json');
 const kungfuTable = require('../../../resolved-data/client-data/kungfu.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
@@ -64,7 +67,10 @@ const wearable = d => d.kind === 2 && d.position >= 1 && d.position < CHAR_SLOTS
 const power = d => (d.attack || 0) + (d.defence || 0) + (d.hp || 0) + (d.crit || 0) + (d.dodge || 0);
 function bySlot(rows) {
   const best = new Map();
-  for (const d of rows) if (power(d) > power(best.get(d.position) ?? { })) best.set(d.position, d);
+  // One piece per slot, the strongest. Forge-based gear (e.g. publisher prestige equipment) can carry
+  // zero base power — its strength is in preset stars/opts — so keep the first seen for a slot and only
+  // replace it when a strictly stronger piece appears, rather than requiring power > 0.
+  for (const d of rows) { const prev = best.get(d.position); if (!prev || power(d) > power(prev)) best.set(d.position, d); }
   return [...best.values()].sort((a, b) => a.position - b.position);
 }
 const GEAR_SETS = [
@@ -685,6 +691,26 @@ function title(r, b) {
   return 'Đã cập nhật danh hiệu: ' + done.join(', ') + '.';
 }
 
+// Phúc lợi: inspect/reset the persistent welfare state on the role (role.welfare). Operators can
+// reset điểm danh (so the player may check in again this month), reset the quà-online accumulator,
+// clear every redeemed giftcode, or clear one code so it can be redeemed again. Nothing here grants
+// items; the player claims through the normal welfare packets afterwards.
+function welfare(r, b) {
+  const w = (r.welfare ||= { sign: { month: '', mask: 0, claimed: {} },
+    online: { day: '', seconds: 0, tiers: {}, loginDate: '', loginTotal: 0, logins: {} }, codes: {} });
+  const done = [];
+  if (b.resetSign === true) { w.sign = { month: '', mask: 0, claimed: {} }; done.push('đã đặt lại điểm danh'); }
+  if (b.resetOnline === true) { w.online = { day: '', seconds: 0, tiers: {}, loginDate: '', loginTotal: 0, logins: {} }; done.push('đã đặt lại quà online'); }
+  if (b.clearCodes === true) { w.codes = {}; done.push('đã xóa toàn bộ giftcode đã nhận'); }
+  if (typeof b.clearCode === 'string' && b.clearCode.trim()) {
+    const code = b.clearCode.trim().toUpperCase();
+    if (w.codes) delete w.codes[code];
+    done.push(`đã mở lại giftcode ${code}`);
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi phúc lợi nào.');
+  return 'Phúc lợi: ' + done.join(', ') + '.';
+}
+
 // Hộ Thân Phù: set the worn grade, the legendary refine and (optionally) fill it with top Xá Lợi.
 function amulet(r, b) {
   const grade = int(b.grade, 0, amuletState.MAX_GRADE, 'Cấp Hộ Thân Phù');
@@ -769,8 +795,31 @@ function vanBao(r, b) {
   return `Vạn Bảo Các: ${v.picks.length} lệnh đang đặt.`;
 }
 
+// Bế Quan (biguan): set how much seclusion time has accrued, or reset the accumulator. The reward
+// (exp + chân khí) is derived from the accrued seconds at claim time, so this is the one lever.
+function biguan(r, b) {
+  if (b.reset === true) { delete r.biguan; return 'Đã đặt lại Bế Quan (chưa tích lũy).'; }
+  const max = biguanState.packets.MAX_SECONDS;
+  const sec = b.full === true ? max : int(b.seconds, 0, max, 'Số giây bế quan');
+  biguanState.init(r).startAt = Date.now() - sec * 1000;
+  return `Bế Quan → đã tích lũy ${sec}/${max} giây.`;
+}
+
+// Thoại trong game: clear a character's voice-mute list (the only persistent voice role state).
+function voice(r, b) {
+  const v = voiceState.init(r);
+  if (b.clearMutes === true) {
+    const n = v.muted.length;
+    v.muted = [];
+    return `Đã xóa danh sách chặn thoại (${n} người).`;
+  }
+  return `Chặn thoại: ${v.muted.length} người. Dùng { clearMutes: true } để xóa.`;
+}
+
 const ACTIONS = {
   basic: { run: basic, live: true },
+  biguan: { run: biguan, live: true },
+  voice: { run: voice, live: true },
   sect: { run: sect, live: true },
   'hon-hoan': { run: honHoan, live: true },
   'luc-long': { run: lucLong, live: true },
@@ -805,6 +854,7 @@ const ACTIONS = {
   'mount-gear-remove': { run: removeMountGear, live: true },
   vip: { run: vip, live: true },
   title: { run: title, live: true },
+  welfare: { run: welfare, live: true },
 };
 
 module.exports = {

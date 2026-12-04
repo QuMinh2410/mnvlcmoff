@@ -1,9 +1,15 @@
-// Original client ranking protocol (chunk-D2HUG73V).
-const boards = [
-  {id:6,name:'Đẳng cấp',column:'Cấp',value:r=>r.level||1},
-  {id:7,name:'Tài phú',column:'Đồng',value:r=>r.copper||0},
-];
-module.exports = ({send,roles,clients,writeItem}) => {
+// Original client ranking protocol (chunk-D2HUG73V): request Catalog 500 / List 501 / Stats 502 /
+// Player 503 (opcodes 0x1f4..0x1fb) -> response Catalog 510 / List 511 / Stats 512 / Player 513 /
+// Equip 1780 (0x1fe.., 0x6f4). The List row reader is {id:i32, name:str, value:f64, rank:u16,
+// guild:str}; Lực chiến (combat power) rides that f64 `value` column on its own board.
+module.exports = ({send,roles,clients,writeItem,power=()=>0}) => {
+  const boards = [
+    {id:6,name:'Đẳng cấp',column:'Cấp',value:r=>r.level||1},
+    {id:7,name:'Tài phú',column:'Đồng',value:r=>r.copper||0},
+    // Lực chiến: computed server-side (combat-power.cjs) from the same stats() the server already
+    // calculates; the client only ever displays a supplied power number. docs/PROTOCOL-LUC-CHIEN.md.
+    {id:8,name:'Lực chiến',column:'Lực chiến',value:r=>power(r)},
+  ];
   function ranked(type, self, scope=0) {
     const board=boards.find(b=>b.id===type);
     if(!board)return [];
