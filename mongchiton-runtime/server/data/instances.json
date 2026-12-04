@@ -1,6 +1,6 @@
 {
-  "_source": "Scene IDs, names, floor chains and the next-floor portal (16,15) come from resolved-data/world.json and resolved-data/volamcm/scenes.json (portals with enable:false until a floor is cleared). NPC 1656 'Truyền Tống' (nickname 'Hàng ngày', talk 'Thiếu hiệp muốn ta đưa đến phó bản chăng?') stands in 20002 at (59,67). The NPC function id 16 and the instance type ids 2 (Thiên Quan) come from the client (main.js vU=0x10; ranking labels 'Đua tốc Thiên Quan' id 2). Monsters are whatever gameplay/monsters.cjs already spawns for each floor from verified data.",
-  "_local": "LOCAL RULES, no original table: levelMin, daily, lifeMinutes, askSecs, countdownSecs (the client's own default is 5), closeAfterClearSecs, reward, des, openTime and the ids >= 100. Boss-dungeon levelMin is the 'level' label of the boss's home field map in world.json (e.g. Hoắc Đô / Đại Thắng Quan 'Cấp 10-20').",
+  "_source": "Scene IDs, names, floor chains and the next-floor portals come from resolved-data/world.json and resolved-data/volamcm/scenes.json (portals with enable:false until a floor is cleared). NPC 1656 'Truyền Tống' (nickname 'Hàng ngày', talk 'Thiếu hiệp muốn ta đưa đến phó bản chăng?') stands in 20002 at (59,67). The NPC function id 16 and the instance type ids 2 (Thiên Quan) come from the client (main.js vU=0x10; ranking labels 'Đua tốc Thiên Quan' id 2). Monsters are whatever gameplay/monsters.cjs already spawns for each floor from verified data. The multi-floor chains Doanh Trại (babaililianying1/2, 20 floors, next portals (86,29) odd / (79,46) even), Mê Cung (migong, 16 floors, next portal (40,26)) and Tàng Kinh Các (cangjingge/cangjinggeshangceng, 10 floors from the 29ee050459b0 scene layer, next portals (75,31) floors 1-7 / (100,36) floors 8-9) are the remaining fubenType:1 chains with enable:false next-floor gates and a single Tương Dương exit. isFuben=false scenes (e.g. 20203 Phỉ Địa, 20208 Tịnh Địa) and activity/PvP fubens served by other systems (20197 Chiến trường liên server -> huashan, 20215/20222 -> arena) are deliberately not listed here.",
+  "_local": "LOCAL RULES, no original table: levelMin, daily, lifeMinutes, askSecs, countdownSecs (the client's own default is 5), closeAfterClearSecs, reward, des, openTime and the ids >= 100. Boss-dungeon levelMin is the 'level' label of the boss's home field map in world.json (e.g. Hoắc Đô / Đại Thắng Quan 'Cấp 10-20'). 'nexts' gives the per-floor next-floor portal [x,y] (null on the final floor) for chains whose gate moves between floors; 'next' is the uniform form. 'monsters' tags the verified spawn source per chain: 'reference-pack' (volamcm monster-points; some floors have no points and stay empty-but-traversable) or 'none-verified' (no monster data in any source: enterable, traversable and exitable only).",
   "npc": { "id": 1656, "scene": 20002, "func": 16, "funcName": "Truyền tống phó bản" },
   "askSecs": 20,
   "countdownSecs": 5,
@@ -20,6 +20,17 @@
     { "id": 109, "name": "Chung Nam Lâm", "floors": [20207], "levelMin": 70, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 14000, "copper": 3500 }, "des": "Hạ Triệu Chí Kính ở Chung Nam Lâm." },
     { "id": 110, "name": "Cổ Mộ Thất", "floors": [20209], "levelMin": 70, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 14000, "copper": 3500 }, "des": "Hạ Lý Mạc Sầu trong Cổ Mộ Thất." },
     { "id": 111, "name": "Hang Tuyết Hổ", "floors": [20210], "levelMin": 90, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 18000, "copper": 4500 }, "des": "Hạ Bạch Hổ trong Hang Tuyết Hổ." },
-    { "id": 112, "name": "Hoa Sơn Lâm", "floors": [20211], "levelMin": 90, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 18000, "copper": 4500 }, "des": "Hạ Kim Luân Pháp Vương ở Hoa Sơn Lâm." }
+    { "id": 112, "name": "Hoa Sơn Lâm", "floors": [20211], "levelMin": 90, "daily": 2, "lifeMinutes": 30, "reward": { "exp": 18000, "copper": 4500 }, "des": "Hạ Kim Luân Pháp Vương ở Hoa Sơn Lâm." },
+    { "id": 113, "name": "Doanh Trại", "floors": [20060, 20110, 20061, 20111, 20062, 20112, 20063, 20113, 20064, 20114, 20065, 20115, 20066, 20116, 20067, 20117, 20068, 20118, 20069, 20119],
+      "nexts": [[86, 29], [79, 46], [86, 29], [79, 46], [86, 29], [79, 46], [86, 29], [79, 46], [86, 29], [79, 46], [86, 29], [79, 46], [86, 29], [79, 46], [86, 29], [79, 46], [86, 29], [79, 46], [86, 29], null],
+      "levelMin": 30, "daily": 1, "lifeMinutes": 60, "reward": { "exp": 24000, "copper": 6000 }, "monsters": "reference-pack",
+      "des": "Vượt 20 tầng Doanh Trại (Bát Bách Lý Liên Doanh). Hạ hết quái trên mỗi tầng để mở cổng sang tầng sau." },
+    { "id": 114, "name": "Mê Cung", "floors": [20033, 20177, 20178, 20179, 20180, 20181, 20182, 20183, 20184, 20185, 20186, 20187, 20188, 20189, 20190, 20191],
+      "next": { "x": 40, "y": 26 }, "levelMin": 40, "daily": 1, "lifeMinutes": 60, "reward": { "exp": 20000, "copper": 5000 }, "monsters": "reference-pack",
+      "des": "Vượt 16 tầng Mê Cung. Hạ hết quái trên mỗi tầng để mở cổng sang tầng sau." },
+    { "id": 115, "name": "Tàng Kinh Các", "floors": [20231, 20232, 20233, 20234, 20235, 20236, 20237, 20238, 20239, 20240],
+      "nexts": [[75, 31], [75, 31], [75, 31], [75, 31], [75, 31], [75, 31], [75, 31], [100, 36], [100, 36], null],
+      "levelMin": 50, "daily": 1, "lifeMinutes": 60, "reward": { "exp": 10000, "copper": 2500 }, "monsters": "none-verified",
+      "des": "Vượt 10 tầng Tàng Kinh Các. Không có dữ liệu quái gốc nên các tầng để trống; đi vào cổng để sang tầng sau." }
   ]
 }

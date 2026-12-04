@@ -25,7 +25,9 @@ const MODE_LENH = 3, GUARDS = new Set([2456, 2457]);
 module.exports = function instances({ send, clients, save, world, scenes, collision, team = () => null,
   actors = () => null, drop = () => {}, reward = () => 0, stop = () => {}, alive = () => true,
   data = catalog, now = () => Date.now() }) {
-  const npc = data.npc, defs = data.dungeons;
+  // Only offer dungeons whose every floor scene is actually loaded, so a chain that lives in an
+  // optional scene layer (e.g. Tàng Kinh Các, build 29ee050459b0) is dropped cleanly when absent.
+  const npc = data.npc, defs = data.dungeons.filter(d => d.floors.every(f => scenes.has(f)));
   const byMap = new Map(defs.map(d => [d.floors[0], d]));
   const floorScenes = new Set(defs.flatMap(d => d.floors));
   const runs = new Map(), asks = new Map();
@@ -53,9 +55,13 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
     return { x: origin.x, y: origin.y };
   }
   const exits = (def, sceneId) => (scenes.get(sceneId)?.trans || []).filter(t => !def.floors.includes(t.target));
+  // The closed gate to the next floor for floor index `i`. `nexts` (one [x,y] per floor, null on the
+  // last) wins over a single uniform `next`; both are the enable:false next-floor portals from
+  // volamcm/scenes.json. Thiên Quan uses a uniform next; Doanh Trại/Tàng Kinh Các vary by floor.
+  const nextAt = (def, i) => def.nexts ? (Array.isArray(def.nexts[i]) ? { x: def.nexts[i][0], y: def.nexts[i][1] } : null) : (def.next || null);
   // Players arrive two tiles clear of the floor's portals, next to the way out.
-  function arrival(def, sceneId) {
-    const portals = [...(scenes.get(sceneId)?.trans || []), ...(def.next ? [def.next] : [])];
+  function arrival(def, sceneId, nextPoint) {
+    const portals = [...(scenes.get(sceneId)?.trans || []), ...(nextPoint ? [nextPoint] : [])];
     const scene = scenes.get(sceneId), origin = exits(def, sceneId)[0] || { x: Math.floor((scene?.w || 2) / 2), y: Math.floor((scene?.h || 2) / 2) };
     return walkable(sceneId, origin, portals, 2);
   }
@@ -101,9 +107,11 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
   }
   function ports(ws) {
     const run = runs.get(ws.place?.run);
-    if (!run || !run.def.next || ws.place.floor >= run.def.floors.length - 1) return;
-    const f = floor(run, ws.place.floor), to = scenes.get(run.def.floors[f.index + 1]);
-    send(ws, S.ports, w => w.i32(f.scene).u8(1).i32(f.scene * 10 + 1).i16(run.def.next.x).i16(run.def.next.y)
+    if (!run || ws.place.floor >= run.def.floors.length - 1) return;
+    const f = floor(run, ws.place.floor), next = nextAt(run.def, f.index);
+    if (!next) return;
+    const to = scenes.get(run.def.floors[f.index + 1]);
+    send(ws, S.ports, w => w.i32(f.scene).u8(1).i32(f.scene * 10 + 1).i16(next.x).i16(next.y)
       .str(to?.name || '').u8(f.cleared ? 1 : 0));
   }
   const inside = run => [...run.members].map(online).filter(ws => ws?.place?.run === run.id);
@@ -138,7 +146,7 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
     r.dungeon = { run: run.id, id: run.def.id, home: { scene: r.scene, x: r.x, y: r.y } };
     run.members.add(r.id);
     const f = floor(run, index);
-    warp(ws, f.scene, arrival(run.def, f.scene), f.place);
+    warp(ws, f.scene, arrival(run.def, f.scene, nextAt(run.def, index)), f.place);
   }
   function start(def, members, teamId) {
     const run = { id: nextRun++, def, team: teamId ?? null, start: now(), life: def.lifeMinutes * 60000, floors: [], members: new Set(), done: false, closeAt: 0 };
@@ -211,13 +219,13 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
     const f = floor(run, ws.place.floor);
     if (!f.cleared) { notice(ws, 'Cổng chưa mở. Hãy tiêu diệt hết quái trên tầng này.'); return; }
     const next = floor(run, f.index + 1);
-    warp(ws, next.scene, arrival(run.def, next.scene), next.place);
+    warp(ws, next.scene, arrival(run.def, next.scene, nextAt(run.def, next.index)), next.place);
   }
   function portal(ws, x, y) {
     const run = runs.get(ws.place.run), r = ws.role;
     if (!run || !ws.ready) return;
-    const last = ws.place.floor >= run.def.floors.length - 1, next = run.def.next;
-    if (next && !last && near({ x, y }, next.x, next.y, 1) && near(r, next.x, next.y, 1)) return advance(ws, run);
+    const last = ws.place.floor >= run.def.floors.length - 1, next = last ? null : nextAt(run.def, ws.place.floor);
+    if (next && near({ x, y }, next.x, next.y, 1) && near(r, next.x, next.y, 1)) return advance(ws, run);
     const exit = exits(run.def, r.scene).find(t => near({ x, y }, t.x, t.y, 1) && near(r, t.x, t.y, 1));
     if (exit) leave(ws, true, 'Đã rời phó bản.');
   }
@@ -268,7 +276,15 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
   }
   function tick(ws) {
     if (now() - swept >= 250) { swept = now(); sweep(); }
-    if (ws?.ready && ws.place && !ws.placeAnnounced && runs.has(ws.place.run)) { ws.placeAnnounced = true; state(ws); ports(ws); }
+    if (ws?.ready && ws.place && !ws.placeAnnounced && runs.has(ws.place.run)) {
+      ws.placeAnnounced = true;
+      const run = runs.get(ws.place.run), f = floor(run, ws.place.floor);
+      // A floor the verified data leaves empty is already clear on arrival: open its gate, and on the
+      // final floor finish the run, so data-less chains (e.g. Tàng Kinh Các) still complete.
+      total(f);
+      if (!f.resolved && f.total === 0) { f.resolved = true; clear(run, f); }
+      state(ws); ports(ws);
+    }
   }
   // Before the first S102 of a login: nobody wakes up inside a dungeon copy.
   function login(r) {
