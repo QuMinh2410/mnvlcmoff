@@ -113,7 +113,7 @@ added the day one is captured.
 | Item | Before | Now |
 | --- | --- | --- |
 | Instance quality byte (S241 bag and body, trade, mail, stall, ranking: `writeItem`) | always 0 | the instance's own quality, else the catalog quality |
-| S1442 DefMore | never sent | sent after S240/S1660 with the quality of every definition that has one |
+| S1442 DefMore | never sent | sent at scene ready (C2) and after every C1663 definition refresh, with the quality of every definition that has one. It is kept out of the login burst, whose packet order `protocol.test.cjs` pins |
 | C269 description | Kỳ Trân Các text only | falls back to the table text (mentor, prestige, bow history, flute text) |
 | Big icon of 9102 and 9103 | small icon id, which has no big file | `dazuo.json` big icons 3753 and 3755 |
 | Ground drop avatar | `drop-rules.json itemAvatar` (0) | definition `ground` model, else the catalog default, else `itemAvatar` |
@@ -147,13 +147,102 @@ Source tags: `capture:S240` / `capture:S851` (the original server's packets, cap
 site), `table:client-data/<file>#<path>` (decrypted tables), `build:29ee050459b0` (rows only the newer
 live build carries, kept in `resolved-data/item-assets-live.json`).
 
-## 6. Mirror additions
+### What the server sends compared with what the client can show
 
-`fetch-assets.cjs` accepted model ids only below one million, so the Phong Lôi and Huyết mounts in
-`mountfight.json` (models 777834xxx and 77783xxx) were never fetched. It now accepts model ids up to
-2³¹. That added 44 avatar files (117 MB). The three money piles came from item-assets.json's `ground`
-block.
+| The client can show | The server sends |
+| --- | --- |
+| Body, `midm` body while riding | S103 body from the class and sex (unchanged) |
+| Mount (kind 2) | yes, from the mount system |
+| Fighting mount and its skin (kinds 30, 56) | yes, from the mount system |
+| Hoa Sơn sword (kind 1) | yes, from `huashan.json` |
+| Whole-body costume (kind 8), riding weapons (kinds 9-12), back layers (kinds 3-5), aura and sit effects (kinds 6, 7) | only through a definition `look`. No catalog item has one yet, because no source ties an item to a kind |
+| Meridian orbs (kinds 40-43) | from the meridian system |
+| Quality colour of names, borders and ground labels | yes: the instance byte, S1442 and the S250 label |
+| Big icon in tooltips | yes, where a table gives one (`iconBig`) |
+| Item model on the ground | no: S250 `avatar` stays 0 for items because no source names one. Money piles are drawn by the client |
+| Forge stars, gems and hammer state in the tooltip | yes, in the instance record. The client draws no glow for them |
+| Titles over the head | from the title system (art, not avatars) |
 
-## 7. Counts
+To make a worn item or costume show, give its definition `look: { kind, avatar }`. `appearance.cjs`
+adds it to S116 when no other system already fills that kind, and `inventory.cjs` re-sends S116 to
+the wearer and the observers on equip and unequip. `server/tests/item-assets.test.cjs` covers this
+with a kind 5 test definition. Use only a kind and avatar pair a capture or table proves.
 
-See `resolved-data/item-asset-coverage.json` for the current numbers.
+## 6. Newer live build 29ee050459b0
+
+`h5.mongchiton.vn` and `auto.mongchiton.vn` run build `29ee050459b0`. Its public entry HTML,
+`v/29ee050459b0/src/` chunks and `@data` tables were read with the same resenc key as the mirror
+(`server/config/resources.json`). The mirrored client stays at `7c1bebf98598`. Only rows the
+mirrored client can show are merged into `item-assets.json`, after every mirror-build source, and
+each is tagged `build:29ee050459b0`. They live in `resolved-data/item-assets-live.json`. The tables
+they come from are copied in `resolved-data/client-data-29ee050459b0/` (`renluyen.json`,
+`qixuan.json`, and the `models` block of `mountfight.json`).
+
+The S240 definition reader, the instance record, the S250 ground reader and look kinds 1-12, 40-43
+and 51-55 are identical to the mirror. The composer moved from chunk-MJOOGOQ6 `Pt` to chunk-FFIQRTQH
+`Lt` with the same switch, and recompose moved from chunk-VQU7IAVJ to chunk-ELALRHQF. Equipment,
+prestige, wedding and the other item tables are unchanged. `weapon.json` only has text fixes, and no
+refine or glow table exists in either build.
+
+Merged, because the mirror can show them:
+
+| What | Ids | Source | Mirror files |
+| --- | --- | --- | --- |
+| Rèn Luyện materials (name and icon) | items 30501-30508 | `data/renluyen.json` `mobs` | 8 icons `icon_4393`…`icon_4402`, downloaded |
+| Mount Bạch Long | horseId 20077, model 777837122, speed 160 | `data/mountfight.json` `models` | `clothes/mid777837122`, downloaded (3.5 MB) |
+
+The newer composer also has a per-model frame offset table (chunk-FFIQRTQH `ut`), whose only entry
+is `mid777837122`. The mirror has no such table, so it draws Bạch Long without those offsets. The
+values are recorded in `item-assets-live.json` under `frameOffsets`.
+
+Recorded but not merged, because the mirrored client cannot draw them:
+
+- **Flying effects** (`data/qixuan.json`): items 992001-992026 map to effects ≥ 900000, and chests
+  991813/991817 list them. The newer build draws these effects from
+  `img/brand/khoi-khi-<effect>.webp`, or from the animated `khoi-khi-dong-<effect>.webp` (8×4 frames
+  of 120 px, 80 ms). It uses a packet pair (C 0xc9e / S 0xc9f) that the mirror lacks. The mirror
+  would ask for `effect/eid<n>`, which does not exist. No name or icon for these items is known.
+- **New look kinds**:
+  - 26 is an illusion skin, drawn as `clothes/mid<avatar>`; when set, the rest of the look list is dropped.
+  - 57 is a PK-peace flag.
+  - 60-63 carry HP and max HP as 32-bit halves.
+
+  None of them is drawn by the mirror; 57 and 60-63 are not drawn by the newer build either.
+- **Weapon-look slot 99**: the slots are `[17, 18, 99, 14, 52]` against the mirror's
+  `[17, 18, 14, 52]`.
+- **Tinh Linh** page items (chunk-AWNPVHH5): the page is not in the mirror, and the client has no
+  icon or avatar for them.
+- **Tables the mirror lacks rows for**: 33 new `skilltip.json` skills and 31 new `target.json`
+  monster heads. Their icons were not downloaded, because the mirror's tables do not name them.
+
+Not used: `play.volamcm.com`. Its packs carry a proprietary notice, and nothing from it is in the
+server data.
+
+## 7. Mirror additions
+
+| Files | Count | Size | Why |
+| --- | --- | --- | --- |
+| Mount avatars `clothes/mid<model>`, Phong Lôi and Huyết mounts | 44 | 117.2 MB | `fetch-assets.cjs` accepted model ids only below one million, so models 777834xxx and 77783xxx were never fetched. It now accepts ids up to 2³¹ |
+| Money piles `effect/eid2828`-`eid2830` | 3 | small | from `item-assets.json` `ground` |
+| Bạch Long `clothes/mid777837122` | 1 | 3.5 MB | build 29ee050459b0 |
+| Rèn Luyện icons `ico_jpg/icon_4393`-`4402` | 8 | under 0.1 MB | build 29ee050459b0 |
+
+The CDN answers 404 for `ico_big/ico5746.png` and `ico_big/ico6145.png`, which are the big icons of
+1317, 9494 and 9495. They are recorded in `resolved-data/cdn-absent.json`.
+
+## 8. Counts
+
+See `resolved-data/item-asset-coverage.json` for the current numbers. At the time of writing:
+
+- **Ids**:
+  - 436 item ids in total: 397 asset rows and 210 live catalog definitions, which overlap.
+  - 418 ids have a name.
+  - 218 ids have an icon file.
+  - 15 ids have a model, and every model file is present.
+  - 100 mounts.
+- **Gaps**:
+  - 218 ids have no icon id in any source.
+  - 39 big icons are CDN 404s.
+  - 18 ids have no name: 10 amulet relics and 8 amulets, known from `amulet.json` by id only.
+- **Unreferenced files**: 364 small and 156 big icon files no item references. 240 of them are
+  referenced by nothing, not even skills.

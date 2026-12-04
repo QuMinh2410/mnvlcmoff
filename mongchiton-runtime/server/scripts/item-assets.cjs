@@ -177,7 +177,15 @@ for (const [horseId, [name, avatar, speed]] of Object.entries(table('mountfight'
   mounts[horseId] = {
     name, model: avatar, speed, src: T('mountfight.json#models'),
     ...(cap ? { quality: cap.quality, icon: cap.icon, capSrc: 'capture:S1351 (resolved-data/original-mount-stats.json)' } : {}),
-    files: Object.fromEntries(['mid', 'midm'].map(p => [p + avatar, avatarState(avatarFile('clothes', p + avatar))])),
+    files: { ['mid' + avatar]: avatarState(avatarFile('clothes', 'mid' + avatar)) },
+  };
+}
+// Mounts only the newer build lists; the mirror's table wins for any id it has.
+for (const m of live?.mounts || []) {
+  if (mounts[m.id]) continue;
+  mounts[m.id] = {
+    name: m.name, model: m.model, speed: m.speed, src: m.source,
+    files: { ['mid' + m.model]: avatarState(avatarFile('clothes', 'mid' + m.model)) },
   };
 }
 

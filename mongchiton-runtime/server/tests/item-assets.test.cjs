@@ -65,18 +65,33 @@ test('no invented ids: every catalogued id appears in the source it cites', () =
   const cache = new Map();
   const text = file => { if (!cache.has(file)) cache.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8')); return cache.get(file); };
   const live = fs.existsSync(path.join(ROOT, 'resolved-data/item-assets-live.json')) ? text('resolved-data/item-assets-live.json') : '';
+  // build:<b> data/<table>.json#... -> resolved-data/client-data-<b>/<table>.json (mountfight keeps only its models).
+  const buildTable = src => {
+    const [, b, name] = /^build:(\w+) data\/([\w-]+)\.json/.exec(src);
+    return `resolved-data/client-data-${b}/${name === 'mountfight' ? 'mountfight-models' : name}.json`;
+  };
   for (const it of doc.items) {
     assert.ok(it.sources.length > 0, `${it.id} has a source`);
     for (const src of it.sources) {
       let file;
       if (src.startsWith('capture:')) file = /\(([^)#\s]+)/.exec(src)[1];
       else if (src.startsWith('table:')) file = 'resolved-data/' + /^table:([^#]+)/.exec(src)[1];
-      else if (src.startsWith('build:')) { assert.match(live, new RegExp(`"id":\\s*${it.id}\\b`), `${it.id} in item-assets-live.json`); continue; }
+      else if (src.startsWith('build:')) {
+        assert.match(live, new RegExp(`"id":\\s*${it.id}\\b`), `${it.id} in item-assets-live.json`);
+        file = buildTable(src);
+      }
       else assert.fail(`${it.id}: unknown source ${src}`);
       assert.match(text(file), new RegExp(`\\b${it.id}\\b`), `${it.id} appears in ${file}`);
     }
     for (const k of Object.keys(it.src)) assert.ok(it.sources.includes(it.src[k]), `${it.id}.${k} cites one of its sources`);
     for (const k of it.inferred || []) assert.ok(it[k] !== undefined, `${it.id}.${k} inferred and present`);
+  }
+  // Mounts: the mirror table, or the newer build's copied table for ids the mirror lacks.
+  const mirrorMounts = JSON.parse(text('resolved-data/client-data/mountfight.json')).models;
+  for (const [id, m] of Object.entries(doc.mounts)) {
+    if (mirrorMounts[id]) { assert.deepEqual([m.name, m.model], mirrorMounts[id].slice(0, 2), `mount ${id}`); continue; }
+    assert.ok(m.src.startsWith('build:'), `mount ${id} cites a build`);
+    assert.deepEqual([m.name, m.model], JSON.parse(text(buildTable(m.src))).models[id].slice(0, 2), `mount ${id} in its build table`);
   }
   // Models only come from tables that name them.
   for (const it of doc.items.filter(i => i.model)) assert.ok(['capture:', 'table:client-data/weapon.json', 'build:'].some(p => it.src.model.startsWith(p)), `${it.id} model source`);
