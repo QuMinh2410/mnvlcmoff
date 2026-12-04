@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { Limiter } = require('../auth/limiter.cjs');
-const { hashPassword, validPassword } = require('../auth/accounts.cjs');
+const { hashPassword, validPassword, PASSWORD_MIN, PASSWORD_MAX } = require('../auth/accounts.cjs');
 const { requiredExp, MAX_LEVEL } = require('../gameplay/progression.cjs');
 const { itemDefinitions } = require('../gameplay/inventory.cjs');
 const skills = require('../../data/skills.json');
@@ -170,7 +170,7 @@ module.exports = function createAdmin({
       if (!ws) throw new AdminError('Nhân vật không online.');
       ctx.relogin = true; message = 'Đã đưa nhân vật ra khỏi game.';
     } else if (action === 'password') {
-      if (!validPassword(b.password)) throw new AdminError('Mật khẩu cần 8–128 ký tự.');
+      if (!validPassword(b.password)) throw new AdminError(`Mật khẩu cần ${PASSWORD_MIN}–${PASSWORD_MAX} ký tự.`);
       await accounts().setPassword(r.account, await hashPassword(b.password));
       message = `Đã đặt mật khẩu mới cho tài khoản ${r.account}.`;
     } else if (action === 'account-lock') {

@@ -2,26 +2,38 @@
 
 Server tự dựng cho client H5 **Mộng Chí Tôn**. Client web gốc được giữ nguyên, còn backend Node.js viết lại mọi thứ game cần từ server: cổng đăng nhập, HTTP API, phục vụ file tĩnh/CDN, giao thức WebSocket nhị phân và gameplay.
 
-## Chạy nhanh: 1 lệnh là lên
+## Chạy nhanh
 
 Không cần cài gì trước, kể cả Node.js. Script tự lo hết rồi mở trình duyệt vào game.
+
+### Bước 1: Tải mã nguồn (chỉ làm một lần)
+
+```bash
+git clone https://github.com/zhaduchanhzz/Vo-lam-chi-mong-Offline.git
+cd Vo-lam-chi-mong-Offline
+```
+
+Hai lệnh này chạy được trên Windows (PowerShell, CMD), Linux và macOS. Không có git thì tải ZIP từ GitHub (**Code → Download ZIP**), giải nén rồi mở thư mục vừa giải nén.
+
+### Bước 2: Chạy game (mỗi lần chơi)
+
+Trong thư mục mã nguồn:
 
 **Windows** (PowerShell hoặc CMD):
 
 ```powershell
-git clone https://github.com/zhaduchanhzz/Vo-lam-chi-mong-Offline.git  \
-cd vlcm; .\run.bat
+.\run.bat
 ```
-HOẶC CHẠY FILE RUN.BAT
+
+Hoặc bấm đúp vào file `run.bat`.
 
 **Linux / macOS:**
 
 ```bash
-git clone https://github.com/zhaduchanhzz/Vo-lam-chi-mong-Offline.git && cd vlcm && ./run.sh
+./run.sh
 ```
-HOẶC CHẠY FILE RUN.SH
 
-Đã có sẵn mã nguồn thì chỉ cần chạy lệnh cuối. Trên Windows có thể bấm đúp vào `run.bat`. Không có git thì tải ZIP từ GitHub (**Code → Download ZIP**), giải nén rồi chạy `run.bat` hoặc `./run.sh` trong thư mục đó.
+Lần sau chơi tiếp chỉ cần làm bước 2.
 
 Khi server lên, màn hình in ra:
 
@@ -34,7 +46,7 @@ Khi server lên, màn hình in ra:
 
 | Địa chỉ | Dùng để |
 |---|---|
-| `http://localhost:3100/dang-ky/` | Đăng ký tài khoản (tên 4–32 ký tự `a-z 0-9 _`, mật khẩu từ 8 ký tự) |
+| `http://localhost:3100/dang-ky/` | Đăng ký tài khoản (tên 4–32 ký tự `a-z 0-9 _`, mật khẩu từ 6 ký tự) |
 | `http://localhost:3100/` | Đăng nhập, chọn server rồi vào game |
 | `http://localhost:3100/admin/` | Trang quản trị nhân vật: cấp, tiền, điểm tiềm năng, ngoại hình, vật phẩm và vật phẩm nâng cấp, mặc nguyên bộ trang bị, kỹ năng (phái / Giang Hồ / khác), thú cưỡi kèm trang bị và ảo hóa, kinh mạch, rèn luyện, 14 danh hiệu, nhiệm vụ, bang hội, buff, tài khoản (khoá, tạo/xoá nhân vật), gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
 

@@ -134,7 +134,7 @@
             <button class="toggle" type="button" data-for="password" aria-label="Hiện mật khẩu">Hiện</button>
           </span>
           <span class="meter" aria-hidden="true"><i id="meter"></i></span>
-          <span class="hint" id="password-hint">Ít nhất 8 ký tự, không chứa tên tài khoản.</span>
+          <span class="hint" id="password-hint">Ít nhất 6 ký tự, không chứa tên tài khoản.</span>
         </label>
         <label>Nhập lại mật khẩu
           <span class="input-wrap">
@@ -183,7 +183,7 @@
   password.addEventListener("input", () => {
     const v = password.value;
     let score = 0;
-    if (v.length >= 8) score++;
+    if (v.length >= 6) score++;
     if (v.length >= 12) score++;
     if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
     if (/\d/.test(v)) score++;
@@ -204,7 +204,7 @@
     error.textContent = "";
     const name = account.value.trim().toLowerCase(), pw = password.value;
     if (!NAME.test(name)) return fail("Tên tài khoản phải dài 4–32 ký tự, chỉ gồm chữ thường không dấu, số và dấu gạch dưới.", account);
-    if (pw.length < 8) return fail("Mật khẩu phải có ít nhất 8 ký tự.", password);
+    if (pw.length < 6) return fail("Mật khẩu phải có ít nhất 6 ký tự.", password);
     if (pw.toLowerCase().includes(name)) return fail("Mật khẩu không được chứa tên tài khoản.", password);
     if (pw !== confirm.value) return fail("Mật khẩu nhập lại không khớp.", confirm);
 

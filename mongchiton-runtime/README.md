@@ -93,12 +93,12 @@ Client đi kèm đã có sẵn trọn bộ luồng portal của nhà phát hành
 
 - **Các endpoint:** `/lapi/register`, `/lapi/login` (bằng mật khẩu, hoặc bằng token ghi nhớ 64 hex có hiệu lực 30 ngày), `/lapi/forget`, `/lapi/servers`, `/lapi/ticket`, `/lapi/resolve`, `/lapi/wallet` (đã tắt), `/lapi/logout`. Tên field và định dạng token lấy theo client đã bị làm rối (`chunk-NP2TEURA` / `chunk-7L5GGQ6D`); các comment trong `server/src/auth/portal.cjs` dẫn lại chúng.
 - **`/api/login` chỉ nhận ticket.** Đăng nhập chỉ bằng tên bị từ chối, trừ khi đặt `OPEN_LOGIN=1` — cờ mà các test có spawn server dùng.
-- **Tên tài khoản** dài 4–32 ký tự `[a-z0-9_]`, được chuẩn hoá về chữ thường. Mật khẩu dài 8–128 ký tự và không được chứa tên tài khoản.
+- **Tên tài khoản** dài 4–32 ký tự `[a-z0-9_]`, được chuẩn hoá về chữ thường. Mật khẩu dài 6–128 ký tự và không được chứa tên tài khoản.
 - **Tên đã có nhân vật thì không đăng ký được**, ví dụ những tài khoản có nhân vật được tạo từ trước khi chức năng đăng ký ra đời. Hãy đặt mật khẩu cho tài khoản đó bằng `set-password.cjs` (hoặc từ trang admin):
 
   ```bash
   set -a; . /etc/mongchiton.env; set +a
-  read -rs PW && printf %s "$PW" | node server/scripts/set-password.cjs <account>   # --allow-weak bỏ qua luật 8 ký tự
+  read -rs PW && printf %s "$PW" | node server/scripts/set-password.cjs <account>   # --allow-weak bỏ qua luật 6 ký tự
   ```
 
 - **Giới hạn tần suất** (trong bộ nhớ, theo từng process): 10 lần đăng nhập sai cho mỗi cặp tài khoản+IP và 60 lần cho mỗi IP trong 15 phút, sau đó trả HTTP 429 kèm `Retry-After`. Đăng ký bị giới hạn 5 lần mỗi IP mỗi giờ. IP của client lấy từ `X-Real-IP` của nginx, và chỉ được tin khi request đến từ loopback.
