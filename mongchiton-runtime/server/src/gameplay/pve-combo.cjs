@@ -1,5 +1,10 @@
 // Shipped client: S.PveCombo (0x94c), decoded/main.js G$ / pvemore.
 // The 10-second chaining window is a local gameplay rule, not a captured table.
+// Body: u32 count, u8 level, u32 window ms, u32 remain ms, u8 batch, u8 n×u32 victims. The client
+// stores `level` but nothing reads it. The only combo rule the client states is the tooltip
+// "每十连斩中的第十斩可以秒杀任意一只小怪" (every 10th kill one-shots a normal monster), applied in
+// damage() below. No milestone rewards or stat buffs exist in the client code or its data tables
+// (build 7c1bebf98598), so none are applied here.
 const WINDOW_MS = 10000;
 function createCombo({send, now = Date.now, changed = () => {}}) {
   function packet(ws, state, victim) {
