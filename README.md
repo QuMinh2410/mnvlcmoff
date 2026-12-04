@@ -48,7 +48,7 @@ Dừng server bằng **Ctrl+C**. Lần chạy sau dùng lại đúng lệnh `run
 4. **Trình duyệt:** tự mở khi server đã sẵn sàng.
 5. **Admin:** bật trang `/admin/` không cần mã (`ADMIN_LOCAL=1`). Trang chỉ nhận truy cập từ chính máy này. Chi tiết ở [Admin panel](mongchiton-runtime/README.md#admin-panel).
 
-Lần chạy đầu cần internet để tải Node.js, các gói npm và những file đồ hoạ mà bản client lưu sẵn còn thiếu. Server tự tải các file đó từ CDN gốc rồi lưu lại.
+Bản client trong repo đã có đủ file đồ hoạ (khoảng 680 MB: bản đồ, nhân vật, hiệu ứng, nhạc, giao diện). Lần chạy đầu chỉ cần internet để tải Node.js và các gói npm; sau đó game chạy hoàn toàn offline. Thêm `-Offline` / `--offline` nếu muốn chắc chắn server không bao giờ gọi ra CDN gốc.
 
 ### Tuỳ chọn
 
@@ -62,6 +62,7 @@ Thêm vào sau lệnh chạy, ví dụ `.\run.bat -Port 3200 -OpenLogin` hoặc 
 | `-Reset` | `--reset` | Xoá dữ liệu game local rồi chạy lại từ đầu |
 | `-Test` | `--test` | Chạy bộ test thay vì chạy server |
 | `-PortableNode` | `--portable-node` | Dùng Node.js tải về kể cả khi máy đã có Node.js |
+| `-Offline` | `--offline` | Không tải gì từ CDN gốc; file thiếu trả 404 (`OFFLINE=1`) |
 
 ### Gặp lỗi
 
@@ -69,6 +70,18 @@ Thêm vào sau lệnh chạy, ví dụ `.\run.bat -Port 3200 -OpenLogin` hoặc 
 - **`./run.sh: Permission denied`:** chạy `bash run.sh`, hoặc `chmod +x run.sh` một lần.
 - **Linux báo `Cần curl hoặc wget để tải Node.js`:** máy chưa có Node.js và cũng không có công cụ để tải. Cài một trong hai, ví dụ `sudo apt install curl`.
 - **Muốn làm lại từ đầu:** xoá thư mục `.local/` (dữ liệu game) và `.runtime/` (Node.js tải về). Cả hai đã nằm trong `.gitignore`.
+
+## Gameplay đã có
+
+- Di chuyển (server kiểm tra va chạm từng bước), nhiều người cùng thấy nhau, cổng dịch chuyển, chat.
+- Đánh quái với kỹ năng và buff/debuff, AI quái, chết và hồi sinh, lên cấp tới 200, treo máy.
+- **PK** theo chế độ Hòa bình / Tổ đội / Bang hội / Toàn thể, chỉ ở bản đồ cho phép PK; danh sách kẻ thù.
+- **Quái rơi đồ** xuống đất: bảo vệ 30 giây cho người hạ quái và tổ đội, tự nhặt theo cấu hình treo máy.
+- **Giao dịch** giữa người chơi, **thư** (Phi Cáp Truyền Thư), **quầy bày bán** và chợ.
+- **Phó bản** riêng cho từng người hoặc tổ đội (Thiên Quan 13 tầng, 12 phó bản boss), vào qua NPC Truyền Tống ở Tương Dương; bảng boss thế giới.
+- Túi đồ, trang bị, cửa hàng, mall, thú cưỡi, kinh mạch, bang hội, tổ đội, bạn bè, xếp hạng, danh hiệu, ngồi thiền, khinh công, liên trảm, cùng các hệ thống trong PR admin (Đan Điền, Cảnh giới, Hoa Sơn Luận Kiếm, kết hôn, binh khí, ...).
+
+Còn thiếu: **nhiệm vụ** mới có 1 cái (`4010 Tỉnh Mộng`). Server đã hỗ trợ đủ 8 loại mục tiêu của client; chỉ cần thêm dữ liệu vào `server/data/tasks.json` (định dạng ghi ở đầu `server/src/gameplay/tasks.cjs`).
 
 ## Cấu trúc repo
 
@@ -90,9 +103,9 @@ Cần Node.js 20 trở lên:
 
 ```bash
 cd mongchiton-runtime
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
+npm ci
 OPEN_LOGIN=1 npm start        # http://127.0.0.1:3100/choi/  (vào bằng tên, không cần tài khoản)
-npm test                      # 291 test (node:test)
+npm test                      # 360 test (node:test)
 ```
 
 Không có `OPEN_LOGIN=1` thì người chơi đăng ký ở `/dang-ky/` và đăng nhập bằng mật khẩu ở `/`. Khi chạy thủ công như trên, dữ liệu được ghi vào `server/storage/state.json` của repo. Muốn tách riêng thì đặt `STATE_FILE`, giống cách script làm.
@@ -106,6 +119,6 @@ Không có `OPEN_LOGIN=1` thì người chơi đăng ký ở `/dang-ky/` và đ�
 
 ## Ghi chú
 
-- **Repo này công khai.** Repo có chứa khoá tài nguyên của client (`server/config/resources.json`) và bản lưu nhân vật (`server/storage/`). Mật khẩu MySQL/Redis của production chỉ nằm trong `/etc/mongchiton.env` trên server, không có trong git.
-- `node_modules/`, `.runtime/`, `.local/`, `mongchiton-runtime.zip` và các file SQL dump trong `server/storage/backups/` không được đưa vào git.
+- **Repo này công khai.** Repo có chứa khoá tài nguyên của client (`server/config/resources.json`), vì server cần nó lúc đăng nhập. Bản lưu nhân vật trong `server/storage/` không còn được đưa vào git từ 2026-12-04, nhưng các bản cũ vẫn nằm trong lịch sử git. Mật khẩu MySQL/Redis của production chỉ nằm trong `/etc/mongchiton.env` trên server, không có trong git.
+- `node_modules/`, `.runtime/`, `.local/`, `mongchiton-runtime.zip`, mọi file trong `server/storage/` và `.claude/worktrees/` không được đưa vào git.
 - Đã thử từ máy trắng trên Windows 11 (`run.bat`) và Ubuntu 24.04 chưa cài Node.js (`run.sh`). Trên cả hai: đăng ký → đăng nhập portal → vào game → tạo nhân vật đều chạy và được lưu vào `.local/state.json`.

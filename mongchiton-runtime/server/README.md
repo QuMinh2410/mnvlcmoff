@@ -22,14 +22,14 @@ server/
 │   └── config/       # Đọc cấu hình môi trường
 ├── data/             # Danh mục kỹ năng, thú cưỡi, kinh mạch, nhiệm vụ, đồ VIP
 ├── config/           # Khóa tài nguyên client và cấu hình hiệu ứng kỹ năng (có trong Git)
-├── storage/          # Trạng thái JSON dự phòng và backups (có trong Git; chỉ file .sql bị bỏ qua)
+├── storage/          # Trạng thái JSON và backups khi chạy không có MySQL (không đưa vào Git)
 ├── public/           # Trang đăng ký /dang-ky/
 ├── migrations/       # Cấu trúc cơ sở dữ liệu
 ├── scripts/          # Migrate, import, backup, đặt mật khẩu, VIP, giải mã dữ liệu client
 └── tests/            # Test đơn vị và tích hợp
 ```
 
-> Lưu ý: các script `capture-*.cjs`, `smoke-*.cjs`, `download-missing-terrain.cjs` và `report-world-coverage.cjs` nhắc tới bên dưới **không có trong repo này**. Thư mục `scripts/` chỉ có `migrate`, `import-state`, `backup-state`, `set-password`, `make-vip` và `client-data`.
+> Lưu ý: các script `capture-*.cjs`, `smoke-*.cjs`, `download-missing-terrain.cjs` và `report-world-coverage.cjs` nhắc tới bên dưới **không có trong repo này**. Tài nguyên và địa hình thiếu nay tải bằng `scripts/fetch-assets.cjs`.
 
 `config/resources.json` chứa khóa tài nguyên. `storage/state.json` là đường dẫn mặc định khi chạy bằng JSON; `storage/backups/` giữ các bản sao trước đây. Có thể chỉ định file khác bằng `STATE_FILE`. Khi có `MYSQL_URL`, dữ liệu nhân vật vẫn được đọc/ghi qua MySQL; việc sắp xếp thư mục không đổi cơ sở dữ liệu.
 
@@ -56,7 +56,7 @@ Liên trảm PVE dùng gói S.PveCombo (2380) của client gốc: mỗi quái c�
 bị hạ tăng 1 cho người kết liễu, gồm đánh thường, auto và độc; xác đã chết
 không tăng lại. Cửa sổ nối chuỗi local là 10 giây từ mạng gần nhất. Hết giờ,
 đổi map, tử vong hoặc đăng nhập lại sẽ xóa chuỗi và giao diện. Kỷ lục lưu ở
-pveBestCombo của nhân vật. Chưa áp dụng thưởng/chỉ số theo mốc liên trảm.
+pveBestCombo của nhân vật. Client gốc không định nghĩa thưởng hay chỉ số theo mốc liên trảm, nên server không thêm.
 
 Địa hình đã có cho toàn bộ 144 scene (kể cả các scene dùng chung pathName),
 được tải qua bộ giải mã tài nguyên của client và kiểm tra header VMAP/kích thước.
