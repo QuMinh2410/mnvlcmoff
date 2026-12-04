@@ -1,5 +1,5 @@
 // Wire layouts follow the original team and social client readers.
-module.exports = function ({send,clients,roles,save,scenes,stats}) {
+module.exports = function ({send,clients,roles,save,scenes,stats,solo=null}) {
   const teams=new Map(), invites=new Map(), requests=new Map();let revision=0;
   const online=id=>[...clients].find(p=>p.ready&&p.role?.id===id);
   const team=ws=>[...teams.values()].find(t=>t.members.includes(ws.role.id));
@@ -24,7 +24,9 @@ module.exports = function ({send,clients,roles,save,scenes,stats}) {
     else if(id===431){const page=q.u16();q.end();const all=[...teams.values()],rows=all.slice(Math.max(0,page-1)*20,page*20);send(ws,438,w=>{w.u16(page).u16(Math.max(1,Math.ceil(all.length/20))).u8(7).u8(rows.length);for(const x of rows){const leader=role(x.leader);w.i32(x.id).i32(x.leader).str(leader.name).u16(leader.level).u8(x.members.length).str(x.declare);}});}
     else if(id===432){const page=q.u16(),name=q.str();q.end();const all=[...clients].filter(p=>p.ready&&p!==ws&&p.role.scene===r.scene&&p.role.name.includes(name)),rows=all.slice(Math.max(0,page-1)*20,page*20);send(ws,439,w=>{w.u16(page).u16(Math.max(1,Math.ceil(all.length/20))).u8(rows.length);for(const p of rows)w.i32(p.role.id).str(p.role.name).u16(p.role.level).u8(p.role.party||0).str('').i32(0).str('').u8(0);});}
     else if(id===433){const target=q.i32();q.end();const own=teams.get(target);send(ws,440,w=>{w.i32(target).u8(own?.members.length||0);for(const n of own?.members||[]){const a=role(n);w.i32(n).str(a.name).u16(a.level).u8(a.party||0);}});}
-    else if(id===392){const kind=q.u8(),name=q.str();q.end();const other=roles().find(a=>a.name===name);if(kind!==0||!other||other.id===r.id)return true;const p=online(other.id);if(p){requests.set(other.id+':'+r.id,Date.now()+60000);send(p,405,w=>w.u32(r.id).str(r.name).u16(r.level).u8(r.head||0).u8(r.party||0).str(''));}}
+    else if(id===392){const kind=q.u8(),name=q.str();q.end();const other=roles().find(a=>a.name===name);if(kind!==0||!other||other.id===r.id)return true;const p=online(other.id);if(p){requests.set(other.id+':'+r.id,Date.now()+60000);send(p,405,w=>w.u32(r.id).str(r.name).u16(r.level).u8(r.head||0).u8(r.party||0).str(''));}
+      // Solo play (data/solo-rules.json offlineConsent, LOCAL): an offline character that may be answered for accepts.
+      else if(solo?.consent(ws,other)&&!(r.friends||[]).includes(other.id)){add(r,other);add(other,r);save();send(ws,112,w=>w.u8(1).str(`${other.name} đang ngoại tuyến, đã tự đồng ý kết bạn.`));}}
     else if(id===394){const target=q.u32(),accept=q.u8();q.end();const key=r.id+':'+target,until=requests.get(key);requests.delete(key);const other=role(target);if(accept&&until>Date.now()&&other){add(r,other);add(other,r);save();}}
     else if(id===393){const kind=q.u8(),target=q.u32();q.end();if(kind===0){r.friends=(r.friends||[]).filter(n=>n!==target);send(ws,403,w=>w.u8(0).u32(target));save();}}
     else if(id===407){const kind=q.u8(),flags=q.u8(),token=q.u32(),offset=q.u16(),count=q.u8(),query=q.str();q.end();const all=(kind===0?r.friends||[]:[]).map(role).filter(a=>a&&a.name.includes(query)),rows=all.slice(offset,offset+Math.min(count,64));send(ws,414,w=>{w.u8(kind).u32(token).u8(flags).str(query).u16(all.length).u16(offset).u8(rows.length);for(const a of rows)row(w,a);});}

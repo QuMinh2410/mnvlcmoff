@@ -299,7 +299,7 @@ const world = new World({
 });
 const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"));
 const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send });
-const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint });
+const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint, createRole });
 // Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
 function landingPoint(sceneId) {
   const dest=scenes.get(sceneId),map=collision.maps.get(sceneId);

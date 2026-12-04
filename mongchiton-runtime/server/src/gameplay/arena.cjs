@@ -49,8 +49,14 @@ const weekKey = t => {const d = new Date(t);d.setHours(0,0,0,0);d.setDate(d.getD
 const dayKey = t => {const d = new Date(t-6*3600000);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();};
 const openAt = t => {const d = new Date(t),m = d.getHours()*60+d.getMinutes();return HOURS.some(([a,b])=>m>=a&&m<b);};
 
+// Solo play (server/data/solo-rules.json `arena`, LOCAL): `bots` turns on bot opponents for a queue
+// that cannot fill the seats. The rest of the deps only matter when it is on: `place(scene)` is the
+// actor map the cast path hits, `hurt(ws,amount,by)` lands a bot's blow, `revive(ws)` stands a fallen
+// player up in place, `stats(role)` sizes a bot, `appearance` draws it like the character it copies.
 module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=()=>{},self=()=>{},sheet=()=>{},
-                   transfer=()=>false,now=()=>Date.now(),options={}}) => {
+                   transfer=()=>false,now=()=>Date.now(),options={},bots=null,place=()=>null,world=null,
+                   collision=null,stats=()=>({}),hurt=()=>false,revive=()=>{},appearance=null,
+                   isStandIn=()=>false}) => {
   const cfg = {...balance,...options};
   const notice = (ws,text,kind=1) => send(ws,112,w=>w.u8(kind).str(text));
   let queue = [], offer = null, match = null, stepped = 0, matched = 0;
@@ -86,6 +92,7 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
     return {u8:()=>b.readUInt8(take(1)),i16:()=>b.readInt16BE(take(2)),u32:()=>b.readUInt32BE(take(4))};};
   const online = ws => clients.has ? clients.has(ws) : [...clients].includes(ws);
   const seats = m => [...m.team.keys()];
+  const humans = m => seats(m).filter(s=>!s.bot);
   const sideOf = (m,team) => seats(m).filter(ws=>m.team.get(ws)===team);
 
   // --- outbound ---------------------------------------------------------------------
@@ -127,14 +134,14 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
   // S927 InfoPk: no flag map, so the client renders the kill-count variant of the HUD.
   function info(m) {
     const remain = Math.max(0,Math.round((m.until-now())/1000));
-    for (const ws of seats(m)) {
+    for (const ws of humans(m)) {
       const rate = perMin(ws.role);
       send(ws,S.infoPk,w=>{
         for (const t of [YELLOW,BLUE]) {
           const side = sideOf(m,t),kills = side.reduce((n,p)=>n+m.stats.get(p).kills,0);
           w.i32(m.score[t]).u8(Math.min(255,kills)).u8(side.length);
           for (const p of side) {const s = m.stats.get(p);
-            w.str(p.role.name).i32(s.kills).i32(s.deaths).u8(online(p)?1:0);}
+            w.str(p.role.name).i32(s.kills).i32(s.deaths).u8(p.bot||online(p)?1:0);}
         }
         w.i16(Math.min(32767,remain)).i32(rate.exp).i32(rate.qi);
       });
@@ -146,7 +153,7 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
       .sort((x,y)=>m.stats.get(y).kills-m.stats.get(x).kills||x.role.id-y.role.id);
     send(ws,S.resultPk,w=>{
       w.u8(rows.length);
-      for (const p of rows) {const s = m.stats.get(p),b = st(p.role);
+      for (const p of rows) {const s = m.stats.get(p),b = p.bot ? {runs:0} : st(p.role);
         w.str(p.role.name).u8(m.team.get(p))
           .i32(b.runs?Math.floor(b.wins/b.runs*10000):0)   // the client prints rate/100 as a percent
           .i32(s.kills).i32(s.deaths).u8(0);}
@@ -174,6 +181,8 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
     const a = st(ws.role);
     if (level(ws.role) < MIN_LEVEL) return `Cần đạt cấp ${MIN_LEVEL} mới tham gia Liên Đấu 3vs3.`;
     if (a.lockedUntil > now()) return `Bạn đã tự ý thoát trận, hãy chờ ${Math.ceil((a.lockedUntil-now())/60000)} phút.`;
+    // A dungeon copy (instances.cjs) is no home to come back to after the match.
+    if (ws.place) return 'Hãy rời phó bản trước khi báo danh Liên Đấu.';
     if (!openAt(now())) return 'Chưa tới giờ Liên Đấu: 01:00-02:00, 09:00-12:00, 14:00-17:00 và 22:30-23:30.';
     return null;
   }
@@ -193,18 +202,139 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
   }
   function makeOffer() {
     const take = queue.filter(ws=>online(ws)&&!gate(ws)&&!playing(ws)).slice(0,cfg.perSide*2);
-    if (take.length < cfg.perSide*2) return;
+    if (take.length < cfg.perSide*2) {
+      // Solo play (LOCAL): nobody else came within botWaitMs, so bots take the empty seats.
+      if (bots?.bots && take.length && firstQueued(take) <= now()-bots.botWaitMs) botOffer(take);
+      return;
+    }
     offer = {seats:take.map((ws,i)=>({ws,team:i%2?BLUE:YELLOW})),replies:new Map(),until:now()+CONFIRM_MS};
     for (const seat of offer.seats) confirm(seat.ws,offer);
   }
+  const firstQueued = list => Math.min(...list.map(ws=>ws.arenaQueuedAt ?? now()));
+
+  // --- bots (solo play, server/data/solo-rules.json `arena`, LOCAL) ------------------------
+  let botSeq = 0;
+  // A bot copies a saved character: closest in level, then the most DV Luận Kiếm; never the player,
+  // never someone online, never a stand-in. With nobody suitable it mirrors the player.
+  function template(ws,taken) {
+    const lv = level(ws.role),busy = new Set([...clients].map(p=>p.role?.id));
+    const pool = roles().filter(r=>r.id!==ws.role.id && !busy.has(r.id) && !taken.has(r.id) && !isStandIn(r)
+      && Math.abs(level(r)-lv) <= bots.botLevelRange)
+      .sort((a,b)=>Math.abs(level(a)-lv)-Math.abs(level(b)-lv)||(b.arena?.prestige||0)-(a.arena?.prestige||0)||a.id-b.id);
+    return pool[0] || ws.role;
+  }
+  function makeBot(ws,taken) {
+    const t = template(ws,taken);taken.add(t.id);
+    const s = stats(t)||{},id = bots.botIdBase+(++botSeq%1000000);
+    return {bot:true,template:t,role:{id,name:bots.botName.split('$0').join(t.name),level:level(t),
+      party:t.party||0,head:t.head||0},hpMax:Math.max(1,Math.floor((s.hp||100)*bots.botHpScale)),
+      atk:Math.max(1,s.atk||10),d:null,nextStep:0,nextAttack:0,downAt:0};
+  }
+  // Humans alternate yellow/blue as usual; the blue side is topped up with bots so both are even.
+  function botOffer(take) {
+    const per = Math.max(1,Math.ceil(take.length/2)),taken = new Set();
+    const seatList = take.map((ws,i)=>({ws,team:i%2?BLUE:YELLOW}));
+    while (seatList.length < per*2) seatList.push({ws:makeBot(take[0],taken),team:BLUE});
+    offer = {seats:seatList,replies:new Map(seatList.filter(s=>s.ws.bot).map(s=>[s.ws,AGREED])),until:now()+CONFIRM_MS,bots:true};
+    // A ready check with nobody else to wait for passes on its own.
+    if (take.length === 1) {offer.replies.set(take[0],AGREED);start();return;}
+    for (const seat of offer.seats) if (!seat.ws.bot) confirm(seat.ws,offer);
+  }
+  function spot(origin,away) {
+    const grid = collision?.maps?.get(ARENA_SCENE);
+    if (!grid) return {x:origin.x,y:origin.y};
+    for (let r = away;r >= 1;r--) for (let dx = -r;dx <= r;dx++) for (let dy = -r;dy <= r;dy++) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) !== r) continue;
+      const x = origin.x+dx,y = origin.y+dy;
+      if (x>=0&&y>=0&&x<grid.w&&y<grid.h&&!grid.solid(x,y)) return {x,y};
+    }
+    return {x:origin.x,y:origin.y};
+  }
+  function spawnBot(b,origin) {
+    const actors = place(ARENA_SCENE);
+    if (!actors || !world) return;
+    const t = b.template,at = spot(origin,5+(b.role.id%3));
+    const d = {id:b.role.id,name:b.role.name,cfgId:0,level:b.role.level,hp:b.hpMax,maxHp:b.hpMax,x:at.x,y:at.y,
+      spawnX:at.x,spawnY:at.y,direction:0,arenaBot:b};
+    // Drawn as a player (kind 1, the template's own look), so the copy looks like who it copies.
+    d.entity = {id:d.id,actor:d,scene:ARENA_SCENE,place:ARENA_SCENE,x:d.x,y:d.y,write:w=>{
+      w.u32(d.id).u8(1).str(d.name).i32(0).i32(t.body||158).u8(t.sex||0).u16(d.level).i16(d.x).i16(d.y)
+        .u8(d.direction||0).i32(d.hp).i32(d.maxHp).u8(d.hp<=0?1:0);
+      if (appearance) appearance.write(w,t); else w.u8(0);
+      w.u16(0);}};
+    b.d = d;actors.set(d.id,d);world.add(d.entity);
+  }
+  function removeBots(m) {
+    const actors = place(ARENA_SCENE);
+    for (const b of seats(m).filter(s=>s.bot)) if (b.d) {world?.remove(b.d.entity);actors?.delete(b.d.id);b.d = null;}
+  }
+  const alive = ws => (ws.role.combat?.hp ?? 1) > 0;
+  const cheb = (a,b) => Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
+  function walk(d,goal) {
+    const options = [[-1,0],[0,-1],[1,0],[0,1],[-1,-1],[1,-1],[1,1],[-1,1]].map(([dx,dy],i)=>({x:d.x+dx,y:d.y+dy,i}))
+      .filter(p=>!collision || collision.canStep(ARENA_SCENE,d.x,d.y,p.x,p.y));
+    options.sort((a,b)=>cheb(a,goal)-cheb(b,goal));
+    const p = options[0];
+    if (!p || cheb(p,goal) >= cheb(d,goal)) return;
+    // Same wire order as monster-ai.cjs: NW,N,NE,E,SE,S,SW,W.
+    d.direction = [7,1,3,5,0,2,4,6][p.i];
+    for (const peer of world.observers(d.entity)) send(peer,105,w=>w.u32(d.id).u16(100).i16(d.x).i16(d.y).u8(1).u8(d.direction<<4));
+    world.move(d.entity,p.x,p.y);d.x = p.x;d.y = p.y;
+  }
+  // A side scores when the other side falls; the fallen stand up again after reviveSecs.
+  function scored(killer,victim) {
+    const a = match.team.get(killer);
+    match.stats.get(killer).kills++;match.stats.get(victim).deaths++;
+    match.score[a] += cfg.killScore;
+    if (!killer.bot) {const add = earn(killer,{sw:cfg.killPrestige});match.gain.get(killer).sw += add.sw;}
+    if (!victim.bot) match.down.set(victim,now());
+    info(match);save();
+  }
+  function botDown(b,killerId) {
+    if (!match?.live || !match.team.has(b)) return;
+    b.downAt = now();
+    const killer = humans(match).find(ws=>ws.role.id===killerId);
+    if (killer && match.team.get(killer) !== match.team.get(b)) scored(killer,b);
+  }
+  function botStep(t) {
+    const revive = (bots?.reviveSecs ?? 5)*1000;
+    for (const b of seats(match).filter(s=>s.bot)) {
+      const d = b.d;
+      if (!d) continue;
+      if (d.hp <= 0 || d.respawning) {
+        if (b.downAt && t-b.downAt >= revive) {
+          world.remove(d.entity);
+          d.hp = d.maxHp;d.respawning = false;b.downAt = 0;
+          d.x = d.spawnX;d.y = d.spawnY;d.entity.x = d.x;d.entity.y = d.y;
+          world.add(d.entity);
+        }
+        continue;
+      }
+      const foes = humans(match).filter(ws=>match.team.get(ws)!==match.team.get(b) && online(ws) && ws.entity
+        && ws.role.scene===ARENA_SCENE && alive(ws)).sort((x,y)=>cheb(d,x.role)-cheb(d,y.role));
+      const target = foes[0];
+      if (!target) continue;
+      if (cheb(d,target.role) > 1) {if (t >= b.nextStep) {b.nextStep = t+bots.botStepMs;walk(d,target.role);}continue;}
+      if (t < b.nextAttack) continue;
+      b.nextAttack = t+bots.botAttackMs;
+      for (const peer of world.observers(d.entity)) send(peer,214,w=>w.u32(d.id).i32(50000).u8(1).u32(target.role.id).u16(200));
+      const def = (stats(target.role)||{}).def||0;
+      const damage = Math.max(1,Math.floor((b.atk+10-def*0.2)*bots.botDamageScale));
+      if (hurt(target,damage,{id:d.id,name:d.name})) scored(b,target);
+    }
+  }
+  // ---------------------------------------------------------------------------------------
+
   function start() {
-    const seats = offer.seats;offer = null;
+    const seats = offer.seats,withBots = !!offer.bots;offer = null;
     match = {team:new Map(),score:{[YELLOW]:0,[BLUE]:0},stats:new Map(),gain:new Map(),
-      home:new Map(),until:now()+cfg.matchMs,minute:now(),winner:0,over:0};
+      home:new Map(),until:now()+(withBots?bots.matchMs:cfg.matchMs),minute:now(),winner:0,over:0,
+      pk:new Map(),down:new Map()};
     for (const {ws,team:t} of seats) {
       match.team.set(ws,t);
       match.stats.set(ws,{kills:0,deaths:0});
       match.gain.set(ws,{exp:0,qi:0,sw:0});
+      if (ws.bot) continue;
       match.home.set(ws,{scene:ws.role.scene,x:ws.role.x,y:ws.role.y});
       dequeue(ws,false);status(ws,false);
       countdown(ws,cfg.warmup);
@@ -212,45 +342,57 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
     match.enterAt = now()+cfg.warmup*1000;
   }
   function enter() {
-    for (const ws of seats(match)) {
+    for (const ws of humans(match)) {
       if (!match || match.over) return;
       if (!online(ws)) {drop(ws,false);continue;}
       transfer(ws,ARENA_SCENE);
       team(ws,match.team.get(ws));
+      // The arena fixes PK on "Tổ đội" (S810 locked), so the client lets you hit the other side.
+      match.pk.set(ws,ws.role.pkMode||0);ws.role.pkMode = 1;send(ws,0x32a,w=>w.u8(1).u8(1));
       notice(ws,'Vào Liên Đấu 3vs3 — hạ đối thủ nhiều hơn để thắng!',0);
     }
     if (!match || match.over) return;
+    const first = humans(match)[0];
+    for (const b of seats(match).filter(s=>s.bot)) spawnBot(b,first ? first.role : {x:60,y:40});
+    if (seats(match).some(s=>s.bot) && first)
+      for (const ws of humans(match)) notice(ws,'Không đủ người chơi — đối thủ là bản sao do máy điều khiển.',0);
     match.live = true;
     info(match);
   }
   // Leaving before the match is decided costs the 1 h lockout the client warns about.
   function drop(ws,forced=true) {
-    if (!playing(ws)) return;
+    if (!playing(ws) || ws.bot) return;
     const a = st(ws.role);
     if (forced && !match.over) {a.lockedUntil = now()+cfg.lockoutMs;save();}
     goHome(ws);
-    match.team.delete(ws);match.stats.delete(ws);match.gain.delete(ws);match.home.delete(ws);
-    if (match.over) {if (!seats(match).length) match = null;return;}
+    match.team.delete(ws);match.stats.delete(ws);match.gain.delete(ws);match.home.delete(ws);match.down.delete(ws);
+    if (!humans(match).length) {removeBots(match);match = null;return;}
+    if (match.over) return;
     if (!sideOf(match,YELLOW).length || !sideOf(match,BLUE).length) finish();
   }
   function goHome(ws) {
     const back = match?.home.get(ws);
     if (online(ws)) {
+      if (!alive(ws)) revive(ws);
       if (back && back.scene !== ws.role.scene) transfer(ws,back.scene);
       team(ws,0);
+      if (match?.pk.has(ws)) {ws.role.pkMode = match.pk.get(ws);match.pk.delete(ws);send(ws,0x32a,w=>w.u8(ws.role.pkMode).u8(0));}
     }
   }
   function finish() {
     const m = match;
     m.over = now();m.live = false;
     m.winner = m.score[YELLOW] === m.score[BLUE] ? 0 : (m.score[YELLOW]>m.score[BLUE]?YELLOW:BLUE);
-    for (const ws of seats(m)) {
+    for (const ws of humans(m)) {
       const a = st(ws.role),mine = !m.winner ? DRAW : (m.team.get(ws)===m.winner?WIN:LOSE);
       a.runs++;if (mine === WIN) a.wins++;
       const extra = earn(ws,{sw:mine===WIN?cfg.winPrestige:cfg.consolePrestige});
       const gain = m.gain.get(ws);gain.sw += extra.sw;
       if (online(ws)) {result(m,ws,mine,gain);bag(ws);prestige(ws);}
+      // Nobody reads the result panel from under a death prompt: stand the fallen up where they are.
+      m.down?.delete(ws);if (online(ws)) revive(ws);
     }
+    removeBots(m);
     save();
   }
   // One global step, not per socket: gameplay's tick calls this for every client.
@@ -274,16 +416,23 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
       const paid = Math.min(t,match.until);
       while (paid-match.minute >= 60000) {
         match.minute += 60000;
-        for (const ws of seats(match)) {
+        for (const ws of humans(match)) {
           const rate = perMin(ws.role),add = earn(ws,{exp:rate.exp,qi:rate.qi}),gain = match.gain.get(ws);
           gain.exp += add.exp;gain.qi += add.qi;
         }
         save();
       }
+      // Fallen players stand up in place after reviveSecs (solo-rules.json, LOCAL), instead of walking home.
+      const reviveMs = (bots?.reviveSecs ?? 5)*1000;
+      for (const [ws,at] of [...match.down]) if (t-at >= reviveMs) {
+        match.down.delete(ws);
+        if (online(ws) && !alive(ws) && ws.role.scene === ARENA_SCENE) revive(ws);
+      }
+      if (bots) botStep(t);
       if (match.until <= t) finish();
       else if (t-(match.shown||0) >= 2000) {match.shown = t;info(match);}
     }
-    if (match?.over && now()-match.over >= cfg.resultMs) for (const ws of seats(match)) drop(ws,false);
+    if (match?.over && now()-match.over >= cfg.resultMs) for (const ws of humans(match)) drop(ws,false);
   }
 
   // --- cross-server bag -------------------------------------------------------------
@@ -349,7 +498,7 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
       if (queued(ws)) {dequeue(ws);notice(ws,'Đã huỷ báo danh Liên Đấu.',0);return true;}
       const bad = why(ws);
       if (bad) {notice(ws,bad);return true;}
-      queue.push(ws);
+      queue.push(ws);ws.arenaQueuedAt = now();
       ws.arenaWait = Math.max(0,Math.ceil((matched+cfg.matchEvery-now())/1000));
       status(ws,true,ws.arenaWait);
       notice(ws,'Đã báo danh Liên Đấu 3vs3, đang tìm đối thủ…',0);
@@ -390,15 +539,15 @@ module.exports = ({send,clients,roles,save,writeItem,snapshot=()=>{},resources=(
       if (!match?.live || !playing(killer) || !playing(victim)) return false;
       const a = match.team.get(killer),d = match.team.get(victim);
       if (a === d) return false;
-      match.stats.get(killer).kills++;match.stats.get(victim).deaths++;
-      match.score[a] += cfg.killScore;
-      const add = earn(killer,{sw:cfg.killPrestige}),gain = match.gain.get(killer);
-      gain.sw += add.sw;
-      info(match);save();
+      scored(killer,victim);
       return true;
     },
+    // gameplay.killed() hands a fallen bot back here instead of scheduling a monster respawn.
+    botDown: (d,killerId) => botDown(d.arenaBot,killerId),
+    bots: () => match ? seats(match).filter(s=>s.bot) : [],
     state: st,
     inArena: ws => !!match?.live && match.team.has(ws),
+    pkLocked: ws => !!match?.pk?.has(ws),
     opcodes: {C,S,SIZES},
   };
 };

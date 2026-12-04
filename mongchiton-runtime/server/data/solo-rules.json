@@ -1,0 +1,63 @@
+{
+  "_local": [
+    "LOCAL RULES. Nothing in this file is original data: it is what this server does when an activity",
+    "that normally needs other players is played by one person. See docs/SOLO-PLAY.md.",
+    "Each section is read by one module; the real multi-player path is untouched when other humans are",
+    "present, and every fallback below only kicks in when they are not."
+  ],
+
+  "_offlineConsent": [
+    "Who may answer for an OFFLINE character when you ask it to be your friend, spouse, master or",
+    "disciple, or to agree to a divorce. 'same-account': only your own other characters. 'alone': also",
+    "anyone's, but only while you are the only player online. 'always': anyone's, any time. 'off': never",
+    "(offline characters cannot be asked). A public server should use 'same-account'."
+  ],
+  "offlineConsent": "alone",
+
+  "_standIns": [
+    "Stand-in characters, created once when the database holds no other character to partner with.",
+    "They are ordinary saved characters on the reserved account below and never log in. 'partner' is",
+    "picked by the opposite sex of the player and added to the player's friend list, so the client's own",
+    "name menu (Cầu hôn) reaches it; 'master' shows up in the Sư đồ candidate list."
+  ],
+  "standIns": {
+    "enabled": true,
+    "account": "#solo-stand-in",
+    "partner": [
+      { "sex": 0, "name": "Lâm Phong", "party": 1, "head": 10 },
+      { "sex": 1, "name": "Tiểu Thanh", "party": 3, "head": 2 }
+    ],
+    "master": { "name": "Vô Danh Lão Nhân", "party": 1, "head": 10, "level": 60 }
+  },
+
+  "_arena": [
+    "Liên Đấu with fewer humans than seats. After botWaitMs in the queue the match starts anyway and",
+    "empty seats are filled with bots so both sides are even (1 human = 1 vs 1). A bot is a copy of a",
+    "saved character (the closest level, highest DV Luận Kiếm, never the player and never someone online)",
+    "or, when there is none, a mirror of the player; its stats are that character's own stats() scaled",
+    "by botHpScale / botDamageScale. It walks with S105 and hits with skill 50000 every botAttackMs.",
+    "A lone human skips the S920 confirmation. matchMs replaces the 10-minute match for bot matches.",
+    "reviveSecs revives a fallen arena player (and bot) in place, for every arena match."
+  ],
+  "arena": {
+    "bots": true,
+    "botWaitMs": 10000,
+    "matchMs": 300000,
+    "botName": "$0 (Bóng)",
+    "botHpScale": 1,
+    "botDamageScale": 0.5,
+    "botAttackMs": 1500,
+    "botStepMs": 400,
+    "botLevelRange": 10,
+    "reviveSecs": 5,
+    "botIdBase": 960000000
+  },
+
+  "_wedding": [
+    "A spouse who is offline (and may be answered for, see offlineConsent) or a stand-in: the proposal is",
+    "accepted on their behalf, a divorce request is agreed to, Song Phi takes you to where they were saved,",
+    "and favour grows favorPerMinute for every minute you are online (the two-player rule is +1 per minute",
+    "spent in the same scene)."
+  ],
+  "wedding": { "favorPerMinute": 1 }
+}

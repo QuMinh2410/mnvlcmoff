@@ -28,14 +28,15 @@ const AUTO_ON = "Đang Tự Đánh, không thể PK người chơi";
 const PROTECT_LEVEL = 30, WINDOW_MS = 10000, PAGE_MAX = 64;
 
 module.exports = function pvp({ send, clients, world, scenes, roles, save, notice, members = () => [],
-  hp, maxHp, def, flying = () => false, died, refresh, now = Date.now }) {
+  hp, maxHp, def, flying = () => false, died, refresh, now = Date.now, locked = () => false }) {
   const role = id => roles().find(r => r.id === id);
   const guildOf = id => roles().map(r => r.guildData).filter(Boolean).find(g => g.members.some(m => m.id === id))?.id || 0;
   const online = id => [...clients].find(p => p.ready && p.role?.id === id);
   const mode = r => (r.pkMode >= 0 && r.pkMode <= 3 ? r.pkMode : 0);
   const engaged = new Map();
 
-  function sendMode(ws) { send(ws, 0x32a, w => w.u8(mode(ws.role)).u8(0)); }
+  // `locked(ws)`: an activity (the arena) has fixed the mode; the client then refuses to change it.
+  function sendMode(ws) { send(ws, 0x32a, w => w.u8(mode(ws.role)).u8(locked(ws) ? 1 : 0)); }
   function enemy(w, id, hate) { const r = role(id); w.u32(id).str(r?.name || "").i32(hate).u16(r?.level || 0).u8(online(id) ? 1 : 0); }
   function enemies(r) { r.pkEnemies ||= {}; return Object.entries(r.pkEnemies).map(([id, hate]) => [+id, hate]).filter(([id]) => role(id)); }
 
@@ -125,7 +126,7 @@ module.exports = function pvp({ send, clients, world, scenes, roles, save, notic
     const r = ws.role, q = read(b);
     if (id === 0x320) {
       const m = q.u8(); q.end();
-      if (m <= 3 && m !== mode(r)) { r.pkMode = m; save(); }
+      if (m <= 3 && m !== mode(r) && !locked(ws)) { r.pkMode = m; save(); }
       sendMode(ws);
     } else if (id === 0x322) {
       q.end();
