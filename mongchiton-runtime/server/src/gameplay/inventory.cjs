@@ -22,6 +22,9 @@ const localDefs = [...gear,...vipGear,
   // family (2031-2034 use small 3887-3890, big 3891-3894; Bang Chủ Lệnh's own icon was never captured);
   // stack, flags and the general-store price are local.
   { id: 1209, name: 'Bang Chủ Lệnh', icon: 3890, iconBig: 3894, kind: 1, stack: 99, flags: 11, drugType: 0, value: 0, buyPrice: 100000, salePrice: 0 },
+  // Bùa May Mắn (luckycard.cjs): the client's 属性打造卡 forging card. Its name is the client's own
+  // (luckycard.json #属性打造卡); the id, icon and the general-store price are local (no captured record).
+  { id: 900031, name: 'Bùa May Mắn', icon: 4003, kind: 1, stack: 99, drugType: 0, value: 0, buyPrice: 200000, salePrice: 0 },
 ];
 const originalIds = new Set(originalMall.items.map(d=>d.id));
 const mountItems=require('../../../resolved-data/mount-items.json');

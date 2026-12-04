@@ -162,7 +162,7 @@ Failure scheme: below `safeLevel 6` a failure keeps the level; from +6 up a fail
 unless a **Hồn Phù (1006)** is held, which is consumed to hold the level. **Đá May Mắn (1011)** raises
 the rate by +500 per crystal (C701 `extra` = how many to spend, capped at 10).
 
-**Tẩy luyện**: Đá Tinh Luyện (1003) + 50 000 đồng; rolls 2-4 lines of random types with values scaled
+**Tẩy luyện**: Đá Tinh Luyện (1003) + 50 000 đồng; rolls 2-5 lines of random types (5 so Bùa May Mắn, which needs five lines of one type, can be reached; see luckycard.cjs) with values scaled
 by the item's `limitGrade`. 100% produces a result (no destroy); the player keeps new or old via the
 Confirm.
 
