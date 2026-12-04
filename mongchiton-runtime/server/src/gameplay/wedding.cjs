@@ -30,7 +30,11 @@ const pairItems = new Set(jades.map(j => j.id));
 const inbound = new Set(Object.values(C));
 
 module.exports = function ({ send, clients, roles, save, scenes = new Map(), stats = () => ({}),
-  grant = () => false, changed = () => {}, warp = null }) {
+  grant = () => false, changed = () => {}, warp = null, solo = null }) {
+  // Solo play (server/data/solo-rules.json, LOCAL): an offline spouse-to-be who may be answered for
+  // (a stand-in, your own other character, or anyone while you play alone) says yes on their behalf.
+  const answers = (ws, a) => !!solo && !!a && solo.consent(ws, a);
+  const soloRules = solo?.rules?.wedding || {};
   const online = id => [...clients].find(p => p.ready && p.role?.id === id);
   const role = id => roles().find(r => r.id === id);
   const proposals = new Map();        // `${targetId}:${fromId}` -> { jade, until }
@@ -209,6 +213,12 @@ module.exports = function ({ send, clients, roles, save, scenes = new Map(), sta
       if (!a || a.id === r.id || m.spouse || st(a).spouse) return notice(ws, 'Không thể cầu hôn người này.'), true;
       if (!pairItems.has(jade)) return notice(ws, T('WeddingLaunchProposal_Mediator#该物品不是玉佩')), true;
       if (!countOf(r, jade)) return notice(ws, T('WeddingLaunchProposal_Mediator#请先放入玉佩')), true;
+      if (!peer && answers(ws, a)) {
+        if (!consume(r, jade, 1)) return notice(ws, T('WeddingLaunchProposal_Mediator#请先放入玉佩')), true;
+        notice(ws, `${a.name} đang ngoại tuyến và đã nhận lời cầu hôn.`);
+        marry(r, a, jade);
+        return true;
+      }
       if (!peer) return notice(ws, 'Người chơi không trực tuyến.'), true;
       proposals.set(`${a.id}:${r.id}`, { jade, until: Date.now() + PROPOSE_SECONDS * 1000 });
       send(peer, S.Affirm, w => { card(w, r); writeJade(w, jade); w.u16(PROPOSE_SECONDS); });
@@ -293,6 +303,8 @@ module.exports = function ({ send, clients, roles, save, scenes = new Map(), sta
       if (op === 0) {
         q.end();
         const peer = m.spouse && online(m.spouse);
+        // Solo play: an offline spouse who may be answered for agrees, as if they had pressed Đồng ý.
+        if (!peer && answers(ws, role(m.spouse))) { divorce(r); return true; }
         if (!peer) return notice(ws, 'Phối ngẫu phải đang trực tuyến.'), true;
         st(peer.role).divorceFrom = r.id; save();
         send(peer, S.Divorce, w => w.u8(1));
@@ -317,7 +329,8 @@ module.exports = function ({ send, clients, roles, save, scenes = new Map(), sta
       const skill = q.i32(); q.end();
       const a = role(m.spouse), peer = m.spouse && online(m.spouse);
       if (skill < SONGPHI_MIN || skill > SONGPHI_MAX || !coupleSkills(r).includes(skill)) return notice(ws, 'Chưa học Song Phi.'), true;
-      if (!a || !peer) return notice(ws, 'Phối ngẫu không trực tuyến.'), true;
+      // Solo play: Song Phi reaches an offline spouse at the spot they were saved.
+      if (!a || (!peer && !answers(ws, a))) return notice(ws, 'Phối ngẫu không trực tuyến.'), true;
       if (Date.now() - m.songPhiAt < 40000) return notice(ws, 'Song Phi đang hồi.'), true;
       if (!warp || !warp(ws, a.scene, a.x, a.y)) return notice(ws, 'Không thể truyền tống lúc này.'), true;
       m.songPhiAt = Date.now(); save(); self(ws);
@@ -326,10 +339,27 @@ module.exports = function ({ send, clients, roles, save, scenes = new Map(), sta
     return true;
   }
 
+  // Solo play: with nobody else in the save, a stand-in partner (solo-rules.json `standIns`) is made
+  // and put on the friend list once, so the client's own name menu (source "friend" → Cầu hôn) reaches it.
+  function introduce(ws) {
+    const r = ws.role, m = st(r);
+    if (m.spouse || r.soloPartner) return;
+    const partner = solo?.standIns(ws)?.partner;
+    if (!partner) return;
+    r.soloPartner = partner.id;
+    for (const [a, b] of [[r, partner], [partner, r]]) { a.friends ||= []; if (!a.friends.includes(b.id)) a.friends.push(b.id); }
+    save();
+    notice(ws, `Chơi một mình: ${partner.name} đã được thêm vào hảo hữu. Mở menu tên trong danh sách hảo hữu để Cầu hôn.`);
+  }
+
   return {
     handle, state: st, marry, divorce, coupleSkills,
     feastTier: r => FEAST_FAVOR.filter(n => st(r).favor >= n).length,
-    login(ws) { if (st(ws.role).spouse) learn(ws.role); refresh(ws); const p = online(st(ws.role).spouse); if (p) self(p); },
+    login(ws) {
+      if (st(ws.role).spouse) learn(ws.role);
+      introduce(ws);
+      refresh(ws); const p = online(st(ws.role).spouse); if (p) self(p);
+    },
     logout(ws) { const p = online(st(ws.role).spouse); if (p) self(p); },
     // Local balance: time spent in the same scene as the spouse raises favor, which is what the
     // marriage-success panel gates the three banquet tiers on (250 / 2500 / 25000).
@@ -339,6 +369,11 @@ module.exports = function ({ send, clients, roles, save, scenes = new Map(), sta
       ws.weddingTick = Date.now();
       const p = online(m.spouse);
       if (p && p.role.scene === ws.role.scene) { m.favor += 1; save(); }
+      // Solo play: a spouse who cannot be online with you grows favour while you are (LOCAL rate).
+      else if (!p && answers(ws, role(m.spouse))) {
+        const add = soloRules.favorPerMinute ?? 1;
+        if (add > 0) { m.favor += add; const a = role(m.spouse); if (a) st(a).favor = m.favor; save(); self(ws); }
+      }
     },
   };
 };

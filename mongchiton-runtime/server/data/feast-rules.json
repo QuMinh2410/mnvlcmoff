@@ -1,0 +1,13 @@
+{
+  "_note": "LOCAL balance for Yến tiệc / Tiệc cưới (server/src/gameplay/feast.cjs). resolved-data/client-data/feast.json carries the scene id, the three banquet types and their minCopper, but no reward, timer or cooldown. giftCopper and hostCopper below are the amounts the captured panel text states (MarriageGiveCashGiftPanel: 10/25/100 vạn lì xì; MarriageWeddingPanel: 250/500/1000 vạn to hold — 1 vạn = 10,000 đồng). The dine rewards, daily cap, serving cooldown and couple-skill cooldown are SERVER rules, like the EXP/respawn curves. See docs/PROTOCOL-YEN-TIEC.md.",
+  "giftCopper":  { "1": 100000, "2": 250000, "3": 1000000 },
+  "hostCopper":  { "1": 2500000, "2": 5000000, "3": 10000000 },
+  "dine": {
+    "_doc": "Each serving eaten at a banquet table (LOCAL). Higher banquet type feeds more. A role may eat up to servingsPerDay across all banquets per UTC+7 day; one serving every cooldownMs.",
+    "expPerServing":    { "1": 20000, "2": 50000, "3": 120000 },
+    "zhenqiPerServing": { "1": 5000,  "2": 12000, "3": 30000 },
+    "servingsPerDay": 50,
+    "cooldownMs": 1500
+  },
+  "coupleSkillCooldownMs": 8000
+}

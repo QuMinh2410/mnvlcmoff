@@ -6,6 +6,11 @@ const { WebSocketServer } = require("ws");
 const ROOT = path.resolve(__dirname, "../.."),
   CDN = path.join(ROOT, "client/cdn-mct.tepaylink.vn/h5"),
   WEB = path.join(ROOT, "client/h5.mongchiton.vn");
+// OFFLINE=1: never contact the original CDN; a file missing from the mirror is a 404 (fill the
+// mirror with server/scripts/fetch-assets.cjs). Default: fetch it once and cache it in the mirror.
+const OFFLINE = process.env.OFFLINE === "1";
+// Every MISS and every on-demand CDN fetch is remembered (batched writes, docs/ASSET-AUDIT.md).
+const cdnMisses = require("./assets/miss-log.cjs").fromEnv();
 const config = require("./config/index.cjs");
 const { Budget } = require("./network/budget.cjs");
 const { Sessions } = require("./session/sessions.cjs");
@@ -23,6 +28,11 @@ const registerPage = path.join(__dirname, "../public/dang-ky.html");
 // The original portal's "Đăng ký" button points at the publisher's site; serve ours instead.
 const { encodeLiteral } = require("./auth/client-strings.cjs");
 const REGISTER_LINK = [encodeLiteral("https://id.tpl.vn/register?utm_source=MCT"), encodeLiteral("/dang-ky/")];
+// Exact-string patches applied to mirrored client files at serve time (CLIENT_PATCHES=0 disables).
+const clientPatches = require("./client-patches.cjs").createPatcher();
+// Monster speech tables: merged data/mobtalk.json (+ mobs.json without its talks), re-encrypted with
+// the client's resenc key (MOBTALK_EXTRA=0 or CLIENT_PATCHES=0 serves the originals). docs/MOBTALK.md.
+const mobtalk = require("./mobtalk.cjs").createMobtalk();
 // Public origin of this request (behind nginx: Host + X-Forwarded-Proto). The client only
 // accepts absolute URLs for the portal and game page links.
 function publicOrigin(req) {
@@ -68,13 +78,26 @@ function createRole({ account, name, party, head, sex }) {
 function removeRole(role) {
   db.roles = db.roles.filter((r) => r !== role);
 }
-const scenes = new Map(
-  fs.readdirSync(path.join(ROOT, "resolved-data/scene")).map((f) => {
-    let s = JSON.parse(
-      fs.readFileSync(path.join(ROOT, "resolved-data/scene", f)),
-    );
-    return [s.id, s];
-  }),
+// Scenes: the 144 of the mirrored build 7c1bebf98598 are authoritative; an optional additive layer
+// (the newer build 29ee050459b0's extra scenes) is loaded only if its directory exists and may only
+// ADD scene ids, never change an existing one. SCENE_LAYER_DIR overrides the layer path ("" disables
+// it); SCENE_MAP_LAYER_DIR overrides the matching terrain dir. See docs/BUILD-29ee050459b0.md.
+const { loadScenes } = require("./world/scene-layers.cjs");
+const SCENE_LAYER_DIR =
+  process.env.SCENE_LAYER_DIR ??
+  path.join(ROOT, "resolved-data/scene-29ee050459b0");
+const SCENE_MAP_LAYER_DIR =
+  process.env.SCENE_MAP_LAYER_DIR ??
+  path.join(ROOT, "resolved-data/map-29ee050459b0");
+const sceneLayerDirs =
+  SCENE_LAYER_DIR && fs.existsSync(SCENE_LAYER_DIR) ? [SCENE_LAYER_DIR] : [];
+const sceneMapLayerDirs =
+  SCENE_MAP_LAYER_DIR && fs.existsSync(SCENE_MAP_LAYER_DIR)
+    ? [SCENE_MAP_LAYER_DIR]
+    : [];
+const { scenes } = loadScenes(
+  path.join(ROOT, "resolved-data/scene"),
+  sceneLayerDirs,
 );
 const resourceFile = path.join(__dirname, "../config/resources.json");
 const resourceConfig = () =>
@@ -186,7 +209,7 @@ const server = http.createServer(async (req, res) => {
       if (p.endsWith("/random-name"))
         return json({ ok: true, name: "Thiếu Hiệp" + db.next });
       if (p.endsWith("/role/create")) {
-        const role = createRole({ account: a || "local", name: b.name, party: b.party, head: b.head });
+        const role = createRole({ account: a || "local", name: b.name, party: b.party, head: b.head, sex: b.sex });
         save();
         await checkpoint.flush();
         return json({
@@ -228,21 +251,25 @@ const server = http.createServer(async (req, res) => {
       const versioned = path.join(CDN, "v/7c1bebf98598", rel);
       if (fs.existsSync(versioned)) file = versioned;
     }
-    if (!fs.existsSync(file) && rel !== null) {
+    if (!fs.existsSync(file) && rel !== null && !OFFLINE) {
       let upstream = await fetch("https://cdn-mct.tepaylink.vn/h5/" + rel, {
         signal: AbortSignal.timeout(15000),
       });
       if (upstream.ok) {
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, Buffer.from(await upstream.arrayBuffer()));
+        cdnMisses.record(rel, "fetched");
       }
     }
     if (!fs.existsSync(file)) {
       console.log("MISS", p);
+      if (rel !== null) cdnMisses.record(rel, "miss");
       res.writeHead(404);
       return res.end("Not found");
     }
-    let data = fs.readFileSync(file),
+    // A table this server re-encrypted (src/mobtalk.cjs) replaces the mirrored bytes.
+    const generated = file.startsWith(CDN + path.sep) ? mobtalk.serve(path.relative(CDN, file).split(path.sep).join("/")) : null;
+    let data = generated ? generated.data : fs.readFileSync(file),
       ext = path.extname(file);
     const mime = {
       ".html": "text/html",
@@ -255,17 +282,28 @@ const server = http.createServer(async (req, res) => {
       ".svg": "image/svg+xml",
       ".webmanifest": "application/manifest+json",
     };
-    if ([".html", ".js", ".css", ".json"].includes(ext))
-      data = Buffer.from(
-        data
-          .toString()
-          .replaceAll("https://cdn-mct.tepaylink.vn/h5", "/cdn")
-          .replaceAll("https://h5.mongchiton.vn", "")
-          .replaceAll(REGISTER_LINK[0], REGISTER_LINK[1]),
-      );
-    res.writeHead(200, {
-      "Content-Type": mime[ext] || "application/octet-stream",
-    });
+    let etag = generated ? generated.etag : null;
+    if ([".html", ".js", ".css", ".json"].includes(ext)) {
+      let text = data
+        .toString()
+        .replaceAll("https://cdn-mct.tepaylink.vn/h5", "/cdn")
+        .replaceAll("https://h5.mongchiton.vn", "")
+        .replaceAll(REGISTER_LINK[0], REGISTER_LINK[1]);
+      if (file.startsWith(CDN + path.sep))
+        ({ text, etag } = clientPatches.apply(path.relative(CDN, file).split(path.sep).join("/"), text));
+      data = Buffer.from(text);
+    }
+    // A patched file must never be served from a cache that holds the unpatched copy (or an older
+    // patch set): revalidate every time, against an ETag of the patched bytes.
+    const headers = { "Content-Type": mime[ext] || "application/octet-stream" };
+    if (etag) {
+      Object.assign(headers, { "Cache-Control": "no-cache", ETag: etag });
+      if (req.headers["if-none-match"] === etag) {
+        res.writeHead(304, headers);
+        return res.end();
+      }
+    }
+    res.writeHead(200, headers);
     res.end(data);
   } catch (e) {
     console.error(e);
@@ -294,8 +332,9 @@ const world = new World({
   enter: (peer, entity) => { send(peer, 103, w => { w.u16(1); entity.write(w); }); gameplay.effects.snapshot(peer, entity); gameplay.jump.snapshot(peer, entity); },
   leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
 });
-const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"));
-const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint });
+const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"),sceneMapLayerDirs);
+const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send });
+const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint, createRole });
 // Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
 function landingPoint(sceneId) {
   const dest=scenes.get(sceneId),map=collision.maps.get(sceneId);
@@ -340,9 +379,10 @@ const admin = require("./admin/http.cjs")({
     gameplay.tasks.sync(ws);
     gameplay.guild.login(ws);
     gameplay.jump.state(ws);                             // Ấn Lăng Ba and the jump pool
-    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
       gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
-      gameplay.arena, gameplay.huashan]) m.login(ws);
+      gameplay.arena, gameplay.huashan, gameplay.flying, gameplay.amulet, gameplay.feast, gameplay.luckycard,
+      gameplay.doiPhai, gameplay.honHoan, gameplay.lucLong, gameplay.thienPhu, gameplay.yuanpan, gameplay.vanBao]) m.login(ws);
     const look = w => { w.u32(r.id); appearance.write(w, r); };
     if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look);
     else send(ws, 116, look);
@@ -355,6 +395,7 @@ const admin = require("./admin/http.cjs")({
 if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN ngắn hơn 16 ký tự: trang quản trị bị tắt");
 if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 bị bỏ qua khi có ADMIN_REMOTE=1: trang quản trị cần ADMIN_TOKEN");
 function writeEntity(w, r) {
+  const [hp, maxHp] = gameplay.pvp.vitals(r);
   w.u32(r.id)
     .u8(1)
     .str(r.name)
@@ -365,13 +406,17 @@ function writeEntity(w, r) {
     .i16(r.x)
     .i16(r.y)
     .u8(0)
-    .i32(1000)
-    .i32(1000)
-    .u8(0);
+    .i32(hp)
+    .i32(maxHp)
+    .u8(hp <= 0 ? 1 : 0); // dead flag: a fallen player enters AOI as a corpse
   appearance.write(w,r).u16(0);
 }
 const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},50);
 autoTimer.unref();
+// Monster speech bubbles (S825 MonsterSay) for what each player can see; rate and caps in the module.
+const mobSpeech = require("./gameplay/mob-speech.cjs")({ send, world, table: mobtalk.table });
+const mobSpeechTimer = setInterval(() => { for (const ws of clients) { try { mobSpeech.tick(ws); } catch (e) { console.error("mob speech", e.message); } } }, 500);
+mobSpeechTimer.unref();
 const pingTimer = setInterval(() => {
   for (const peer of clients)
     if (peer.role) send(peer, 10002, (w) => w.f64(Date.now()).u16(0));
@@ -442,6 +487,7 @@ wss.on("connection", (ws) => {
           delete r.meditating;
           gameplay.init(r);
           gameplay.death.login(r);
+          gameplay.instances.login(r);
           gameplay.self(ws);
           gameplay.sheet(ws);
           gameplay.catalog(ws);
@@ -509,13 +555,19 @@ wss.on("connection", (ws) => {
           gameplay.meridian.login(ws);
           gameplay.mounts.login(ws);
           gameplay.tasks.login(ws);
+          gameplay.unlocks.login(ws);
           titles.ready(ws);
           gameplay.social.login(ws);
           gameplay.guild.login(ws);
           // Systems read out of the original client; each answers the panel's "request" op.
-          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
             gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
             gameplay.arena, gameplay.huashan]) m.login(ws);
+          gameplay.pvp.login(ws);
+          gameplay.flying.login(ws);                     // Hiệu ứng bay (S 0xc9f); pushes only if the role owns any
+          // Newer-build 29ee050459b0 ADD-SAFE panels; each pushes only if the role uses it (dormant for the mirror).
+          for (const m of [gameplay.doiPhai, gameplay.honHoan, gameplay.lucLong, gameplay.thienPhu, gameplay.yuanpan, gameplay.vanBao]) m.login(ws);
+          gameplay.inventory.qualities(ws);              // S1442: item quality colours (docs/ITEM-ASSETS.md)
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;
         }
@@ -523,7 +575,8 @@ wss.on("connection", (ws) => {
           let channel = b[p++],
             text = str().slice(0, 300);
           for (const peer of clients)
-            if (peer.role?.scene === r.scene)
+            // Same world key, so a private dungeon copy does not hear the shared scene or other copies.
+            if (peer.role?.scene === r.scene && (peer.entity?.place ?? peer.role.scene) === (ws.entity?.place ?? r.scene))
               send(peer, 108, (w) =>
                 w.u8(channel).u32(r.id).str(r.name).str(text),
               );
@@ -533,6 +586,7 @@ wss.on("connection", (ws) => {
           if (!ws.ready) continue;
           const x = b.readInt16BE(0), y = b.readInt16BE(2), scene = scenes.get(r.scene);
           if (x < 0 || y < 0 || x >= scene.w || y >= scene.h) continue;
+          if (!walkGuard.stop(ws, x, y)) continue;
           r.x = x; r.y = y;
           world.move(ws.entity, x, y);
           for (const peer of world.observers(ws.entity))
@@ -561,6 +615,7 @@ wss.on("connection", (ws) => {
             x += dx[d];
             y += dy[d];
           }
+          if (!walkGuard.walk(ws, b)) continue;
           let s = scenes.get(r.scene);
           if (x >= 0 && y >= 0 && x < s.w && y < s.h) {
             r.x = x;
@@ -630,7 +685,7 @@ async function bootstrap() {
 bootstrap().catch(async () => {
   console.error("Khởi động thất bại: kiểm tra kết nối lưu trữ và các migration");
   clearInterval(pingTimer);
-  clearInterval(autoTimer); clearInterval(checkpoint.timer);
+  clearInterval(autoTimer); clearInterval(mobSpeechTimer); clearInterval(checkpoint.timer);
   await sqlStore?.close(); await sessions.close?.(); process.exitCode = 1;
 });
 
@@ -639,12 +694,14 @@ function shutdown() {
   draining = true;
   clearInterval(pingTimer);
   clearInterval(autoTimer);
+  clearInterval(mobSpeechTimer);
   gameplay.effects.close();
   gameplay.jump.close();
   const deadline = setTimeout(() => { for (const ws of clients) ws.terminate(); server.closeAllConnections(); }, 5000);
   deadline.unref();
   for (const ws of clients) ws.close(1001, "Server shutdown");
   server.close(async () => {
+    cdnMisses.close();
     try { save(); await checkpoint.close(); } catch { process.exitCode = 1; console.error("shutdown save failed"); }
     finally { await sqlStore?.close(); await sessions.close?.(); clearTimeout(deadline); }
   });

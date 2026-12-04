@@ -33,7 +33,7 @@ const day = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
 
 module.exports = function ({ send, clients, roles, save, stats = () => ({}),
   writeItem = () => {}, grant = () => false, changed = () => {},
-  medicineItemId = MEDICINE_ID_DEFAULT }) {
+  medicineItemId = MEDICINE_ID_DEFAULT, solo = null }) {
   const online = id => [...clients].find(p => p.ready && p.role?.id === id);
   const role = id => roles().find(r => r.id === id);
   const asks = new Map();                    // `${targetId}:${fromId}` -> { kind, until }
@@ -200,6 +200,12 @@ module.exports = function ({ send, clients, roles, save, stats = () => ({}),
       if (st(master).disciples.length >= MAX_DISCIPLES) return notice(ws, 'Số đồ đệ đã đầy.'), true;
       if ((a.level || 1) < LEVEL_MIN) return notice(ws, T('#等级不到15级')), true;
       if (st(a).auto) { bind(master, disciple); return true; }
+      // Solo play (data/solo-rules.json offlineConsent, LOCAL): an offline character that may be answered for agrees.
+      if (!peer && solo?.consent(ws, a)) {
+        bind(master, disciple);
+        notice(ws, `${a.name} đang ngoại tuyến và đã đồng ý${mode ? ' làm đồ đệ' : ' nhận bạn làm đồ đệ'}.`);
+        return true;
+      }
       if (!peer) return notice(ws, 'Người chơi không trực tuyến.'), true;
       asks.set(`${a.id}:${r.id}`, { kind: mode ? 0 : 1, until: Date.now() + ASK_MS });
       send(peer, OUT, w => w.u8(S.Ask).u8(mode ? 0 : 1).i32(r.id).str(r.name));
@@ -272,7 +278,8 @@ module.exports = function ({ send, clients, roles, save, stats = () => ({}),
       const today = day();
       if (!m.master) return notice(ws, 'Chưa có sư phụ.'), true;
       if (m.takeDay === today) return notice(ws, 'Hôm nay đã nhận Cường Thân Dược.'), true;
-      if (m.medicineFrom !== today)
+      // Solo play: a sư phụ who cannot be online (stand-in, own character, or while alone) hands it out.
+      if (m.medicineFrom !== today && !solo?.consent(ws, role(m.master)))
         return notice(ws, 'Sư phụ chưa phát Cường Thân Dược hôm nay.'), true;
       if (!grant(r, medicineItemId, 1)) return notice(ws, 'Túi đồ đã đầy.'), true;
       m.takeDay = today;
@@ -333,6 +340,8 @@ module.exports = function ({ send, clients, roles, save, stats = () => ({}),
     medicine: { id: medicineItemId, prestige: MEDICINE_PRESTIGE },
     login(ws) {
       const m = st(ws.role);
+      // Solo play: with nobody else in the save, the stand-in master is what the candidate list offers.
+      solo?.standIns(ws);
       if (accrue(ws.role)) save();
       sync(ws);
       if ((ws.role.level || 1) >= LEVEL_MIN) {

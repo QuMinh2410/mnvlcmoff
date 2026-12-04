@@ -15,7 +15,28 @@ const langba=require('../movement/jump-appearance.cjs').flags(role);const li=loo
 // holds the sword type, 0 when empty.
 const carried=role.huashan?.sword&&require('../../data/huashan.json').swords.find(s=>s.type===role.huashan.sword);
 const wi=look.findIndex(e=>e.kind===1);if(wi>=0)look.splice(wi,1);if(carried)look.push({kind:1,avatar:carried.look});
+// Worn gear and the binh-khí weapons (cung/ống tiêu) whose model the client tables name
+// (server/data/item-assets.json `look`, merged into the catalog by src/data/items.cjs) fill the
+// look kind they draw in, unless something above already holds that kind. Gear without a known
+// model leaves the look unchanged.
+for(const e of [...gearLooks(role),...weaponLooks(role)])if(!look.some(v=>v.kind===e.kind))look.push(e);
 if(role.meditating)look.push({kind:7,avatar:1});
 return look}
+function gearLooks(role){const defs=gearDefs();return (role.inventory?.slots||[]).filter(it=>it.slot<100).map(it=>defs.get(it.id)).filter(d=>d?.look?.kind>0&&d.look.avatar>0).map(d=>({kind:d.look.kind,avatar:d.look.avatar}))}
+// A cung (bow) or ống tiêu (flute) lives in role.weapon (gameplay/weapon.cjs), not an equip slot.
+// When the player has one active and set visible, the client should wear its avatar: the bow/flute
+// item's catalog look (kind 5, see item-assets.json). The bow takes the one kind-5 back slot when
+// both are visible. A cung/flute with no catalog look (none populated) draws nothing.
+function weaponLooks(role){
+  const s=role.weapon;if(!s)return [];
+  const maps=weaponLookMaps();const out=[];
+  const add=look=>{if(look?.kind>0&&look.avatar>0&&!out.some(e=>e.kind===look.kind))out.push({kind:look.kind,avatar:look.avatar})};
+  if(s.bow?.use&&s.bow?.visible&&s.bow?.id)add(maps.bow.get(s.bow.id));
+  if(s.xiao?.use&&s.xiao?.visible&&s.xiao?.id)add(maps.xiao.get(s.xiao.id));
+  return out}
+let defsById=null;const gearDefs=()=>defsById??=new Map(require('./inventory.cjs').itemDefinitions.map(d=>[d.id,d]));
+// Binh-khí step id -> the catalog look of the item it grants (weapon.json bow[].itemId / dongxiao[].itemId).
+let weaponLookCache=null;
+function weaponLookMaps(){return weaponLookCache??=(()=>{const defs=gearDefs(),t=require('../../../resolved-data/client-data/weapon.json');const build=rows=>new Map(rows.map(r=>[r.id,defs.get(r.itemId)?.look]).filter(([,l])=>l?.kind>0&&l.avatar>0));return {bow:build(t.bow),xiao:build(t.dongxiao)}})()}
 function write(w,role){const look=entries(role);w.u8(look.length);for(const e of look)w.u8(e.kind).i32(e.avatar);return w}
-module.exports={realm,entries,write};
+module.exports={realm,entries,write,gearLooks,weaponLooks};

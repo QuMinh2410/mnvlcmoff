@@ -1,0 +1,240 @@
+{
+ "about": "Ids and mappings that only the newer live build 29ee050459b0 (h5/auto.mongchiton.vn) carries, read from its public data tables (copies in resolved-data/client-data-29ee050459b0/) and src chunks. Only rows the mirrored client 7c1bebf98598 can show are in `items` and `mounts`; server/scripts/item-assets.cjs merges them after every mirror-build source, so a mirror value always wins. `notShown` lists what the newer build adds that the mirrored client cannot draw. See docs/ITEM-ASSETS.md.",
+ "build": "29ee050459b0",
+ "items": [
+  {
+   "id": 30501,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1030",
+   "fields": {
+    "name": "Nhung Hươu",
+    "icon": 4394
+   }
+  },
+  {
+   "id": 30502,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1080",
+   "fields": {
+    "name": "Thịt Cáo Đỏ",
+    "icon": 4398
+   }
+  },
+  {
+   "id": 30503,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1110",
+   "fields": {
+    "name": "Xương Sói",
+    "icon": 4402
+   }
+  },
+  {
+   "id": 30504,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1200",
+   "fields": {
+    "name": "Mật Rắn",
+    "icon": 4393
+   }
+  },
+  {
+   "id": 30505,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1240",
+   "fields": {
+    "name": "Mật Gấu",
+    "icon": 4396
+   }
+  },
+  {
+   "id": 30506,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1350",
+   "fields": {
+    "name": "Báo Đơn",
+    "icon": 4397
+   }
+  },
+  {
+   "id": 30507,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1530",
+   "fields": {
+    "name": "Cao Hổ",
+    "icon": 4401
+   }
+  },
+  {
+   "id": 30508,
+   "source": "build:29ee050459b0 data/renluyen.json#mobs/1610",
+   "fields": {
+    "name": "Hạt Đơn",
+    "icon": 4395
+   }
+  }
+ ],
+ "mounts": [
+  {
+   "id": 20077,
+   "source": "build:29ee050459b0 data/mountfight.json#models/20077",
+   "name": "Bạch Long",
+   "model": 777837122,
+   "speed": 160
+  }
+ ],
+ "frameOffsets": {
+  "source": "build:29ee050459b0 src/chunk-FFIQRTQH.js ut['mid777837122']",
+  "about": "Per-action [dx,dy] for directions 0..4 (5..7 mirror 3..1 with dx negated), applied to the mount part. The mirrored composer has no such table, so the mirror draws Bạch Long without it.",
+  "clothes/mid777837122": {
+   "stand": [
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "injured": [
+    [
+     0,
+     15
+    ],
+    [
+     10,
+     -6
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "attack": [
+    [
+     0,
+     12
+    ],
+    [
+     36,
+     -18
+    ],
+    [
+     52,
+     0
+    ],
+    [
+     42,
+     18
+    ],
+    [
+     0,
+     10
+    ]
+   ]
+  }
+ },
+ "notShown": {
+  "qixuan": {
+   "source": "build:29ee050459b0 data/qixuan.json",
+   "about": "Flying-effect (\"Hiệu ứng bay\") items 992001..992026 -> effect id; chests 991813/991817 -> item lists. The newer build draws effects >= 900000 from v/<build>/img/brand/khoi-khi[-dong]-<effect>.webp through a flying-effect packet pair (C 0xc9e / S 0xc9f) the mirror does not have; the mirror would draw an orb as effect/eid<n>, and no eid992xxx exists. No name or icon for these items is in any table.",
+   "items": {
+    "992001": 992001,
+    "992002": 992002,
+    "992003": 992003,
+    "992004": 992004,
+    "992005": 992005,
+    "992006": 992006,
+    "992007": 992007,
+    "992008": 992008,
+    "992009": 992009,
+    "992010": 992010,
+    "992011": 992011,
+    "992012": 992012,
+    "992013": 992013,
+    "992014": 992014,
+    "992015": 992015,
+    "992016": 992016,
+    "992017": 992017,
+    "992018": 992018,
+    "992019": 992019,
+    "992020": 992020,
+    "992021": 992021,
+    "992022": 992022,
+    "992023": 992021,
+    "992024": 992022,
+    "992025": 992010,
+    "992026": 992019
+   },
+   "animated": [
+    992010,
+    992019,
+    992021,
+    992022
+   ],
+   "boxes": {
+    "991813": [
+     992021,
+     992022,
+     992010,
+     992019
+    ],
+    "991817": [
+     992023,
+     992024,
+     992025,
+     992026
+    ]
+   }
+  },
+  "tinhLinh": {
+   "source": "build:29ee050459b0 src/chunk-AWNPVHH5.js H",
+   "about": "Tinh Linh page item ids (734354, 734503, 734504, 734590, 734748, 734967, 735018, 734981, 742413, 743624). The page is not in the mirror and the client has no icon or avatar for them; their defs come from the server."
+  },
+  "skills": {
+   "source": "build:29ee050459b0 data/skilltip.json",
+   "about": "33 skills the mirror skilltip.json lacks (e.g. 51051..51053); the mirror cannot show their tips, so their icons were not downloaded."
+  },
+  "targets": {
+   "source": "build:29ee050459b0 data/target.json",
+   "about": "31 monster head icons the mirror target.json lacks; the mirror shows no head icon for them, so they were not downloaded."
+  },
+  "lookKinds": {
+   "26": "Illusion skin: drawn as clothes/mid<avatar> and the rest of the look list is dropped. The mirror composer ignores kind 26.",
+   "57": "PK-peace flag (avatar 1); spliced out, not drawn.",
+   "source": "build:29ee050459b0 src/chunk-NOBUJN2N.js, chunk-FFIQRTQH.js, chunk-6XJ2E2W6.js",
+   "60-63": "HP and max HP as hi/lo 32-bit halves; spliced out, not drawn."
+  },
+  "weaponLookSlots": {
+   "source": "build:29ee050459b0 src/chunk-QMGGJAR7.js",
+   "slots": [
+    17,
+    18,
+    99,
+    14,
+    52
+   ],
+   "mirror": [
+    17,
+    18,
+    14,
+    52
+   ],
+   "about": "Slot 99 is new; the mirror cannot choose an item in slot 99 as its weapon look."
+  }
+ }
+}

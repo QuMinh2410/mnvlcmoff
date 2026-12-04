@@ -1,0 +1,75 @@
+{
+  "_comment": "LOCAL balance for the equipment-upgrade systems (Cường hóa / Khảm ngọc / Tẩy luyện / Thiên sinh / Thăng cấp). The original server-side formulas were NOT captured (the client carries only the panel text and the opcode tables; see docs/PROTOCOL-REN-TRANG-BI.md). Every curve below is this server's own, flagged LOCAL exactly like the EXP, respawn and Đồ Đằng engrave rules. Design intent (from the task): difficulty rises with level (more materials, more copper, lower success at higher levels) and the stat gain per level rises too (higher levels give larger bonuses). Success rates are per ten-thousand, the unit the captured weapon.json upgrade rows use. Material and gem item ids are REAL catalog ids; where the exact captured id is absent from the local catalog a substitute is used and named in materialNote.",
+
+  "optTypes": {
+    "_comment": "opts / gems carry a 1-byte attribute type. The client's opt reader (chunk-LTSCT4IL) numbers them; types 1-7 are the stats this server models.",
+    "1": "atk", "2": "def", "3": "crit", "4": "dodge", "5": "hp", "6": "mp", "7": "pp"
+  },
+
+  "strengthen": {
+    "_comment": "Cường hóa (op 1, start packet C701). Raises the item's enhancement level, stored in the instance `stars` array (LOCAL: the level is encoded as an array of that many 1-bytes, so a client that counts stars and one that sums them both read the same level). Material = Đá Thăng Cấp (1004). Optional Đá May Mắn (1011) crystals raise the success rate (C701 `extra` byte = how many to spend). At/above safeLevel a failure drops one level unless a Hồn Phù (1006) is held (then it is consumed to hold the level). Arrays are indexed by the CURRENT level (0 = unenhanced); index L governs the L -> L+1 attempt.",
+    "op": 1, "infoPacket": 700, "startPacket": 701, "maxLevel": 15,
+    "material": 1004, "materialName": "Đá Thăng Cấp",
+    "luckyItem": 1011, "luckyName": "Đá May Mắn", "luckyBoost": 500, "luckyMax": 10,
+    "protectItem": 1006, "protectName": "Hồn Phù", "safeLevel": 6,
+    "rate":          [10000, 9500, 9000, 8200, 7400, 6500, 5600, 4700, 3800, 3000, 2300, 1700, 1200, 800, 500],
+    "copper":        [2000, 5000, 10000, 18000, 30000, 48000, 74000, 110000, 160000, 230000, 330000, 470000, 660000, 920000, 1300000],
+    "materialCount": [1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 22, 27],
+    "atkInc":        [4, 5, 6, 8, 10, 13, 16, 20, 25, 31, 38, 46, 55, 66, 80],
+    "defInc":        [3, 4, 5, 6, 8, 10, 12, 15, 19, 24, 30, 37, 45, 54, 65],
+    "hpInc":         [20, 25, 32, 42, 55, 70, 88, 110, 135, 165, 200, 245, 300, 365, 440]
+  },
+
+  "reroll": {
+    "_comment": "Tẩy luyện (op 3, start packet C703, confirm C708). Re-rolls the item's random attribute lines (`opts`). A roll makes a fresh set of lines; the client shows old vs new through S723 Confirm and the player keeps the new set with C708 yes or the old set with C708 no (materials spent either way, as with Đồ Đằng engrave). Material = Đá Tinh Luyện (1003) — the captured reroll material Tẩy Luyện Thạch (x.Wash 1002) is NOT in the local catalog, so 1003 substitutes. Each line's value scales with the item's limitGrade. 100% produces a result; there is no destroy.",
+    "op": 3, "infoPacket": 700, "startPacket": 703, "agreePacket": 708,
+    "material": 1003, "materialName": "Đá Tinh Luyện",
+    "materialNote": "thay cho Tẩy Luyện Thạch (x.Wash 1002) không có trong catalog local",
+    "copper": 50000, "materialCount": 1,
+    "lines": { "min": 2, "max": 5 },
+    "types": [1, 2, 3, 4, 5, 6, 7],
+    "valueByType": {
+      "1": [20, 80], "2": [15, 60], "3": [8, 30], "4": [8, 30],
+      "5": [100, 400], "6": [60, 240], "7": [20, 80]
+    },
+    "gradeScale": 0.02
+  },
+
+  "gems": {
+    "_comment": "Khảm ngọc (gem socketing): inlay C710, remove C711. The captured panel text (m-da-quy) states socketing/removing costs no copper or Chân khí and is 100%. maxSockets is LOCAL (the client shows up to 6 socket cells; the achievement is at 5, so 5 sockets are offered here). Inlay consumes one gem from the bag and writes {id,type,val} into the next free socket (C710 `extra` picks a socket when empty, else the first free one). Remove (C711 `extra` = socket index) returns the gem to the bag. Gem -> stat is LOCAL. Gems 6101-6106 are real catalog ids.",
+    "infoPacket": 700, "inlayPacket": 710, "removePacket": 711, "maxSockets": 5,
+    "catalog": {
+      "6101": { "type": 1, "val": 30, "name": "Hồng Ngọc" },
+      "6102": { "type": 5, "val": 200, "name": "Mã Não" },
+      "6103": { "type": 6, "val": 100, "name": "Lam Thủy Tinh" },
+      "6104": { "type": 2, "val": 25, "name": "Phỉ Thúy" },
+      "6105": { "type": 4, "val": 18, "name": "Trân Châu" },
+      "6106": { "type": 3, "val": 18, "name": "Hắc Noãn" }
+    }
+  },
+
+  "innate": {
+    "_comment": "Thiên sinh (op 15, start packet C704). Raises the instance `innate` byte. Material = Đá Dưỡng Thiên (1021). LOCAL: innate gives crit, dodge and hp per level. A failure keeps the level (no drop); materials are spent. Arrays indexed by current level.",
+    "op": 15, "infoPacket": 700, "startPacket": 704, "maxLevel": 10,
+    "material": 1021, "materialName": "Đá Dưỡng Thiên",
+    "rate":          [10000, 9000, 8000, 7000, 6000, 5000, 4200, 3400, 2600, 1800],
+    "copper":        [5000, 12000, 22000, 36000, 55000, 80000, 115000, 160000, 220000, 300000],
+    "materialCount": [1, 1, 2, 2, 3, 3, 4, 5, 6, 8],
+    "critInc":       [2, 2, 3, 3, 4, 4, 5, 6, 7, 8],
+    "dodgeInc":      [2, 2, 3, 3, 4, 4, 5, 6, 7, 8],
+    "hpInc":         [30, 40, 55, 70, 90, 115, 145, 180, 225, 280]
+  },
+
+  "ascend": {
+    "_comment": "Thăng cấp (op 17, start packet C717). Raises the instance `ascend` byte. Material = Đá Huyền Tinh (9109) — the captured ascend irons Thượng Cổ Huyền Thiết (9354) and Thần Thiết (9356) are NOT in the local catalog, so 9109 substitutes. The client shows a '<120 cấp' warning before sending; this server does not gate on level (same stance as the Đồ Đằng white-quality refusal). LOCAL: ascend is a large flat bonus per level; a failure keeps the level. Arrays indexed by current level.",
+    "op": 17, "infoPacket": 700, "startPacket": 717, "maxLevel": 5,
+    "material": 9109, "materialName": "Đá Huyền Tinh",
+    "materialNote": "thay cho Thượng Cổ Huyền Thiết (9354)/Thần Thiết (9356) không có trong catalog local",
+    "rate":          [10000, 8000, 6000, 4000, 2500],
+    "copper":        [100000, 300000, 700000, 1500000, 3000000],
+    "materialCount": [2, 4, 6, 9, 13],
+    "atkInc":        [30, 45, 65, 90, 120],
+    "defInc":        [25, 38, 55, 78, 105],
+    "hpInc":         [150, 230, 340, 480, 650]
+  }
+}

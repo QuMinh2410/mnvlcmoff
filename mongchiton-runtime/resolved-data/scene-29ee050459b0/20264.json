@@ -1,0 +1,33 @@
+{
+ "bgSound": "3374",
+ "h": 72,
+ "id": 20264,
+ "name": "Tượng Vương Giả",
+ "npcs": [
+  {
+   "id": 1691,
+   "name": "Sứ Giả Tượng Vương Giả",
+   "nickname": "",
+   "sceneId": 20264,
+   "x": 50,
+   "y": 36,
+   "model": 137,
+   "type": 1,
+   "direction": 4,
+   "talk": "Thiếu hiệp muốn xem tượng Minh Chủ kỳ khác? Muốn về Tương Dương thì đi cổng ở góc dưới bên trái bản đồ.",
+   "icon": 2144
+  }
+ ],
+ "pathName": "wangzhediaoxiang",
+ "permitPvp": false,
+ "trans": [
+  {
+   "id": 3117,
+   "x": 12,
+   "y": 58,
+   "target": 20002,
+   "targetName": "Tương Dương"
+  }
+ ],
+ "w": 104
+}

@@ -80,10 +80,10 @@ test("C762 answers with a 22-byte S771 holding the captured next-row item count"
   const row = create.rows[0];
   const h = harness({
     slots: [
-      { slot: 0, id: row.item, count: 7 },
-      { slot: 1, id: table.special.ticketUp, count: 3 },
-      { slot: 2, id: table.special.ticketDown, count: 4 },
-      { slot: 100, id: row.item, count: 99 },
+      { slot: 100, id: row.item, count: 7 },
+      { slot: 101, id: table.special.ticketUp, count: 3 },
+      { slot: 102, id: table.special.ticketDown, count: 4 },
+      { slot: 1, id: row.item, count: 99 },
     ],
   });
   assert.equal(h.m.handle(h.ws, C_VIEW, byte(0)), true);
@@ -92,7 +92,7 @@ test("C762 answers with a 22-byte S771 holding the captured next-row item count"
   assert.equal(s.b[0], 0); // grade
   assert.equal(s.b.readInt32BE(1), 0); // lucky
   assert.equal(s.b[5], 0); // flags: nothing yet, not even canAura
-  assert.equal(s.b.readInt32BE(6), 7); // have: worn slot 100 does not count
+  assert.equal(s.b.readInt32BE(6), 7); // have: worn slot 1 does not count, only the bag (>= 100)
   assert.equal(s.b.readInt32BE(10), 100000); // zhenqi
   assert.equal(s.b.readInt32BE(14), 3); // ticketUp
   assert.equal(s.b.readInt32BE(18), 4); // ticketDown
@@ -108,7 +108,7 @@ test("sizes are exact and a wrong-length body throws", () => {
 
 test("C763 spends the row's item and chân khí and raises the grade", () => {
   const row = create.rows[0];
-  const h = harness({ slots: [{ slot: 0, id: row.item, count: 10 }], rolls: [0] });
+  const h = harness({ slots: [{ slot: 100, id: row.item, count: 10 }], rolls: [0] });
   h.m.handle(h.ws, C_LEARN, byte(1));
   const r = h.last(S_RESULT);
   assert.equal(r.b.length, 11);
@@ -124,7 +124,7 @@ test("C763 spends the row's item and chân khí and raises the grade", () => {
 
 test("a failed attempt keeps the grade and reports the blessing it granted", () => {
   const row = create.rows[0];
-  const h = harness({ slots: [{ slot: 0, id: row.item, count: 10 }], rolls: [0.9999] });
+  const h = harness({ slots: [{ slot: 100, id: row.item, count: 10 }], rolls: [0.9999] });
   h.m.handle(h.ws, C_LEARN, byte(1));
   const r = h.last(S_RESULT);
   assert.equal(r.b[2], 0); // Fail
@@ -137,7 +137,7 @@ test("a failed attempt keeps the grade and reports the blessing it granted", () 
 test("a full blessing bar is a guaranteed lĩnh ngộ and the bar resets", () => {
   const row = create.rows[0];
   const h = harness({
-    slots: [{ slot: 0, id: row.item, count: 10 }],
+    slots: [{ slot: 100, id: row.item, count: 10 }],
     lucky: row.luckyMax,
     rolls: [0.9999999],
   });
@@ -149,7 +149,7 @@ test("a full blessing bar is a guaranteed lĩnh ngộ and the bar resets", () =>
 
 test("learning refuses skipping, finishing twice, a low level and missing costs", () => {
   const row = create.rows[0];
-  const skip = harness({ slots: [{ slot: 0, id: row.item, count: 10 }] });
+  const skip = harness({ slots: [{ slot: 100, id: row.item, count: 10 }] });
   skip.m.handle(skip.ws, C_LEARN, byte(3));
   assert.equal(skip.last(S_RESULT).b[2], 2);
   assert.match(skip.text(), /vượt cấp/);
@@ -159,18 +159,18 @@ test("learning refuses skipping, finishing twice, a low level and missing costs"
   done.m.handle(done.ws, C_LEARN, byte(10));
   assert.equal(done.last(S_RESULT).b[2], 2);
 
-  const low = harness({ level: 61, slots: [{ slot: 0, id: row.item, count: 10 }] });
+  const low = harness({ level: 61, slots: [{ slot: 100, id: row.item, count: 10 }] });
   low.m.handle(low.ws, C_LEARN, byte(1));
   assert.equal(low.last(S_RESULT).b[2], 2);
   assert.match(low.text(), /cấp 62/);
 
-  const poor = harness({ slots: [{ slot: 0, id: row.item, count: 1 }] });
+  const poor = harness({ slots: [{ slot: 100, id: row.item, count: 1 }] });
   poor.m.handle(poor.ws, C_LEARN, byte(1));
   assert.equal(poor.last(S_RESULT).b[2], 2);
   assert.equal(poor.count(row.item), 1);
   assert.equal(poor.role.zhenqi.now, 100000);
 
-  const dry = harness({ slots: [{ slot: 0, id: row.item, count: 10 }] });
+  const dry = harness({ slots: [{ slot: 100, id: row.item, count: 10 }] });
   dry.role.zhenqi.now = 1;
   dry.m.handle(dry.ws, C_LEARN, byte(1));
   assert.match(dry.text(), /chân khí/);
@@ -179,8 +179,8 @@ test("learning refuses skipping, finishing twice, a low level and missing costs"
 
 test("C764 needs the ninth chiêu and both tickets, then rolls the 999 points", () => {
   const tickets = (n) => [
-    { slot: 0, id: table.special.ticketUp, count: n },
-    { slot: 1, id: table.special.ticketDown, count: n },
+    { slot: 100, id: table.special.ticketUp, count: n },
+    { slot: 101, id: table.special.ticketDown, count: n },
   ];
   const early = harness({ grade: 8, slots: tickets(1000) });
   early.m.handle(early.ws, C_HIDDEN, empty);

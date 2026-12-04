@@ -11,7 +11,7 @@ RUNTIME="$ROOT/.runtime"
 DATA="$ROOT/.local"
 NODE_MAJOR="${NODE_MAJOR:-24}"
 PORT="${PORT:-3100}"
-OPEN_BROWSER=1 OPEN_LOGIN_MODE=0 RESET=0 RUN_TESTS=0 PORTABLE_NODE=0
+OPEN_BROWSER=1 OPEN_LOGIN_MODE=0 RESET=0 RUN_TESTS=0 PORTABLE_NODE=0 OFFLINE_MODE=0
 
 usage() {
   cat <<EOF
@@ -23,6 +23,7 @@ Cách dùng: ./run.sh [tuỳ chọn]
   --reset           Xoá dữ liệu game local (.local/state.json) trước khi chạy
   --test            Chạy bộ test thay vì chạy server
   --portable-node   Dùng Node.js tải về kể cả khi máy đã có sẵn
+  --offline         Không tải gì từ CDN gốc: file thiếu trả 404 (OFFLINE=1)
   -h, --help        Hiện trợ giúp này
 
 Biến môi trường: NODE_MAJOR (phiên bản Node.js sẽ tải, mặc định 24).
@@ -38,6 +39,7 @@ while [ $# -gt 0 ]; do
     --reset) RESET=1 ;;
     --test) RUN_TESTS=1 ;;
     --portable-node) PORTABLE_NODE=1 ;;
+    --offline) OFFLINE_MODE=1 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Tuỳ chọn không hợp lệ: $1" >&2; usage; exit 2 ;;
   esac
@@ -130,6 +132,7 @@ if [ "$OPEN_LOGIN_MODE" = 1 ]; then export OPEN_LOGIN=1; URL="http://localhost:$
 else unset OPEN_LOGIN; URL="http://localhost:$PORT/"; fi
 # Trang quản trị không cần mã: server chỉ lắng nghe trên 127.0.0.1 và chỉ nhận trang từ chính máy này.
 export ADMIN_LOCAL=1
+if [ "$OFFLINE_MODE" = 1 ]; then export OFFLINE=1; else unset OFFLINE; fi
 unset ADMIN_REMOTE
 
 node -e 'const s=require("net").createServer();s.once("error",()=>process.exit(1));s.listen(+process.argv[1],"127.0.0.1",()=>s.close())' "$PORT" \

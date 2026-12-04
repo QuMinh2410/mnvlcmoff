@@ -1,0 +1,19 @@
+{
+ "bgSound": "9908",
+ "h": 72,
+ "id": 20233,
+ "name": "Tàng Kinh Các 3",
+ "npcs": [],
+ "pathName": "cangjingge",
+ "permitPvp": true,
+ "trans": [
+  {
+   "id": 1449,
+   "x": 20,
+   "y": 59,
+   "target": 20002,
+   "targetName": "Tương Dương"
+  }
+ ],
+ "w": 104
+}

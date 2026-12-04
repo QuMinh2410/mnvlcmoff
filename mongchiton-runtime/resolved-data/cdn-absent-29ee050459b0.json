@@ -1,0 +1,4 @@
+{
+ "about": "CDN rese paths for the 29ee050459b0 scene layer's map tiles that the CDN answers 404 for. Separate from cdn-absent.json so the mirrored build's manifest stays clean.",
+ "paths": []
+}

@@ -17,6 +17,14 @@ const localDefs = [...gear,...vipGear,
   { id: 900013, name: 'Bùa Mở Rương (local miễn phí)', icon: 4003, drugType: 0, value: 0 },
   { id: 900001, name: 'Kim Sang Dược (local)', icon: 4003, drugType: 16, value: 300, buyPrice: 100, salePrice: 20 },
   { id: 900002, name: 'Nội Lực Đan (local)', icon: 4003, drugType: 17, value: 150, buyPrice: 80, salePrice: 16 },
+  // Bang Chủ Lệnh: guild.cjs requires it in the bag to found a guild, but no captured record defines it.
+  // The name is the client's own (the guild panel's token list); the icon is inferred from the lệnh-bài
+  // family (2031-2034 use small 3887-3890, big 3891-3894; Bang Chủ Lệnh's own icon was never captured);
+  // stack, flags and the general-store price are local.
+  { id: 1209, name: 'Bang Chủ Lệnh', icon: 3890, iconBig: 3894, kind: 1, stack: 99, flags: 11, drugType: 0, value: 0, buyPrice: 100000, salePrice: 0 },
+  // Bùa May Mắn (luckycard.cjs): the client's 属性打造卡 forging card. Its name is the client's own
+  // (luckycard.json #属性打造卡); the id, icon and the general-store price are local (no captured record).
+  { id: 900031, name: 'Bùa May Mắn', icon: 4003, kind: 1, stack: 99, drugType: 0, value: 0, buyPrice: 200000, salePrice: 0 },
 ];
 const originalIds = new Set(originalMall.items.map(d=>d.id));
 const mountItems=require('../../../resolved-data/mount-items.json');
@@ -28,12 +36,29 @@ const systemItems=[
   ...require('./dugu.cjs').items,
   ...require('../../data/dantian.json').items,
   ...require('../../data/jingjie.json').items,
+  ...require('./amulet.cjs').items,
 ];
 const base=[...localDefs.filter(d=>!originalIds.has(d.id)),...originalMall.items,...mountItems.filter(d=>!originalIds.has(d.id)&&!localDefs.some(v=>v.id===d.id))];
 // First definition of an id wins, so nothing already in the catalog is silently replaced.
 const taken=new Set(base.map(d=>d.id));
-const defs=[...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))];
-module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources }) {
+// Visuals and details read out of the client fill what the catalog lacks (src/data/items.cjs).
+const itemAssets=require('../data/items.cjs');
+const defs=itemAssets.merge([...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))]);
+// An instance's colour byte (S241 record): its own quality, else the one the client tables give the item.
+const qualityOf=it=>it.quality??itemAssets.quality(it.id);
+// Variable-length instance tail (chunk-LTSCT4IL `I`): dur, innate, stars[], opts[], durMax, gems[],
+// cvFlags, cvVal, ascend. Byte-identical to the previous fixed tail for an item with no upgrades, and
+// the one place stars/opts/gems/innate/ascend reach the wire so the equip-upgrade systems show up
+// (gameplay/equip-upgrade.cjs, docs/PROTOCOL-REN-TRANG-BI.md). cvType/cvVal still carry Đồ Đằng.
+function writeInstanceTail(w,it){
+  w.i32(it.dur||0).u8(it.innate||0);
+  const stars=Array.isArray(it.stars)?it.stars:[];w.u8(stars.length);for(const s of stars)w.u8((s||0)&0xff);
+  const opts=Array.isArray(it.opts)?it.opts:[];w.u8(opts.length);for(const o of opts)w.u8((o.type||0)&0xff).i32(o.val||0);
+  w.i32(it.durMax||0);
+  const gems=Array.isArray(it.gems)?it.gems:[];w.u8(gems.length);for(const g of gems)w.i32(g.id||0).u8((g.type||0)&0xff).i32(g.val||0);
+  w.u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(it.ascend||0);
+}
+module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look }) {
   const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
   // Ids the local catalog once used and later had to give back to the originals. Each bump remaps
   // what a saved character is carrying, or the item silently becomes whatever now owns that id.
@@ -72,21 +97,27 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
   function menus(ws) {
     send(ws,1660,w=>{w.u16(originalMall.items.length);for(const d of originalMall.items)w.i32(d.id).u16(d.menu||0);});
   }
+  // S1442 DefMore (chunk-LTSCT4IL): u16 n, n x {i32 id, u16 grade}, n x u8 quality, then n x empty
+  // preset stars/opts/hidden. Sets the tooltip name colour of every def whose quality is known.
+  // Sent once the scene is ready (app.cjs) and after every S240 resend, which replaces the defs.
+  function qualities(ws) {
+    const known=defs.filter(d=>d.quality>0);
+    if(!known.length)return;
+    send(ws,1442,w=>{w.u16(known.length);for(const d of known)w.i32(d.id).u16(d.grade||0);for(const d of known)w.u8(d.quality);for(let i=0;i<known.length;i++)w.u8(0).u8(0).u8(0);});
+  }
   function snapshot(ws) {
     init(ws.role);
     const inv = ws.role.inventory;
     send(ws, 241, w => {
       w.u8(2).u8(inv.pages).u16(inv.slots.filter(it=>it.slot>=100).length);
-      for(const it of inv.slots.filter(it=>it.slot>=100)) w.i16(it.slot).i32(it.id).i32(it.count).u8(0).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
+      for(const it of inv.slots.filter(it=>it.slot>=100)) { w.i16(it.slot).i32(it.id).i32(it.count).u8(qualityOf(it)).u8(1); writeInstanceTail(w,it); }
     });
   }
   function body(ws) {
     const worn=ws.role.inventory.slots.filter(it=>it.slot<100);
     send(ws,241,w=>{
       w.u8(1).u8(1).u16(worn.length);
-      for(const it of worn) w.i16(it.slot).i32(it.id).i32(1).u8(0).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
+      for(const it of worn) { w.i16(it.slot).i32(it.id).i32(1).u8(qualityOf(it)).u8(1); writeInstanceTail(w,it); }
     });
   }
   function bonuses(r) {
@@ -111,7 +142,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
   function wallet(ws) {send(ws,850,w=>w.f64(ws.role.wallet.gold).f64(ws.role.wallet.locked).f64(0));}
   const mallRows=originalMall.tabs.flatMap(t=>t.rows.map(row=>({...row,tab:t.tab})));
   const mallLimits=new Map((originalMall.limits||[]).flatMap(t=>t.rows.map(row=>[row.id,row.limit])));
-  const description=id=>mallRows.find(row=>row.itemId===id)?.desc || '';
+  const description=id=>mallRows.find(row=>row.itemId===id)?.desc || defs.find(d=>d.id===id)?.desc || '';
   function limitState(r) {
     const day=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
     if(r.mallPurchases?.day!==day)r.mallPurchases={day,rows:{}};
@@ -212,7 +243,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     if([266,267,268,300].includes(id)) return shop(ws,id,b);
     const inv=r.inventory, slots=inv.slots;
     const notice = text => send(ws,112,w=>w.u8(1).str(text));
-    if(id===1663) { if(!b.length || b.length!==1+b[0]*4) throw Error('item definitions length'); definitions(ws);menus(ws); return true; }
+    if(id===1663) { if(!b.length || b.length!==1+b[0]*4) throw Error('item definitions length'); definitions(ws);menus(ws);qualities(ws); return true; }
     if(id===269) { if(b.length!==4) throw Error('item desc length'); const itemId=b.readInt32BE();send(ws,249,w=>w.i32(itemId).str(description(itemId))); return true; }
     const sizes={260:10,261:5,262:2,263:6,264:0,265:0};
     if(b.length!==sizes[id]) throw Error('inventory packet length');
@@ -233,12 +264,12 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
       if(b[2]===1 && valid(r,slot) && d?.kind===2 && d.position<21 && (r.level||1)>=1) {
         const old=slots.find(it=>it.slot===d.position);
         if(old)old.slot=slot;item.slot=d.position;
-        save();snapshot(ws);body(ws);self(ws);sheet(ws);return true;
+        save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d.look||defs.find(v=>v.id===old?.id)?.look)look?.(ws);return true;
       }
       if(slot<100 && b[2]===2) {
         let target=b.readInt16BE(3);if(target===0)target=empty();
         if(valid(r,target)&&!slots.some(it=>it.slot===target)){
-          item.slot=target;save();snapshot(ws);body(ws);self(ws);sheet(ws);
+          item.slot=target;save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d?.look)look?.(ws);
         }
         return true;
       }
@@ -300,7 +331,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     inv.slots=inv.slots.filter(it=>it.count>0);
     save();snapshot(ws);return true;
   }
-  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(0).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);}
+  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(qualityOf(it)).u8(1);writeInstanceTail(w,it);}
   function mountGear(ws,m,slot,equip){
     const r=ws.role;init(r);const inv=r.inventory;
     if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defs.find(v=>v.id===it?.id);
@@ -311,7 +342,23 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     return null;
   }
   function mountBonuses(m){const out=Array(9).fill(0);for(const it of m.gear||[]){const d=defs.find(v=>v.id===it.id);if(!d)continue;for(const [i,key]of [[0,'hp'],[1,'mp'],[2,'sp'],[3,'attack'],[4,'defence'],[5,'crit'],[6,'dodge'],[8,'moveSpeed'],[7,'attackSpeed']])out[i]+=d[key]||0;}return out;}
-  return {init,login,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
+  // Trade, mail and stall move whole item instances between bags. Both helpers are all-or-nothing:
+  // take() removes exact {slot,id,count} stacks from the bag, receive() places instances (a plain
+  // stack merges like a purchase, one carrying its own state keeps a slot of its own). On failure
+  // the bag is left exactly as it was.
+  function take(r,picks){init(r);const inv=r.inventory,found=picks.map(p=>inv.slots.find(it=>it.slot===p.slot&&valid(r,it.slot)&&it.id===p.id&&it.count>=p.count));
+    if(found.some(it=>!it)||new Set(found).size!==found.length)return null;
+    const out=found.map((it,i)=>({...it,count:picks[i].count}));
+    found.forEach((it,i)=>{it.count-=picks[i].count;});inv.slots=inv.slots.filter(it=>it.count>0);return out;}
+  function receive(r,items){init(r);const inv=r.inventory,before=inv.slots.map(it=>({...it}));
+    for(const it of items){const d=defs.find(d=>d.id===it.id);let ok=!!d&&Number.isSafeInteger(it.count)&&it.count>0;
+      if(ok&&Object.keys(it).some(k=>!['slot','id','count'].includes(k))){let s=100;while(s<100+inv.pages*30&&inv.slots.some(v=>v.slot===s))s++;ok=s<100+inv.pages*30;if(ok){const {slot,...rest}=it;inv.slots.push({...rest,slot:s});}}
+      else if(ok)ok=add(r,d,it.count);
+      if(!ok){inv.slots=before;return false;}}
+    return true;}
+  return {init,login,qualities,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,take,receive,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
 };
 
 module.exports.itemDefinitions=defs;
+// Exported so equip-upgrade.cjs and its tests can read/emit the same variable-length instance record.
+module.exports.writeInstanceTail=writeInstanceTail;

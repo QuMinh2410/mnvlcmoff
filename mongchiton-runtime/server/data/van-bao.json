@@ -1,0 +1,15 @@
+{
+ "_about": "LOCAL rules for Vạn Bảo Các (gem-appraisal betting), newer build 29ee050459b0 module m-van-bao. Wire fully decoded from main.js (C 0xbfe op1=info/op2=pick, S 0xbff state, S 0xc00 ack, S 0xc01 reveal; readers Vtt/ztt). Correction: the delta doc's 0xc4f-0xc51/3151-3153 are m-tinh-linh's, not van-bao's — van-bao is 0xbfe-0xc01 (3070-3073). See resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-VAN-BAO.md. The gem reward groups, the Giám Bảo Lệnh price and the round timing are LOCAL balance the client does not carry. The mirrored build 7c1bebf98598 has no Vạn Bảo Các panel and never sends these packets (dormant).",
+ "token": 740880,
+ "_tokenNote": "LOCAL: 'Giám Bảo Lệnh' item id (bought in Thương Thành). The client ships no id; local placeholder in the newer-build item-id range. One lệnh is spent per pick placed on a cell.",
+ "price": 100,
+ "_priceNote": "LOCAL: the Giám Bảo Lệnh price used in the TPoint-locked reward formula (price * lệnh * mult).",
+ "roundMs": 60000,
+ "_roundNote": "LOCAL: time from the first pick of a round until the Khoáng Thạch appears and reveals a gem.",
+ "groups": [
+  { "mult": 2, "cells": [ { "gems": [50001, 50002] }, { "gems": [50003, 50004] } ] },
+  { "mult": 5, "cells": [ { "gems": [50005] }, { "gems": [50006] } ] },
+  { "mult": 10, "cells": [ { "gems": [50007] } ] }
+ ],
+ "_groupsNote": "LOCAL: reward groups; each cell lists the bảo thạch (gem) ids it covers and its group's reward multiplier (mult). On reveal, a gem is drawn uniformly from all cell gems; a pick on a cell that covers the revealed gem wins price * lệnh * mult, locked TPoint. gem ids are local placeholders."
+}

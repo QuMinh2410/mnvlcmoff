@@ -1,0 +1,47 @@
+{
+ "about": "CDN paths the running server did not find in the mirror (server/src/assets/miss-log.cjs). kind \"miss\" = answered 404, \"fetched\" = fetched on demand. Download with fetch-assets.cjs --from-misses.",
+ "paths": {
+  "res/data/avatar/effect/eid1.tse": {
+   "kind": "miss",
+   "count": 3,
+   "first": "2026-12-04T11:55:19.210Z",
+   "last": "2026-12-04T11:55:22.600Z"
+  },
+  "res/data/ico_big/ico2166.png": {
+   "kind": "miss",
+   "count": 1,
+   "first": "2026-12-04T12:04:41.549Z",
+   "last": "2026-12-04T12:04:41.549Z"
+  },
+  "rese/1/38/0654c96dd78a34e9fc5c2ce82a7050.vres": {
+   "kind": "fetched",
+   "count": 1,
+   "first": "2026-12-04T11:56:08.407Z",
+   "last": "2026-12-04T11:56:08.407Z"
+  },
+  "rese/1/70/cd76d8402a9219b087f6040176d64b.vres": {
+   "kind": "miss",
+   "count": 3,
+   "first": "2026-12-04T11:55:19.123Z",
+   "last": "2026-12-04T11:55:22.524Z"
+  },
+  "rese/1/7e/9224294c6a2bae12f905be8031f2ab.vres": {
+   "kind": "fetched",
+   "count": 1,
+   "first": "2026-12-04T11:56:10.200Z",
+   "last": "2026-12-04T11:56:10.200Z"
+  },
+  "rese/1/af/6bb91cf664d42a4c127160d6620673.vres": {
+   "kind": "fetched",
+   "count": 1,
+   "first": "2026-12-04T11:56:06.820Z",
+   "last": "2026-12-04T11:56:06.820Z"
+  },
+  "v/7c1bebf98598/img/brand/dh-ma-dau.webp": {
+   "kind": "fetched",
+   "count": 1,
+   "first": "2026-12-04T11:51:09.293Z",
+   "last": "2026-12-04T11:51:09.293Z"
+  }
+ }
+}

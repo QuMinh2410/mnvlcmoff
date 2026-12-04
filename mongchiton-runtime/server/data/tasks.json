@@ -64,6 +64,2958 @@
           }
         ]
       }
-    ]
+    ],
+    "source": "resolved-data/original-tasks.json: S 321 captured on h5.mongchiton.vn build 7c1bebf98598, 2026-11-21"
+  },
+  {
+    "id": 5001,
+    "type": 1,
+    "name": "Bái Kiến Trưởng Thôn",
+    "level": 2,
+    "upLevel": 0,
+    "endLevel": 3,
+    "canAbandon": false,
+    "premise": 4010,
+    "acceptNpc": {
+      "id": 1000,
+      "name": "Khúc Linh Lung",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 85,
+      "y": 92
+    },
+    "endNpc": {
+      "id": 1070,
+      "name": "Lý Thiện Tài",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 124,
+      "y": 96
+    },
+    "exp": 120,
+    "copper": 50,
+    "rewards": [
+      {
+        "id": 2001,
+        "count": 1,
+        "party": 0,
+        "name": "Sơ Tu Đơn",
+        "icon": 3337
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 2,
+        "id": 1070,
+        "need": 1,
+        "name": "Lý Thiện Tài",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 124,
+        "y": 96
+      }
+    ],
+    "publishDes": "Khúc Linh Lung nói rằng người lạ mới đến như ngươi nên ra mắt trưởng thôn để có chỗ nương thân. Hãy đến gặp {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Nói chuyện với Lý Thiện Tài. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} để phục mệnh.",
+    "targetDes": "Nói chuyện với Lý Thiện Tài.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1000,
+        "pages": [
+          {
+            "speakerId": 1000,
+            "speakerName": "Khúc Linh Lung",
+            "speakerIcon": 2145,
+            "text": "Ngươi đã tỉnh hẳn rồi thì nên đi gặp Lý trưởng thôn một chuyến.",
+            "reply": "Được, ta đi ngay đây."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1070,
+        "pages": [
+          {
+            "speakerId": 1070,
+            "speakerName": "Lý Thiện Tài",
+            "speakerIcon": 2167,
+            "text": "Ngươi là người Khúc cô nương nhắc tới? Cứ ở lại Chung Nam Sơn, có gì khó khăn ta sẽ giúp.",
+            "reply": "Đa tạ trưởng thôn."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5002,
+    "type": 1,
+    "name": "Trừ Hồ Ly Trộm Gà",
+    "level": 3,
+    "upLevel": 0,
+    "endLevel": 4,
+    "canAbandon": false,
+    "premise": 5001,
+    "acceptNpc": {
+      "id": 1070,
+      "name": "Lý Thiện Tài",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 124,
+      "y": 96
+    },
+    "endNpc": {
+      "id": 1070,
+      "name": "Lý Thiện Tài",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 124,
+      "y": 96
+    },
+    "exp": 180,
+    "copper": 90,
+    "rewards": [
+      {
+        "id": 2016,
+        "count": 3,
+        "party": 0,
+        "name": "Hồi Thể Đơn",
+        "icon": 3526
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1000,
+        "need": 6,
+        "name": "Cáo Trắng",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 77,
+        "y": 27
+      }
+    ],
+    "publishDes": "Bầy Cáo Trắng dưới chân núi đêm nào cũng vào thôn bắt gà, dân làng khổ sở đã lâu. Hãy đến gặp {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Cáo Trắng (x6). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Cáo Trắng (x6).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1070,
+        "pages": [
+          {
+            "speakerId": 1070,
+            "speakerName": "Lý Thiện Tài",
+            "speakerIcon": 2167,
+            "text": "Lũ cáo trắng lại phá chuồng gà rồi, phiền tráng sĩ ra tay giúp.",
+            "reply": "Cứ để ta lo."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1070,
+        "pages": [
+          {
+            "speakerId": 1070,
+            "speakerName": "Lý Thiện Tài",
+            "speakerIcon": 2167,
+            "text": "Trừ được sáu con cáo, đêm nay thôn ta ngủ yên rồi. Chút thuốc này cầm lấy dùng.",
+            "reply": "Không có gì."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5003,
+    "type": 1,
+    "name": "Heo Rừng Phá Ruộng",
+    "level": 4,
+    "upLevel": 0,
+    "endLevel": 5,
+    "canAbandon": false,
+    "premise": 5002,
+    "acceptNpc": {
+      "id": 1070,
+      "name": "Lý Thiện Tài",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 124,
+      "y": 96
+    },
+    "endNpc": {
+      "id": 1060,
+      "name": "Ôn Song Song",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 125,
+      "y": 134
+    },
+    "exp": 240,
+    "copper": 120,
+    "rewards": [
+      {
+        "id": 2001,
+        "count": 2,
+        "party": 0,
+        "name": "Sơ Tu Đơn",
+        "icon": 3337
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1010,
+        "need": 8,
+        "name": "Heo Rừng",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 126,
+        "y": 26
+      }
+    ],
+    "publishDes": "Heo Rừng kéo xuống giày xéo ruộng mạ, Ôn Song Song đang lo vụ mùa năm nay mất trắng. Hãy đến gặp {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Heo Rừng (x8). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Heo Rừng (x8).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1070,
+        "pages": [
+          {
+            "speakerId": 1070,
+            "speakerName": "Lý Thiện Tài",
+            "speakerIcon": 2167,
+            "text": "Đàn heo rừng hung lắm, nhờ tráng sĩ đuổi chúng khỏi ruộng giúp dân thôn.",
+            "reply": "Ta đi ngay."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1060,
+        "pages": [
+          {
+            "speakerId": 1060,
+            "speakerName": "Ôn Song Song",
+            "speakerIcon": 2159,
+            "text": "Ruộng mạ giữ được rồi, Song Song thay cả thôn cảm tạ tráng sĩ.",
+            "reply": "Cô bé khách sáo quá."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5004,
+    "type": 1,
+    "name": "Săn Hươu Lấy Nhung",
+    "level": 5,
+    "upLevel": 0,
+    "endLevel": 6,
+    "canAbandon": false,
+    "premise": 5003,
+    "acceptNpc": {
+      "id": 1060,
+      "name": "Ôn Song Song",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 125,
+      "y": 134
+    },
+    "endNpc": {
+      "id": 1060,
+      "name": "Ôn Song Song",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 125,
+      "y": 134
+    },
+    "exp": 300,
+    "copper": 150,
+    "rewards": [
+      {
+        "id": 2002,
+        "count": 1,
+        "party": 0,
+        "name": "Trung Tu Đơn",
+        "icon": 3336
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1030,
+        "need": 6,
+        "name": "Hươu",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 98,
+        "y": 138
+      },
+      {
+        "kind": 3,
+        "id": 9298,
+        "need": 3,
+        "name": "Nguyên liệu quý từ hươu",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "drop": {
+          "monsters": [
+            1030
+          ],
+          "chance": 0.6
+        }
+      }
+    ],
+    "publishDes": "Lưu đại phu cần nhung hươu làm thuốc bổ cho người già trong thôn, Song Song nhờ ngươi vào rừng. Hãy đến gặp {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Hươu (x6). Thu thập Nguyên liệu quý từ hươu (x3). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Hươu (x6). Thu thập Nguyên liệu quý từ hươu (x3).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1060,
+        "pages": [
+          {
+            "speakerId": 1060,
+            "speakerName": "Ôn Song Song",
+            "speakerIcon": 2159,
+            "text": "Săn giúp ta mấy con hươu và nhặt lấy phần quý của chúng nhé.",
+            "reply": "Được thôi."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1060,
+        "pages": [
+          {
+            "speakerId": 1060,
+            "speakerName": "Ôn Song Song",
+            "speakerIcon": 2159,
+            "text": "Có mấy thứ này Lưu đại phu sẽ bào chế được thuốc tốt. Cảm ơn tráng sĩ.",
+            "reply": "Nên làm."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5005,
+    "type": 1,
+    "name": "Sơn Tặc Hoành Hành",
+    "level": 6,
+    "upLevel": 0,
+    "endLevel": 8,
+    "canAbandon": false,
+    "premise": 5004,
+    "acceptNpc": {
+      "id": 1060,
+      "name": "Ôn Song Song",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 125,
+      "y": 134
+    },
+    "endNpc": {
+      "id": 1070,
+      "name": "Lý Thiện Tài",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 124,
+      "y": 96
+    },
+    "exp": 420,
+    "copper": 220,
+    "rewards": [
+      {
+        "id": 2002,
+        "count": 1,
+        "party": 0,
+        "name": "Trung Tu Đơn",
+        "icon": 3336
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1020,
+        "need": 8,
+        "name": "Sơn Tặc",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 39,
+        "y": 126
+      },
+      {
+        "kind": 3,
+        "id": 9318,
+        "need": 4,
+        "name": "Đĩnh sắt bị cướp",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "drop": {
+          "monsters": [
+            1020
+          ],
+          "chance": 0.6
+        }
+      }
+    ],
+    "publishDes": "Một toán Sơn Tặc chiếm sườn tây, cướp cả sắt rèn của thôn khiến thợ rèn không có đồ làm việc. Hãy đến gặp {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Sơn Tặc (x8). Thu thập Đĩnh sắt bị cướp (x4). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Sơn Tặc (x8). Thu thập Đĩnh sắt bị cướp (x4).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1060,
+        "pages": [
+          {
+            "speakerId": 1060,
+            "speakerName": "Ôn Song Song",
+            "speakerIcon": 2159,
+            "text": "Bọn sơn tặc cướp cả đĩnh sắt của lò rèn, nhờ tráng sĩ đòi lại giúp.",
+            "reply": "Ta sẽ lấy về."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1070,
+        "pages": [
+          {
+            "speakerId": 1070,
+            "speakerName": "Lý Thiện Tài",
+            "speakerIcon": 2167,
+            "text": "Có số sắt này lò rèn lại đỏ lửa được rồi. Tráng sĩ quả là ân nhân của thôn.",
+            "reply": "Chuyện nhỏ thôi."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5006,
+    "type": 1,
+    "name": "Dấu Vết Từ Mãnh",
+    "level": 8,
+    "upLevel": 0,
+    "endLevel": 10,
+    "canAbandon": false,
+    "premise": 5005,
+    "acceptNpc": {
+      "id": 1070,
+      "name": "Lý Thiện Tài",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 124,
+      "y": 96
+    },
+    "endNpc": {
+      "id": 1075,
+      "name": "Thạch Đầu",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 100,
+      "y": 26
+    },
+    "exp": 600,
+    "copper": 300,
+    "rewards": [
+      {
+        "id": 2002,
+        "count": 2,
+        "party": 0,
+        "name": "Trung Tu Đơn",
+        "icon": 3336
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1040,
+        "need": 2,
+        "name": "Từ Mãnh",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 56,
+        "y": 134
+      }
+    ],
+    "publishDes": "Tên đầu sỏ Từ Mãnh và đồng bọn lảng vảng quanh thôn, Thạch Đầu nói chỉ có diệt trừ chúng mới yên. Hãy đến gặp {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Từ Mãnh (x2). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20001,x:100,y:26,dis:0,npc:1075}Thạch Đầu{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20001,x:100,y:26,dis:0,npc:1075}Thạch Đầu{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Từ Mãnh (x2).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1070,
+        "pages": [
+          {
+            "speakerId": 1070,
+            "speakerName": "Lý Thiện Tài",
+            "speakerIcon": 2167,
+            "text": "Từ Mãnh là tên cầm đầu toán cướp, trừ được hắn thì tai họa mới dứt.",
+            "reply": "Ta nhận lời."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1075,
+        "pages": [
+          {
+            "speakerId": 1075,
+            "speakerName": "Thạch Đầu",
+            "speakerIcon": 3123,
+            "text": "Ngươi diệt được Từ Mãnh rồi à? Lợi hại thật! Chuyện này ta phải báo cho Khúc cô nương.",
+            "reply": "Nhờ ngươi."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5007,
+    "type": 1,
+    "name": "Đường Tới Đại Thắng Quan",
+    "level": 10,
+    "upLevel": 0,
+    "endLevel": 12,
+    "canAbandon": false,
+    "premise": 5006,
+    "acceptNpc": {
+      "id": 1075,
+      "name": "Thạch Đầu",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 100,
+      "y": 26
+    },
+    "endNpc": {
+      "id": 1130,
+      "name": "Lão Ăn Mày",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 93,
+      "y": 31
+    },
+    "exp": 800,
+    "copper": 300,
+    "rewards": [
+      {
+        "id": 2002,
+        "count": 2,
+        "party": 0,
+        "name": "Trung Tu Đơn",
+        "icon": 3336
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 2,
+        "id": 1130,
+        "need": 1,
+        "name": "Lão Ăn Mày",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 93,
+        "y": 31
+      }
+    ],
+    "publishDes": "Thạch Đầu khuyên ngươi xuống Đại Thắng Quan mở mang, nơi ải khẩu ấy có một lão ăn mày biết nhiều chuyện giang hồ. Hãy đến gặp {link#scene:20001,x:100,y:26,dis:0,npc:1075}Thạch Đầu{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Nói chuyện với Lão Ăn Mày. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:93,y:31,dis:0,npc:1130}Lão Ăn Mày{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:93,y:31,dis:0,npc:1130}Lão Ăn Mày{/link} để phục mệnh.",
+    "targetDes": "Nói chuyện với Lão Ăn Mày.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1075,
+        "pages": [
+          {
+            "speakerId": 1075,
+            "speakerName": "Thạch Đầu",
+            "speakerIcon": 3123,
+            "text": "Muốn tiến xa thì phải rời thôn. Tới Đại Thắng Quan tìm lão ăn mày ở cửa ải, lão biết nhiều lắm.",
+            "reply": "Ta lên đường."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1130,
+        "pages": [
+          {
+            "speakerId": 1130,
+            "speakerName": "Lão Ăn Mày",
+            "speakerIcon": 2165,
+            "text": "Tiểu tử từ Chung Nam Sơn xuống hả? Ngồi đây, lão kể cho mà nghe chuyện vùng này.",
+            "reply": "Xin lão chỉ giáo."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5008,
+    "type": 1,
+    "name": "Lưu Khấu Quấy Ải",
+    "level": 12,
+    "upLevel": 0,
+    "endLevel": 13,
+    "canAbandon": false,
+    "premise": 5007,
+    "acceptNpc": {
+      "id": 1130,
+      "name": "Lão Ăn Mày",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 93,
+      "y": 31
+    },
+    "endNpc": {
+      "id": 1523,
+      "name": "Vương Quần Sơn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 126,
+      "y": 30
+    },
+    "exp": 1000,
+    "copper": 420,
+    "rewards": [
+      {
+        "id": 2002,
+        "count": 1,
+        "party": 0,
+        "name": "Trung Tu Đơn",
+        "icon": 3336
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1050,
+        "need": 10,
+        "name": "Lưu Khấu",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 9,
+        "y": 38
+      }
+    ],
+    "publishDes": "Bọn Lưu Khấu chặn đường cướp khách thương ngay cửa ải, Vương Quần Sơn đang chiêu người dẹp loạn. Hãy đến gặp {link#scene:20003,x:93,y:31,dis:0,npc:1130}Lão Ăn Mày{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Lưu Khấu (x10). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:126,y:30,dis:0,npc:1523}Vương Quần Sơn{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:126,y:30,dis:0,npc:1523}Vương Quần Sơn{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Lưu Khấu (x10).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1130,
+        "pages": [
+          {
+            "speakerId": 1130,
+            "speakerName": "Lão Ăn Mày",
+            "speakerIcon": 2165,
+            "text": "Khách thương không dám qua ải vì lũ lưu khấu. Giết bớt chúng đi cho ta.",
+            "reply": "Giao cho ta."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1523,
+        "pages": [
+          {
+            "speakerId": 1523,
+            "speakerName": "Vương Quần Sơn",
+            "speakerIcon": 2155,
+            "text": "Dẹp được chúng, thương lộ lại thông. Vương mỗ cảm tạ.",
+            "reply": "Không dám."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5009,
+    "type": 1,
+    "name": "Tinh Anh Lưu Khấu",
+    "level": 13,
+    "upLevel": 0,
+    "endLevel": 14,
+    "canAbandon": false,
+    "premise": 5008,
+    "acceptNpc": {
+      "id": 1523,
+      "name": "Vương Quần Sơn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 126,
+      "y": 30
+    },
+    "endNpc": {
+      "id": 1523,
+      "name": "Vương Quần Sơn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 126,
+      "y": 30
+    },
+    "exp": 1200,
+    "copper": 500,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 1,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1081,
+        "need": 6,
+        "name": "Lưu Khấu Tinh Anh",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 15,
+        "y": 8
+      },
+      {
+        "kind": 3,
+        "id": 9318,
+        "need": 5,
+        "name": "Đĩnh sắt tang vật",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "drop": {
+          "monsters": [
+            1081
+          ],
+          "chance": 0.6
+        }
+      }
+    ],
+    "publishDes": "Trong đám cướp có mấy tên Lưu Khấu Tinh Anh thủ lĩnh, chúng giữ số sắt vụn cướp được của ải. Hãy đến gặp {link#scene:20003,x:126,y:30,dis:0,npc:1523}Vương Quần Sơn{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Lưu Khấu Tinh Anh (x6). Thu thập Đĩnh sắt tang vật (x5). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:126,y:30,dis:0,npc:1523}Vương Quần Sơn{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:126,y:30,dis:0,npc:1523}Vương Quần Sơn{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Lưu Khấu Tinh Anh (x6). Thu thập Đĩnh sắt tang vật (x5).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1523,
+        "pages": [
+          {
+            "speakerId": 1523,
+            "speakerName": "Vương Quần Sơn",
+            "speakerIcon": 2155,
+            "text": "Bọn tinh anh cứng đầu hơn, lại giữ tang vật. Lấy lại giúp ta.",
+            "reply": "Ta hiểu."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1523,
+        "pages": [
+          {
+            "speakerId": 1523,
+            "speakerName": "Vương Quần Sơn",
+            "speakerIcon": 2155,
+            "text": "Tang vật đủ cả, có thể trả lại khách thương rồi. Tốt lắm.",
+            "reply": "Nên làm."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5010,
+    "type": 1,
+    "name": "Cường Đạo Chặn Đường",
+    "level": 14,
+    "upLevel": 0,
+    "endLevel": 15,
+    "canAbandon": false,
+    "premise": 5009,
+    "acceptNpc": {
+      "id": 1523,
+      "name": "Vương Quần Sơn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 126,
+      "y": 30
+    },
+    "endNpc": {
+      "id": 1524,
+      "name": "Thôi Minh",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 134,
+      "y": 119
+    },
+    "exp": 1400,
+    "copper": 560,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 1,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1060,
+        "need": 10,
+        "name": "Cường Đạo",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 66,
+        "y": 71
+      }
+    ],
+    "publishDes": "Toán Cường Đạo mai phục bên sườn núi, Thôi Minh nhờ ngươi quét sạch để mở đường tuần. Hãy đến gặp {link#scene:20003,x:126,y:30,dis:0,npc:1523}Vương Quần Sơn{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Cường Đạo (x10). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:134,y:119,dis:0,npc:1524}Thôi Minh{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:134,y:119,dis:0,npc:1524}Thôi Minh{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Cường Đạo (x10).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1523,
+        "pages": [
+          {
+            "speakerId": 1523,
+            "speakerName": "Vương Quần Sơn",
+            "speakerIcon": 2155,
+            "text": "Cường đạo nấp bên sườn núi, tuần đinh của ta không qua được. Phiền tráng sĩ.",
+            "reply": "Để ta."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1524,
+        "pages": [
+          {
+            "speakerId": 1524,
+            "speakerName": "Thôi Minh",
+            "speakerIcon": 2146,
+            "text": "Đường tuần thông rồi. Đa tạ tráng sĩ ra tay.",
+            "reply": "Chuyện nhỏ."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5011,
+    "type": 1,
+    "name": "Dò La Xích Mông Cổ",
+    "level": 15,
+    "upLevel": 0,
+    "endLevel": 16,
+    "canAbandon": false,
+    "premise": 5010,
+    "acceptNpc": {
+      "id": 1524,
+      "name": "Thôi Minh",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 134,
+      "y": 119
+    },
+    "endNpc": {
+      "id": 1524,
+      "name": "Thôi Minh",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 134,
+      "y": 119
+    },
+    "exp": 1700,
+    "copper": 640,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 1,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1070,
+        "need": 8,
+        "name": "Xích Mông Cổ",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 30,
+        "y": 72
+      },
+      {
+        "kind": 52,
+        "id": 1,
+        "need": 1,
+        "name": "Ra cổng Nam Đại Thắng Quan quan sát",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 35,
+        "y": 133,
+        "reach": {
+          "sceneId": 20003,
+          "x": 35,
+          "y": 133,
+          "radius": 3
+        }
+      }
+    ],
+    "publishDes": "Quân Xích Mông Cổ do thám ải khẩu. Thôi Minh cần ngươi vừa diệt tốp thám báo, vừa ra tận cổng Nam quan sát động tĩnh. Hãy đến gặp {link#scene:20003,x:134,y:119,dis:0,npc:1524}Thôi Minh{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Xích Mông Cổ (x8). Ra cổng Nam Đại Thắng Quan quan sát. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:134,y:119,dis:0,npc:1524}Thôi Minh{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:134,y:119,dis:0,npc:1524}Thôi Minh{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Xích Mông Cổ (x8). Ra cổng Nam Đại Thắng Quan quan sát.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1524,
+        "pages": [
+          {
+            "speakerId": 1524,
+            "speakerName": "Thôi Minh",
+            "speakerIcon": 2146,
+            "text": "Diệt bọn thám báo Mông Cổ, rồi ra cổng Nam xem chúng đóng quân thế nào.",
+            "reply": "Rõ."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1524,
+        "pages": [
+          {
+            "speakerId": 1524,
+            "speakerName": "Thôi Minh",
+            "speakerIcon": 2146,
+            "text": "Ngươi xem tận nơi thì ta yên tâm. Tin này quan trọng lắm.",
+            "reply": "Mong có ích."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5012,
+    "type": 1,
+    "name": "Cáo Đỏ Thành Tinh",
+    "level": 16,
+    "upLevel": 0,
+    "endLevel": 18,
+    "canAbandon": false,
+    "premise": 5011,
+    "acceptNpc": {
+      "id": 1524,
+      "name": "Thôi Minh",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 134,
+      "y": 119
+    },
+    "endNpc": {
+      "id": 1140,
+      "name": "Võ Tu Văn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 139,
+      "y": 19
+    },
+    "exp": 2000,
+    "copper": 720,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 2,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1080,
+        "need": 10,
+        "name": "Cáo Đỏ",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 120,
+        "y": 81
+      },
+      {
+        "kind": 3,
+        "id": 9298,
+        "need": 4,
+        "name": "Nội đan cáo đỏ",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "drop": {
+          "monsters": [
+            1080
+          ],
+          "chance": 0.6
+        }
+      }
+    ],
+    "publishDes": "Lũ Cáo Đỏ tu lâu năm thành tinh, Võ Tu Văn muốn lấy nội đan của chúng để nghiên cứu. Hãy đến gặp {link#scene:20003,x:134,y:119,dis:0,npc:1524}Thôi Minh{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Cáo Đỏ (x10). Thu thập Nội đan cáo đỏ (x4). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:139,y:19,dis:0,npc:1140}Võ Tu Văn{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:139,y:19,dis:0,npc:1140}Võ Tu Văn{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Cáo Đỏ (x10). Thu thập Nội đan cáo đỏ (x4).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1524,
+        "pages": [
+          {
+            "speakerId": 1524,
+            "speakerName": "Thôi Minh",
+            "speakerIcon": 2146,
+            "text": "Cáo đỏ thành tinh rất ranh ma. Lấy cho ta mấy viên nội đan của chúng.",
+            "reply": "Được."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1140,
+        "pages": [
+          {
+            "speakerId": 1140,
+            "speakerName": "Võ Tu Văn",
+            "speakerIcon": 2156,
+            "text": "Nội đan còn linh khí, hay lắm! Đây là chút tạ lễ của ta.",
+            "reply": "Đa tạ."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5013,
+    "type": 1,
+    "name": "Ác Tặc Hoắc Đô",
+    "level": 18,
+    "upLevel": 0,
+    "endLevel": 20,
+    "canAbandon": false,
+    "premise": 5012,
+    "acceptNpc": {
+      "id": 1140,
+      "name": "Võ Tu Văn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 139,
+      "y": 19
+    },
+    "endNpc": {
+      "id": 1140,
+      "name": "Võ Tu Văn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 139,
+      "y": 19
+    },
+    "exp": 2600,
+    "copper": 900,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 2,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1090,
+        "need": 1,
+        "name": "Hoắc Đô",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 25,
+        "y": 132
+      }
+    ],
+    "publishDes": "Tên phản đồ Hoắc Đô lẩn trốn quanh ải, gây bao tội ác. Võ Tu Văn nhờ ngươi thay trời hành đạo. Hãy đến gặp {link#scene:20003,x:139,y:19,dis:0,npc:1140}Võ Tu Văn{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Hoắc Đô (x1). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:139,y:19,dis:0,npc:1140}Võ Tu Văn{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:139,y:19,dis:0,npc:1140}Võ Tu Văn{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Hoắc Đô (x1).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1140,
+        "pages": [
+          {
+            "speakerId": 1140,
+            "speakerName": "Võ Tu Văn",
+            "speakerIcon": 2156,
+            "text": "Hoắc Đô là mối họa lớn. Nếu ngươi trừ được hắn, ải khẩu sẽ bớt một hiểm họa.",
+            "reply": "Ta sẽ tìm hắn."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1140,
+        "pages": [
+          {
+            "speakerId": 1140,
+            "speakerName": "Võ Tu Văn",
+            "speakerIcon": 2156,
+            "text": "Ngươi diệt được Hoắc Đô? Thật đáng mặt hảo hán! Võ mỗ bội phục.",
+            "reply": "Quá khen."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5014,
+    "type": 1,
+    "name": "Ghé Ngưu Gia Thôn",
+    "level": 20,
+    "upLevel": 0,
+    "endLevel": 22,
+    "canAbandon": false,
+    "premise": 5013,
+    "acceptNpc": {
+      "id": 1140,
+      "name": "Võ Tu Văn",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 139,
+      "y": 19
+    },
+    "endNpc": {
+      "id": 1180,
+      "name": "Ngưu Gia Thôn",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 60,
+      "y": 42
+    },
+    "exp": 3000,
+    "copper": 1000,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 1,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 2,
+        "id": 1180,
+        "need": 1,
+        "name": "Ngưu Gia Thôn",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 60,
+        "y": 42
+      }
+    ],
+    "publishDes": "Nghe tin Ngưu Gia Thôn bị thú dữ và cường đạo quấy nhiễu, ngươi lên đường tới đó giúp dân. Hãy đến gặp {link#scene:20003,x:139,y:19,dis:0,npc:1140}Võ Tu Văn{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Nói chuyện với Ngưu Gia Thôn. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20004,x:60,y:42,dis:0,npc:1180}Ngưu Gia Thôn{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20004,x:60,y:42,dis:0,npc:1180}Ngưu Gia Thôn{/link} để phục mệnh.",
+    "targetDes": "Nói chuyện với Ngưu Gia Thôn.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1140,
+        "pages": [
+          {
+            "speakerId": 1140,
+            "speakerName": "Võ Tu Văn",
+            "speakerIcon": 2156,
+            "text": "Ngưu Gia Thôn đang khốn đốn lắm. Tráng sĩ qua đó một chuyến giúp họ đi.",
+            "reply": "Ta đi ngay."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1180,
+        "pages": [
+          {
+            "speakerId": 1180,
+            "speakerName": "Ngưu Gia Thôn",
+            "speakerIcon": 2150,
+            "text": "Có người chịu giúp thì tốt quá. Thôn chúng tôi đội ơn tráng sĩ.",
+            "reply": "Đừng khách sáo."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5015,
+    "type": 1,
+    "name": "Sói Hoang Vây Thôn",
+    "level": 22,
+    "upLevel": 0,
+    "endLevel": 23,
+    "canAbandon": false,
+    "premise": 5014,
+    "acceptNpc": {
+      "id": 1180,
+      "name": "Ngưu Gia Thôn",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 60,
+      "y": 42
+    },
+    "endNpc": {
+      "id": 1190,
+      "name": "Lục Vô Song",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 115,
+      "y": 53
+    },
+    "exp": 3400,
+    "copper": 1100,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 1,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1110,
+        "need": 10,
+        "name": "Sói",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 18,
+        "y": 39
+      }
+    ],
+    "publishDes": "Bầy Sói đói từ rừng kéo về vây thôn, Lục Vô Song cầm kiếm giữ cổng suốt đêm. Hãy đến gặp {link#scene:20004,x:60,y:42,dis:0,npc:1180}Ngưu Gia Thôn{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Sói (x10). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20004,x:115,y:53,dis:0,npc:1190}Lục Vô Song{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20004,x:115,y:53,dis:0,npc:1190}Lục Vô Song{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Sói (x10).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1180,
+        "pages": [
+          {
+            "speakerId": 1180,
+            "speakerName": "Ngưu Gia Thôn",
+            "speakerIcon": 2150,
+            "text": "Bầy sói hung dữ lắm, một mình ta giữ không xuể. Cùng ta diệt chúng nhé.",
+            "reply": "Được."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1190,
+        "pages": [
+          {
+            "speakerId": 1190,
+            "speakerName": "Lục Vô Song",
+            "speakerIcon": 2177,
+            "text": "Có ngươi đỡ đần, thôn mới qua được đêm nay. Cảm tạ.",
+            "reply": "Cô nương vất vả."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5016,
+    "type": 1,
+    "name": "Thổ Phỉ Cướp Lương",
+    "level": 23,
+    "upLevel": 0,
+    "endLevel": 24,
+    "canAbandon": false,
+    "premise": 5015,
+    "acceptNpc": {
+      "id": 1190,
+      "name": "Lục Vô Song",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 115,
+      "y": 53
+    },
+    "endNpc": {
+      "id": 1200,
+      "name": "Phùng Mặc Phong",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 149,
+      "y": 86
+    },
+    "exp": 3800,
+    "copper": 1250,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 2,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1120,
+        "need": 10,
+        "name": "Thổ Phỉ",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 22,
+        "y": 106
+      },
+      {
+        "kind": 3,
+        "id": 9318,
+        "need": 6,
+        "name": "Lương sắt bị thổ phỉ cướp",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "drop": {
+          "monsters": [
+            1120
+          ],
+          "chance": 0.6
+        }
+      }
+    ],
+    "publishDes": "Thổ Phỉ cướp xe lương của thôn, Phùng Mặc Phong cần đòi lại trước khi dân đói. Hãy đến gặp {link#scene:20004,x:115,y:53,dis:0,npc:1190}Lục Vô Song{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Thổ Phỉ (x10). Thu thập Lương sắt bị thổ phỉ cướp (x6). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20004,x:149,y:86,dis:0,npc:1200}Phùng Mặc Phong{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20004,x:149,y:86,dis:0,npc:1200}Phùng Mặc Phong{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Thổ Phỉ (x10). Thu thập Lương sắt bị thổ phỉ cướp (x6).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1190,
+        "pages": [
+          {
+            "speakerId": 1190,
+            "speakerName": "Lục Vô Song",
+            "speakerIcon": 2177,
+            "text": "Thổ phỉ cướp cả xe lương. Giết chúng và đòi lại đồ cho thôn.",
+            "reply": "Ta lo được."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1200,
+        "pages": [
+          {
+            "speakerId": 1200,
+            "speakerName": "Phùng Mặc Phong",
+            "speakerIcon": 2131,
+            "text": "Đòi lại được thì dân khỏi đói. Đa tạ tráng sĩ.",
+            "reply": "Không có gì."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5017,
+    "type": 1,
+    "name": "Bắt Kẻ Trộm",
+    "level": 24,
+    "upLevel": 0,
+    "endLevel": 26,
+    "canAbandon": false,
+    "premise": 5016,
+    "acceptNpc": {
+      "id": 1200,
+      "name": "Phùng Mặc Phong",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 149,
+      "y": 86
+    },
+    "endNpc": {
+      "id": 1220,
+      "name": "Trình Anh",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 140,
+      "y": 30
+    },
+    "exp": 4200,
+    "copper": 1400,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 1,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1130,
+        "need": 10,
+        "name": "Kẻ Trộm",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 75,
+        "y": 108
+      }
+    ],
+    "publishDes": "Mấy tên Kẻ Trộm chuyên lẻn vào nhà dân lấy của, Trình Anh muốn ngươi dạy cho chúng một bài học. Hãy đến gặp {link#scene:20004,x:149,y:86,dis:0,npc:1200}Phùng Mặc Phong{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Kẻ Trộm (x10). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20004,x:140,y:30,dis:0,npc:1220}Trình Anh{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20004,x:140,y:30,dis:0,npc:1220}Trình Anh{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Kẻ Trộm (x10).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1200,
+        "pages": [
+          {
+            "speakerId": 1200,
+            "speakerName": "Phùng Mặc Phong",
+            "speakerIcon": 2131,
+            "text": "Bọn trộm cắp làm dân mất ăn mất ngủ. Giúp ta dẹp chúng.",
+            "reply": "Để ta."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1220,
+        "pages": [
+          {
+            "speakerId": 1220,
+            "speakerName": "Trình Anh",
+            "speakerIcon": 2163,
+            "text": "Trừ được lũ trộm, nhà nào cũng mừng. Cảm ơn tráng sĩ.",
+            "reply": "Nên làm."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5018,
+    "type": 1,
+    "name": "Quét Sạch Thảo Khấu",
+    "level": 26,
+    "upLevel": 0,
+    "endLevel": 28,
+    "canAbandon": false,
+    "premise": 5017,
+    "acceptNpc": {
+      "id": 1220,
+      "name": "Trình Anh",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 140,
+      "y": 30
+    },
+    "endNpc": {
+      "id": 1685,
+      "name": "Trịnh Quan Nhân",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 112,
+      "y": 85
+    },
+    "exp": 4800,
+    "copper": 1600,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 1,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1140,
+        "need": 12,
+        "name": "Thảo Khấu",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 33,
+        "y": 149
+      },
+      {
+        "kind": 53,
+        "id": 1,
+        "need": 1,
+        "name": "Tuần tra bãi hoang phía tây thôn",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 24,
+        "y": 102,
+        "reach": {
+          "sceneId": 20004,
+          "x": 24,
+          "y": 102,
+          "radius": 3
+        }
+      }
+    ],
+    "publishDes": "Thảo Khấu tụ tập đông đảo ngoài thôn. Trịnh Quan Nhân nhờ ngươi vừa diệt chúng, vừa tuần tra khu bãi hoang phía tây. Hãy đến gặp {link#scene:20004,x:140,y:30,dis:0,npc:1220}Trình Anh{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Thảo Khấu (x12). Tuần tra bãi hoang phía tây thôn. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20004,x:112,y:85,dis:0,npc:1685}Trịnh Quan Nhân{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20004,x:112,y:85,dis:0,npc:1685}Trịnh Quan Nhân{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Thảo Khấu (x12). Tuần tra bãi hoang phía tây thôn.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1220,
+        "pages": [
+          {
+            "speakerId": 1220,
+            "speakerName": "Trình Anh",
+            "speakerIcon": 2163,
+            "text": "Thảo khấu đông lắm, lại hay ẩn ở bãi hoang phía tây. Diệt chúng rồi tuần một vòng cho ta.",
+            "reply": "Rõ."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1685,
+        "pages": [
+          {
+            "speakerId": 1685,
+            "speakerName": "Trịnh Quan Nhân",
+            "speakerIcon": 3537,
+            "text": "Ngươi tuần tra kỹ thế thì ta yên tâm. Giỏi lắm.",
+            "reply": "Mong giúp được thôn."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5019,
+    "type": 1,
+    "name": "Ảo Ảnh Tình Hoa",
+    "level": 28,
+    "upLevel": 0,
+    "endLevel": 30,
+    "canAbandon": false,
+    "premise": 5018,
+    "acceptNpc": {
+      "id": 1685,
+      "name": "Trịnh Quan Nhân",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 112,
+      "y": 85
+    },
+    "endNpc": {
+      "id": 1210,
+      "name": "Hồng Lăng Ba",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 89,
+      "y": 76
+    },
+    "exp": 5600,
+    "copper": 1900,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 2,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1150,
+        "need": 1,
+        "name": "Hồng Lăng Ba",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 90,
+        "y": 81
+      }
+    ],
+    "publishDes": "Một ảo ảnh mang khuôn mặt Hồng Lăng Ba quấy nhiễu thôn, dân làng kinh sợ. Chính Hồng Lăng Ba nhờ ngươi phá tan nó. Hãy đến gặp {link#scene:20004,x:112,y:85,dis:0,npc:1685}Trịnh Quan Nhân{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Hồng Lăng Ba (x1). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20004,x:89,y:76,dis:0,npc:1210}Hồng Lăng Ba{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20004,x:89,y:76,dis:0,npc:1210}Hồng Lăng Ba{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Hồng Lăng Ba (x1).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1685,
+        "pages": [
+          {
+            "speakerId": 1685,
+            "speakerName": "Trịnh Quan Nhân",
+            "speakerIcon": 3537,
+            "text": "Có kẻ dùng thuật ảo ảnh mượn khuôn mặt ta để hại người. Phiền ngươi phá tan ảo ảnh đó.",
+            "reply": "Ta sẽ làm."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1210,
+        "pages": [
+          {
+            "speakerId": 1210,
+            "speakerName": "Hồng Lăng Ba",
+            "speakerIcon": 2158,
+            "text": "Ảo ảnh tan rồi, thôn dân không còn sợ hãi nữa. Đa tạ ân công.",
+            "reply": "Cô nương bảo trọng."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5020,
+    "type": 1,
+    "name": "Ra Ngư Thôn",
+    "level": 30,
+    "upLevel": 0,
+    "endLevel": 31,
+    "canAbandon": false,
+    "premise": 5019,
+    "acceptNpc": {
+      "id": 1210,
+      "name": "Hồng Lăng Ba",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 89,
+      "y": 76
+    },
+    "endNpc": {
+      "id": 1674,
+      "name": "Hoàng Úy",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 116,
+      "y": 137
+    },
+    "exp": 6200,
+    "copper": 2000,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 1,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 2,
+        "id": 1674,
+        "need": 1,
+        "name": "Hoàng Úy",
+        "sceneId": 20006,
+        "sceneName": "Ngư Thôn",
+        "x": 116,
+        "y": 137
+      }
+    ],
+    "publishDes": "Nghe tin hải tặc hoành hành vùng Ngư Thôn ven biển, ngươi theo lời Hồng Lăng Ba tới đó giúp ngư dân. Hãy đến gặp {link#scene:20004,x:89,y:76,dis:0,npc:1210}Hồng Lăng Ba{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Nói chuyện với Hoàng Úy. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20006,x:116,y:137,dis:0,npc:1674}Hoàng Úy{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20006,x:116,y:137,dis:0,npc:1674}Hoàng Úy{/link} để phục mệnh.",
+    "targetDes": "Nói chuyện với Hoàng Úy.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1210,
+        "pages": [
+          {
+            "speakerId": 1210,
+            "speakerName": "Hồng Lăng Ba",
+            "speakerIcon": 2158,
+            "text": "Ngư dân ngoài biển đang khổ vì hải tặc. Ngươi tới Ngư Thôn tìm lão Hoàng Úy xem sao.",
+            "reply": "Ta đi."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1674,
+        "pages": [
+          {
+            "speakerId": 1674,
+            "speakerName": "Hoàng Úy",
+            "speakerIcon": 2150,
+            "text": "Tráng sĩ chịu giúp ngư thôn chúng tôi sao? Mừng quá, mừng quá.",
+            "reply": "Lão trượng cứ nói."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5021,
+    "type": 1,
+    "name": "Hải Tặc Cướp Thuyền",
+    "level": 31,
+    "upLevel": 0,
+    "endLevel": 33,
+    "canAbandon": false,
+    "premise": 5020,
+    "acceptNpc": {
+      "id": 1674,
+      "name": "Hoàng Úy",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 116,
+      "y": 137
+    },
+    "endNpc": {
+      "id": 1676,
+      "name": "Yến Cửu",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 131,
+      "y": 53
+    },
+    "exp": 6800,
+    "copper": 2200,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 1,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1160,
+        "need": 10,
+        "name": "Hải Tặc",
+        "sceneId": 20006,
+        "sceneName": "Ngư Thôn",
+        "x": 126,
+        "y": 136
+      }
+    ],
+    "publishDes": "Hải Tặc cướp thuyền đánh cá ngay cửa biển, Yến Cửu lão ngư muốn ngươi dạy chúng biết sợ. Hãy đến gặp {link#scene:20006,x:116,y:137,dis:0,npc:1674}Hoàng Úy{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Hải Tặc (x10). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20006,x:131,y:53,dis:0,npc:1676}Yến Cửu{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20006,x:131,y:53,dis:0,npc:1676}Yến Cửu{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Hải Tặc (x10).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1674,
+        "pages": [
+          {
+            "speakerId": 1674,
+            "speakerName": "Hoàng Úy",
+            "speakerIcon": 2150,
+            "text": "Hải tặc cướp thuyền của ngư dân, ngươi giết bớt chúng giúp lão.",
+            "reply": "Giao cho ta."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1676,
+        "pages": [
+          {
+            "speakerId": 1676,
+            "speakerName": "Yến Cửu",
+            "speakerIcon": 2837,
+            "text": "Bọn chúng hãi rồi, mấy ngày này không dám bén mảng. Cảm tạ.",
+            "reply": "Không có gì."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5022,
+    "type": 1,
+    "name": "Hải Đạo Và Linh Dược",
+    "level": 33,
+    "upLevel": 0,
+    "endLevel": 35,
+    "canAbandon": false,
+    "premise": 5021,
+    "acceptNpc": {
+      "id": 1676,
+      "name": "Yến Cửu",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 131,
+      "y": 53
+    },
+    "endNpc": {
+      "id": 1677,
+      "name": "Ngư Nương",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 96,
+      "y": 18
+    },
+    "exp": 7400,
+    "copper": 2400,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 2,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1170,
+        "need": 10,
+        "name": "Hải Đạo",
+        "sceneId": 20006,
+        "sceneName": "Ngư Thôn",
+        "x": 120,
+        "y": 101
+      },
+      {
+        "kind": 3,
+        "id": 9114,
+        "need": 5,
+        "name": "Tinh túy linh dược",
+        "sceneId": 20006,
+        "sceneName": "Ngư Thôn",
+        "drop": {
+          "monsters": [
+            1170
+          ],
+          "chance": 0.6
+        }
+      }
+    ],
+    "publishDes": "Bọn Hải Đạo giấu một loại linh dược quý ngoài đảo hoang, Ngư Nương cần nó để cứu người bệnh trong thôn. Hãy đến gặp {link#scene:20006,x:131,y:53,dis:0,npc:1676}Yến Cửu{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Hải Đạo (x10). Thu thập Tinh túy linh dược (x5). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20006,x:96,y:18,dis:0,npc:1677}Ngư Nương{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20006,x:96,y:18,dis:0,npc:1677}Ngư Nương{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Hải Đạo (x10). Thu thập Tinh túy linh dược (x5).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1676,
+        "pages": [
+          {
+            "speakerId": 1676,
+            "speakerName": "Yến Cửu",
+            "speakerIcon": 2837,
+            "text": "Bọn hải đạo giữ linh dược cứu người. Đoạt lại giúp ta với.",
+            "reply": "Ta hiểu."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1677,
+        "pages": [
+          {
+            "speakerId": 1677,
+            "speakerName": "Ngư Nương",
+            "speakerIcon": 2126,
+            "text": "Có linh dược này ta cứu được người bệnh rồi. Ân đức này ghi lòng.",
+            "reply": "Mau đi cứu người đi."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5023,
+    "type": 1,
+    "name": "Tìm Dương Quá",
+    "level": 35,
+    "upLevel": 0,
+    "endLevel": 36,
+    "canAbandon": false,
+    "premise": 5022,
+    "acceptNpc": {
+      "id": 1677,
+      "name": "Ngư Nương",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 96,
+      "y": 18
+    },
+    "endNpc": {
+      "id": 1255,
+      "name": "Dương Quá",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 129,
+      "y": 25
+    },
+    "exp": 8200,
+    "copper": 2600,
+    "rewards": [
+      {
+        "id": 2005,
+        "count": 1,
+        "party": 0,
+        "name": "Tôn Tu Đơn",
+        "icon": 3339
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 2,
+        "id": 1255,
+        "need": 1,
+        "name": "Dương Quá",
+        "sceneId": 20005,
+        "sceneName": "Tuyệt Tình Cốc",
+        "x": 129,
+        "y": 25
+      }
+    ],
+    "publishDes": "Ngư Nương khuyên ngươi vào Tuyệt Tình Cốc tìm Dương đại hiệp, người đang điều tra chuyện yêu thú trong cốc. Hãy đến gặp {link#scene:20006,x:96,y:18,dis:0,npc:1677}Ngư Nương{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Nói chuyện với Dương Quá. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20005,x:129,y:25,dis:0,npc:1255}Dương Quá{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20005,x:129,y:25,dis:0,npc:1255}Dương Quá{/link} để phục mệnh.",
+    "targetDes": "Nói chuyện với Dương Quá.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1677,
+        "pages": [
+          {
+            "speakerId": 1677,
+            "speakerName": "Ngư Nương",
+            "speakerIcon": 2126,
+            "text": "Trong Tuyệt Tình Cốc có Dương đại hiệp, ngươi tới tìm chàng ấy ắt học được nhiều điều.",
+            "reply": "Ta đi tìm."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1255,
+        "pages": [
+          {
+            "speakerId": 1255,
+            "speakerName": "Dương Quá",
+            "speakerIcon": 2152,
+            "text": "Ngươi từ ngoài ải vào à? Cốc này lắm yêu thú, có thêm người giúp thì tốt.",
+            "reply": "Dương đại hiệp cứ sai bảo."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5024,
+    "type": 1,
+    "name": "Cá Sấu Đầm Lầy",
+    "level": 36,
+    "upLevel": 0,
+    "endLevel": 37,
+    "canAbandon": false,
+    "premise": 5023,
+    "acceptNpc": {
+      "id": 1255,
+      "name": "Dương Quá",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 129,
+      "y": 25
+    },
+    "endNpc": {
+      "id": 1260,
+      "name": "Mã Quang Tá",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 144,
+      "y": 25
+    },
+    "exp": 9000,
+    "copper": 2800,
+    "rewards": [
+      {
+        "id": 2005,
+        "count": 1,
+        "party": 0,
+        "name": "Tôn Tu Đơn",
+        "icon": 3339
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1260,
+        "need": 10,
+        "name": "Cá Sấu",
+        "sceneId": 20005,
+        "sceneName": "Tuyệt Tình Cốc",
+        "x": 113,
+        "y": 94
+      }
+    ],
+    "publishDes": "Cá Sấu khổng lồ trong đầm lầy Tuyệt Tình nuốt cả người qua đường, Mã Quang Tá nhờ ngươi trừ hại. Hãy đến gặp {link#scene:20005,x:129,y:25,dis:0,npc:1255}Dương Quá{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Cá Sấu (x10). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20005,x:144,y:25,dis:0,npc:1260}Mã Quang Tá{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20005,x:144,y:25,dis:0,npc:1260}Mã Quang Tá{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Cá Sấu (x10).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1255,
+        "pages": [
+          {
+            "speakerId": 1255,
+            "speakerName": "Dương Quá",
+            "speakerIcon": 2152,
+            "text": "Đầm lầy đầy cá sấu, ai qua cũng mất mạng. Phiền ngươi dọn sạch.",
+            "reply": "Để ta."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1260,
+        "pages": [
+          {
+            "speakerId": 1260,
+            "speakerName": "Mã Quang Tá",
+            "speakerIcon": 2180,
+            "text": "Đường qua đầm an toàn rồi. Đa tạ tráng sĩ.",
+            "reply": "Chuyện nên làm."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5025,
+    "type": 1,
+    "name": "Dã Nhân Hung Hãn",
+    "level": 37,
+    "upLevel": 0,
+    "endLevel": 39,
+    "canAbandon": false,
+    "premise": 5024,
+    "acceptNpc": {
+      "id": 1260,
+      "name": "Mã Quang Tá",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 144,
+      "y": 25
+    },
+    "endNpc": {
+      "id": 1270,
+      "name": "Doãn Khắc Tây",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 149,
+      "y": 38
+    },
+    "exp": 10000,
+    "copper": 3000,
+    "rewards": [
+      {
+        "id": 2005,
+        "count": 1,
+        "party": 0,
+        "name": "Tôn Tu Đơn",
+        "icon": 3339
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1270,
+        "need": 12,
+        "name": "Dã Nhân",
+        "sceneId": 20005,
+        "sceneName": "Tuyệt Tình Cốc",
+        "x": 68,
+        "y": 111
+      },
+      {
+        "kind": 52,
+        "id": 1,
+        "need": 1,
+        "name": "Dò xét khu kiếm phòng trong cốc",
+        "sceneId": 20005,
+        "sceneName": "Tuyệt Tình Cốc",
+        "x": 56,
+        "y": 106,
+        "reach": {
+          "sceneId": 20005,
+          "x": 56,
+          "y": 106,
+          "radius": 3
+        }
+      }
+    ],
+    "publishDes": "Bầy Dã Nhân trong cốc ngày càng hung tợn. Doãn Khắc Tây muốn ngươi diệt chúng và dò xét tận phòng kiếm sâu trong cốc. Hãy đến gặp {link#scene:20005,x:144,y:25,dis:0,npc:1260}Mã Quang Tá{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Dã Nhân (x12). Dò xét khu kiếm phòng trong cốc. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20005,x:149,y:38,dis:0,npc:1270}Doãn Khắc Tây{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20005,x:149,y:38,dis:0,npc:1270}Doãn Khắc Tây{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Dã Nhân (x12). Dò xét khu kiếm phòng trong cốc.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1260,
+        "pages": [
+          {
+            "speakerId": 1260,
+            "speakerName": "Mã Quang Tá",
+            "speakerIcon": 2180,
+            "text": "Dã nhân càng lúc càng dữ. Diệt chúng rồi vào tận kiếm phòng xem có gì bất thường không.",
+            "reply": "Rõ."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1270,
+        "pages": [
+          {
+            "speakerId": 1270,
+            "speakerName": "Doãn Khắc Tây",
+            "speakerIcon": 2137,
+            "text": "Ngươi vào được tới kiếm phòng à? Giỏi lắm, tin này rất đáng giá.",
+            "reply": "Mong có ích."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5026,
+    "type": 1,
+    "name": "Lên Tuyệt Tình Thác",
+    "level": 39,
+    "upLevel": 0,
+    "endLevel": 42,
+    "canAbandon": false,
+    "premise": 5025,
+    "acceptNpc": {
+      "id": 1270,
+      "name": "Doãn Khắc Tây",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 149,
+      "y": 38
+    },
+    "endNpc": {
+      "id": 1320,
+      "name": "Thủ Vệ Tuyệt Tình",
+      "sceneId": 20007,
+      "sceneName": "Tuyệt Tình Thác",
+      "x": 35,
+      "y": 46
+    },
+    "exp": 12000,
+    "copper": 3400,
+    "rewards": [
+      {
+        "id": 2005,
+        "count": 1,
+        "party": 0,
+        "name": "Tôn Tu Đơn",
+        "icon": 3339
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 2,
+        "id": 1320,
+        "need": 1,
+        "name": "Thủ Vệ Tuyệt Tình",
+        "sceneId": 20007,
+        "sceneName": "Tuyệt Tình Thác",
+        "x": 35,
+        "y": 46
+      }
+    ],
+    "publishDes": "Đầu nguồn Tuyệt Tình Thác có yêu vượn tác quái, Doãn Khắc Tây cử ngươi lên thác tìm thủ vệ nơi ấy. Hãy đến gặp {link#scene:20005,x:149,y:38,dis:0,npc:1270}Doãn Khắc Tây{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Nói chuyện với Thủ Vệ Tuyệt Tình. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20007,x:35,y:46,dis:0,npc:1320}Thủ Vệ Tuyệt Tình{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20007,x:35,y:46,dis:0,npc:1320}Thủ Vệ Tuyệt Tình{/link} để phục mệnh.",
+    "targetDes": "Nói chuyện với Thủ Vệ Tuyệt Tình.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1270,
+        "pages": [
+          {
+            "speakerId": 1270,
+            "speakerName": "Doãn Khắc Tây",
+            "speakerIcon": 2137,
+            "text": "Trên Tuyệt Tình Thác có thủ vệ giữ ải, ngươi lên đó hỏi hắn tình hình yêu vượn.",
+            "reply": "Ta lên đường."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1320,
+        "pages": [
+          {
+            "speakerId": 1320,
+            "speakerName": "Thủ Vệ Tuyệt Tình",
+            "speakerIcon": 2164,
+            "text": "Ngươi là người Doãn tiên sinh cử tới? Tốt, lũ bạch viên trên này đúng là nhức đầu.",
+            "reply": "Ta tới để giúp."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5027,
+    "type": 1,
+    "name": "Bạch Viên Quấy Phá",
+    "level": 42,
+    "upLevel": 0,
+    "endLevel": 44,
+    "canAbandon": false,
+    "premise": 5026,
+    "acceptNpc": {
+      "id": 1320,
+      "name": "Thủ Vệ Tuyệt Tình",
+      "sceneId": 20007,
+      "sceneName": "Tuyệt Tình Thác",
+      "x": 35,
+      "y": 46
+    },
+    "endNpc": {
+      "id": 1330,
+      "name": "Phàn Nhất Ông",
+      "sceneId": 20007,
+      "sceneName": "Tuyệt Tình Thác",
+      "x": 98,
+      "y": 116
+    },
+    "exp": 14000,
+    "copper": 3800,
+    "rewards": [
+      {
+        "id": 2005,
+        "count": 2,
+        "party": 0,
+        "name": "Tôn Tu Đơn",
+        "icon": 3339
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1320,
+        "need": 12,
+        "name": "Vượn Trắng",
+        "sceneId": 20007,
+        "sceneName": "Tuyệt Tình Thác",
+        "x": 17,
+        "y": 29
+      },
+      {
+        "kind": 3,
+        "id": 9114,
+        "need": 5,
+        "name": "Linh quả bạch viên cướp",
+        "sceneId": 20007,
+        "sceneName": "Tuyệt Tình Thác",
+        "drop": {
+          "monsters": [
+            1320
+          ],
+          "chance": 0.6
+        }
+      }
+    ],
+    "publishDes": "Bầy Vượn Trắng chiếm cả sườn thác, cướp linh quả của người hái thuốc. Phàn Nhất Ông cần ngươi thu lại. Hãy đến gặp {link#scene:20007,x:35,y:46,dis:0,npc:1320}Thủ Vệ Tuyệt Tình{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Vượn Trắng (x12). Thu thập Linh quả bạch viên cướp (x5). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20007,x:98,y:116,dis:0,npc:1330}Phàn Nhất Ông{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20007,x:98,y:116,dis:0,npc:1330}Phàn Nhất Ông{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Vượn Trắng (x12). Thu thập Linh quả bạch viên cướp (x5).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1320,
+        "pages": [
+          {
+            "speakerId": 1320,
+            "speakerName": "Thủ Vệ Tuyệt Tình",
+            "speakerIcon": 2164,
+            "text": "Bầy bạch viên cướp hết linh quả. Trị chúng và lấy lại giúp lão.",
+            "reply": "Được."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1330,
+        "pages": [
+          {
+            "speakerId": 1330,
+            "speakerName": "Phàn Nhất Ông",
+            "speakerIcon": 2154,
+            "text": "Linh quả về đủ cả rồi. Đa tạ tráng sĩ ra tay.",
+            "reply": "Không có gì."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 5028,
+    "type": 1,
+    "name": "Trừ Vượn Chúa",
+    "level": 44,
+    "upLevel": 0,
+    "endLevel": 48,
+    "canAbandon": false,
+    "premise": 5027,
+    "acceptNpc": {
+      "id": 1330,
+      "name": "Phàn Nhất Ông",
+      "sceneId": 20007,
+      "sceneName": "Tuyệt Tình Thác",
+      "x": 98,
+      "y": 116
+    },
+    "endNpc": {
+      "id": 1710,
+      "name": "Lý Tùy Phong",
+      "sceneId": 20007,
+      "sceneName": "Tuyệt Tình Thác",
+      "x": 69,
+      "y": 66
+    },
+    "exp": 20000,
+    "copper": 5000,
+    "rewards": [
+      {
+        "id": 2005,
+        "count": 2,
+        "party": 0,
+        "name": "Tôn Tu Đơn",
+        "icon": 3339
+      },
+      {
+        "id": 1004,
+        "count": 1,
+        "party": 0,
+        "name": "Đá Thăng Cấp",
+        "icon": 2223
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1380,
+        "need": 1,
+        "name": "Vượn Chúa",
+        "sceneId": 20007,
+        "sceneName": "Tuyệt Tình Thác",
+        "x": 14,
+        "y": 63
+      }
+    ],
+    "publishDes": "Con Vượn Chúa thành tinh là đầu sỏ của bầy yêu vượn. Lý Tùy Phong tin rằng chỉ ngươi mới hạ nổi nó. Hãy đến gặp {link#scene:20007,x:98,y:116,dis:0,npc:1330}Phàn Nhất Ông{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Vượn Chúa (x1). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20007,x:69,y:66,dis:0,npc:1710}Lý Tùy Phong{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20007,x:69,y:66,dis:0,npc:1710}Lý Tùy Phong{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Vượn Chúa (x1).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1330,
+        "pages": [
+          {
+            "speakerId": 1330,
+            "speakerName": "Phàn Nhất Ông",
+            "speakerIcon": 2154,
+            "text": "Vượn Chúa là mối họa lớn nhất ở đây. Trừ được nó, cả Tuyệt Tình Thác sẽ bình yên.",
+            "reply": "Ta quyết trừ nó."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1710,
+        "pages": [
+          {
+            "speakerId": 1710,
+            "speakerName": "Lý Tùy Phong",
+            "speakerIcon": 2125,
+            "text": "Ngươi hạ được Vượn Chúa thật rồi! Tên tuổi ngươi từ nay sẽ vang khắp giang hồ. Nhận lấy phần thưởng xứng đáng này.",
+            "reply": "Đa tạ tiền bối."
+          }
+        ]
+      }
+    ],
+    "source": "local"
+  },
+  {
+    "id": 6001,
+    "type": 2,
+    "name": "Nhật Khóa: Săn Cáo Trắng",
+    "level": 2,
+    "upLevel": 0,
+    "endLevel": 2,
+    "canAbandon": true,
+    "premise": 0,
+    "acceptNpc": {
+      "id": 1000,
+      "name": "Khúc Linh Lung",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 85,
+      "y": 92
+    },
+    "endNpc": {
+      "id": 1000,
+      "name": "Khúc Linh Lung",
+      "sceneId": 20001,
+      "sceneName": "Chung Nam Sơn 2",
+      "x": 85,
+      "y": 92
+    },
+    "exp": 200,
+    "copper": 120,
+    "rewards": [
+      {
+        "id": 2001,
+        "count": 1,
+        "party": 0,
+        "name": "Sơ Tu Đơn",
+        "icon": 3337
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1000,
+        "need": 8,
+        "name": "Cáo Trắng",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 77,
+        "y": 27
+      }
+    ],
+    "publishDes": "Mỗi ngày Khúc Linh Lung lại nhờ ngươi dọn bớt bầy cáo trắng phá thôn. Hãy đến gặp {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Cáo Trắng (x8). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Cáo Trắng (x8).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1000,
+        "pages": [
+          {
+            "speakerId": 1000,
+            "speakerName": "Khúc Linh Lung",
+            "speakerIcon": 2145,
+            "text": "Hôm nay lũ cáo lại xuống rồi, phiền ngươi dọn bớt chúng nhé.",
+            "reply": "Để ta."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1000,
+        "pages": [
+          {
+            "speakerId": 1000,
+            "speakerName": "Khúc Linh Lung",
+            "speakerIcon": 2145,
+            "text": "Đã bớt được một mẻ, mai lại phải nhờ ngươi. Chút quà nhỏ cầm lấy.",
+            "reply": "Cảm ơn."
+          }
+        ]
+      }
+    ],
+    "source": "local",
+    "repeat": "daily"
+  },
+  {
+    "id": 6002,
+    "type": 2,
+    "name": "Nhật Khóa: Trừ Lưu Khấu",
+    "level": 12,
+    "upLevel": 0,
+    "endLevel": 12,
+    "canAbandon": true,
+    "premise": 0,
+    "acceptNpc": {
+      "id": 1130,
+      "name": "Lão Ăn Mày",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 93,
+      "y": 31
+    },
+    "endNpc": {
+      "id": 1130,
+      "name": "Lão Ăn Mày",
+      "sceneId": 20003,
+      "sceneName": "Đại Thắng Quan",
+      "x": 93,
+      "y": 31
+    },
+    "exp": 1200,
+    "copper": 500,
+    "rewards": [
+      {
+        "id": 2002,
+        "count": 1,
+        "party": 0,
+        "name": "Trung Tu Đơn",
+        "icon": 3336
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1050,
+        "need": 12,
+        "name": "Lưu Khấu",
+        "sceneId": 20003,
+        "sceneName": "Đại Thắng Quan",
+        "x": 9,
+        "y": 38
+      }
+    ],
+    "publishDes": "Lão ăn mày mỗi ngày đều mong có người giảm bớt lũ lưu khấu quanh cửa ải. Hãy đến gặp {link#scene:20003,x:93,y:31,dis:0,npc:1130}Lão Ăn Mày{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Lưu Khấu (x12). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20003,x:93,y:31,dis:0,npc:1130}Lão Ăn Mày{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20003,x:93,y:31,dis:0,npc:1130}Lão Ăn Mày{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Lưu Khấu (x12).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1130,
+        "pages": [
+          {
+            "speakerId": 1130,
+            "speakerName": "Lão Ăn Mày",
+            "speakerIcon": 2165,
+            "text": "Lưu khấu lại tụ về rồi, tiểu tử ra tay giúp lão một tay.",
+            "reply": "Vâng."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1130,
+        "pages": [
+          {
+            "speakerId": 1130,
+            "speakerName": "Lão Ăn Mày",
+            "speakerIcon": 2165,
+            "text": "Khá lắm, thương lộ hôm nay dễ thở hơn rồi.",
+            "reply": "Mai gặp lại."
+          }
+        ]
+      }
+    ],
+    "source": "local",
+    "repeat": "daily"
+  },
+  {
+    "id": 6003,
+    "type": 2,
+    "name": "Nhật Khóa: Dẹp Sói Hoang",
+    "level": 22,
+    "upLevel": 0,
+    "endLevel": 22,
+    "canAbandon": true,
+    "premise": 0,
+    "acceptNpc": {
+      "id": 1180,
+      "name": "Ngưu Gia Thôn",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 60,
+      "y": 42
+    },
+    "endNpc": {
+      "id": 1180,
+      "name": "Ngưu Gia Thôn",
+      "sceneId": 20004,
+      "sceneName": "Ngưu Gia Thôn",
+      "x": 60,
+      "y": 42
+    },
+    "exp": 2400,
+    "copper": 900,
+    "rewards": [
+      {
+        "id": 2003,
+        "count": 1,
+        "party": 0,
+        "name": "Cao Tu Đơn",
+        "icon": 3345
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1110,
+        "need": 12,
+        "name": "Sói",
+        "sceneId": 20004,
+        "sceneName": "Ngưu Gia Thôn",
+        "x": 18,
+        "y": 39
+      }
+    ],
+    "publishDes": "Thôn dân Ngưu Gia mỗi ngày đều cần người giữ cổng khỏi bầy sói đói. Hãy đến gặp {link#scene:20004,x:60,y:42,dis:0,npc:1180}Ngưu Gia Thôn{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Sói (x12). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20004,x:60,y:42,dis:0,npc:1180}Ngưu Gia Thôn{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20004,x:60,y:42,dis:0,npc:1180}Ngưu Gia Thôn{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Sói (x12).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1180,
+        "pages": [
+          {
+            "speakerId": 1180,
+            "speakerName": "Ngưu Gia Thôn",
+            "speakerIcon": 2150,
+            "text": "Bầy sói ngày nào cũng mò tới. Phiền tráng sĩ dọn bớt giúp.",
+            "reply": "Được."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1180,
+        "pages": [
+          {
+            "speakerId": 1180,
+            "speakerName": "Ngưu Gia Thôn",
+            "speakerIcon": 2150,
+            "text": "Nhờ tráng sĩ mà thôn yên ổn thêm một ngày.",
+            "reply": "Không có chi."
+          }
+        ]
+      }
+    ],
+    "source": "local",
+    "repeat": "daily"
+  },
+  {
+    "id": 6004,
+    "type": 2,
+    "name": "Nhật Khóa: Mật Gấu Xám",
+    "level": 32,
+    "upLevel": 0,
+    "endLevel": 32,
+    "canAbandon": true,
+    "premise": 0,
+    "acceptNpc": {
+      "id": 1255,
+      "name": "Dương Quá",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 129,
+      "y": 25
+    },
+    "endNpc": {
+      "id": 1255,
+      "name": "Dương Quá",
+      "sceneId": 20005,
+      "sceneName": "Tuyệt Tình Cốc",
+      "x": 129,
+      "y": 25
+    },
+    "exp": 4000,
+    "copper": 1400,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 1,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 3,
+        "id": 9298,
+        "need": 5,
+        "name": "Nguyên liệu quý từ gấu xám",
+        "sceneId": 20005,
+        "sceneName": "Tuyệt Tình Cốc",
+        "drop": {
+          "monsters": [
+            1240
+          ],
+          "chance": 0.7
+        }
+      }
+    ],
+    "publishDes": "Dương Quá cần mật và nguyên liệu quý từ bầy Gấu Xám để cứu chữa người trúng độc tình hoa. Hãy đến gặp {link#scene:20005,x:129,y:25,dis:0,npc:1255}Dương Quá{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Thu thập Nguyên liệu quý từ gấu xám (x5). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20005,x:129,y:25,dis:0,npc:1255}Dương Quá{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20005,x:129,y:25,dis:0,npc:1255}Dương Quá{/link} để phục mệnh.",
+    "targetDes": "Thu thập Nguyên liệu quý từ gấu xám (x5).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1255,
+        "pages": [
+          {
+            "speakerId": 1255,
+            "speakerName": "Dương Quá",
+            "speakerIcon": 2152,
+            "text": "Săn gấu xám lấy cho ta ít nguyên liệu quý, mỗi ngày một ít là được.",
+            "reply": "Ta hiểu."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1255,
+        "pages": [
+          {
+            "speakerId": 1255,
+            "speakerName": "Dương Quá",
+            "speakerIcon": 2152,
+            "text": "Có mấy thứ này ta chữa độc đỡ hơn nhiều. Cảm ơn.",
+            "reply": "Mai lại tới."
+          }
+        ]
+      }
+    ],
+    "source": "local",
+    "repeat": "daily"
+  },
+  {
+    "id": 6005,
+    "type": 2,
+    "name": "Nhật Khóa: Đuổi Hải Tặc",
+    "level": 32,
+    "upLevel": 0,
+    "endLevel": 32,
+    "canAbandon": true,
+    "premise": 0,
+    "acceptNpc": {
+      "id": 1674,
+      "name": "Hoàng Úy",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 116,
+      "y": 137
+    },
+    "endNpc": {
+      "id": 1674,
+      "name": "Hoàng Úy",
+      "sceneId": 20006,
+      "sceneName": "Ngư Thôn",
+      "x": 116,
+      "y": 137
+    },
+    "exp": 4000,
+    "copper": 1400,
+    "rewards": [
+      {
+        "id": 2004,
+        "count": 1,
+        "party": 0,
+        "name": "Đặc Tu Đơn",
+        "icon": 3341
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 1,
+        "id": 1160,
+        "need": 12,
+        "name": "Hải Tặc",
+        "sceneId": 20006,
+        "sceneName": "Ngư Thôn",
+        "x": 126,
+        "y": 136
+      }
+    ],
+    "publishDes": "Hoàng Úy mỗi sáng ra khơi đều lo hải tặc, nhờ ngươi tuần biển dọn bớt chúng. Hãy đến gặp {link#scene:20006,x:116,y:137,dis:0,npc:1674}Hoàng Úy{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Đánh bại Hải Tặc (x12). Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20006,x:116,y:137,dis:0,npc:1674}Hoàng Úy{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20006,x:116,y:137,dis:0,npc:1674}Hoàng Úy{/link} để phục mệnh.",
+    "targetDes": "Đánh bại Hải Tặc (x12).",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1674,
+        "pages": [
+          {
+            "speakerId": 1674,
+            "speakerName": "Hoàng Úy",
+            "speakerIcon": 2150,
+            "text": "Hải tặc nay đây mai đó, ngươi giúp lão dọn bớt một mẻ nhé.",
+            "reply": "Được thôi."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1674,
+        "pages": [
+          {
+            "speakerId": 1674,
+            "speakerName": "Hoàng Úy",
+            "speakerIcon": 2150,
+            "text": "Hôm nay ra khơi yên tâm rồi. Đa tạ tráng sĩ.",
+            "reply": "Lão trượng giữ sức."
+          }
+        ]
+      }
+    ],
+    "source": "local",
+    "repeat": "daily"
+  },
+  {
+    "id": 6006,
+    "type": 2,
+    "name": "Nhật Khóa: Vấn An Lý Tùy Phong",
+    "level": 42,
+    "upLevel": 0,
+    "endLevel": 42,
+    "canAbandon": true,
+    "premise": 0,
+    "acceptNpc": {
+      "id": 1710,
+      "name": "Lý Tùy Phong",
+      "sceneId": 20007,
+      "sceneName": "Tuyệt Tình Thác",
+      "x": 69,
+      "y": 66
+    },
+    "endNpc": {
+      "id": 1710,
+      "name": "Lý Tùy Phong",
+      "sceneId": 20007,
+      "sceneName": "Tuyệt Tình Thác",
+      "x": 69,
+      "y": 66
+    },
+    "exp": 6000,
+    "copper": 1800,
+    "rewards": [
+      {
+        "id": 2005,
+        "count": 1,
+        "party": 0,
+        "name": "Tôn Tu Đơn",
+        "icon": 3339
+      }
+    ],
+    "objectives": [
+      {
+        "kind": 2,
+        "id": 1710,
+        "need": 1,
+        "name": "Lý Tùy Phong",
+        "sceneId": 20007,
+        "sceneName": "Tuyệt Tình Thác",
+        "x": 69,
+        "y": 66
+      }
+    ],
+    "publishDes": "Lý Tùy Phong luyện kiếm bên thác, mỗi ngày đều mong có người đến đàm đạo võ học. Hãy đến gặp {link#scene:20007,x:69,y:66,dis:0,npc:1710}Lý Tùy Phong{/link} để nhận nhiệm vụ.",
+    "unEndDes": "Nói chuyện với Lý Tùy Phong. Hãy hoàn thành mục tiêu rồi quay lại tìm {link#scene:20007,x:69,y:66,dis:0,npc:1710}Lý Tùy Phong{/link}.",
+    "endDes": "Mục tiêu đã xong. Hãy đến {link#scene:20007,x:69,y:66,dis:0,npc:1710}Lý Tùy Phong{/link} để phục mệnh.",
+    "targetDes": "Nói chuyện với Lý Tùy Phong.",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1710,
+        "pages": [
+          {
+            "speakerId": 1710,
+            "speakerName": "Lý Tùy Phong",
+            "speakerIcon": 2125,
+            "text": "Ngươi tới rồi à, ngồi xuống đây luận kiếm với ta một chút.",
+            "reply": "Xin rửa tai lắng nghe."
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "npcId": 1710,
+        "pages": [
+          {
+            "speakerId": 1710,
+            "speakerName": "Lý Tùy Phong",
+            "speakerIcon": 2125,
+            "text": "Luận kiếm với ngươi mỗi ngày quả là khoái chí. Mai lại tới nhé.",
+            "reply": "Nhất định."
+          }
+        ]
+      }
+    ],
+    "source": "local",
+    "repeat": "daily"
   }
 ]

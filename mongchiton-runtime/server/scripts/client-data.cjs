@@ -81,7 +81,10 @@ async function fetchVres(file) {
   return { buf, source: 'upstream' };
 }
 
-(async () => {
+// The reference decrypt, also used by tests to check what the server re-encrypts (src/mobtalk.cjs).
+module.exports = { loadKey, fileName, decrypt };
+
+if (require.main === module) (async () => {
   const key = loadKey(), names = process.argv.slice(2).length ? process.argv.slice(2) : NAMES;
   fs.mkdirSync(OUT, { recursive: true });
   const report = [];

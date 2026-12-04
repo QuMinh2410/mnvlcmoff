@@ -34,7 +34,8 @@ const BAG_IDS = [
 function init(r) {
   r.weapon ||= {};
   const s = r.weapon;
-  // Ám khí is quest-granted, the bow and the flute come from their own items: id 0 means "not owned".
+  // Ám khí comes with level 14, the first bow with level 60 (both quest rewards in the original, see
+  // unlock), the flute from its own items: id 0 means "not owned".
   s.hidden ||= { id: 0, progress: 0, luck: 0, use: false, attr: false, unsealed: false };
   s.bow ||= { id: 0, use: false, visible: true, lucky: 0, books: [], slots: [] };
   s.xiao ||= { id: 0, progress: 0, luck: 0, use: false, visible: true };
@@ -188,15 +189,19 @@ module.exports = function createWeapon({
     });
   }
   // The original handed the first ám khí out through a Trưởng Lão quest ("Nhiệm vụ ở [Trưởng Lão]
-  // nhận được", hidden[].method). This server has one captured quest, so that gate would make the
-  // whole system unreachable; opening the panel at the captured level gate grants grade 1 instead.
-  // The level gate itself still applies — the caller checks it before any other op.
-  function openHidden(r) {
-    const s = init(r);
-    if (s.hidden.id || (r.level || 1) < NEED_LEVEL.hidden) return false;
-    s.hidden.id = 1;
-    save();
-    return true;
+  // nhận được", hidden[].method) and the first bow through the cấp-60 side quest (the panel's own
+  // bowTip). This server has one captured quest, so both are granted at the captured level gate
+  // instead. It has to happen before the panel opens: the client refuses the Binh khí tab while
+  // S781 says "not owned" and only sends the request op once a tab is already open, so a grant on
+  // request alone could never be reached (docs/FEATURE-UNLOCKS.md). Returns true when it granted.
+  function unlock(r) {
+    const s = init(r),
+      level = r.level || 1;
+    let granted = false;
+    if (!s.hidden.id && level >= NEED_LEVEL.hidden) granted = grant(r, 'hidden', 1) || granted;
+    if (!s.bow.id && level >= NEED_LEVEL.bow) granted = grant(r, 'bow', 1) || granted;
+    if (granted) save();
+    return granted;
   }
   function hiddenState(ws) {
     const s = init(ws.role),
@@ -318,7 +323,7 @@ module.exports = function createWeapon({
     const s = init(ws.role),
       op = b[0];
     if (op === 1) {
-      openHidden(ws.role);
+      unlock(ws.role);
       bag(ws);
       hiddenState(ws);
       return true;
@@ -708,11 +713,13 @@ module.exports = function createWeapon({
     bowFire,
     grant,
     state,
+    unlock,
     login(ws) {
-      init(ws.role);
+      unlock(ws.role);
       state(ws);
     },
-    // Using a cung or ống tiêu item is how a player acquires one; ám khí comes from a quest.
+    // Using a cung or ống tiêu item is how a player acquires one (the first bow also comes with
+    // level 60, see unlock); ám khí comes with level 14.
     use(ws, item) {
       const bowDef = table.bow.find((row) => row.itemId === item.id);
       const xiaoDef = table.dongxiao.find((row) => row.itemId === item.id);

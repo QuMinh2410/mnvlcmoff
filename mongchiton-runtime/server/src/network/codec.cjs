@@ -52,25 +52,53 @@ function frames(data) {
 const arenaSizes = require('../gameplay/arena.cjs').SIZES;
 const huashanSizes = require('../gameplay/huashan.cjs').SIZES;
 const duguSizes = require('../gameplay/dugu.cjs').packets.sizes;
+const dckSizes = require('../gameplay/dck.cjs').packets.sizes;
+const gl18Sizes = require('../gameplay/gl18.cjs').packets.sizes;
 const dantianSizes = require('../gameplay/dantian.cjs').packets.sizes;
 const jingjieSizes = require('../gameplay/jingjie.cjs').packets.sizes;
+const flyingSizes = require('../gameplay/flying-effects.cjs').packets.sizes;
+const feastSizes = require('../gameplay/feast.cjs').packets.sizes;
+const luckycardSizes = require('../gameplay/luckycard.cjs').packets.sizes;
+const amuletOpSizes = require('../gameplay/amulet.cjs').packets.opSizes;
+const equipUpgradeSizes = require('../gameplay/equip-upgrade.cjs').packets.sizes;
+const pvpSizes = require('../gameplay/pvp.cjs').packets.sizes;
+// Newer-build (29ee050459b0) ADD-SAFE modules; dormant for the mirrored build 7c1bebf98598.
+const doiPhaiSizes = require('../gameplay/doi-phai.cjs').packets.sizes;
+const honHoanSizes = require('../gameplay/hon-hoan.cjs').packets.sizes;
+const lucLongSizes = require('../gameplay/luc-long.cjs').packets.sizes;
+const thienPhuSizes = require('../gameplay/thien-phu.cjs').packets.sizes;
+const yuanpanSizes = require('../gameplay/yuanpan.cjs').packets.sizes;
 function validate(id, b) {
   const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
   if (id === 501 && (b.length < 10 || b.readUInt16BE(8) + 10 !== b.length || b.length > 266)) throw Error("ranking search length");
   if ((id === 2040 || id === 2041) && b.length !== 4) throw Error("packet length");
-  const sizes = {801:1,819:10,2:4,3:5,6:4,200:8,201:5,370:0,371:16,372:16,1200:1,1201:5,10051:4};
+  // Attack 6: the client's fallback attack sends u32 id + u16 0 (6 bytes); older callers send just the id.
+  if (id === 6 && b.length !== 4 && b.length !== 6) throw Error("packet length");
+  const sizes = {801:1,819:10,2:4,3:5,200:8,201:5,370:0,371:16,372:16,1200:1,1201:5,10051:4};
   if (sizes[id] !== undefined && b.length !== sizes[id]) throw Error("packet length");
   // Fixed-size packets of the systems read out of the client; each module's doc carries the table.
   const systemSizes = {
     ...arenaSizes,                                   // Đấu trường C 900–910
     ...huashanSizes,                                 // Hoa Sơn Luận Kiếm C 2600–2610 (2607 varies)
     ...duguSizes,                                    // Độc Cô C 762–765
+    ...dckSizes, ...gl18Sizes,                       // Dịch Cân Kinh C 760/761, GM 775; Giáng Long C 766–768
     ...dantianSizes, ...jingjieSizes,                // Đan Điền C 740/742, Cảnh giới C 740/743
+    ...flyingSizes,                                  // Hiệu ứng bay C 0xc9e (3230)
     1123: 2, 1124: 3,                                // Đồ Đằng thẻ
-    700: 7, 707: 7, 708: 4,                          // Đồ Đằng khắc thuộc tính
+    700: 7, 707: 7, 708: 4,                          // Đồ Đằng khắc thuộc tính (shared equip family)
+    ...equipUpgradeSizes,                            // Rèn trang bị C 701/703/704/710/711/717
     2160: 6, 2161: 6,                                // Danh vọng
     880: 4, 882: 0, 884: 4, 885: 8, 887: 9, 889: 0, 893: 5, 897: 4, // Kết hôn (891/895 vary)
+    650: 4, 651: 10, 652: 5, 654: 4, 655: 4, 657: 1, 658: 0, 950: 0, 951: 3, // Phó bản, Hoạt động
+    ...feastSizes,                                   // Yến tiệc C 1160/1161/1162/1166/1167
+    ...luckycardSizes,                               // Thẻ may mắn C 1105
+    ...pvpSizes,                                     // PK: Báo thù Avenge 0x79b (4), Reward 0x799 (1)
+    ...doiPhaiSizes,                                 // Đổi phái C 3021/3023/3025 (newer build)
+    ...honHoanSizes,                                 // Hồn Hoàn C 3160/3162-3166 (newer build)
+    ...lucLongSizes,                                 // Lục Long C 3154 (newer build)
+    ...thienPhuSizes,                                // Thiên Phú C 58251-58305 fixed (newer build; Inlay/Fuse vary)
+    ...yuanpanSizes,                                 // Bàn Quay C 3180/3182/3184 + Open2 74275 (newer build)
   };
   if (systemSizes[id] !== undefined && b.length !== systemSizes[id]) throw Error("packet length");
   // Binh khí bodies depend on the leading op byte, so one size per packet will not do. Unknown ops
@@ -85,6 +113,12 @@ function validate(id, b) {
     if (!b.length) throw Error("weapon length");
     const want = weaponSizes[id][b[0]];
     if (want !== undefined && b.length !== want) throw Error("weapon length");
+  }
+  // Hộ Thân Phù bodies depend on the leading op byte, like Binh khí; amulet.cjs re-checks each size.
+  if (id === 1090) {
+    if (!b.length) throw Error("amulet length");
+    const want = amuletOpSizes[b[0]];
+    if (want !== undefined && b.length !== want) throw Error("amulet length");
   }
   if (id === 1) {
     if (b.length < 8) throw Error("hello length");

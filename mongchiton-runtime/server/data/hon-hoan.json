@@ -1,0 +1,27 @@
+{
+ "_about": "LOCAL rules for Hồn Hoàn (soul-ring), newer build 29ee050459b0 module m-hon-hoan. Wire fully decoded (chunk-V25OWYHH.js, C 3160/3162-3166, S 3161; see resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-HON-HOAN.md). The skill ids and 6-cell layout come from the client; the costs, per-level upgrade material counts, breakthrough odds, the 4 display stats and the cell-unlock tiers are LOCAL balance the client does not carry. The mirrored build 7c1bebf98598 has no Hồn Hoàn panel and never sends these packets (dormant).",
+ "maxLevel": 100,
+ "breakEvery": 10,
+ "skills": [80003197, 80003198, 80003199, 80003200],
+ "skillMilestones": [10, 40, 70, 100],
+ "cells": 6,
+ "cellTiers": [30, 60, 90, 100],
+ "_cellTiersNote": "LOCAL: cells 1-4 open automatically at these hồn-hoàn levels; cells 5 and 6 are item-unlocked (Hồn Cốt Khải Giới) via the Unlock packet.",
+ "materials": {
+  "upgrade": 741513,
+  "break": 741514,
+  "guard": 741515,
+  "unsocket": 741517,
+  "cellUnlock": 741518
+ },
+ "_materialsNote": "LOCAL: 741513 Hồn Nguyên Đơn (upgrade) and 741514 Đột Phá Hồn Lực (break) are confirmed from the client matUp/matBreak; the guard/unsocket/cellUnlock ids (741515/741517/741518) are best-effort from the help-text order.",
+ "upgradeCost": 1,
+ "breakCost": 1,
+ "guardCost": 1,
+ "cellUnlockCost": 1,
+ "_costNote": "LOCAL: material counts per operation.",
+ "breakRate": 6000,
+ "_breakRateNote": "LOCAL: breakthrough success chance, per-10000 (6000 = 60%). On failure without a guard the level drops 1-9 (not below the last broken milestone); a guard (Linh Phách Hộ Thể) prevents the drop.",
+ "stat": { "bao": 12, "ne": 8, "wg": 20, "wf": 1.5 },
+ "_statNote": "LOCAL display-only: the 4 f64 values the panel shows (bao/ne/wg/wf) scale linearly with level. These are shown to the player only; the server does NOT fold them into combat stats (kept additive like flying-effects)."
+}

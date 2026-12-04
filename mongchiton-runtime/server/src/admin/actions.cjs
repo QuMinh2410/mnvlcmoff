@@ -9,11 +9,25 @@ const growth = require('../gameplay/mount-growth.cjs');
 const meridianState = require('../gameplay/meridian.cjs');
 const meridianCfg = require('../../data/meridian.json');
 const tasksState = require('../gameplay/tasks.cjs');
+const dckState = require('../gameplay/dck.cjs');
+const duguState = require('../gameplay/dugu.cjs');
+const gl18State = require('../gameplay/gl18.cjs');
+const amuletState = require('../gameplay/amulet.cjs');
+const feastState = require('../gameplay/feast.cjs');
+// Newer-build 29ee050459b0 ADD-SAFE modules; editors for their persistent role state.
+const honHoanState = require('../gameplay/hon-hoan.cjs');
+const lucLongState = require('../gameplay/luc-long.cjs');
+const thienPhuState = require('../gameplay/thien-phu.cjs');
+const yuanpanState = require('../gameplay/yuanpan.cjs');
+const vanBaoState = require('../gameplay/van-bao.cjs');
+const partyChangeRules = require('../../data/party-change.json');
+const kungfuTable = require('../../../resolved-data/client-data/kungfu.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
 const { definitions: titleDefinitions } = require('../gameplay/titles.cjs');
 const skills = require('../../data/skills.json');
 const mountModels = require('../../data/mount-models.json');
 const { itemDefinitions } = require('../gameplay/inventory.cjs');
+const equipUpgrade = require('../gameplay/equip-upgrade.cjs');
 const { makeVip, maxMeridian, growMount, learnable, grantable, SKILL_GROUPS, VIP_GEAR } = require('./vip.cjs');
 
 const MONEY_MAX = 1e12;
@@ -521,11 +535,55 @@ function meridian(r, b) {
 
 // Rèn luyện: the Dịch Cân Kinh stance. Only this field of the training system is read by gameplay
 // (skill 90001 Dịch Cân Hoạt Huyết), and only the stances with observed durations are accepted.
+// The stance is the Dịch Cân Kinh thức count (dck.cjs keeps the two in step), so this sets that.
 function training(r, b) {
-  if (b.stance === 0) { delete r.training?.dichCanKinhStance; return 'Đã xóa thức Dịch Cân Kinh.'; }
+  if (b.stance === 0) { dckState.set(r, { grade: 0 }); return 'Đã xóa thức Dịch Cân Kinh.'; }
   const stance = int(b.stance, TRAINING_STANCES[0], TRAINING_STANCES.at(-1), 'Thức Dịch Cân Kinh');
-  r.training = { ...r.training, dichCanKinhStance: stance };
+  dckState.set(r, { grade: stance });
   return `Thức Dịch Cân Kinh → ${stance} (Dịch Cân Hoạt Huyết miễn nhiễm Miên Cốt Đại Pháp).`;
+}
+
+// Công pháp: the three tabs' learned thức/chiêu and their bars. Each module clamps the bar to the
+// next row's luckyMax and grants or takes back the skills the new count gives.
+const KUNGFU = {
+  dck: { name: 'Dịch Cân Kinh', max: dckState.rows.length, set: dckState.set },
+  dugu: { name: 'Độc Cô Cửu Kiếm', max: duguState.rows.length },
+  gl18: { name: 'Giáng Long Thập Bát Chưởng', max: gl18State.TOP, set: gl18State.set },
+};
+function kungfu(r, b) {
+  const sys = KUNGFU[b.system];
+  if (!sys) throw new AdminError('Không có công pháp này.');
+  const grade = int(b.grade, 0, sys.max, `Số thức ${sys.name}`);
+  const lucky = b.lucky === undefined ? undefined : int(b.lucky, 0, 1e6, 'Điểm chúc phúc');
+  if (b.system === 'dugu') {
+    const d = duguState.init(r);
+    d.grade = grade;
+    d.lucky = Math.min(lucky ?? d.lucky, duguState.rows.find(v => v.id === grade + 1)?.luckyMax || 0);
+    if (b.hidden === true && grade < sys.max) throw new AdminError('Thuộc tính ẩn cần đủ chín thức Độc Cô Cửu Kiếm.');
+    if (grade < sys.max || b.hidden === false) { d.hidden = false; d.hiddenPoints = [0, 0, 0, 0]; }
+    if (grade < sys.max) d.aura = false;
+    if (b.hidden === true && !d.hidden) {
+      // Same roll as the in-game activation: props.duguHiddenPoints spread over the four attributes.
+      d.hiddenPoints = [0, 0, 0, 0];
+      for (let i = 0; i < kungfuTable.props.duguHiddenPoints; i++) d.hiddenPoints[Math.floor(Math.random() * 4)]++;
+      d.hidden = true;
+    }
+  } else {
+    const jiyuan = b.jiyuan === undefined ? undefined : int(b.jiyuan, 0, kungfuTable.props.dckJiyuanMax, 'Điểm cơ duyên');
+    sys.set(r, { grade, lucky, jiyuan });
+  }
+  return `${sys.name} → ${grade} / ${sys.max} thức.`;
+}
+function kungfuSummary(r) {
+  const d = dckState.init(r), u = duguState.init(r), g = gl18State.init(r);
+  return {
+    dck: { grade: d.grade, max: dckState.rows.length, lucky: d.lucky, jiyuan: d.jiyuan, jiyuanMax: kungfuTable.props.dckJiyuanMax },
+    dugu: { grade: u.grade, max: duguState.rows.length, lucky: u.lucky, hidden: u.hidden === true },
+    gl18: {
+      grade: g.grade, max: gl18State.TOP, lucky: g.lucky,
+      mix: g.mix.map(id => (id ? skillById.get(id)?.name || `#${id}` : '')),
+    },
+  };
 }
 
 function addMount(r, b) {
@@ -551,6 +609,34 @@ function removeMount(r, b) {
   if (s.rideId === m.id) s.rideId = 0;
   if (s.fightId === m.id) s.fightId = 0;
   return `Đã xóa thú cưỡi ${mountModels[m.horseId]?.[0] || m.horseId}${gear.length ? `; ${gear.length} trang bị thú về túi` : ''}.`;
+}
+
+// Rèn trang bị: set cường hóa (stars), thiên sinh (innate), thăng cấp (ascend), khảm ngọc (gems) and
+// tẩy luyện (opts) directly on the item in a worn or bag slot. Validated and clamped through the same
+// pure setters the in-game upgrade flows write, so an admin edit can never exceed the LOCAL caps.
+function equipForge(r, b) {
+  const slot = int(b.slot, 1, 10_000, 'Ô trang bị');
+  const it = r.inventory.slots.find(v => v.slot === slot);
+  if (!it) throw new AdminError('Ô này đang trống.');
+  if (!equipUpgrade.wearable(it)) throw new AdminError('Vật phẩm ở ô này không phải trang bị nhân vật.');
+  const done = [];
+  const apply = (err, label) => { if (err) throw new AdminError(err); done.push(label); };
+  const cfg = equipUpgrade.cfg;
+  if (b.stars !== undefined) { const v = int(b.stars, 0, cfg.strengthen.maxLevel, 'Cường hóa'); apply(equipUpgrade.setStars(it, v), `cường hóa → +${v}`); }
+  if (b.innate !== undefined) { const v = int(b.innate, 0, cfg.innate.maxLevel, 'Thiên sinh'); apply(equipUpgrade.setInnate(it, v), `thiên sinh → ${v}`); }
+  if (b.ascend !== undefined) { const v = int(b.ascend, 0, cfg.ascend.maxLevel, 'Thăng cấp'); apply(equipUpgrade.setAscend(it, v), `thăng cấp → ${v}`); }
+  if (b.gems !== undefined) {
+    if (!Array.isArray(b.gems)) throw new AdminError('Danh sách đá quý không hợp lệ.');
+    const ids = b.gems.map((g, i) => int(g?.id ?? g, 1, 2 ** 31 - 1, `Đá quý ${i + 1}`));
+    apply(equipUpgrade.setGems(it, ids.map(id => ({ id }))), ids.length ? `khảm ${ids.length} đá quý` : 'gỡ hết đá quý');
+  }
+  if (b.opts !== undefined) {
+    if (!Array.isArray(b.opts)) throw new AdminError('Danh sách thuộc tính không hợp lệ.');
+    const lines = b.opts.map((o, i) => ({ type: int(o?.type, 1, 7, `Loại thuộc tính ${i + 1}`), val: int(o?.val, 0, 1_000_000, `Giá trị thuộc tính ${i + 1}`) }));
+    apply(equipUpgrade.setOpts(it, lines), lines.length ? `${lines.length} dòng tẩy luyện` : 'xóa thuộc tính tẩy luyện');
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi nào (cần stars, innate, ascend, gems hoặc opts).');
+  return `Đã rèn ${itemName(it.id)} (ô ${slot}): ${done.join(', ')}.`;
 }
 
 function vip(r) { makeVip(r); return 'Đã trao gói VIP: cấp tối đa, kỹ năng, kinh mạch, trang bị VIP, 5 thú cưỡi, danh hiệu và tiền.'; }
@@ -599,12 +685,105 @@ function title(r, b) {
   return 'Đã cập nhật danh hiệu: ' + done.join(', ') + '.';
 }
 
+// Hộ Thân Phù: set the worn grade, the legendary refine and (optionally) fill it with top Xá Lợi.
+function amulet(r, b) {
+  const grade = int(b.grade, 0, amuletState.MAX_GRADE, 'Cấp Hộ Thân Phù');
+  const a = amuletState.init(r);
+  a.grade = grade;
+  if (grade < amuletState.MAX_GRADE) a.legend = false;
+  if (b.legend !== undefined) {
+    if (b.legend === true && grade < amuletState.MAX_GRADE) throw new AdminError(`Thần Long truyền thuyết cần Hộ Thân Phù cấp ${amuletState.MAX_GRADE}.`);
+    a.legend = b.legend === true;
+  }
+  if (b.relics !== undefined) {
+    const n = int(b.relics, 0, 5, 'Số Xá Lợi khảm');
+    const skills = amuletState.SKILLS, relics = amuletState.RELICS;
+    const top = relics[relics.length - 1];
+    a.relics = Array.from({ length: Math.min(n, skills.length) }, (_, i) => ({ id: top.id, skill: skills[i].id, level: top.grade }));
+  }
+  return `Hộ Thân Phù → cấp ${a.grade}${a.legend ? ' (truyền thuyết)' : ''}, ${a.relics.length} Xá Lợi.`;
+}
+function amuletSummary(r) {
+  const a = amuletState.init(r);
+  return { grade: a.grade, max: amuletState.MAX_GRADE, legend: a.legend === true, relics: a.relics.length };
+}
+// Yến tiệc: make fresh the daily dine counters and clear unclaimed lì xì.
+function feast(r, b) {
+  const f = feastState.init(r), done = [];
+  if (b.resetDaily === true) { f.day = ''; feastState.init(r); done.push('đã làm mới lượt dùng tiệc hôm nay'); }
+  if (b.clearGifts === true) { f.gifts = []; done.push('đã xóa lì xì chưa nhận'); }
+  if (!done.length) throw new AdminError('Không có thay đổi nào.');
+  return 'Yến tiệc: ' + done.join(', ') + '.';
+}
+
+// Đổi phái (newer build m-doi-phai): set the character's môn phái. The sect skill conversion is the
+// same the in-game change does; refresh() re-pushes the skill sheet so a running client updates.
+function sect(r, b) {
+  const party = int(b.party, 1, 6, 'Môn phái');
+  const rule = partyChangeRules.parties.find((p) => p.party === party);
+  if (!rule) throw new AdminError('Không có môn phái này.');
+  r.party = party;
+  return `Đã đổi môn phái → ${rule.name} (${party}).`;
+}
+// Hồn Hoàn (newer build m-hon-hoan): set the level (broken milestones follow it) or clear the progress.
+function honHoan(r, b) {
+  if (b.clear === true) { delete r.honhoan; return 'Đã xóa tiến trình Hồn Hoàn.'; }
+  const h = honHoanState.init(r);
+  if (b.lv !== undefined) {
+    const lv = int(b.lv, 0, honHoanState.rules.maxLevel, 'Cấp Hồn Hoàn');
+    h.lv = lv; h.broken = [];
+    for (let m = honHoanState.rules.breakEvery; m <= lv; m += honHoanState.rules.breakEvery) h.broken.push(m);
+  }
+  return `Hồn Hoàn → cấp ${h.lv}.`;
+}
+// Lục Long (newer build m-luc-long): toggle ownership of each dragon kind.
+function lucLong(r, b) {
+  const l = lucLongState.init(r);
+  if (b.long !== undefined) l.long = b.long === true;
+  if (b.dieu !== undefined) l.dieu = b.dieu === true;
+  return `Lục Long: ${l.long ? 'có' : 'không'} Lục Long, ${l.dieu ? 'có' : 'không'} Kim Phụng Điêu.`;
+}
+// Thiên Phú (newer build m-thien-phu): grant a talent by id, set free đoán-mệnh draws, or clear.
+function thienPhu(r, b) {
+  if (b.clear === true) { delete r.thienphu; return 'Đã xóa Thiên Phú.'; }
+  const t = thienPhuState.init(r);
+  if (b.grant !== undefined) {
+    const id = int(b.grant, 1, 2 ** 31 - 1, 'Mã thiên phú');
+    if (!thienPhuState.talentInfo(id)) throw new AdminError('Mã thiên phú không hợp lệ.');
+    if (!t.talents.some((v) => v.id === id)) t.talents.push({ id, hot: false });
+  }
+  if (b.free !== undefined) t.free.doan = int(b.free, 0, 9999, 'Lượt đoán mệnh miễn phí');
+  return `Thiên Phú: ${t.talents.length} thiên phú, ${t.free.doan} lượt đoán miễn phí.`;
+}
+// Bàn Quay (newer build m-yuanpan): reset the spin state or mark every prize as already won.
+function yuanpan(r, b) {
+  if (b.clear === true) { delete r.yuanpan; return 'Đã đặt lại Bàn Quay May Mắn.'; }
+  const y = yuanpanState.init(r);
+  if (b.unlockAll === true) { for (const s of yuanpanState.rules.wheel) y.owned[s.itemId] = true; }
+  return `Bàn Quay: đã nhận ${Object.keys(y.owned).length}/${yuanpanState.rules.wheel.length} phần thưởng.`;
+}
+// Vạn Bảo Các (newer build m-van-bao): cancel an open giám-bảo round.
+function vanBao(r, b) {
+  const v = vanBaoState.init(r);
+  if (b.clear === true) { v.picks = []; v.startedAt = 0; v.revealed = false; return 'Đã hủy lượt giám bảo đang mở.'; }
+  return `Vạn Bảo Các: ${v.picks.length} lệnh đang đặt.`;
+}
+
 const ACTIONS = {
   basic: { run: basic, live: true },
+  sect: { run: sect, live: true },
+  'hon-hoan': { run: honHoan, live: true },
+  'luc-long': { run: lucLong, live: true },
+  'thien-phu': { run: thienPhu, live: true },
+  yuanpan: { run: yuanpan, live: true },
+  'van-bao': { run: vanBao, live: true },
+  amulet: { run: amulet, live: true },
+  feast: { run: feast, live: true },
   'points-reset': { run: resetPoints, live: true },
   points: { run: setPoints, live: true },
   'item-add': { run: addItem, live: true },
   'item-remove': { run: removeItem, live: true },
+  'equip-forge': { run: equipForge, live: true },
   'material-pack': { run: addMaterials, live: true },
   'gear-set': { run: charGear, live: true },
   buffs: { run: buffs, live: true },
@@ -612,6 +791,7 @@ const ACTIONS = {
   skills: { run: setSkills, live: true },
   meridian: { run: meridian, live: true },
   training: { run: training, live: true },
+  kungfu: { run: kungfu, live: true },
   appearance: { run: appearance, live: true },
   task: { run: task, live: true },
   guild: { run: guild, live: true },
@@ -628,6 +808,6 @@ const ACTIONS = {
 };
 
 module.exports = {
-  ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems,
+  ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems, kungfuSummary, amuletSummary,
   POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets,
 };

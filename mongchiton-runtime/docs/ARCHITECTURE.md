@@ -33,7 +33,7 @@ flowchart LR
 
 Toàn bộ chạy trong **một tiến trình Node** (CommonJS `.cjs`, không có bước build). Server chỉ lắng nghe `127.0.0.1:PORT` (mặc định 3100); khi cần mở ra ngoài thì đặt Nginx phía trước làm reverse proxy cho HTTP và WebSocket.
 
-Phụ thuộc (`package.json`): `ws` (WebSocket), `mysql2`, `redis`, `acorn` và `playwright` (công cụ thu thập dữ liệu, không dùng lúc chạy).
+Phụ thuộc (`package.json`): `ws` (WebSocket), `mysql2`, `redis`.
 
 ---
 
@@ -42,7 +42,7 @@ Phụ thuộc (`package.json`): `ws` (WebSocket), `mysql2`, `redis`, `acorn` và
 ### 2.1 Chạy
 
 ```bash
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci
+npm ci
 npm start                       # node server/index.cjs → http://127.0.0.1:3100/choi/
 curl http://127.0.0.1:3100/healthz
 ```
@@ -142,7 +142,7 @@ Mọi request phải là POST, body JSON dạng object, tối đa 64 KiB. Token 
 
 - `/vlcm.client.json`: cấu hình client được sinh ra, trỏ `assets` về `/cdn` và `ws` về `/ws`.
 - `/data/scene/<id>.json`: lấy từ `resolved-data/scene` (đã nạp vào RAM).
-- `/cdn/<rel>`: phục vụ từ `client/cdn-mct.tepaylink.vn/h5`. Nếu không thấy, thử `v/7c1bebf98598/<rel>` (với `rese/`). Nếu vẫn không có, **tải từ CDN gốc** (timeout 15 giây) và lưu lại vào đĩa.
+- `/cdn/<rel>`: phục vụ từ `client/cdn-mct.tepaylink.vn/h5`. Nếu không thấy, thử `v/7c1bebf98598/<rel>` (với `rese/`). Nếu vẫn không có, **tải từ CDN gốc** (timeout 15 giây) và lưu lại vào đĩa, trừ khi đặt `OFFLINE=1`: khi đó trả 404 và log `MISS`, không gọi ra ngoài. Mirror đã đủ cho build này (`server/scripts/fetch-assets.cjs --verify`).
 - Đường dẫn còn lại phục vụ từ `client/h5.mongchiton.vn`; đường dẫn kết thúc bằng `/` thì trả `index.html`.
 - Có chặn path traversal: file nằm ngoài thư mục gốc thì trả 403.
 - Với file `.html`, `.js`, `.css`, `.json`: thay `https://cdn-mct.tepaylink.vn/h5` bằng `/cdn` và bỏ `https://h5.mongchiton.vn`, nhờ đó client gốc gọi về server local.
@@ -225,7 +225,15 @@ Bên trong `gameplay.handle`, thứ tự là: guild, social, meditation (mọi g
 | `inventory.cjs` | 260–269, 300, 840–844, 1013, 1018, 1663, 9249 |
 | `mounts.cjs` | 351–357, 1340–1347, 1760–1765, 2080, 2520 |
 | `meridian.cjs` (kinh mạch) | 740 |
-| `tasks.cjs` | 300, 302–307 |
+| `tasks.cjs` | 300, 302–307 → S320–S326 |
+| `pvp.cjs` (PK) | 800, 802–804 → S805, S810–S812, S816–S818 |
+| `movement/walk-guard.cjs` | kiểm tra 3, 10061 → S107 khi sai |
+| `drops.cjs` (đồ rơi) | 270 → S244, S250–S253 |
+| `trade.cjs` | 870 (op 1–10) → S871–S877 |
+| `mail.cjs` | 2400–2409 → S2420–S2424 |
+| `stall.cjs` (bày bán) | 2120–2125 → S2140–S2143 |
+| `instances.cjs` (phó bản) | 650–658 → S670–S679 |
+| `activity.cjs` | 950, 951 → S970, S971 |
 | `ranking.cjs` | 500–506 |
 | `titles.cjs` | 570–578 (S587 HeadTitles) |
 | `movement/jump.cjs` | 819 → S820 bay, 821 cờ/PP, 822 PP, 823 từ chối |
@@ -290,7 +298,8 @@ Mọi timer đều `unref()` và bị dừng khi shutdown.
 
 ### 5.3 World và AOI (`world/world.cjs`)
 
-- Mỗi scene ID tương ứng một instance `{ entities, cells }`. Instance được tạo khi có entity đầu tiên và bị xóa khi map trống.
+- Entity được nhóm theo khoá `world.key(entity) = entity.place ?? entity.scene`. Scene thường dùng scene ID; bản sao phó bản dùng `<scene>#<run>` (`instances.cjs`). Scene ID gửi cho client không đổi. Mỗi khoá tương ứng một instance `{ entities, cells }`, được tạo khi có entity đầu tiên và bị xóa khi trống.
+- Code nào cần biết hai người có "ở cùng chỗ" không (PK, giao dịch, đồ rơi, chat bản đồ) phải so khoá này, không chỉ so `role.scene`.
 - Lưới AOI có ô 32×32 tile, bán kính 2 ô (tức vùng 5×5 ô quanh entity).
 - Entity có dạng `{ id, scene, x, y, peer?, actor?, write(w) }`. `peer` là socket của người chơi; `actor` là dữ liệu của quái.
 - `add`, `move` và `remove` gọi `reconcile`, so sánh tập hàng xóm cũ và mới để gọi `enter` hoặc `leave`. Hai callback này gửi S103/S104 và kèm snapshot hiệu ứng/jump của entity mới xuất hiện. Quan hệ nhìn thấy là đối xứng.
@@ -346,6 +355,10 @@ Các luật tính thưởng là **công thức local**, chưa phải bảng gố
 - **`meditation.cjs`**: ngồi thiền (C355, gửi S116 LOOK_SIT). Không được ngồi khi đang cưỡi, bay, bị khống chế hoặc đứng trên ô có cờ 8.
 - **`movement/jump.cjs`**: khinh công. Gói C819 kích hoạt bay, tiêu PP; gói đất gửi lên trong lúc bay được xếp hàng chờ.
 - **`appearance.cjs`**: dựng phần ngoại hình (S116) gồm cảnh giới, ngồi, cưỡi, nhảy.
+- **`pvp.cjs`**: chế độ PK lưu ở `role.pkMode`, kiểm tra theo bản đồ, tổ đội, bang, cấp 30 và treo máy; đòn đánh đi qua đúng đường cast của PvE; chết đi qua `death.cjs`; thù hận lưu ở `role.pkEnemies`.
+- **`drops.cjs`**: đồ rơi là entity AOI có `show`/`hide` riêng (S250/S251). Luật rơi ở `data/drop-rules.json` (local). Tự nhặt trong `auto.cjs` đi bằng gói S1135.
+- **`economy.cjs`** nối `trade.cjs`, `mail.cjs` và `stall.cjs`. Thư lưu ở `role.mail`, quầy ở `role.stall`, nên chạy được cả ở chế độ JSON lẫn MySQL mà không cần migration. Gửi thư từ server: `mail.sendTo(name, {...})`.
+- **`instances.cjs`**: bản sao phó bản, hỏi ý tổ đội, đếm ngược, mở cổng tầng sau khi diệt hết quái, hết giờ hoặc trống thì xoá. Quái trong phó bản không hồi sinh. **`activity.cjs`**: bảng boss thế giới từ `world.json`.
 
 ### 5.7 Va chạm (`map/collision.cjs`)
 
@@ -353,7 +366,7 @@ Các luật tính thưởng là **công thức local**, chưa phải bảng gố
 - Bit 1 của mỗi byte là ô đặc; bit 8 là ô cấm ngồi thiền.
 - Kích thước VMAP phải trùng với scene, nếu không server dừng khởi động.
 - `canStep` chỉ cho đi 1 ô mỗi bước và không cho đi chéo cắt góc ô đặc.
-- Lưu ý: di chuyển của **người chơi** (gói 3/10061) hiện chỉ kiểm tra biên map; va chạm chỉ áp dụng cho quái, đẩy lùi, nhảy và chọn điểm sinh hoặc dịch chuyển.
+- Di chuyển của **người chơi** (gói 3/10061) được `movement/walk-guard.cjs` kiểm tra từng bước theo đúng `canStep` của client. Đường đi phải bắt đầu ở ô của server hoặc một ô trên đường đã được chấp nhận; sai thì gửi S107. Scene không có VMAP chỉ kiểm tra biên. Trước 2026-12-04, server chỉ kiểm tra biên map; va chạm chỉ áp dụng cho quái, đẩy lùi, nhảy và chọn điểm sinh hoặc dịch chuyển.
 
 ---
 
@@ -423,8 +436,8 @@ Quy ước khi sửa dữ liệu: thay đổi role, rồi gọi `save()`. `save(
 
 ## 8. Những điểm cần biết
 
-- **Một tiến trình, một instance cho mỗi scene.** Chưa có sharding hay instance phó bản riêng; scene ID trên giao thức giữ nguyên.
+- **Một tiến trình.** Chưa có sharding. Phó bản có bản sao riêng (khoá `place`), còn scene thường dùng chung một instance.
 - **Mọi dữ liệu nằm trong RAM.** Bộ nhớ tăng theo số role, và mỗi lần checkpoint JSON đều serialize toàn bộ `db`.
-- **Fallback CDN gọi ra Internet.** Nếu thiếu tài nguyên, server tự tải từ `cdn-mct.tepaylink.vn` và lưu vào `client/`. Môi trường offline sẽ trả 404 và log `MISS`.
-- **File nhạy cảm đang nằm trong Git.** `server/config/resources.json` và `server/storage/` (state và backups) đang được track, dù README ghi là không đưa lên Git. Nên thêm chúng vào `.gitignore` và chạy `git rm --cached`.
-- **Script trong README không có trong repo.** `server/README.md` nhắc tới các script `capture-*.cjs`, `download-missing-terrain.cjs`, `report-world-coverage.cjs` và `smoke-*.cjs`, nhưng hiện chỉ có `migrate.cjs`, `import-state.cjs` và `backup-state.cjs`.
+- **Fallback CDN gọi ra Internet** (trừ khi `OFFLINE=1`). Nếu thiếu tài nguyên, server tự tải từ `cdn-mct.tepaylink.vn` và lưu vào `client/`. Môi trường offline sẽ trả 404 và log `MISS`.
+- **Khoá tài nguyên nằm trong Git.** `server/config/resources.json` được track vì server cần nó lúc đăng nhập. `server/storage/` không còn được track (các bản cũ vẫn ở trong lịch sử git).
+- **Một số script cũ không có trong repo.** `capture-*.cjs`, `download-missing-terrain.cjs`, `report-world-coverage.cjs` và `smoke-*.cjs` không có. Phần tải địa hình và tài nguyên nay do `fetch-assets.cjs` đảm nhận.

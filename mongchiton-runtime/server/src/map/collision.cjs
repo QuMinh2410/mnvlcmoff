@@ -10,9 +10,12 @@ class Grid {
   canStep(x,y,nx,ny){return Math.abs(nx-x)<=1&&Math.abs(ny-y)<=1&&(nx!==x||ny!==y)&&!this.solid(x,y)&&!this.solid(nx,ny)&&(nx===x||ny===y||(!this.solid(x,ny)&&!this.solid(nx,y)));}
 }
 class CollisionMaps {
-  constructor(scenes,directory) {
-    this.maps=new Map();const root=path.resolve(directory);
-    for(const [id,scene] of scenes){const file=path.resolve(root,scene.pathName+'.vmap');if(!file.startsWith(root+path.sep))throw Error('Invalid map path');if(!fs.existsSync(file))continue;const grid=new Grid(fs.readFileSync(file));if(grid.w!==scene.w||grid.h!==scene.h)throw Error('Map dimensions mismatch: '+id);this.maps.set(id,grid);}
+  // directory is the base terrain dir (resolved-data/map). extraDirs are optional additive layers
+  // (e.g. resolved-data/map-29ee050459b0); a scene's vmap is taken from the first dir that has it,
+  // base first, so existing maps are never shadowed. With no extraDirs the behaviour is unchanged.
+  constructor(scenes,directory,extraDirs=[]) {
+    this.maps=new Map();const roots=[path.resolve(directory),...extraDirs.map(d=>path.resolve(d))];
+    for(const [id,scene] of scenes){let grid=null;for(const root of roots){const file=path.resolve(root,scene.pathName+'.vmap');if(!file.startsWith(root+path.sep))throw Error('Invalid map path');if(!fs.existsSync(file))continue;grid=new Grid(fs.readFileSync(file));break;}if(!grid)continue;if(grid.w!==scene.w||grid.h!==scene.h)throw Error('Map dimensions mismatch: '+id);this.maps.set(id,grid);}
   }
   canStep(scene,x,y,nx,ny){return this.maps.get(scene)?.canStep(x,y,nx,ny)??false;}
 }

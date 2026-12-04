@@ -1,0 +1,19 @@
+{
+ "bgSound": "9908",
+ "h": 88,
+ "id": 20239,
+ "name": "Tàng Kinh Các 9",
+ "npcs": [],
+ "pathName": "cangjinggeshangceng",
+ "permitPvp": true,
+ "trans": [
+  {
+   "id": 1466,
+   "x": 19,
+   "y": 78,
+   "target": 20002,
+   "targetName": "Tương Dương"
+  }
+ ],
+ "w": 144
+}

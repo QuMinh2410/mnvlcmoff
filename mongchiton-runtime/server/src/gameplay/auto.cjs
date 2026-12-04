@@ -96,6 +96,7 @@ function createAuto({
   now = Date.now,
   needsHealing = () => false,
   supply = () => {},
+  loot = () => false,
 }) {
   const byId = new Map(definitions.map((d) => [d.id, d]));
   function config(ws) {
@@ -197,6 +198,8 @@ function createAuto({
     const c = config(ws),
       distance = (x, y, u, v) => Math.max(Math.abs(x - u), Math.abs(y - v));
     supply(ws,c);
+    // Ground drops the auto config asks for come before the next fight (drops.cjs).
+    if (loot(ws, c, a, t)) return;
     if (t < (r.combat?.castUntil || 0)) {
       a.next = r.combat.castUntil;
       return;

@@ -1,0 +1,36 @@
+{
+  "_note": "LOCAL balance for Hộ Thân Phù / Xá Lợi (server/src/gameplay/amulet.cjs). resolved-data/client-data/amulet.json carries only item ids, grades, luckStoneMax (9), luckStonePercent (3) and thanLongAppend (15/20). Every copper cost, material count, success rate, relic capacity and stat number below is a SERVER rule, like the EXP/respawn curves, not captured data. The legend stat line is the one figure read out of the client (ShenLongFuLianZiPanel#属性加成). See docs/PROTOCOL-HO-PHU.md.",
+  "materials": { "tuLinhChau": 9106, "daTinhLuyen": 1003, "daMayMan": 1011 },
+  "amuletAdvance": {
+    "_doc": "Advancing the worn Hộ Thân Phù from grade g to g+1 (index = current grade 1..7). need = Tụ Linh Châu, copper, rate = base success % (×100 on the wire), luckGain added to luck on a miss, luck adds 1:1 to the %.",
+    "need":   { "1": 3, "2": 5, "3": 8, "4": 12, "5": 18, "6": 26, "7": 40 },
+    "copper": { "1": 50000, "2": 100000, "3": 200000, "4": 400000, "5": 800000, "6": 1500000, "7": 3000000 },
+    "rate":   { "1": 90, "2": 75, "3": 60, "4": 48, "5": 36, "6": 24, "7": 15 },
+    "luckGain": 4,
+    "luckCap": 60
+  },
+  "relicAdvance": {
+    "_doc": "Advancing a Xá Lợi item from grade g to g+1 (index = current grade 1..9). Same shape as amuletAdvance.",
+    "need":   { "1": 2, "2": 3, "3": 5, "4": 7, "5": 10, "6": 14, "7": 20, "8": 28, "9": 40 },
+    "copper": { "1": 30000, "2": 60000, "3": 120000, "4": 240000, "5": 480000, "6": 900000, "7": 1600000, "8": 2800000, "9": 5000000 },
+    "rate":   { "1": 85, "2": 72, "3": 60, "4": 50, "5": 40, "6": 32, "7": 24, "8": 16, "9": 10 },
+    "luckGain": 3,
+    "luckCap": 50
+  },
+  "relicReset": {
+    "_doc": "Rerolling a Xá Lợi's võ công type. copper + daTinhLuyen per reset; each Đá May Mắn adds luckStonePercent (3%) to the base rate, up to luckStoneMax (9) stones.",
+    "copper": 100000,
+    "daTinhLuyen": 1,
+    "rate": 60
+  },
+  "capacity": {
+    "_doc": "How many Xá Lợi a Hộ Thân Phù of each grade may hold (max 5, per the panel text 'tối đa là 5 Xá Lợi').",
+    "1": 1, "2": 1, "3": 2, "4": 2, "5": 3, "6": 3, "7": 4, "8": 5
+  },
+  "stat": {
+    "_doc": "Stat vector contribution [atk,def,crit,dodge,hp,mp,pp]. perGrade is multiplied by the worn grade (LOCAL curve). relicPerLevel is added per embedded Xá Lợi level. legend is the captured ShenLongFuLianZiPanel line, added once the grade-8 Thần Long is refined to legendary.",
+    "perGrade": { "atk": 12, "def": 12, "crit": 6, "dodge": 6, "hp": 60, "mp": 20, "pp": 2 },
+    "relicPerLevel": { "atk": 3, "def": 3, "crit": 1, "dodge": 1, "hp": 20, "mp": 8, "pp": 1 },
+    "legend": { "atk": 100, "def": 100, "crit": 100, "dodge": 100, "hp": 200 }
+  }
+}

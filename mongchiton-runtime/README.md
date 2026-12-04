@@ -13,7 +13,7 @@ Kiến trúc và chi tiết bên trong: xem [`docs/ARCHITECTURE.md`](docs/ARCHIT
 ## Yêu cầu
 
 - **Linux, macOS hoặc Windows.** `deploy/setup-stack.sh` viết cho Ubuntu 22.04. Muốn chạy trên máy cá nhân với hệ nào cũng được thì ở gốc repo có `run.sh` và `run.bat`, lo từ con số không tới lúc server lên (xem `README.md` ở gốc repo). Trên Windows, một test (`multiplayer.test.cjs`) bị bỏ qua vì cần `SIGTERM` của POSIX.
-- **Node.js 20 trở lên.** `redis`, `playwright` và `@redis/*` khai báo `engines: >=20`. Gói `nodejs` sẵn có của Ubuntu 22.04 (v12) quá cũ. Một cách lấy Node 24 LTS là dùng apt repository của NodeSource:
+- **Node.js 20 trở lên.** `redis` và `@redis/*` khai báo `engines: >=20`. Gói `nodejs` sẵn có của Ubuntu 22.04 (v12) quá cũ. Một cách lấy Node 24 LTS là dùng apt repository của NodeSource:
 
   ```bash
   curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
@@ -28,11 +28,11 @@ Kiến trúc và chi tiết bên trong: xem [`docs/ARCHITECTURE.md`](docs/ARCHIT
 ## Cài đặt và chạy trên máy
 
 ```bash
-PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci   # không cần browser của Playwright (xem ghi chú bên dưới)
+npm ci
 npm start                                   # http://127.0.0.1:3100/choi/
 ```
 
-`playwright` và `acorn` vẫn còn trong `package.json`, nhưng không có gì trong cây mã này cần tới chúng. Hai gói đó thuộc về các script thu thập dữ liệu (`capture-*.cjs`, `smoke-*.cjs`) — những script không có trong repo.
+Bản client trong `client/` đã có đủ tài nguyên để chơi offline. `OFFLINE=1` tắt hẳn việc tải file thiếu từ CDN gốc (file thiếu trả 404 và log `MISS`). `node server/scripts/fetch-assets.cjs --verify` liệt kê những gì còn thiếu so với danh sách client có thể yêu cầu.
 
 Người chơi đăng ký ở `/dang-ky/` rồi đăng nhập bằng mật khẩu qua portal ở `/` (xem [Tài khoản và đăng nhập](#accounts-and-login)). Để thử nghiệm trên máy, `OPEN_LOGIN=1` trả lại kiểu đăng nhập chỉ cần tên trong dev lobby của game.
 
@@ -118,6 +118,7 @@ Mọi script đều nằm trong `server/scripts/`. `migrate`, `import-state` và
 | `set-password.cjs <account>` | Đặt mật khẩu cho một tài khoản, đọc từ stdin (`--allow-weak` bỏ qua các luật) |
 | `make-vip.cjs <account-or-name>` | Cấp cho một nhân vật gói VIP của admin (xem bên dưới) |
 | `client-data.cjs [table.json]` | Giải mã các bảng dữ liệu `.vres` của client ra `resolved-data/client-data/` |
+| `fetch-assets.cjs [--dry-run\|--verify\|--only=<loại>]` | Liệt kê mọi tài nguyên bản client này có thể yêu cầu (bản đồ, avatar, nhạc, art, icon, UI, bảng dữ liệu) và tải phần còn thiếu từ CDN gốc về `client/`. Tối đa 6 kết nối, tải tiếp được. File CDN không có ghi ở `resolved-data/cdn-absent.json` |
 | `decode-chunk.cjs <chunk.js> [n]` | Giải mã bảng chuỗi của một chunk client đã bị làm rối, in ra JSON chỉ số → chuỗi (xem [`docs/CLIENT-CHUNKS.md`](docs/CLIENT-CHUNKS.md)) |
 
 <a id="admin-panel"></a>
@@ -201,7 +202,7 @@ Nếu dùng nginx, hãy proxy cả HTTP và đường dẫn WebSocket `/ws` về
 
 ```bash
 curl http://127.0.0.1:3100/healthz     # 200 khi khoẻ; 503 khi đang rút kết nối hoặc sau một lần lưu thất bại
-npm test                               # 291 test trong 52 file (node:test); các test có spawn server tự đặt OPEN_LOGIN=1
+npm test                               # 574 test trong 92 file (node:test); các test có spawn server tự đặt OPEN_LOGIN=1
 node --test server/tests/jump.test.cjs # chạy một file test
 ```
 
@@ -230,9 +231,38 @@ Tắt game server và sao lưu file state trước khi nạp.
 - **Lưu lượng không được mã hoá.** Site chạy HTTP thuần và không có TLS, vì muốn có chứng chỉ thì phải có tên miền. Vì vậy mật khẩu đi qua mạng dưới dạng rõ cho tới khi dựng được HTTPS.
 - **Firewall.** `setup-stack.sh` không cấu hình firewall. Mọi service trừ SSH và nginx đều bind vào loopback; một firewall trên máy chỉ mở cổng 22 và 80 sẽ thêm một lớp phòng vệ nữa.
 - **Trang admin** chỉ vào được từ localhost (ứng dụng tự kiểm tra, cộng với luật của nginx). Token là một bearer secret: giữ nó trong `/etc/mongchiton.env`, không đặt `ADMIN_REMOTE=1` khi chưa có HTTPS, và chỉ dùng `ADMIN_LOCAL=1` trên máy của người phát triển.
-- **Repo GitHub này công khai.** `server/config/resources.json` (khoá tài nguyên của client) và `server/storage/` (dữ liệu nhân vật và các bản sao lưu) đều đã được commit, nên là công khai.
+- **Repo GitHub này công khai.** `server/config/resources.json` (khoá tài nguyên của client) được commit vì server cần nó. `server/storage/` không còn được track từ 2026-12-04, nhưng các bản lưu cũ vẫn còn trong lịch sử git.
 
 ## Changelog
+
+**2026-12-04 (đợt 2): mở khoá, Công pháp, rèn trang bị, chơi một mình, bản mới, nội dung**
+- **Mở khoá theo nhiệm vụ** (`gameplay/unlocks.cjs`, `src/client-patches.cjs`): server gửi danh sách chức năng S1190 với mọi chức năng từng khoá sau nhiệm vụ đã mở; Ám khí cấp ở cấp 14, cung ở cấp 60. Lớp sửa client lúc phục vụ file (đổi chữ "hoàn thành nhiệm vụ" thành yêu cầu cấp), tắt bằng `CLIENT_PATCHES=0`.
+- **Công pháp:** thêm Dịch Cân Kinh (`dck.cjs`) và Giáng Long Thập Bát Chưởng (`gl18.cjs`, có ghép chiêu); sửa Độc Cô đếm nhầm ô trang bị.
+- **Rèn trang bị** (`equip-upgrade.cjs`, `data/equip-upgrade.json`, luật local): cường hóa +15, khảm ngọc 5 ô, tẩy luyện (2–5 dòng), thiên sinh, thăng cấp; chỉ số cộng vào chiến đấu. `inventory.writeInstanceTail` ghi phần đuôi vật phẩm; giao dịch/thư/quầy dùng chung nên đồ đã nâng cấp hiện đúng ở đó.
+- **Hộ Phù, Yến tiệc, Bùa May Mắn** (`amulet.cjs`, `feast.cjs`, `luckycard.cjs`). Bùa May Mắn đập 5 dòng cùng loại thành 6, là vật phẩm local 900031.
+- **PK nâng cao** (`pvp.cjs`, `duel.cjs`, `data/pk-rules.json`): báo thù, ám sát, tỷ võ 1v1, bùa bang mở PK, map khoá chế độ PK. Sửa: độc trừ máu theo thời gian trên người chơi; đấu trường bỏ bảo vệ dưới cấp 30.
+- **Chơi một mình** (`solo.cjs`, `data/solo-rules.json`): Liên Đấu lấp bot, kết hôn/sư đồ/kết bạn với nhân vật offline hoặc nhân vật thay thế.
+- **Phó bản:** thêm Doanh Trại, Mê Cung, Tàng Kinh Các (16 phó bản). Tầng thiếu dữ liệu mượn quái thật từ tầng trước với mức tăng độ khó local (`borrowRamp`).
+- **Nhiệm vụ:** 28 nhiệm vụ chính và 6 hằng ngày tự viết (`source: "local"`, `scripts/build-story-tasks.cjs`); sửa giao thức nhiệm vụ theo client.
+- **Vật phẩm và hình:** danh mục gộp `data/item-assets.json` (`src/data/items.cjs`); bảng rơi đồ theo mốc cấp và loại quái (`data/drop-tables.json`); cung/tiêu hiện lên lưng; Bang Chủ Lệnh (1209) bán ở tiệm tạp hóa.
+- **Tài nguyên:** rà toàn bộ hoạt ảnh (`scripts/asset-sources.cjs`), mirror ~1,2 GB, `--verify` 0 file thiếu; nhật ký file thiếu khi chạy (`CDN_MISS_LOG`, `fetch-assets --from-misses`).
+- **Bản mới `29ee050459b0`:** khảo sát giao thức (lõi giống hệt, 23/23 module chỉ thêm); 15 bản đồ mới dạng lớp tuỳ chọn (`SCENE_LAYER_DIR`); port Hiệu ứng bay, Đổi phái, Hồn Hoàn, Lục Long, Thiên Phú, Bàn Quay, Vạn Bảo. Chưa port: m-forge.
+- **Lời thoại quái** (`src/mobtalk.cjs`, `gameplay/mob-speech.cjs`): server gửi S825 MonsterSay; bảng thoại gộp mã hoá lại đúng kiểu client; lời trong `data/mobtalk-extra.json`, tỉ lệ `shareA`. Tắt bằng `MOBTALK_EXTRA=0`.
+- Sửa: tạo nhân vật giữ đúng giới tính; gói đánh thường 6 byte; chat bản đồ và danh hiệu không lọt giữa các bản sao phó bản.
+- Đã kiểm chứng: `npm test` 574 test, 573 đạt và 1 bỏ qua trên Windows.
+
+**2026-12-04: chơi offline, PK, rơi đồ, giao dịch/thư/bày bán, phó bản**
+- **Offline:** thêm `server/scripts/fetch-assets.cjs`, script tính đúng tên file mã hoá `rese/` của client (khớp 1.845/1.855 file đã có). Đã tải thêm 25.695 file (~494 MB): bản đồ, art, avatar, nhạc, icon, UI. Mirror giờ ~680 MB và `--verify` báo 0 file thiếu. 65 `pathName` của 144 scene đều có `.vmap` trùng khớp với bản trong client. `OFFLINE=1` (và `run.bat -Offline` / `run.sh --offline`) tắt việc tải từ CDN gốc. Bản live hiện là build `29ee050459b0` (thêm 15 scene và khoảng 23 module); client trong repo vẫn giữ `7c1bebf98598` vì giao thức server dựa vào build này.
+- **PK** (`gameplay/pvp.cjs`): C800/S810 chế độ PK, S811/S812, danh sách kẻ thù C802–C804/S805/S816–S818. Chỉ chế độ của người tấn công được tính; bản đồ có `permitPvp === false` cấm PK; dưới cấp 30 được bảo vệ; không PK khi đang treo máy. Sát thương = sát thương kỹ năng − 20% phòng thủ (luật local).
+- **Va chạm khi đi** (`movement/walk-guard.cjs`): gói 3/10061 được kiểm tra từng bước theo `canStep` của client trên VMAP; bước sai bị từ chối và gửi S107 để kéo người chơi về ô đúng.
+- **Rơi đồ** (`gameplay/drops.cjs`, `data/drop-rules.json`, luật local): đồ trên đất qua S250/S251/S252, nhặt C270, nhận S244. Chỉ dùng id vật phẩm có trong dữ liệu client. Bảo vệ 30 giây cho người hạ quái và tổ đội, biến mất sau 120 giây, tự nhặt theo cấu hình treo máy.
+- **Giao dịch, thư, bày bán** (`gameplay/trade.cjs`, `mail.cjs`, `stall.cjs`): giao dịch C870/S871–S877 hoán đổi nguyên khối, không nhân bản đồ được; hộp thư C2400–C2409/S2420–S2424 (client chỉ có hộp nhận, không có soạn thư); quầy bày bán và chợ C2120–C2125/S2140–S2143. Chưa giao dịch được thú cưỡi.
+- **Phó bản** (`gameplay/instances.cjs`, `data/instances.json`, luật local): mỗi người hoặc tổ đội có bản sao riêng của scene. `world.cjs` giờ nhóm entity theo `entity.place ?? entity.scene`; scene ID trên giao thức không đổi. Có Thiên Quan 13 tầng và 12 phó bản boss, vào qua NPC 1656 ở Tương Dương (C650–C658/S670–S679). Bảng boss thế giới C950/S970 (`gameplay/activity.cjs`). Đồ rơi, PK, giao dịch, chat bản đồ và danh hiệu đều giữ trong đúng bản sao.
+- **Nhiệm vụ** (`gameplay/tasks.cjs`): theo giao thức client (C300–C307, S320–S326), đủ 8 loại mục tiêu, nhiệm vụ nối tiếp (`premise`), giới hạn cấp, phần thưởng, nhiệm vụ hằng ngày. Sửa mã kết quả hoàn thành/huỷ, trạng thái "nói chuyện" và cách hiểu `endLevel`. Không tìm thấy dữ liệu nhiệm vụ gốc nào ngoài `4010`: client không chứa định nghĩa nhiệm vụ, server gốc gửi chúng qua S321.
+- **Liên trảm:** client không định nghĩa thưởng theo mốc, nên không có gì để thêm.
+- Sửa `codec.validate`: gói đánh thường 6 được dài 4 hoặc 6 byte (client gửi 6).
+- `server/storage/` không còn được track; `setup-stack.sh` tự tạo thư mục backups. Bỏ `playwright` và `acorn` khỏi `package.json`.
+- Đã kiểm chứng: `npm test` 360 test, 359 đạt và 1 bỏ qua trên Windows. Chạy server với `OFFLINE=1`: Chrome headless đi hết đăng nhập portal → chọn server → vào scene 20001 mà không có lần `MISS` nào ở `/cdn`.
 
 **2026-12-02: admin không cần token khi chạy local; bỏ thông tin về máy chủ khỏi tài liệu**
 - `ADMIN_LOCAL=1` mở trang admin mà không cần token, vẫn chỉ cho client ở loopback, và chỉ khi `Host` là `localhost`/`127.0.0.1`/`[::1]`. Cờ này bị bỏ qua khi đi cùng `ADMIN_REMOTE=1`. `run.sh`/`run.bat` đặt nó thay vì sinh `.local/admin-token`.
