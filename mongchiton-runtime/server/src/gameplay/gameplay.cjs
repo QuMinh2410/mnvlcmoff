@@ -7,7 +7,7 @@ const itemBuffRules = require("./item-buffs.cjs");
 const DUMMY_MAX_HP = 2_000_000_000;
 const { passiveStats, drainAmount, level: skillLevel } = require("../combat/skill-stats.cjs");
 const byId = new Map(definitions.map((d) => [d.id, d]));
-module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, landing = () => null, trainingDummy = !scenes.size }) {
+module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, landing = () => null, trainingDummy = !scenes.size, createRole = null }) {
   const dummies = new Map();
   // Monsters are kept per world place: the scene ID, or a private dungeon copy (instances.cjs).
   const where = ws => ws.place?.scene === ws.role.scene ? ws.place.key : ws.role.scene;
@@ -78,6 +78,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       }
     }
     activity.killed(d,killer);
+    if(d.arenaBot){arena.botDown(d,killer);return;}
     if(d.dungeon!==undefined){instances.killed(d);return;}
     const timer=setTimeout(()=>{
       // The client removes monster corpses after 3 seconds. S115 only revives
@@ -103,13 +104,16 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     loot: (ws, c, a, t) => drops.autoPick(ws, c, a, t),
   });
   const death = require("./death.cjs")({send,world,stats,save,landing,notice,
-    transfer:(ws,scene)=>transfer?.(ws,scene),
+    transfer:(ws,scene)=>transfer?.(ws,scene),stay:ws=>arena.inArena(ws),
     refresh:(ws,bag)=>{self(ws);sheet(ws);resources(ws);if(bag)inventory.snapshot(ws);}});
   const guild = require("./guild.cjs")({send,clients,roles,save,changed:ws=>{self(ws);inventory.snapshot(ws);}});
-  const social = require("./social.cjs")({send,clients,roles,save,scenes,stats});
+  // Solo play: offline consent, stand-ins and arena bots. Every rule is in data/solo-rules.json (LOCAL).
+  const solo = require("./solo.cjs")({clients,roles,save,createRole,init:r=>init(r)});
+  const social = require("./social.cjs")({send,clients,roles,save,scenes,stats,solo});
   const pvp = require("./pvp.cjs")({send,clients,world,scenes,roles,save,notice,members:id=>social.members(id),
-    hp:r=>currentHp(r),maxHp:r=>stats(r).hp,def:r=>stats(r).def,flying:ws=>jump.flying(ws),
-    died:(ws,killer)=>{auto.stop(ws);meditation.stop(ws);death.died(ws,killer);},refresh:ws=>{self(ws);resources(ws);}});
+    hp:r=>currentHp(r),maxHp:r=>stats(r).hp,locked:ws=>arena.pkLocked(ws),def:r=>stats(r).def,flying:ws=>jump.flying(ws),
+    died:(ws,killer)=>{auto.stop(ws);meditation.stop(ws);death.died(ws,killer);
+      const by=[...clients].find(p=>p.ready&&p.role?.id===killer.id);if(by&&!arena.kill(by,ws))huashan.kill(by,ws);},refresh:ws=>{self(ws);resources(ws);}});
   const meditation = require("./meditation.cjs")({send,world,auto,notice,
     allowed: ws => currentHp(ws.role)>0 && !jump.flying(ws) && !effects.blocked(ws.entity)
       && !require('./mounts.cjs').ridden(ws.role)
@@ -168,14 +172,22 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const tuteng = require("./tuteng.cjs")({send,save,inventory});
   const prestige = require("./prestige.cjs")({send,save,inventory,onChange:ws=>sheet(ws),
     arenaPool:{get:r=>arena.state(r).prestige,set:(r,v)=>{arena.state(r).prestige=v;}}});
-  const mentor = require("./mentor.cjs")({send,clients,roles,save,stats,
+  const mentor = require("./mentor.cjs")({send,clients,roles,save,stats,solo,
     writeItem:inventory.writeItem,grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);state(ws);}});
-  const wedding = require("./wedding.cjs")({send,clients,roles,save,scenes,stats,
+  const wedding = require("./wedding.cjs")({send,clients,roles,save,scenes,stats,solo,
     grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);state(ws);},
     warp:(ws,scene,x,y)=>{if(!transfer?.(ws,scene))return false;Object.assign(ws.role,{x,y});return true;}});
   const arena = require("./arena.cjs")({send,clients,roles,save,
     writeItem:inventory.writeItem,snapshot:inventory.snapshot,self,sheet,resources,
-    transfer:(ws,scene)=>transfer?.(ws,scene)});
+    transfer:(ws,scene)=>transfer?.(ws,scene),
+    // Solo play (data/solo-rules.json `arena`, LOCAL): bot opponents fought through the normal cast path.
+    bots:solo.rules.arena,isStandIn:solo.isStandIn,world,collision,stats,appearance:require('./appearance.cjs'),
+    place:scene=>{if(!dummies.has(scene))dummies.set(scene,new Map());return dummies.get(scene);},
+    hurt:(ws,amount,by)=>{const hp=Math.max(0,currentHp(ws.role)-amount);ws.role.combat.hp=hp;ws.role.combat.inCombatUntil=Date.now()+10000;
+      for(const peer of world.observers(ws.entity)){send(peer,109,w=>w.u32(by.id).u32(ws.role.id).i32(hp).i32(amount).u8(0).i32(50000));
+        send(peer,110,w=>w.u32(ws.role.id).i32(hp).i32(stats(ws.role).hp));if(hp===0)send(peer,111,w=>w.u32(ws.role.id).u32(by.id));}
+      if(hp===0){auto.stop(ws);meditation.stop(ws);death.died(ws,by);}self(ws);resources(ws);save();return hp===0;},
+    revive:ws=>death.revive(ws,0,true)});
   const huashan = require("./huashan.cjs")({send,clients,roles,save,world,
     transfer:(ws,scene)=>transfer?.(ws,scene),
     earn:(role,gain)=>{const a=arena.state(role);a.pending.exp+=gain.exp||0;a.pending.prestige+=gain.prestige||0;},
@@ -755,7 +767,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     mounts,
     tasks,
     meridian,
-    weapon, dugu, dck, gl18, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan,
+    weapon, dugu, dck, gl18, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan, solo,
     economy,
     instances, activity,
     resources,

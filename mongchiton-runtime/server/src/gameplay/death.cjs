@@ -7,7 +7,10 @@
 const ROSES = [1201, 1202, 1203, 1204, 1205, 1206];
 const FREE_LEVEL = 30, AUTO_TOWN_SECS = 30, TOWN = 20002; // Tương Dương
 
-module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice, schedule = setTimeout, cancel = clearTimeout }) => {
+// `stay(ws)`: the player is inside an activity (a live arena match) that must not send them to town,
+// so any choice, and the countdown, revives them in place for free.
+module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice, schedule = setTimeout, cancel = clearTimeout,
+  stay = () => false }) => {
   const timers = new Map();
   const dead = ws => !!ws.role && (ws.role.combat?.hp ?? 1) <= 0;
   const bagRoses = r => (r.inventory?.slots || []).filter(it => it.slot >= 100 && ROSES.includes(it.id));
@@ -28,7 +31,7 @@ module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice
   function stop(ws) { if (timers.has(ws)) { cancel(timers.get(ws)); timers.delete(ws); } }
   function arm(ws) {
     stop(ws);
-    const timer = schedule(() => { timers.delete(ws); if (ws.readyState === 1 && dead(ws)) revive(ws, 1); }, AUTO_TOWN_SECS * 1000);
+    const timer = schedule(() => { timers.delete(ws); if (ws.readyState === 1 && dead(ws)) stay(ws) ? revive(ws, 0, true) : revive(ws, 1); }, AUTO_TOWN_SECS * 1000);
     timer?.unref?.();
     timers.set(ws, timer);
   }
@@ -46,12 +49,14 @@ module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice
     if (!peers.includes(ws)) peers.push(ws);
     for (const peer of peers) send(peer, 115, w => w.u32(r.id).i16(r.x).i16(r.y).i32(r.combat.hp));
   }
-  function revive(ws, mode) {
+  // `free`: an activity (the arena) stands the player up in place without the rose.
+  function revive(ws, mode, free = false) {
     const r = ws.role;
     if (!dead(ws)) return false;
     if (mode === 0) {
-      if (r.level >= FREE_LEVEL && !takeRose(r)) { notice(ws, 'Cần Hoa Hồng Đỏ để hồi sinh tại chỗ. Hãy chọn Về thành.'); prompt(ws); return false; }
-      stop(ws); restore(r); announce(ws); refresh(ws, r.level >= FREE_LEVEL); save();
+      const paid = !free && r.level >= FREE_LEVEL;
+      if (paid && !takeRose(r)) { notice(ws, 'Cần Hoa Hồng Đỏ để hồi sinh tại chỗ. Hãy chọn Về thành.'); prompt(ws); return false; }
+      stop(ws); restore(r); announce(ws); refresh(ws, paid); save();
       return true;
     }
     stop(ws); restore(r); announce(ws);
@@ -69,7 +74,7 @@ module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice
   }
   function handle(ws, id, b) {
     if (id !== 0x321) return false;
-    if (dead(ws)) revive(ws, b[0] === 0 ? 0 : 1);
+    if (dead(ws)) stay(ws) ? revive(ws, 0, true) : revive(ws, b[0] === 0 ? 0 : 1);
     return true;
   }
   return { died, revive, handle, login, stop, dead, FREE_LEVEL, AUTO_TOWN_SECS, TOWN };
