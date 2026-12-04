@@ -2,3 +2,12 @@
 *.sh  text eol=lf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+# Mirrored client assets (server/scripts/fetch-assets.cjs): never let autocrlf touch them.
+*.vres binary
+*.vdat binary
+*.tse  binary
+*.bgm  binary
+*.png  binary
+*.jpg  binary
+*.webp binary
+*.avif binary

@@ -6,6 +6,9 @@ const { WebSocketServer } = require("ws");
 const ROOT = path.resolve(__dirname, "../.."),
   CDN = path.join(ROOT, "client/cdn-mct.tepaylink.vn/h5"),
   WEB = path.join(ROOT, "client/h5.mongchiton.vn");
+// OFFLINE=1: never contact the original CDN; a file missing from the mirror is a 404 (fill the
+// mirror with server/scripts/fetch-assets.cjs). Default: fetch it once and cache it in the mirror.
+const OFFLINE = process.env.OFFLINE === "1";
 const config = require("./config/index.cjs");
 const { Budget } = require("./network/budget.cjs");
 const { Sessions } = require("./session/sessions.cjs");
@@ -228,7 +231,7 @@ const server = http.createServer(async (req, res) => {
       const versioned = path.join(CDN, "v/7c1bebf98598", rel);
       if (fs.existsSync(versioned)) file = versioned;
     }
-    if (!fs.existsSync(file) && rel !== null) {
+    if (!fs.existsSync(file) && rel !== null && !OFFLINE) {
       let upstream = await fetch("https://cdn-mct.tepaylink.vn/h5/" + rel, {
         signal: AbortSignal.timeout(15000),
       });
