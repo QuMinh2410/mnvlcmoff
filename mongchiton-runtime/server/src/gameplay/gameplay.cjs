@@ -71,6 +71,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         if (levels) { ws.role.combat.hp = stats(ws.role).hp; ws.role.combat.mp = stats(ws.role).mp; state(ws); }
         sheet(ws); self(ws);
         notice(ws, `Hạ ${d.name}: +${gainedExp} EXP, +${d.copper} đồng.${levels ? ` Đạt cấp ${ws.role.level}, +${levels * 5} điểm tiềm năng!` : ""}`);
+        drops.killed(ws, d);
         save();
       }
     }
@@ -95,6 +96,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     mana,
     needsHealing: (ws) => currentHp(ws.role) < stats(ws.role).hp,
     supply,
+    loot: (ws, c, a, t) => drops.autoPick(ws, c, a, t),
   });
   const death = require("./death.cjs")({send,world,stats,save,landing,notice,
     transfer:(ws,scene)=>transfer?.(ws,scene),
@@ -145,6 +147,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     onChange:ws=>{sheet(ws);self(ws);resources(ws);jump.state(ws);send(ws,614,w=>w.u16(movementSpeed(ws)));if(ws.entity)for(const peer of world.observers(ws.entity)){send(peer,116,w=>{w.u32(ws.role.id);require("./appearance.cjs").write(w,ws.role)});}}
   });
   const tasks = require("./tasks.cjs")({send,save,scenes,reward,inventory,onChange:ws=>{sheet(ws);self(ws);}});
+  const drops = require("./drops.cjs")({send,world,save,collision,notice,members:ws=>social.members(ws),grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);inventory.snapshot(ws);}});
   // Systems read out of the original client; each one's protocol and provenance is in docs/PROTOCOL-*.md.
   const refreshAll = ws => { sheet(ws); self(ws); inventory.snapshot(ws); };
   const roleById = id => roles().find(r => r.id === id);
@@ -502,6 +505,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (wedding.handle(ws, id, b)) return true;
     if (arena.handle(ws, id, b)) return true;
     if (huashan.handle(ws, id, b)) return true;
+    if (drops.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -678,6 +682,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   function tick(ws) {
     if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);}
     if (!ws.role || !ws.ready) return;
+    drops.tick();
     const actors=dummies.get(ws.role.scene);
     if(actors)monsterAI.tick(ws.role.scene,actors);
     social.tick(ws);
@@ -722,5 +727,6 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     weapon, dugu, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan,
     resources,
     runtime, movementSpeed, jump,
+    drops,
   };
 };

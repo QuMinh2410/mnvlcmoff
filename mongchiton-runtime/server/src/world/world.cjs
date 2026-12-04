@@ -30,11 +30,13 @@ class World {
   }
   show(observer, entity) {
     if (!observer.peer || observer === entity || observer.visible.has(entity)) return;
-    observer.visible.add(entity); this.enter(observer.peer,entity);
+    observer.visible.add(entity);
+    // Entities with their own packets (ground items: S250/S251) bring their own show/hide.
+    if (entity.show) entity.show(observer.peer); else this.enter(observer.peer,entity);
   }
   hide(observer, entity) {
     if (!observer.peer || !observer.visible.delete(entity)) return;
-    this.leave(observer.peer,entity);
+    if (entity.hide) entity.hide(observer.peer); else this.leave(observer.peer,entity);
   }
   reconcile(entity) {
     const neighbors = this.nearby(entity.scene,entity.x,entity.y);
