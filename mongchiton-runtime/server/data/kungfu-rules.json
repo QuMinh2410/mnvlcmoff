@@ -1,0 +1,22 @@
+{
+  "source": [
+    "LOCAL rules for Dịch Cân Kinh (server/src/gameplay/dck.cjs) and Giáng Long Thập Bát Chưởng (server/src/gameplay/gl18.cjs).",
+    "This is NOT a decrypted client table. The balance data (rows, costs, rates, bars, level gates, skill ids) is read from",
+    "resolved-data/client-data/kungfu.json at run time; only the numbers that table does not carry are here.",
+    "See docs/PROTOCOL-DOC-CO.md for how each one was chosen."
+  ],
+  "dck": {
+    "luckyPerFail": 100,
+    "luckyPerFailNote": "Chúc phúc a failed attempt adds. Same step as dugu.cjs: props.dckBlessLucky (100), the only blessing granularity the table names.",
+    "jiyuanPerAttempt": 100,
+    "jiyuanPerAttemptNote": "Điểm cơ duyên every attempt adds, success or failure (the panel's own note). props.dckJiyuanMax (4000) is the bar, so 40 attempts open the direct path.",
+    "blessItem": 1317,
+    "blessItemNote": "kungfu.json.items 1317 'Chúc Phúc Đơn-Dịch Cân'. Using one adds props.dckBlessLucky to the bar of the next thức."
+  },
+  "gl18": {
+    "luckyPerFailRatio": 0.1,
+    "luckyPerFailRatioNote": "A failed attempt adds ceil(luckyMax * ratio) chúc phúc, so a full bar (a guaranteed lĩnh ngộ) takes at most ten failures. The gl18 luckyMax values (78..9316) name no step of their own.",
+    "mixNeedsLearned": true,
+    "mixNeedsLearnedNote": "A skill goes into a tổ hợp slot only if the character has learned it; its level drives the proc chance, so an unlearned one would never fire."
+  }
+}

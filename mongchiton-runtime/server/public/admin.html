@@ -471,6 +471,29 @@ function mountsTab(r) {
     !r.mounts.length ? h('p', { class: 'muted', text: 'Chưa có thú cưỡi.' }) : h('div', {}, r.mounts.map(mountCard)));
 }
 
+// Công pháp: Dịch Cân Kinh, Độc Cô Cửu Kiếm, Giáng Long Thập Bát Chưởng (role.dck / dugu / gl18).
+function kungfuCard(r) {
+  const k = r.kungfu;
+  const num = (value, max) => h('input', { type: 'number', class: 'small', value: String(value), min: '0', max: String(max) });
+  const dck = { grade: num(k.dck.grade, k.dck.max), lucky: num(k.dck.lucky, 1e6), jiyuan: num(k.dck.jiyuan, k.dck.jiyuanMax) };
+  const dugu = { grade: num(k.dugu.grade, k.dugu.max), lucky: num(k.dugu.lucky, 1e6) };
+  const hidden = h('input', { type: 'checkbox', checked: k.dugu.hidden });
+  const gl18 = { grade: num(k.gl18.grade, k.gl18.max), lucky: num(k.gl18.lucky, 1e6) };
+  const save = (system, f, extra = () => ({})) => h('button', { type: 'button', class: 'primary', text: 'Lưu',
+    onclick: () => act('kungfu', { system, ...Object.fromEntries(Object.entries(f).map(([key, el]) => [key, Number(el.value)])), ...extra() }) });
+  const mix = k.gl18.mix.filter(Boolean);
+  return h('div', { class: 'card' }, h('h2', { text: 'Công pháp' }),
+    h('div', { class: 'row' }, h('b', { text: 'Dịch Cân Kinh' }), h('span', { text: `Thức (0–${k.dck.max})` }), dck.grade,
+      h('span', { text: 'Chúc phúc' }), dck.lucky, h('span', { text: `Cơ duyên (tối đa ${fmt(k.dck.jiyuanMax)})` }), dck.jiyuan, save('dck', dck)),
+    h('div', { class: 'row' }, h('b', { text: 'Độc Cô Cửu Kiếm' }), h('span', { text: `Chiêu (0–${k.dugu.max})` }), dugu.grade,
+      h('span', { text: 'Chúc phúc' }), dugu.lucky, h('label', {}, hidden, ' Thuộc tính ẩn'),
+      save('dugu', dugu, () => ({ hidden: hidden.checked }))),
+    h('div', { class: 'row' }, h('b', { text: 'Giáng Long Thập Bát Chưởng' }), h('span', { text: `Thức (0–${k.gl18.max})` }), gl18.grade,
+      h('span', { text: 'Chúc phúc' }), gl18.lucky, save('gl18', gl18)),
+    h('p', { class: 'muted', text: `Tổ hợp kỹ năng Giáng Long: ${mix.length ? mix.join(', ') : 'trống'}.` }),
+    h('p', { class: 'muted', text: 'Số thức quyết định thuộc tính cộng thêm và kỹ năng nhận được (Dịch Cân Hoạt Huyết từ thức 6 Dịch Cân Kinh; Giáng Long Thập Bát Chưởng từ thức 6, đổi cấp ở thức 12 và 18). Chúc phúc bị giới hạn theo thanh của thức kế tiếp. Cấp yêu cầu vẫn áp dụng khi người chơi tự lĩnh ngộ.' }));
+}
+
 function extraTab(r) {
   const stance = h('select', {}, [h('option', { value: '0', text: 'Chưa luyện', selected: !r.training.stance }),
     ...catalog.trainingStances.map(n => h('option', { value: String(n), text: `Thức ${n}`, selected: n === r.training.stance }))]);
@@ -501,10 +524,11 @@ function extraTab(r) {
       h('div', { class: 'row' },
         h('button', { type: 'button', class: 'primary', text: 'Mở toàn bộ kinh mạch', onclick: () => act('meridian', {}, 'Mở toàn bộ kinh mạch, Khí Hải, Long Châu và Hộ Thể cho nhân vật này?') }),
         h('button', { type: 'button', class: 'danger', text: 'Xóa toàn bộ kinh mạch', onclick: () => act('meridian', { reset: true }, `Xóa toàn bộ kinh mạch của ${r.name}? Chân khí đã dùng không được hoàn lại.`) }))),
+    kungfuCard(r),
     h('div', { class: 'card' }, h('h2', { text: 'Rèn luyện (Dịch Cân Kinh)' }),
       h('div', { class: 'row' }, h('span', { text: 'Thức hiện tại' }), stance,
         h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('training', { stance: Number(stance.value) }) })),
-      h('p', { class: 'muted', text: 'Thức Dịch Cân Kinh quyết định thời gian miễn nhiễm Miên Cốt Đại Pháp của kỹ năng Dịch Cân Hoạt Huyết (thức 6 → 1 giây, thức 12 → 8 giây). Chỉ các thức đã quan sát được từ client gốc mới nhận, nên danh sách dừng ở thức 12.' })),
+      h('p', { class: 'muted', text: 'Thức Dịch Cân Kinh quyết định thời gian miễn nhiễm Miên Cốt Đại Pháp của kỹ năng Dịch Cân Hoạt Huyết (thức 6 → 1 giây, thức 12 → 8 giây). Đây chính là số thức Dịch Cân Kinh ở thẻ Công pháp phía trên; "Chưa luyện" đặt lại về 0.' })),
     h('div', { class: 'card' }, h('h2', { text: `Buff vật phẩm (${r.buffs.length} / ${catalog.buffs.length} đang chạy)` }),
       h('table', {},
         h('thead', {}, h('tr', {}, h('th', { text: 'Thuốc' }), h('th', { text: 'Thời lượng' }), h('th', { text: 'Còn lại' }), h('th'))),

@@ -21,7 +21,7 @@ const growth = require('../gameplay/mount-growth.cjs');
 const { definitions: titleDefinitions, holders: titleHolders } = require('../gameplay/titles.cjs');
 const meridianCfg = require('../../data/meridian.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
-const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets } = require('./actions.cjs');
+const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, kungfuSummary, POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets } = require('./actions.cjs');
 const { grantable, SKILL_GROUPS } = require('./vip.cjs');
 
 const PAGE = path.join(__dirname, '../../public/admin.html');
@@ -112,6 +112,7 @@ module.exports = function createAdmin({
         longChauUsed: r.meridian.longChauUsed || 0, hoThe: r.meridian.hoThe === true,
       },
       training: { stance: r.training?.dichCanKinhStance || 0 },
+      kungfu: kungfuSummary(r),
       tasks: {
         active: Object.keys(r.tasks?.active || {}).map(Number),
         completed: Object.keys(r.tasks?.completed || {}).map(Number),
