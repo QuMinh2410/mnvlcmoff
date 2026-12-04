@@ -155,6 +155,10 @@ function h(tag, props, ...children) {
   return el;
 }
 
+// Item icon as the client draws it (/cdn/res/data/ico_jpg/icon_<icon>.jpg), name in its quality colour.
+const itemIcon = d => d && d.iconUrl ? h('img', { src: d.iconUrl, alt: '', width: 24, height: 24, style: 'vertical-align:middle;margin-right:6px' }) : null;
+const itemName = d => h('span', { text: d.name, style: d.color ? `color:${d.color}` : null });
+
 function toast(text, ok = true) {
   const el = h('div', { class: ok ? 'ok' : 'err', text });
   $('toast').append(el);
@@ -302,7 +306,7 @@ function itemTable(rows, worn) {
   return h('div', { class: 'tbl-wrap' }, h('table', {},
     h('thead', {}, h('tr', {}, h('th', { text: worn ? 'Vị trí' : 'Ô' }), h('th', { text: 'Vật phẩm' }), h('th', { class: 'num', text: 'Số lượng' }), h('th', { class: 'num', text: 'Mã' }), h('th'))),
     h('tbody', {}, rows.map(it => h('tr', {},
-      h('td', { text: worn ? slotName(it.slot) : String(it.slot - 99) }), h('td', { text: it.name }),
+      h('td', { text: worn ? slotName(it.slot) : String(it.slot - 99) }), h('td', {}, itemIcon(it), itemName(it)),
       h('td', { class: 'num', text: fmt(it.count) }), h('td', { class: 'num muted', text: String(it.id) }),
       h('td', { class: 'actions' },
         !worn && it.count > 1 ? h('button', { type: 'button', text: 'Bớt 1', onclick: () => act('item-remove', { slot: it.slot, count: 1 }) }) : null,
@@ -323,6 +327,7 @@ function itemsTab(r) {
   const search = h('input', { type: 'search', placeholder: 'Lọc theo tên hoặc mã…' });
   const pick = h('select', { class: 'grow', size: 10, style: 'width:100%' });
   const found = h('span', { class: 'muted' });
+  const preview = h('span');
   const count = h('input', { type: 'number', class: 'small', value: '1', min: '1', max: '9999' });
   const wear = h('button', { type: 'button', text: 'Mặc ngay' });
   const add = h('button', { type: 'button', class: 'primary', text: 'Thêm vào túi' });
@@ -339,6 +344,7 @@ function itemsTab(r) {
   function sync() {
     const d = catalog.items.find(d => String(d.id) === pick.value);
     add.disabled = !d; wear.disabled = !d || !isCharGear(d);
+    preview.replaceChildren(...(d ? [itemIcon(d), itemName(d)] : []));
   }
   kind.addEventListener('change', fill); search.addEventListener('input', fill); pick.addEventListener('change', sync);
   add.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), count: Number(count.value) }));
@@ -360,7 +366,7 @@ function itemsTab(r) {
         h('button', { type: 'button', class: 'primary', text: 'Thêm toàn bộ vật phẩm nâng cấp', onclick: () => act('material-pack', packCount.value ? { count: Number(packCount.value) } : {}) }),
         h('span', { class: 'muted', text: 'Để trống là xếp đầy một ô mỗi loại.' }))),
     h('div', { class: 'card' }, h('h2', { text: 'Thêm trang bị / vật phẩm' }),
-      h('div', { class: 'row' }, kind, search, found), h('div', { class: 'row' }, pick),
+      h('div', { class: 'row' }, kind, search, found), h('div', { class: 'row' }, pick), h('div', { class: 'row' }, preview),
       h('div', { class: 'row' }, h('span', { text: 'Số lượng' }), count, add, wear,
         h('span', { class: 'muted', text: '"Mặc ngay" thay trang bị đang mặc ở cùng vị trí; món cũ chuyển vào túi. Trang bị thú cưỡi gắn trực tiếp ở tab Thú cưỡi.' })),
       h('p', { class: 'muted', text: `Danh sách là toàn bộ ${catalog.items.length} vật phẩm server local có định nghĩa (vật phẩm local, toàn bộ Kỳ Trân Các gốc và vật phẩm thú cưỡi). Vật phẩm gốc nào chưa quan sát được thì server chưa có, nên không thể thêm.` })),

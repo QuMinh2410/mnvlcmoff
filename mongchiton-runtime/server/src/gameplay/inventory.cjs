@@ -32,8 +32,12 @@ const systemItems=[
 const base=[...localDefs.filter(d=>!originalIds.has(d.id)),...originalMall.items,...mountItems.filter(d=>!originalIds.has(d.id)&&!localDefs.some(v=>v.id===d.id))];
 // First definition of an id wins, so nothing already in the catalog is silently replaced.
 const taken=new Set(base.map(d=>d.id));
-const defs=[...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))];
-module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources }) {
+// Visuals and details read out of the client fill what the catalog lacks (src/data/items.cjs).
+const itemAssets=require('../data/items.cjs');
+const defs=itemAssets.merge([...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))]);
+// An instance's colour byte (S241 record): its own quality, else the one the client tables give the item.
+const qualityOf=it=>it.quality??itemAssets.quality(it.id);
+module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look }) {
   const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
   // Ids the local catalog once used and later had to give back to the originals. Each bump remaps
   // what a saved character is carrying, or the item silently becomes whatever now owns that id.
@@ -72,12 +76,20 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
   function menus(ws) {
     send(ws,1660,w=>{w.u16(originalMall.items.length);for(const d of originalMall.items)w.i32(d.id).u16(d.menu||0);});
   }
+  // S1442 DefMore (chunk-LTSCT4IL): u16 n, n x {i32 id, u16 grade}, n x u8 quality, then n x empty
+  // preset stars/opts/hidden. Sets the tooltip name colour of every def whose quality is known.
+  // Sent once the scene is ready (app.cjs) and after every S240 resend, which replaces the defs.
+  function qualities(ws) {
+    const known=defs.filter(d=>d.quality>0);
+    if(!known.length)return;
+    send(ws,1442,w=>{w.u16(known.length);for(const d of known)w.i32(d.id).u16(d.grade||0);for(const d of known)w.u8(d.quality);for(let i=0;i<known.length;i++)w.u8(0).u8(0).u8(0);});
+  }
   function snapshot(ws) {
     init(ws.role);
     const inv = ws.role.inventory;
     send(ws, 241, w => {
       w.u8(2).u8(inv.pages).u16(inv.slots.filter(it=>it.slot>=100).length);
-      for(const it of inv.slots.filter(it=>it.slot>=100)) w.i16(it.slot).i32(it.id).i32(it.count).u8(0).u8(1).i32(it.dur||0)
+      for(const it of inv.slots.filter(it=>it.slot>=100)) w.i16(it.slot).i32(it.id).i32(it.count).u8(qualityOf(it)).u8(1).i32(it.dur||0)
         .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
     });
   }
@@ -85,7 +97,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     const worn=ws.role.inventory.slots.filter(it=>it.slot<100);
     send(ws,241,w=>{
       w.u8(1).u8(1).u16(worn.length);
-      for(const it of worn) w.i16(it.slot).i32(it.id).i32(1).u8(0).u8(1).i32(it.dur||0)
+      for(const it of worn) w.i16(it.slot).i32(it.id).i32(1).u8(qualityOf(it)).u8(1).i32(it.dur||0)
         .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
     });
   }
@@ -111,7 +123,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
   function wallet(ws) {send(ws,850,w=>w.f64(ws.role.wallet.gold).f64(ws.role.wallet.locked).f64(0));}
   const mallRows=originalMall.tabs.flatMap(t=>t.rows.map(row=>({...row,tab:t.tab})));
   const mallLimits=new Map((originalMall.limits||[]).flatMap(t=>t.rows.map(row=>[row.id,row.limit])));
-  const description=id=>mallRows.find(row=>row.itemId===id)?.desc || '';
+  const description=id=>mallRows.find(row=>row.itemId===id)?.desc || defs.find(d=>d.id===id)?.desc || '';
   function limitState(r) {
     const day=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
     if(r.mallPurchases?.day!==day)r.mallPurchases={day,rows:{}};
@@ -212,7 +224,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     if([266,267,268,300].includes(id)) return shop(ws,id,b);
     const inv=r.inventory, slots=inv.slots;
     const notice = text => send(ws,112,w=>w.u8(1).str(text));
-    if(id===1663) { if(!b.length || b.length!==1+b[0]*4) throw Error('item definitions length'); definitions(ws);menus(ws); return true; }
+    if(id===1663) { if(!b.length || b.length!==1+b[0]*4) throw Error('item definitions length'); definitions(ws);menus(ws);qualities(ws); return true; }
     if(id===269) { if(b.length!==4) throw Error('item desc length'); const itemId=b.readInt32BE();send(ws,249,w=>w.i32(itemId).str(description(itemId))); return true; }
     const sizes={260:10,261:5,262:2,263:6,264:0,265:0};
     if(b.length!==sizes[id]) throw Error('inventory packet length');
@@ -233,12 +245,12 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
       if(b[2]===1 && valid(r,slot) && d?.kind===2 && d.position<21 && (r.level||1)>=1) {
         const old=slots.find(it=>it.slot===d.position);
         if(old)old.slot=slot;item.slot=d.position;
-        save();snapshot(ws);body(ws);self(ws);sheet(ws);return true;
+        save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d.look||defs.find(v=>v.id===old?.id)?.look)look?.(ws);return true;
       }
       if(slot<100 && b[2]===2) {
         let target=b.readInt16BE(3);if(target===0)target=empty();
         if(valid(r,target)&&!slots.some(it=>it.slot===target)){
-          item.slot=target;save();snapshot(ws);body(ws);self(ws);sheet(ws);
+          item.slot=target;save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d?.look)look?.(ws);
         }
         return true;
       }
@@ -300,7 +312,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     inv.slots=inv.slots.filter(it=>it.count>0);
     save();snapshot(ws);return true;
   }
-  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(0).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);}
+  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(qualityOf(it)).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);}
   function mountGear(ws,m,slot,equip){
     const r=ws.role;init(r);const inv=r.inventory;
     if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defs.find(v=>v.id===it?.id);
@@ -325,7 +337,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
       else if(ok)ok=add(r,d,it.count);
       if(!ok){inv.slots=before;return false;}}
     return true;}
-  return {init,login,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,take,receive,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
+  return {init,login,qualities,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,take,receive,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
 };
 
 module.exports.itemDefinitions=defs;

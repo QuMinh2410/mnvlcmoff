@@ -537,6 +537,7 @@ wss.on("connection", (ws) => {
             gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
             gameplay.arena, gameplay.huashan]) m.login(ws);
           gameplay.pvp.login(ws);
+          gameplay.inventory.qualities(ws);              // S1442: item quality colours (docs/ITEM-ASSETS.md)
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;
         }

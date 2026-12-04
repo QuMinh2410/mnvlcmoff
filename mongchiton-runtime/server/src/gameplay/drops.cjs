@@ -40,7 +40,14 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
 
   function write(w, item, fresh) {
     w.u32(item.id).u8(fresh ? 1 : 0).i16(item.x).i16(item.y).i32(item.itemId).i32(item.count)
-      .u8(item.quality).i32(item.itemId === MONEY ? 0 : rules.itemAvatar).str(item.label).u8(item.rare ? 1 : 0);
+      .u8(item.quality).i32(groundAvatar(item.itemId)).str(item.label).u8(item.rare ? 1 : 0);
+  }
+  // The client ignores the avatar for money and draws its own pile (main.js K9, eid2828-2830).
+  // For an item it draws eid<avatar>: the catalog's ground model when one is known
+  // (server/data/item-assets.json `ground`), else the local default (label only).
+  function groundAvatar(itemId) {
+    if (itemId === MONEY) return 0;
+    return defs.get(itemId)?.ground || require('../data/items.cjs').groundAvatar(itemId) || rules.itemAvatar;
   }
   function category(itemId, entryCategory) {
     if (itemId === MONEY) return 'money';
@@ -64,7 +71,7 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
         for (const e of eligible) if ((pick -= e.weight || 1) < 0) { entry = e; break; }
         const [lo, hi] = entry.count || [1, 1];
         out.push({ itemId: entry.id, count: lo + Math.floor(random() * (hi - lo + 1)),
-          quality: entry.quality ?? pool.quality ?? 1, rare: !!(entry.rare ?? pool.rare), category: pool.category });
+          quality: entry.quality ?? (defs.get(entry.id).quality || pool.quality) ?? 1, rare: !!(entry.rare ?? pool.rare), category: pool.category });
       }
     }
     const money = tier.money;
