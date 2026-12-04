@@ -34,7 +34,9 @@ test('register validates names and passwords and refuses names that own characte
   const { db, call } = portalFixture([{ id: 1, account: 'legacy01', name: 'Old' }]);
   assert.equal((await call('register', { account: 'ab', password: 'longenough' })).status, 400);
   assert.equal((await call('register', { account: 'Không dấu', password: 'longenough' })).status, 400);
-  assert.equal((await call('register', { account: 'hero_01', password: 'short' })).status, 400);
+  assert.equal((await call('register', { account: 'hero_01', password: 'short' })).status, 400);   // 5 characters
+  assert.equal(A.validPassword('abcde'), false, 'the minimum is 6 characters');
+  assert.equal(A.validPassword('abcdef'), true, 'exactly 6 characters is accepted');
   assert.equal((await call('register', { account: 'hero_01', password: 'myhero_01pass' })).status, 400);
   assert.equal((await call('register', { account: 'legacy01', password: 'longenough' })).status, 409);
   const ok = await call('register', { account: 'Hero_01', password: 'longenough' });

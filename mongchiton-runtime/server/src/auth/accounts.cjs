@@ -4,7 +4,7 @@ const { promisify } = require('node:util');
 const scrypt = promisify(crypto.scrypt);
 
 const NAME = /^[a-z0-9_]{4,32}$/;
-const PASSWORD_MIN = 8, PASSWORD_MAX = 128;
+const PASSWORD_MIN = 6, PASSWORD_MAX = 128;
 const PARAMS = { N: 16384, r: 8, p: 1 };
 
 const normalizeName = name => typeof name === 'string' ? name.trim().toLowerCase() : '';
