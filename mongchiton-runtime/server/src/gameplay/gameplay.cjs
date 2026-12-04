@@ -205,6 +205,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     reward:(r,exp,copper)=>reward(r,exp,copper),
     drop:key=>{for(const d of dummies.get(key)?.values()||[]){effects.clear(d.entity);world.remove(d.entity);}dummies.delete(key);monsterAI.forget(key);}});
   const activity = require("./activity.cjs")({send,clients,collision,actors:key=>dummies.get(key)});
+  // Hiệu ứng bay (newer build 29ee050459b0, fresh pair C 0xc9e / S 0xc9f). Dormant for the mirrored
+  // build 7c1bebf98598, which has no such panel. See docs/BUILD-29ee050459b0.md.
+  const flying = require("./flying-effects.cjs")({send,save});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -541,6 +544,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (huashan.handle(ws, id, b)) return true;
     if (drops.handle(ws, id, b)) return true;
     if (economy.handle(ws, id, b)) return true;
+    if (flying.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -769,7 +773,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     meridian,
     weapon, dugu, dck, gl18, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan, solo,
     economy,
-    instances, activity,
+    instances, activity, flying,
     resources,
     runtime, movementSpeed, jump,
     drops,

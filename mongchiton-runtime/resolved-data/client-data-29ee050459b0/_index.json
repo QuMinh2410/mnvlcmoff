@@ -1,0 +1,26 @@
+{
+ "build": "29ee050459b0",
+ "about": "Data tables that the newer live build 29ee050459b0 (h5/auto.mongchiton.vn) adds on top of the mirrored build 7c1bebf98598. Decrypted with the same resenc scheme and key (server/config/resources.json) as resolved-data/client-data/. The newer build references 27 data/*.json tables; the only two it adds versus the mirror are qixuan.json and renluyen.json. See docs/BUILD-29ee050459b0.md.",
+ "files": [
+  {
+   "name": "qixuan.json",
+   "source": "@data/qixuan.json",
+   "status": "new-in-29ee050459b0",
+   "usedBy": "src/chunk-ORHIC2PH.js (m-hieu-ung panel). Maps flying-effect items 992001..992026 -> effect id; boxes 991813/991817 -> item lists; dong[] = animated effects.",
+   "serverModule": "server/src/gameplay/flying-effects.cjs (C 0xc9e / S 0xc9f, Hiệu ứng bay)"
+  },
+  {
+   "name": "renluyen.json",
+   "source": "@data/renluyen.json",
+   "status": "new-in-29ee050459b0",
+   "usedBy": "src/chunk-KSZHFDRR.js (m-ren-luyen). mobs{cfgId -> {mob,lv,item,name,icon,tier}} and scenes{sceneId -> [{mob,x,y}]}: special gather items 30501..30508 harvested from named mobs at fixed spots.",
+   "serverModule": "data-only (see docs/BUILD-29ee050459b0.md); exposed as an additive drop/item catalog."
+  },
+  {
+   "name": "mountfight-models.json",
+   "source": "@data/mountfight.json (models subtree)",
+   "status": "captured-by-earlier-agent",
+   "usedBy": "Bạch Long mount (id 20077, model 777837122) and its per-action frame offsets; already merged where the mirror can show it (resolved-data/item-assets-live.json)."
+  }
+ ]
+}

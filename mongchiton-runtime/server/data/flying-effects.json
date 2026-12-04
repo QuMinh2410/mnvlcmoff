@@ -1,0 +1,149 @@
+{
+ "about": "Local rules for Hiệu ứng bay (flying effects). Source: newer build 29ee050459b0 data/qixuan.json (item->effect, boxes) + src chunk-Q2BG4H2M.js (C 0xc9e set, S 0xc9f state: i32 shown, u8 count, count*(i32 id,i32 effect,str name,f64 end), u8 open). The client ships NO name/icon for these items, so names here are local Vietnamese placeholders. effect>=900000 is drawn by the newer client from v/<build>/img/brand/khoi-khi[-dong]-<effect>.webp; the mirrored build 7c1bebf98598 has no Hiệu ứng bay panel and ignores S 0xc9f.",
+ "items": {
+  "992001": {
+   "effect": 992001,
+   "name": "Hiệu Ứng Bay 1",
+   "animated": false
+  },
+  "992002": {
+   "effect": 992002,
+   "name": "Hiệu Ứng Bay 2",
+   "animated": false
+  },
+  "992003": {
+   "effect": 992003,
+   "name": "Hiệu Ứng Bay 3",
+   "animated": false
+  },
+  "992004": {
+   "effect": 992004,
+   "name": "Hiệu Ứng Bay 4",
+   "animated": false
+  },
+  "992005": {
+   "effect": 992005,
+   "name": "Hiệu Ứng Bay 5",
+   "animated": false
+  },
+  "992006": {
+   "effect": 992006,
+   "name": "Hiệu Ứng Bay 6",
+   "animated": false
+  },
+  "992007": {
+   "effect": 992007,
+   "name": "Hiệu Ứng Bay 7",
+   "animated": false
+  },
+  "992008": {
+   "effect": 992008,
+   "name": "Hiệu Ứng Bay 8",
+   "animated": false
+  },
+  "992009": {
+   "effect": 992009,
+   "name": "Hiệu Ứng Bay 9",
+   "animated": false
+  },
+  "992010": {
+   "effect": 992010,
+   "name": "Hiệu Ứng Bay 10",
+   "animated": true
+  },
+  "992011": {
+   "effect": 992011,
+   "name": "Hiệu Ứng Bay 11",
+   "animated": false
+  },
+  "992012": {
+   "effect": 992012,
+   "name": "Hiệu Ứng Bay 12",
+   "animated": false
+  },
+  "992013": {
+   "effect": 992013,
+   "name": "Hiệu Ứng Bay 13",
+   "animated": false
+  },
+  "992014": {
+   "effect": 992014,
+   "name": "Hiệu Ứng Bay 14",
+   "animated": false
+  },
+  "992015": {
+   "effect": 992015,
+   "name": "Hiệu Ứng Bay 15",
+   "animated": false
+  },
+  "992016": {
+   "effect": 992016,
+   "name": "Hiệu Ứng Bay 16",
+   "animated": false
+  },
+  "992017": {
+   "effect": 992017,
+   "name": "Hiệu Ứng Bay 17",
+   "animated": false
+  },
+  "992018": {
+   "effect": 992018,
+   "name": "Hiệu Ứng Bay 18",
+   "animated": false
+  },
+  "992019": {
+   "effect": 992019,
+   "name": "Hiệu Ứng Bay 19",
+   "animated": true
+  },
+  "992020": {
+   "effect": 992020,
+   "name": "Hiệu Ứng Bay 20",
+   "animated": false
+  },
+  "992021": {
+   "effect": 992021,
+   "name": "Hiệu Ứng Bay 21",
+   "animated": true
+  },
+  "992022": {
+   "effect": 992022,
+   "name": "Hiệu Ứng Bay 22",
+   "animated": true
+  },
+  "992023": {
+   "effect": 992021,
+   "name": "Hiệu Ứng Bay 23",
+   "animated": true
+  },
+  "992024": {
+   "effect": 992022,
+   "name": "Hiệu Ứng Bay 24",
+   "animated": true
+  },
+  "992025": {
+   "effect": 992010,
+   "name": "Hiệu Ứng Bay 25",
+   "animated": true
+  },
+  "992026": {
+   "effect": 992019,
+   "name": "Hiệu Ứng Bay 26",
+   "animated": true
+  }
+ },
+ "boxes": {
+  "991813": [
+   992021,
+   992022,
+   992010,
+   992019
+  ],
+  "991817": [
+   992023,
+   992024,
+   992025,
+   992026
+  ]
+ }
+}

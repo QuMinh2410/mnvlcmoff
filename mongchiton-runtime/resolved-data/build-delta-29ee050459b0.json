@@ -1,0 +1,93 @@
+{
+ "about": "Protocol & content delta of the live build 29ee050459b0 vs the mirrored build 7c1bebf98598 that this server implements. Each new/changed packet is classified ADD-SAFE (fresh self-contained id range the server can add without touching the current protocol; dormant for the mirror, which has no such panel) or PROTOCOL-BREAK (changes the body/meaning of a packet the mirror and this server rely on). Prose: docs/BUILD-29ee050459b0.md. Packet ids read out of the newer build's src chunks (store defines `var X=0xNN`; socket.send(id,w=>...)/socket.on(id,r=>...)).",
+ "builds": { "mirror": "7c1bebf98598", "new": "29ee050459b0" },
+ "frame": {
+  "format": "u16 length | i32 packetId | body (big-endian); length includes the 6-byte header; str = u16 len + UTF-8",
+  "changed": false,
+  "evidence": "network/codec.cjs matches both builds; new-build framing in src/main.js + chunk-ITYIC45W.js is identical"
+ },
+ "coreEnum": {
+  "mirrorChunk": "chunk-IHQ6HGSG.js",
+  "newChunk": "chunk-NOBUJN2N.js",
+  "allExistingIdenticalInBothBuilds": true,
+  "existing": {
+   "cToS": { "Hello": 1, "SceneReady": 2, "Stop": 3, "Chat": 4, "Attack": 6, "ClientLog": 7, "GM": 8, "LeaveGame": 9, "Pong": 10003, "Transport": 10051, "Walk": 10061, "Heartbeat": 40301 },
+   "sToC": { "Welcome": 101, "EnterScene": 102, "EntityEnter": 103, "EntityLeave": 104, "EntityWalk": 105, "EntityStop": 106, "EntityPos": 107, "Chat": 108, "Attack": 109, "EntityHp": 110, "EntityDead": 111, "Notice": 112, "SelfAttr": 113, "Kick": 114, "EntityRevive": 115, "EntityLook": 116, "ShakeScene": 117, "GMQuiet": 118, "LeaveGame": 119, "Swing": 824, "MonsterSay": 825, "Ping": 10002 }
+  },
+  "added": [
+   { "name": "MacroKy", "dir": "C->S", "id": 10680, "hex": "0x29b8", "verdict": "ADD-SAFE", "note": "declared in new core enum; no observed send/receive call site (reserved)", "evidence": "chunk-NOBUJN2N.js#MacroKy" },
+   { "name": "MacroKey", "dir": "S->C", "id": 10681, "hex": "0x29b9", "verdict": "ADD-SAFE", "note": "reserved; no observed call site", "evidence": "chunk-NOBUJN2N.js#MacroKey" },
+   { "name": "ScenePx", "dir": "C->S", "id": 11550, "hex": "0x2d1e", "verdict": "ADD-SAFE", "note": "reserved; no observed call site", "evidence": "chunk-NOBUJN2N.js#ScenePx" },
+   { "name": "ScenePx", "dir": "S->C", "id": 11551, "hex": "0x2d1f", "verdict": "ADD-SAFE", "note": "reserved; no observed call site", "evidence": "chunk-NOBUJN2N.js#ScenePx" }
+  ]
+ },
+ "existingPacketsExtended": [
+  {
+   "id": 116, "hex": "0x74", "name": "EntityLook (S->C)",
+   "change": "appearance look-list gained new entry kinds: 26 illusion skin, 57 PK-peace flag, 60-63 HP/maxHP hi/lo",
+   "verdict": "BACKWARD-COMPATIBLE (not a break)",
+   "reason": "the mirrored client tolerates unknown look kinds (ignores 26, splices 57/60-63); the server writes S116 and does NOT emit the new kinds, so the mirror is unaffected. Emitting them is only needed for newer-build-only visuals.",
+   "evidence": "chunk-NOBUJN2N.js, chunk-FFIQRTQH.js, chunk-6XJ2E2W6.js; resolved-data/item-assets-live.json#notShown.lookKinds"
+  },
+  {
+   "id": 780, "hex": "0x30c", "name": "weapon look slots",
+   "change": "weapon-look slot set {17,18,14,52} -> {17,18,99,14,52} (slot 99 added)",
+   "verdict": "BACKWARD-COMPATIBLE (not a break)",
+   "reason": "additive; weapon packets 780/784/788 keep their op-byte bodies; the mirror simply cannot pick slot 99",
+   "evidence": "chunk-QMGGJAR7.js; resolved-data/item-assets-live.json#notShown.weaponLookSlots"
+  }
+ ],
+ "content": {
+  "scenes": { "mirror": 144, "new": 159, "added": 15, "newPathNames": ["biwuleitai02", "biwuleitai03", "cangjingge", "cangjinggeshangceng", "diaosuchenlie", "diwangbaoku", "wangzhediaoxiang"], "newSceneIds": [20226, 20228, 20229, 20231, 20232, 20233, 20234, 20235, 20236, 20237, 20238, 20239, 20240, 20250, 20264], "protocol": "identical enter/portal/AOI as the existing 144; wired as an optional additive layer", "verdict": "ADD-SAFE" },
+  "dataTables": { "added": ["qixuan.json", "renluyen.json"], "droppedModule": "m-gio-nhan-doi" }
+ },
+ "sharedNewPacket": {
+  "id": 3170, "hex": "0xc62", "dir": "S->C", "chunk": "chunk-UHNAHVYH.js",
+  "name": "feature-gate / UI-toggle broadcast",
+  "note": "registered by ~every new-build panel; toggles which features/tabs are shown (data-ct attributes, congtac:change). Fresh id the mirror lacks; the mirror shows its own fixed UI. ADD-SAFE, not required for the mirror.",
+  "verdict": "ADD-SAFE"
+ },
+ "classificationNote": "Every new module is a panel the mirrored build does not ship, so its packets are never sent by the mirrored client and a server handler for them is dormant for the mirror. A module is therefore ADD-SAFE unless it redefines the body of an existing server-handled packet; none of the 23 do. Real feature packet ids are defined as frozen 'Action'->id maps in each store chunk (e.g. Object.freeze({'Open':0xc26,'Forge':0xc27})); main.js imports the enum and registers socket.on(enum.X)/socket.send(enum.Y) by property, so the numeric literal lives only in the store chunk. A separate lowercase name->id map in main.js ($t={'gift':0x1,'luclong':0x86e,'honhoan':0x876,'tp':0x82d,...}) is a feature-TYPE/body-field code table, NOT packet ids — that is why a static const-scan mis-flagged 0x86c/0x86e/0x876/0x871/0x872/0x82d. Debunked collisions: m-tu-tran 0x320/0x29c = panel width/height; m-thien-phu 0xa28 is a local const (the real 2600-range feature is the EXISTING siege/cannon system in main.js, not this module); m-yuanpan 0x871 = a $t feature-code. 'verifiedIds' were read from decoded send/on call sites; a few 'candidate'/no-id modules have stores in shared chunks whose exact ids were not isolated.",
+ "modules": [
+  { "module": "m-hieu-ung", "purpose": "Hiệu ứng bay — flying effects (equip/show a cosmetic flight effect)", "storeChunk": "chunk-Q2BG4H2M.js", "verifiedIds": { "cToS": [3230], "sToC": [3231] }, "hex": { "cToS": ["0xc9e"], "sToC": ["0xc9f"] }, "verdict": "ADD-SAFE", "ported": true, "serverModule": "server/src/gameplay/flying-effects.cjs" },
+  { "module": "m-doi-phai", "purpose": "Đổi môn phái — change sect/school (converts skills, costs a Bùa Đổi Môn Phái, level-60 gated)", "storeChunk": "chunk-G3EORUUW.js", "verifiedIds": { "cToS": [3021, 3023, 3025], "sToC": [3020, 3022, 3024, 3026] }, "hex": { "cToS": ["0xbcd PartyChange", "0xbcf PartyEquipInfo", "0xbd1 PartyEquipChange"], "sToC": ["0xbcc PartyChangeOpen", "0xbce PartyChangeResult", "0xbd0 PartyEquipInfo", "0xbd2 PartyEquipResult"] }, "verdict": "ADD-SAFE", "ported": false, "note": "fresh contiguous range 3020-3026 (proven: direct G.send/G.on); full port would touch the skill-conversion flow" },
+  { "module": "m-forge", "purpose": "Rèn — equipment forge/upgrade (uses Thiên Công Đồ; failure can destroy the item)", "storeChunk": "chunk-NWZDK2JE.js", "verifiedIds": { "cToS": [3110, 3111], "sToC": [3115, 3116, 3117] }, "hex": { "cToS": ["0xc26 Open", "0xc27 Forge"], "sToC": ["0xc2b Info", "0xc2c Forge", "0xc2d Cfg"] }, "verdict": "ADD-SAFE", "ported": false, "note": "fresh 3110-3117; Info body = str name, i32 shown, worn[], i32 low, owned[], lines[], {5 stats}" },
+  { "module": "m-thien-phu", "purpose": "Thiên Phú — talents (inlay/awaken/fuse/forget; Đoán mệnh)", "storeChunk": "chunk-ETJ6J24R.js", "verifiedIds": { "cToS": [58251, 58253, 58255, 58259, 58301, 58303, 58305, 58307, 58325], "sToC": [58252, 58256, 58260, 58302, 58304, 58328] }, "hex": { "cToS": ["0xe38b View", "0xe38d Refresh", "0xe38f Guess", "0xe393 Claim", "0xe3bd InlayView", "0xe3bf Forget", "0xe3c1 Wake", "0xe3c3 Inlay", "0xe3d5 Fuse"], "sToC": ["0xe38c Info", "0xe390 Guess", "0xe394 Claim", "0xe3be Inlay", "0xe3c0 Result", "0xe3d8 Fuse"] }, "verdict": "ADD-SAFE", "ported": false, "note": "fresh 58251-58328, above the core max 0x9d6d/40301" },
+  { "module": "m-hon-hoan", "purpose": "Hồn Hoàn — soul-ring slots (up/break/pick/move/unlock; Hồn Cốt Tinh Phách)", "storeChunk": "chunk-V25OWYHH.js", "verifiedIds": { "cToS": [3160, 3162, 3163, 3164, 3165, 3166], "sToC": [3161] }, "hex": { "cToS": ["0xc58 Open", "0xc5a Up", "0xc5b Break", "0xc5c Pick", "0xc5d Move", "0xc5e Unlock"], "sToC": ["0xc59 State"] }, "verdict": "ADD-SAFE", "ported": false },
+  { "module": "m-luc-long", "purpose": "Lục Long — six-dragons blessing (Cửu Long Cầu Phúc, Long Thần Phổ)", "storeChunk": "chunk-RNZ24AE2.js", "verifiedIds": { "cToS": [3154], "sToC": [3155, 3156] }, "hex": { "cToS": ["0xc52 Open"], "sToC": ["0xc53 State", "0xc54 Cfg"] }, "verdict": "ADD-SAFE", "ported": false },
+  { "module": "m-yuanpan", "purpose": "Viên Bàn — lucky spin wheel (Bàn Quay Ma Thạch / Tinh Thạch)", "storeChunk": "chunk-VHO53SYQ.js", "verifiedIds": { "cToS": [3180, 3182, 3184, 74275], "sToC": [3181, 3183, 3185, 74276, 74277] }, "hex": { "cToS": ["0xc6c Open", "0xc6e Spin", "0xc70 Claim", "0x12223 Open2"], "sToC": ["0xc6d Info", "0xc6f Spin", "0xc71 Claim", "0x12224 State", "0x12225 Cfg"] }, "verdict": "ADD-SAFE", "ported": false },
+  { "module": "m-ban-quay", "purpose": "Bàn Quay — spin wheel (shares the yuanpan wheel)", "storeChunk": "shared with m-yuanpan", "verdict": "ADD-SAFE", "ported": false },
+  { "module": "m-muc-tieu", "purpose": "Mục Tiêu — client-side PK target / relationship classifier (friend/enemy/guild/spouse/mentor; localStorage vlcm_pkmt_)", "storeChunk": "chunk-RLBVTCQ4.js", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — consumes already-received relationship data" },
+  { "module": "m-van-bao", "purpose": "Vạn Bảo Các — gem-appraisal betting minigame (Giám Bảo Lệnh; Thưởng ×2..×10)", "storeChunk": "chunk-PZPPDXP5.js + chunk-3TNL7DKS.js", "verifiedIds": { "cToS": [3151, 3153], "sToC": [3152] }, "hex": { "cToS": ["0xc4f Open", "0xc51 Pick"], "sToC": ["0xc50 State"] }, "verdict": "ADD-SAFE", "ported": false, "note": "id attribution strong-but-circumstantial; ids are fresh either way" },
+  { "module": "m-con-giap", "purpose": "Con Giáp — zodiac attribute sub-view (bus congiap:m-noi / congiap.kichhoat)", "storeChunk": "chunk-RCOOVB6R.js (bus-only)", "verifiedIds": { "cToS": [], "sToC": [3170] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets; activation routed to a global store via the client event bus; only the shared 0xc62 toggle reaches it" },
+  { "module": "m-tinh-linh", "purpose": "Tinh Linh — spirit/elf attribute sub-view (bus tinhlinh:m-noi / tinhlinh.chon)", "storeChunk": "chunk-AWNPVHH5.js (bus-only)", "verifiedIds": { "cToS": [], "sToC": [3170] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets; only the shared 0xc62 toggle" },
+  { "module": "m-tu-hanh", "purpose": "Tu Hành — cultivation attribute sub-view (bus tuhanh:m-noi / tuhanh.linhngo)", "storeChunk": "bus-only", "verifiedIds": { "cToS": [], "sToC": [3170] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets; only the shared 0xc62 toggle" },
+  { "module": "m-tu-tran", "purpose": "Tử Trận — post-death damage/kill-log recap panel (NOT tứ trận/formation)", "storeChunk": "chunk-XH76WUGV.js", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — built from combat data already received; 0x320/0x29c were panel width/height" },
+  { "module": "m-tyvo", "purpose": "Tỷ Võ / Đại Hội Tỷ Võ — martial tournament ranking UI", "storeChunk": "shared (6W54ZZM5/HMANJGGB)", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — a new UI skin over existing tournament data" },
+  { "module": "m-vuong-gia", "purpose": "Vương Giả — royal/king attribute sub-view (scene wangzhediaoxiang; renders via shared ABEYQMJF)", "storeChunk": "UI shim", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — pure UI sub-view" },
+  { "module": "m-cam-nang", "purpose": "Cẩm Nang — in-game handbook/guide", "storeChunk": "chunk-LNPW7HKV.js (bus-only)", "verifiedIds": { "cToS": [], "sToC": [3170] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — handbook data fetched client-side from pc-guides.js; only shared 0xc62" },
+  { "module": "m-cong-bo", "purpose": "Công Bố — announcement/broadcast display", "storeChunk": "bus-only (HXJYDMZV/XPMXVCOU)", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — announcement text arrives via the core chat/notice path" },
+  { "module": "m-hoang-dao", "purpose": "Hoàng Đạo — horoscope/zodiac attribute view (renders via shared ABEYQMJF)", "storeChunk": "UI shim", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — pure UI sub-view" },
+  { "module": "m-hom-chon", "purpose": "Hòm Chọn — selectable reward chest (Chọn 1 trong N … Nhận)", "storeChunk": "bus (twitchgift:choose)", "verifiedIds": { "cToS": [], "sToC": [3170] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets — the socket send is done by the TwitchGift/m-phuc-loi store; this panel only triggers it via the bus" },
+  { "module": "m-ky", "purpose": "Ký — tỷ-võ (arena) banner/token SELECT dialog (bus tyvo:ky-open / tyvo.chonky). NOT the core MacroKy.", "storeChunk": "chunk-DTFFEOFS.js (buffer util, bus-only)", "verifiedIds": { "cToS": [], "sToC": [3170] }, "verdict": "ADD-SAFE", "ported": false, "note": "NO new packets; does NOT touch core MacroKy 0x29b8/0x29b9; serializes data handed to the global m-tyvo store via the bus" },
+  { "module": "keo-cua-so", "purpose": "Kéo cửa sổ — draggable window UI helper", "storeChunk": "none", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE (no protocol)", "ported": false, "note": "pure client UI" },
+  { "module": "khuon-doc", "purpose": "Khung tài liệu — scrollable document-window UI component", "storeChunk": "none", "verifiedIds": { "cToS": [], "sToC": [] }, "verdict": "ADD-SAFE (no protocol)", "ported": false, "note": "pure client UI" }
+ ],
+ "summary": {
+  "newCorePairs": 2,
+  "newCorePairsNote": "MacroKy/MacroKey (0x29b8/0x29b9) and ScenePx (0x2d1e/0x2d1f): declared in the core enum, no observed send/receive — reserved",
+  "newSharedPackets": 1,
+  "newSharedPacketsNote": "0xc62/3170 S->C feature-toggle (công tắc): server pushes a list of disabled-feature strings; the mirror lacks it and simply keeps all its own UI enabled",
+  "newModules": 23,
+  "classified": { "ADD_SAFE": 23, "PROTOCOL_BREAK": 0 },
+  "modulesWithNewFeaturePackets": 8,
+  "modulesWithNewFeaturePacketsList": ["m-hieu-ung (3230/3231, PORTED)", "m-doi-phai (3020-3026)", "m-forge (3110-3117)", "m-hon-hoan (3160-3166)", "m-luc-long (3154-3156)", "m-thien-phu (58251-58328)", "m-yuanpan (3180-3185 + 74275-74277)", "m-van-bao (~3151-3153)"],
+  "modulesWithNoNewPackets": 15,
+  "modulesWithNoNewPacketsNote": "UI sub-panels / client-side logic / UI over existing data: m-muc-tieu, m-tu-tran, m-tyvo, m-con-giap, m-tinh-linh, m-tu-hanh, m-vuong-gia, m-cam-nang, m-cong-bo, m-hoang-dao, m-hom-chon, m-ky, m-ban-quay, keo-cua-so, khuon-doc",
+  "existingPacketsExtendedBackwardCompatible": 2,
+  "freshRangesUsed": "3020-3185 (0xbcc-0xc71), 58251-58328 (0xe38b-0xe3d8), 74275-74277 (0x12223-0x12225); none overlap the server's existing handled set",
+  "ported": ["m-hieu-ung -> server/src/gameplay/flying-effects.cjs"],
+  "notPorted": "the 7 other packet-bearing modules are ADD-SAFE but deferred: they are server-authoritative systems whose balance numbers the client does not carry (forge rates, soul stats, wheel/vault rewards, talent effects, sect skill-conversion) and each needs its S-body decoded and local rules authored; the 15 no-packet modules need nothing server-side. All fresh packet ranges are documented above so they can be ported later without risk to the mirror.",
+  "verifiedBy": "core enum + frame read directly; per-module ids decoded from store chunks' socket.send/on call sites (two parallel decode passes)"
+ }
+}
