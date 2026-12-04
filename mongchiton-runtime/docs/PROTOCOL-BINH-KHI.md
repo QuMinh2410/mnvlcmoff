@@ -279,12 +279,15 @@ three state packets in one go.
 The captured table says the first ám khí comes from a quest (`hidden[].method`:
 "Nhiệm vụ ở [Trưởng Lão] nhận được"). Only one quest exists in the captured catalog
 (`server/data/tasks.json`), so enforcing that would make the whole system permanently unreachable
-here. `weapon.cjs` therefore grants grade 1 the first time the ám khí tab is opened, and only then —
-a grade already earned is never reset.
+here. `weapon.cjs` therefore grants grade 1 as soon as the character reaches level 14 (at login,
+and through `gameplay/unlocks.cjs` the moment the level is reached), and only then — a grade already
+earned is never reset. Granting on the request op alone does not work: the panel refuses the tab
+while S781 reports "not owned" and only sends op 1 once a tab is open. The first bow is handled the
+same way at level 60, because the panel's own tip says it came from the cấp-60 side quest
+("Hoàn thành nhiệm vụ phụ tuyến cấp 60 có thể nhận được Cung tên"). See `docs/FEATURE-UNLOCKS.md`.
 
 The **level gates stay**, because they are captured and they are the progression worth keeping:
 ám khí 14, cung 60, ống tiêu 68. Below the gate the state packet still reports "not owned", so the
 panel behaves exactly as the original does for a character who has not qualified yet.
 
-The bow and the flute are unaffected: the original acquires those by using their own items, not by a
-quest, and that is what the module does.
+Better bows and the flutes are still acquired by using their own items, as in the original.
