@@ -1,0 +1,22 @@
+[
+ {"id": 4010, "type": 1, "name": "Fixture: must lose to the original 4010", "level": 0, "canAbandon": true, "premise": 0,
+  "acceptNpc": {"id": 1000, "sceneId": 20001, "x": 85, "y": 92}, "endNpc": {"id": 1000, "sceneId": 20001, "x": 85, "y": 92},
+  "rewards": [], "objectives": [{"kind": 2, "id": 1000, "need": 1}], "source": "fixture"},
+ {"id": 880001, "type": 2, "name": "Fixture: talk", "level": 0, "canAbandon": true, "premise": 0,
+  "acceptNpc": {"id": 1010, "name": "Khúc Liên Thành", "sceneId": 20001, "sceneName": "Chung Nam Sơn 2", "x": 45, "y": 96},
+  "endNpc": {"id": 1010, "name": "Khúc Liên Thành", "sceneId": 20001, "sceneName": "Chung Nam Sơn 2", "x": 45, "y": 96},
+  "exp": 10, "copper": 0, "rewards": [], "objectives": [{"kind": 2, "id": 1010, "need": 1, "name": "Khúc Liên Thành", "sceneId": 20001}],
+  "publishDes": "Fixture", "unEndDes": "", "endDes": "", "targetDes": "", "dialogs": [], "source": "fixture"},
+ {"id": 880002, "type": 2, "name": "Fixture: kill after talk", "level": 0, "canAbandon": true, "premise": 880001,
+  "acceptNpc": {"id": 1010, "sceneId": 20001, "x": 45, "y": 96}, "endNpc": {"id": 1010, "sceneId": 20001, "x": 45, "y": 96},
+  "rewards": [], "objectives": [{"kind": 1, "id": 1000, "need": 2, "sceneId": 20001}], "source": "fixture"},
+ {"id": 880003, "type": 2, "name": "Fixture: premise missing", "level": 0, "canAbandon": true, "premise": 889999,
+  "acceptNpc": {"id": 1010, "sceneId": 20001}, "endNpc": {"id": 1010, "sceneId": 20001},
+  "rewards": [], "objectives": [{"kind": 2, "id": 1010, "need": 1}], "source": "fixture"},
+ {"id": 880004, "type": 2, "name": "Fixture: objective kind the client does not know", "level": 0, "canAbandon": true, "premise": 0,
+  "acceptNpc": {"id": 1010, "sceneId": 20001}, "endNpc": {"id": 1010, "sceneId": 20001},
+  "rewards": [], "objectives": [{"kind": 7, "id": 1, "need": 1}], "source": "fixture"},
+ {"id": 880005, "type": 2, "name": "Fixture: chain behind the invalid one", "level": 0, "canAbandon": true, "premise": 880004,
+  "acceptNpc": {"id": 1010, "sceneId": 20001}, "endNpc": {"id": 1010, "sceneId": 20001},
+  "rewards": [], "objectives": [{"kind": 2, "id": 1010, "need": 1}], "source": "fixture"}
+]

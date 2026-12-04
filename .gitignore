@@ -6,3 +6,4 @@ mongchiton-runtime/server/storage/backups/*.sql
 mongchiton-runtime/server/storage/**/*.json
 mongchiton-runtime/server/storage/**/*.tmp
 .claude/worktrees/
+mongchiton-runtime/resolved-data/volamcm-licensed/

@@ -93,9 +93,20 @@ function validate(defs){
  for(const d of defs)if(d.premise&&!ids.has(d.premise))throw Error(`tasks: task ${d.id} premise ${d.premise} is not in the catalog`);
  return defs;
 }
+// server/data/tasks.json plus the optional volamcm layer (resolved-data/volamcm-licensed/tasks.json,
+// built by scripts/volamcm-import-tasks.cjs). The original catalog wins every id; a layer quest that
+// does not validate, repeats an id, or whose premise is missing is dropped, and so is its chain.
+function loadCatalog(layer=require('./volamcm-layer.cjs').read('tasks.json')){
+ const base=fs.existsSync(catalogFile)?JSON.parse(fs.readFileSync(catalogFile)):[];
+ if(!Array.isArray(layer))return base;
+ const ids=new Set(base.map(d=>d.id));
+ let extra=layer.filter(d=>{try{validate([{...d,premise:0}]);}catch{return false;}return !ids.has(d.id)&&(ids.add(d.id),true);});
+ for(let n=-1;n!==extra.length;){n=extra.length;const have=new Set([...base,...extra].map(d=>d.id));extra=extra.filter(d=>!d.premise||have.has(d.premise));}
+ return [...base,...extra];
+}
 function midnight(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();}
 module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,now=Date.now,random=Math.random}){
- const defs=validate(definitions|| (fs.existsSync(catalogFile)?JSON.parse(fs.readFileSync(catalogFile)):[]));
+ const defs=validate(definitions||loadCatalog());
  const byId=new Map(defs.map(d=>[d.id,d]));
  const notice=(ws,text)=>send(ws,112,w=>w.u8(1).str(text));
  function near(r,id){return scenes.get(r.scene)?.npcs?.find(n=>n.id===id&&Math.max(Math.abs(n.x-r.x),Math.abs(n.y-r.y))<=NEAR);}
@@ -202,4 +213,4 @@ module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,
  function refresh(ws){const s=init(ws.role);ws.taskCounts ||= {};let changed=false;for(const id of Object.keys(s.active)){const d=byId.get(Number(id));if(!d)continue;const signature=JSON.stringify([counts(ws.role,d),ready(ws.role,d)]);if(ws.taskCounts[id]!==signature){ws.taskCounts[id]=signature;update(ws,d,stateOf(ws.role,d));changed=true;}}if(changed){save();marks(ws);}}
  return {init,handle,sync,event,refresh,login(ws){send(ws,325,w=>w.u8(ws.role.party||0));sync(ws);},definitions:defs};
 };
-module.exports.init=init;module.exports.writeInfo=writeInfo;module.exports.validate=validate;module.exports.KINDS=KINDS;
+module.exports.init=init;module.exports.writeInfo=writeInfo;module.exports.validate=validate;module.exports.KINDS=KINDS;module.exports.loadCatalog=loadCatalog;
