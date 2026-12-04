@@ -78,10 +78,18 @@ Thêm vào sau lệnh chạy, ví dụ `.\run.bat -Port 3200 -OpenLogin` hoặc 
 - **PK** theo chế độ Hòa bình / Tổ đội / Bang hội / Toàn thể, chỉ ở bản đồ cho phép PK; danh sách kẻ thù.
 - **Quái rơi đồ** xuống đất: bảo vệ 30 giây cho người hạ quái và tổ đội, tự nhặt theo cấu hình treo máy.
 - **Giao dịch** giữa người chơi, **thư** (Phi Cáp Truyền Thư), **quầy bày bán** và chợ.
-- **Phó bản** riêng cho từng người hoặc tổ đội (Thiên Quan 13 tầng, 12 phó bản boss), vào qua NPC Truyền Tống ở Tương Dương; bảng boss thế giới.
-- Túi đồ, trang bị, cửa hàng, mall, thú cưỡi, kinh mạch, bang hội, tổ đội, bạn bè, xếp hạng, danh hiệu, ngồi thiền, khinh công, liên trảm, cùng các hệ thống trong PR admin (Đan Điền, Cảnh giới, Hoa Sơn Luận Kiếm, kết hôn, binh khí, ...).
+- **PK nâng cao:** báo thù, ám sát, tỷ võ 1v1, bùa bang mở PK, chế độ PK khoá theo map; độc trừ máu theo thời gian cả trên người chơi.
+- **16 phó bản** riêng cho từng người hoặc tổ đội: Thiên Quan 13 tầng, 12 phó bản boss, Doanh Trại 20 tầng, Mê Cung 16 tầng, Tàng Kinh Các 10 tầng. Tầng thiếu dữ liệu quái được lấp bằng quái thật mượn từ tầng trước (đánh dấu local); cổng chỉ mở khi diệt hết quái. Vào qua NPC Truyền Tống ở Tương Dương; có bảng boss thế giới.
+- **Nhiệm vụ:** 28 nhiệm vụ chính (cấp 2–48) và 6 nhiệm vụ hằng ngày, tự viết dùng NPC/quái thật (`source: "local"`), nối sau nhiệm vụ gốc 4010.
+- **Công pháp** đủ 3 tab (Độc Cô Cửu Kiếm, Dịch Cân Kinh, Giáng Long Thập Bát Chưởng); **Binh khí** (Ám khí, Cung, Ống Tiêu); **Hộ Phù**, **Yến tiệc**, **Bùa May Mắn**.
+- **Rèn trang bị:** cường hóa (+15), khảm ngọc, tẩy luyện dòng thuộc tính, thiên sinh, thăng cấp — chỉ số cộng thật vào chiến đấu; cấp càng cao càng khó.
+- **Chơi một mình:** đấu trường có bot, kết hôn/sư đồ/kết bạn với nhân vật offline hoặc nhân vật thay thế.
+- **Lời thoại quái** trên mọi map (`server/data/mobtalk-extra.json` chỉnh được).
+- **Bản H5 mới `29ee050459b0`:** thêm 15 bản đồ và 7 chức năng (Hiệu ứng bay, Đổi phái, Hồn Hoàn, Lục Long, Thiên Phú, Bàn Quay, Vạn Bảo) — đều không đổi giao thức, client đang dùng vẫn là `7c1bebf98598`.
+- Mọi chức năng từng khoá sau nhiệm vụ (Ám khí, Công pháp, ...) đều đã mở; chỉ còn giới hạn theo cấp.
+- Túi đồ, trang bị (hiện cung/tiêu lên lưng), cửa hàng, mall, thú cưỡi, kinh mạch, bang hội, tổ đội, bạn bè, xếp hạng, danh hiệu, ngồi thiền, khinh công, liên trảm, Đan Điền, Cảnh giới, Hoa Sơn Luận Kiếm, kết hôn, danh vọng, Đồ Đằng.
 
-Còn thiếu: **nhiệm vụ** mới có 1 cái (`4010 Tỉnh Mộng`). Server đã hỗ trợ đủ 8 loại mục tiêu của client; chỉ cần thêm dữ liệu vào `server/data/tasks.json` (định dạng ghi ở đầu `server/src/gameplay/tasks.cjs`).
+Còn thiếu (cần bảng dữ liệu của server gốc, không có trong client): cốt truyện nhiệm vụ gốc đầy đủ, danh mục vật phẩm/trang bị tổng, mã hình cho phần lớn trang bị và thú cưỡi, bảng rơi đồ và cân bằng kỹ năng gốc. Phần tự đặt đều ghi rõ là local.
 
 ## Cấu trúc repo
 
@@ -105,7 +113,7 @@ Cần Node.js 20 trở lên:
 cd mongchiton-runtime
 npm ci
 OPEN_LOGIN=1 npm start        # http://127.0.0.1:3100/choi/  (vào bằng tên, không cần tài khoản)
-npm test                      # 360 test (node:test)
+npm test                      # 574 test (node:test)
 ```
 
 Không có `OPEN_LOGIN=1` thì người chơi đăng ký ở `/dang-ky/` và đăng nhập bằng mật khẩu ở `/`. Khi chạy thủ công như trên, dữ liệu được ghi vào `server/storage/state.json` của repo. Muốn tách riêng thì đặt `STATE_FILE`, giống cách script làm.

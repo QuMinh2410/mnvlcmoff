@@ -54,6 +54,16 @@ PORT=32180 STATE_FILE=/tmp/mct-staging.json node server/index.cjs  # isolated in
 
 **Data fidelity rule (from the README):** monster names, cfgIds, models, levels, HP and spawn spots must come from observed original data. Don't invent monsters or substitute an unverified model for a map. Spawns go only on walkable tiles. EXP, coin rewards, the 5 s respawn, level progression, drop tables (`data/drop-rules.json`) and dungeon limits/rewards (`data/instances.json`) are local rules, not original tables. Quests: only `4010` is original; `tasks.cjs` documents the catalog schema, and invented quests must be marked as local. Guards give no EXP or coin. `reference-packs.test.cjs` and `monsters.test.cjs` enforce this.
 
+**Newer subsystems worth knowing before you edit:**
+- Item records: write any item instance with `inventory.writeInstanceTail(w, it)` (stars/opts/gems/innate/ascend tail). `economy-wire.writeRecord` (trade/mail/stall) already does; a hand-rolled tail drops forge state.
+- Local catalog items (no captured record) live in the `localDefs` list in `inventory.cjs`; give them a comment saying which fields are sourced and which are local.
+- `src/client-patches.cjs`: exact-string, serve-time patches of mirrored client files (never edit `client/`). Off with `CLIENT_PATCHES=0`. `src/mobtalk.cjs` + `src/assets/resenc.cjs` re-encrypt a merged `data/mobtalk.json`/`mobs.json` the same way; off with `MOBTALK_EXTRA=0`.
+- `world/scene-layers.cjs`: optional extra scenes/terrain (`SCENE_LAYER_DIR`, `SCENE_MAP_LAYER_DIR`); the base 144 scenes never change.
+- `gameplay/unlocks.cjs` sends the S1190 feature list; a panel that "needs a quest" is usually a feature id left closed there.
+- Dungeon floors with no verified monsters borrow real monsters from earlier floors (`instances.json` `floorMonsters`, `borrowRamp`), a deliberate user decision recorded as local.
+- Newer-build (29ee050459b0) modules must stay dormant for the mirrored client: push their S-packets only when the role uses the feature.
+- `CDN_MISS_LOG` records missing `/cdn` paths at runtime; spawning tests should point it at a temp file.
+
 ## Tests
 
 Tests use `node:test` with `node:assert/strict`. Many are black-box tests that spawn `server/index.cjs` on a fixed high port with a temporary `STATE_FILE`, `MYSQL_URL=''` and `REDIS_URL=''`. They then speak the binary protocol over `ws`; see `multiplayer.test.cjs` for the frame and hello helpers. Pure modules are tested by calling their factories directly with stub `send` and `world`. Give a new spawning test its own unused port.

@@ -202,7 +202,7 @@ Nếu dùng nginx, hãy proxy cả HTTP và đường dẫn WebSocket `/ws` về
 
 ```bash
 curl http://127.0.0.1:3100/healthz     # 200 khi khoẻ; 503 khi đang rút kết nối hoặc sau một lần lưu thất bại
-npm test                               # 360 test trong 63 file (node:test); các test có spawn server tự đặt OPEN_LOGIN=1
+npm test                               # 574 test trong 92 file (node:test); các test có spawn server tự đặt OPEN_LOGIN=1
 node --test server/tests/jump.test.cjs # chạy một file test
 ```
 
@@ -234,6 +234,22 @@ Tắt game server và sao lưu file state trước khi nạp.
 - **Repo GitHub này công khai.** `server/config/resources.json` (khoá tài nguyên của client) được commit vì server cần nó. `server/storage/` không còn được track từ 2026-12-04, nhưng các bản lưu cũ vẫn còn trong lịch sử git.
 
 ## Changelog
+
+**2026-12-04 (đợt 2): mở khoá, Công pháp, rèn trang bị, chơi một mình, bản mới, nội dung**
+- **Mở khoá theo nhiệm vụ** (`gameplay/unlocks.cjs`, `src/client-patches.cjs`): server gửi danh sách chức năng S1190 với mọi chức năng từng khoá sau nhiệm vụ đã mở; Ám khí cấp ở cấp 14, cung ở cấp 60. Lớp sửa client lúc phục vụ file (đổi chữ "hoàn thành nhiệm vụ" thành yêu cầu cấp), tắt bằng `CLIENT_PATCHES=0`.
+- **Công pháp:** thêm Dịch Cân Kinh (`dck.cjs`) và Giáng Long Thập Bát Chưởng (`gl18.cjs`, có ghép chiêu); sửa Độc Cô đếm nhầm ô trang bị.
+- **Rèn trang bị** (`equip-upgrade.cjs`, `data/equip-upgrade.json`, luật local): cường hóa +15, khảm ngọc 5 ô, tẩy luyện (2–5 dòng), thiên sinh, thăng cấp; chỉ số cộng vào chiến đấu. `inventory.writeInstanceTail` ghi phần đuôi vật phẩm; giao dịch/thư/quầy dùng chung nên đồ đã nâng cấp hiện đúng ở đó.
+- **Hộ Phù, Yến tiệc, Bùa May Mắn** (`amulet.cjs`, `feast.cjs`, `luckycard.cjs`). Bùa May Mắn đập 5 dòng cùng loại thành 6, là vật phẩm local 900031.
+- **PK nâng cao** (`pvp.cjs`, `duel.cjs`, `data/pk-rules.json`): báo thù, ám sát, tỷ võ 1v1, bùa bang mở PK, map khoá chế độ PK. Sửa: độc trừ máu theo thời gian trên người chơi; đấu trường bỏ bảo vệ dưới cấp 30.
+- **Chơi một mình** (`solo.cjs`, `data/solo-rules.json`): Liên Đấu lấp bot, kết hôn/sư đồ/kết bạn với nhân vật offline hoặc nhân vật thay thế.
+- **Phó bản:** thêm Doanh Trại, Mê Cung, Tàng Kinh Các (16 phó bản). Tầng thiếu dữ liệu mượn quái thật từ tầng trước với mức tăng độ khó local (`borrowRamp`).
+- **Nhiệm vụ:** 28 nhiệm vụ chính và 6 hằng ngày tự viết (`source: "local"`, `scripts/build-story-tasks.cjs`); sửa giao thức nhiệm vụ theo client.
+- **Vật phẩm và hình:** danh mục gộp `data/item-assets.json` (`src/data/items.cjs`); bảng rơi đồ theo mốc cấp và loại quái (`data/drop-tables.json`); cung/tiêu hiện lên lưng; Bang Chủ Lệnh (1209) bán ở tiệm tạp hóa.
+- **Tài nguyên:** rà toàn bộ hoạt ảnh (`scripts/asset-sources.cjs`), mirror ~1,2 GB, `--verify` 0 file thiếu; nhật ký file thiếu khi chạy (`CDN_MISS_LOG`, `fetch-assets --from-misses`).
+- **Bản mới `29ee050459b0`:** khảo sát giao thức (lõi giống hệt, 23/23 module chỉ thêm); 15 bản đồ mới dạng lớp tuỳ chọn (`SCENE_LAYER_DIR`); port Hiệu ứng bay, Đổi phái, Hồn Hoàn, Lục Long, Thiên Phú, Bàn Quay, Vạn Bảo. Chưa port: m-forge.
+- **Lời thoại quái** (`src/mobtalk.cjs`, `gameplay/mob-speech.cjs`): server gửi S825 MonsterSay; bảng thoại gộp mã hoá lại đúng kiểu client; lời trong `data/mobtalk-extra.json`, tỉ lệ `shareA`. Tắt bằng `MOBTALK_EXTRA=0`.
+- Sửa: tạo nhân vật giữ đúng giới tính; gói đánh thường 6 byte; chat bản đồ và danh hiệu không lọt giữa các bản sao phó bản.
+- Đã kiểm chứng: `npm test` 574 test, 573 đạt và 1 bỏ qua trên Windows.
 
 **2026-12-04: chơi offline, PK, rơi đồ, giao dịch/thư/bày bán, phó bản**
 - **Offline:** thêm `server/scripts/fetch-assets.cjs`, script tính đúng tên file mã hoá `rese/` của client (khớp 1.845/1.855 file đã có). Đã tải thêm 25.695 file (~494 MB): bản đồ, art, avatar, nhạc, icon, UI. Mirror giờ ~680 MB và `--verify` báo 0 file thiếu. 65 `pathName` của 144 scene đều có `.vmap` trùng khớp với bản trong client. `OFFLINE=1` (và `run.bat -Offline` / `run.sh --offline`) tắt việc tải từ CDN gốc. Bản live hiện là build `29ee050459b0` (thêm 15 scene và khoảng 23 module); client trong repo vẫn giữ `7c1bebf98598` vì giao thức server dựa vào build này.
