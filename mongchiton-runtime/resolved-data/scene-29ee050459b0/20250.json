@@ -1,0 +1,19 @@
+{
+ "bgSound": "3205",
+ "h": 160,
+ "id": 20250,
+ "name": "Kho Đế Vương",
+ "npcs": [],
+ "pathName": "diwangbaoku",
+ "permitPvp": true,
+ "trans": [
+  {
+   "id": 1577,
+   "x": 12,
+   "y": 132,
+   "target": 20003,
+   "targetName": "Đại Thắng Quan"
+  }
+ ],
+ "w": 200
+}

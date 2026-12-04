@@ -75,13 +75,26 @@ function createRole({ account, name, party, head, sex }) {
 function removeRole(role) {
   db.roles = db.roles.filter((r) => r !== role);
 }
-const scenes = new Map(
-  fs.readdirSync(path.join(ROOT, "resolved-data/scene")).map((f) => {
-    let s = JSON.parse(
-      fs.readFileSync(path.join(ROOT, "resolved-data/scene", f)),
-    );
-    return [s.id, s];
-  }),
+// Scenes: the 144 of the mirrored build 7c1bebf98598 are authoritative; an optional additive layer
+// (the newer build 29ee050459b0's extra scenes) is loaded only if its directory exists and may only
+// ADD scene ids, never change an existing one. SCENE_LAYER_DIR overrides the layer path ("" disables
+// it); SCENE_MAP_LAYER_DIR overrides the matching terrain dir. See docs/BUILD-29ee050459b0.md.
+const { loadScenes } = require("./world/scene-layers.cjs");
+const SCENE_LAYER_DIR =
+  process.env.SCENE_LAYER_DIR ??
+  path.join(ROOT, "resolved-data/scene-29ee050459b0");
+const SCENE_MAP_LAYER_DIR =
+  process.env.SCENE_MAP_LAYER_DIR ??
+  path.join(ROOT, "resolved-data/map-29ee050459b0");
+const sceneLayerDirs =
+  SCENE_LAYER_DIR && fs.existsSync(SCENE_LAYER_DIR) ? [SCENE_LAYER_DIR] : [];
+const sceneMapLayerDirs =
+  SCENE_MAP_LAYER_DIR && fs.existsSync(SCENE_MAP_LAYER_DIR)
+    ? [SCENE_MAP_LAYER_DIR]
+    : [];
+const { scenes } = loadScenes(
+  path.join(ROOT, "resolved-data/scene"),
+  sceneLayerDirs,
 );
 const resourceFile = path.join(__dirname, "../config/resources.json");
 const resourceConfig = () =>
@@ -314,7 +327,7 @@ const world = new World({
   enter: (peer, entity) => { send(peer, 103, w => { w.u16(1); entity.write(w); }); gameplay.effects.snapshot(peer, entity); gameplay.jump.snapshot(peer, entity); },
   leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
 });
-const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"));
+const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"),sceneMapLayerDirs);
 const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send });
 const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint, createRole });
 // Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
@@ -363,7 +376,7 @@ const admin = require("./admin/http.cjs")({
     gameplay.jump.state(ws);                             // Ấn Lăng Ba and the jump pool
     for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
       gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
-      gameplay.arena, gameplay.huashan]) m.login(ws);
+      gameplay.arena, gameplay.huashan, gameplay.flying]) m.login(ws);
     const look = w => { w.u32(r.id); appearance.write(w, r); };
     if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look);
     else send(ws, 116, look);
@@ -541,6 +554,7 @@ wss.on("connection", (ws) => {
             gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
             gameplay.arena, gameplay.huashan]) m.login(ws);
           gameplay.pvp.login(ws);
+          gameplay.flying.login(ws);                     // Hiệu ứng bay (S 0xc9f); pushes only if the role owns any
           gameplay.inventory.qualities(ws);              // S1442: item quality colours (docs/ITEM-ASSETS.md)
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;

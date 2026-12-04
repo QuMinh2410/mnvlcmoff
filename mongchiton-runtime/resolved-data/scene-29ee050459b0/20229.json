@@ -1,0 +1,33 @@
+{
+ "bgSound": "3374",
+ "h": 80,
+ "id": 20229,
+ "name": "Tượng Vương Giả Kỳ 1-12",
+ "npcs": [
+  {
+   "id": 1692,
+   "name": "Sứ Giả Tượng Vương Giả",
+   "nickname": "",
+   "sceneId": 20229,
+   "x": 52,
+   "y": 38,
+   "model": 137,
+   "type": 1,
+   "direction": 4,
+   "talk": "Thiếu hiệp muốn xem tượng Minh Chủ kỳ khác? Muốn về Tương Dương thì đi cổng ở góc dưới bên trái bản đồ.",
+   "icon": 2144
+  }
+ ],
+ "pathName": "diaosuchenlie",
+ "permitPvp": false,
+ "trans": [
+  {
+   "id": 3112,
+   "x": 11,
+   "y": 75,
+   "target": 20002,
+   "targetName": "Tương Dương"
+  }
+ ],
+ "w": 112
+}
