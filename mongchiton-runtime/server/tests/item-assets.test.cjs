@@ -172,3 +172,57 @@ test('worn gear with a catalog look fills its look kind, and equipping it re-sen
     assert.equal(entries(role).some(e => e.kind === 5), false);
   } finally { def.look = saved; }
 });
+
+// PART 2: the only items any client table ties to an in-world model are the eight cung (bow) and
+// seven ống tiêu (flute), whose avatar is weapon.json bow[].avatar / dongxiao[].avatar. The client
+// never says which look kind draws them, so the kind is inferred 5 (the one back-layer kind whose
+// file signature, clothes/mid<n> + clothes/midm<n>, these items match; a kind-1 hand weapon ships
+// mid only). See docs/ITEM-ASSETS.md §2.
+test('the cung and ống tiêu are the only items with a model, each a sourced kind-5 look', () => {
+  const weapon = require('../../resolved-data/client-data/weapon.json');
+  const modelItems = new Map([...weapon.bow, ...weapon.dongxiao].map(r => [r.itemId, r.avatar]));
+  const withModel = doc.items.filter(i => i.model);
+  assert.equal(withModel.length, modelItems.size, 'exactly the 15 binh-khí items carry a model');
+  for (const it of withModel) {
+    assert.deepEqual(it.look, { kind: 5, avatar: modelItems.get(it.id) }, `${it.id} look`);
+    assert.equal(it.look.avatar, it.model, `${it.id} look avatar is its model`);
+    assert.ok((it.inferred || []).includes('look'), `${it.id} look is marked inferred`);
+    assert.ok(it.sources.includes(it.src.look), `${it.id} look cites a source`);
+  }
+  // The merged catalog carries the look, and no non-model item invents one.
+  const defs = createInventory.itemDefinitions;
+  assert.equal(defs.filter(d => d.look).length, withModel.length, 'only sourced-model items gain a look');
+  assert.equal(defs.find(d => d.id === 2014).look, undefined, 'a plain consumable stays label-only');
+});
+
+test('every cung/ống tiêu look avatar has its kind-5 files in the mirror or a known 404', () => {
+  const looks = createInventory.itemDefinitions.filter(d => d.look?.kind === 5);
+  assert.equal(looks.length, 15);
+  for (const d of looks)
+    for (const f of [`clothes/mid${d.look.avatar}`, `clothes/midm${d.look.avatar}`])
+      assert.equal(avatarOk(`data/avatar/${f}.tse`), true, `${d.id} ${f}`);
+});
+
+test('using a cung or ống tiêu shows its kind-5 look on the character and clears when put away', () => {
+  const { entries } = require('../src/gameplay/appearance.cjs');
+  const createWeapon = require('../src/gameplay/weapon.cjs');
+  const weapon = require('../../resolved-data/client-data/weapon.json');
+  const bowAvatar = weapon.bow.find(r => r.id === 1).avatar;
+  const xiaoAvatar = weapon.dongxiao.find(r => r.id === 1).avatar;
+  const role = { id: 7, name: 'A', level: 80, copper: 0, known: {}, look: [], inventory: { pages: 1, slots: [] } };
+  const ws = { ready: true, role };
+  const w = createWeapon({ send: () => {}, save: () => {}, inventory: { snapshot: () => {} } });
+  w.grant(role, 'bow', 1);
+  assert.equal(entries(role).some(e => e.kind === 5), false, 'owned but not in use is not drawn');
+  w.handle(ws, 784, Buffer.from([3, 1]));
+  assert.deepEqual(entries(role).filter(e => e.kind === 5), [{ kind: 5, avatar: bowAvatar }], 'in use -> kind 5');
+  w.handle(ws, 784, Buffer.from([3, 0]));
+  assert.equal(entries(role).some(e => e.kind === 5), false, 'put away -> cleared');
+  // The flute uses the same back slot.
+  w.grant(role, 'xiao', 1);
+  w.handle(ws, 788, Buffer.from([4, 1]));
+  assert.deepEqual(entries(role).filter(e => e.kind === 5), [{ kind: 5, avatar: xiaoAvatar }], 'flute in use -> kind 5');
+  // A worn body-slot look still wins the back slot over the binh-khí look.
+  role.weapon.xiao.visible = true;
+  assert.deepEqual(entries({ ...role, look: [{ kind: 5, avatar: 10131 }] }).filter(e => e.kind === 5), [{ kind: 5, avatar: 10131 }]);
+});

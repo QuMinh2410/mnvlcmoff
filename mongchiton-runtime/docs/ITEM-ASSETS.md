@@ -82,12 +82,20 @@ chunk-VQU7IAVJ, chunk-R36NKMCD): 30 fighting-mount horseId, 40-43 meridian core 
 
 Equipment does not reach the look by itself. The client never maps an item to a look kind: the
 server decides the S116 list. The item definition's `model` field is not read by any renderer in this
-build. The only model ids the tables give for items are the bows (`weapon.json` `bow[].avatar`,
-10105-10111 and 10139, each with `mid`, `midm` and `eid` files) and the Động Tiêu flutes
-(`dongxiao[].avatar`, 777815-777821, `mid` and `midm`). Both fit the riding-aware back layer, kind 5,
-but nothing in the client says which kind the original server used. Refinement and glow levels have
-no avatar mapping in the client either: forge stars and hammer state travel in the instance record
-and only change the tooltip.
+build. The only model ids the tables give for items are the eight bows (`weapon.json` `bow[].avatar`,
+10105-10111 and 10139, each with `mid`, `midm` and `eid` files) and the seven Động Tiêu flutes
+(`dongxiao[].avatar`, 777815-777821, `mid` and `midm`) — items 114101-114801 and 118101-118701.
+Nothing in the client says which kind the original server used, but kind 5 (the riding-aware back
+layer) is the one kind whose file signature these items match: it draws `clothes/mid<n>` standing and
+`clothes/midm<n>` riding, and the mirror holds both for every one of the fifteen, whereas a kind-1
+hand weapon (the Hoa Sơn swords) ships `mid` only. So each of the fifteen now carries
+`look: { kind: 5, avatar: <model> }` in `item-assets.json`, marked `inferred: ["look"]`. The bow and
+flute are their own subsystem (`gameplay/weapon.cjs`, `role.weapon`), not an equip slot, so
+`appearance.cjs weaponLooks()` reads that state: when the player has a cung or ống tiêu in use and
+visible it fills kind 5 from the item's catalog look (the bow takes the single back slot when both
+are visible), and `gameplay.cjs` re-sends S116 on the toggle. Refinement and glow levels have no
+avatar mapping in the client either: forge stars and hammer state travel in the instance record and
+only change the tooltip.
 
 Weapon appearance switching ("Đổi ngoại hình vũ khí", chunk-YONW573M `SELECT_EQUIP`) is offered for
 positions 14, 17, 18 and 52 when more than one of them is worn. The client sends C271 with the
@@ -119,6 +127,7 @@ added the day one is captured.
 | Ground drop avatar | `drop-rules.json itemAvatar` (0) | definition `ground` model, else the catalog default, else `itemAvatar` |
 | Ground drop label colour | drop rule, else pool | drop rule, else the item's quality, else pool |
 | Worn gear look | never in S116 | a worn item whose definition has `look {kind, avatar}` fills that kind unless something else holds it, and equipping or removing it re-sends S116 |
+| Cung / ống tiêu look | never in S116 | the 15 bow/flute items now carry `look {kind: 5, avatar}` (inferred); an in-use, visible cung or ống tiêu fills look kind 5, and toggling it re-sends S116 (`appearance.cjs weaponLooks`) |
 | Admin item search | names only | icon (`/cdn/res/data/ico_jpg/icon_<icon>.jpg`) and quality colour |
 
 Bind and durability are unchanged. Every local instance is still sent as bound (the local economy
@@ -155,7 +164,8 @@ live build carries, kept in `resolved-data/item-assets-live.json`).
 | Mount (kind 2) | yes, from the mount system |
 | Fighting mount and its skin (kinds 30, 56) | yes, from the mount system |
 | Hoa Sơn sword (kind 1) | yes, from `huashan.json` |
-| Whole-body costume (kind 8), riding weapons (kinds 9-12), back layers (kinds 3-5), aura and sit effects (kinds 6, 7) | only through a definition `look`. No catalog item has one yet, because no source ties an item to a kind |
+| Back layer (kind 5) for a cung or ống tiêu | yes: the 15 bow/flute items carry a kind-5 look (inferred), shown while one is in use and visible (`appearance.cjs weaponLooks`) |
+| Whole-body costume (kind 8), riding weapons (kinds 9-12), other back layers (kinds 3, 4), aura and sit effects (kinds 6, 7) | only through a definition `look`. No other catalog item has one, because no source ties those items to a kind |
 | Meridian orbs (kinds 40-43) | from the meridian system |
 | Quality colour of names, borders and ground labels | yes: the instance byte, S1442 and the S250 label |
 | Big icon in tooltips | yes, where a table gives one (`iconBig`) |
@@ -165,8 +175,11 @@ live build carries, kept in `resolved-data/item-assets-live.json`).
 
 To make a worn item or costume show, give its definition `look: { kind, avatar }`. `appearance.cjs`
 adds it to S116 when no other system already fills that kind, and `inventory.cjs` re-sends S116 to
-the wearer and the observers on equip and unequip. `server/tests/item-assets.test.cjs` covers this
-with a kind 5 test definition. Use only a kind and avatar pair a capture or table proves.
+the wearer and the observers on equip and unequip. The cung/ống tiêu items do this through their own
+subsystem instead of an equip slot (`appearance.cjs weaponLooks`, re-sent from `gameplay.cjs` on the
+visibility toggle). `server/tests/item-assets.test.cjs` covers both the worn-slot path (a kind-5 test
+definition) and the binh-khí path (using and putting away a real cung and ống tiêu). Use only a kind
+and avatar pair a capture or table proves; where the kind is inferred, mark the row `inferred`.
 
 ## 6. Newer live build 29ee050459b0
 

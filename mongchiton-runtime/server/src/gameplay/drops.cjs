@@ -19,14 +19,21 @@
 //   icon from the player into the bag and prints "Nhận được N [tên]" (money prints nothing).
 //   S253 Treasure has an empty body and floats "Nhận được bảo vật!".
 //
-// Drop tables, rates, protection and despawn timers are LOCAL rules: server/data/drop-rules.json.
+// Drop tables, rates, protection and despawn timers are LOCAL rules: server/data/drop-rules.json
+// holds the generic (rarity) pools; server/data/drop-tables.json holds the per-band and per-boss
+// pools layered on top. Both are documented as local in their own `source` string.
 const rules = require('../../data/drop-rules.json');
+const tables = require('../../data/drop-tables.json');
 const MONEY = -1, FIRST_ID = 1_900_000_000, LAST_ID = 2_100_000_000;
 const bossIds = (() => {
   const ids = new Set(require('../../../resolved-data/client-data/mobs.json').types?.['2'] || []);
   for (const [id, m] of Object.entries(require('../../../resolved-data/volamcm/monster-models.json'))) if (m.type === 2) ids.add(+id);
   return ids;
 })();
+// A monster's cfgId (captured in resolved-data/original-monsters.json) picks its band. A cfgId that
+// is in no band keeps the generic pools only; the newbie band is intentionally empty of extra pools.
+const bandByCfg = new Map();
+for (const band of tables.bands) for (const cfg of band.cfgIds) bandByCfg.set(cfg, band);
 const excluded = new Set(rules.excludeCfgIds);
 
 module.exports = function drops({ send, world, save, collision, notice, changed = () => {},
@@ -55,9 +62,14 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
   }
 
   // Everything one kill drops, before placement. Exported for the tests through `roll`.
+  // The generic rarity pools apply to every monster; the band pools (matched by cfgId) and, for a
+  // type-2 boss, the boss bonus pools are layered on after them. The kill is still capped at the
+  // tier's maxPerKill, so a boss drops more and better and each band pulls level-appropriate loot.
   function roll(d, role) {
     const boss = isBoss(d), tier = boss ? rules.boss : rules.normal, level = d.level || 1, out = [];
-    for (const pool of rules.pools) {
+    const band = bandByCfg.get(d.cfgId);
+    const pools = [...rules.pools, ...(band?.pools || []), ...(boss ? tables.boss.bonus : [])];
+    for (const pool of pools) {
       const chance = boss ? pool.bossChance : pool.chance, rolls = boss ? pool.bossRolls || 1 : 1;
       const eligible = pool.items.filter(e => {
         const def = defs.get(e.id);
@@ -223,6 +235,7 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
     lastSweep = t; sweep(t);
   }
 
-  return { handle, killed, pickup, autoPick, tick, sweep, roll, items: ground, isBoss, rules };
+  return { handle, killed, pickup, autoPick, tick, sweep, roll, items: ground, isBoss, rules, tables, bandFor: d => bandByCfg.get(d.cfgId) };
 };
 module.exports.rules = rules;
+module.exports.tables = tables;

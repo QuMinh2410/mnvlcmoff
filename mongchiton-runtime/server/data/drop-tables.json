@@ -1,0 +1,441 @@
+{
+  "source": "LOCAL rules, not original tables. Which catalog item drops from which monster, and at what rate, was never captured from the original server, so every weight, chance and count here is this server's own balance, exactly like drop-rules.json and the EXP/coin formulas. What IS real: every item id below is a catalog item (resolved-data/original-mall.json or server/data/original-items.json, read out of the decrypted client tables) and carries its catalog name; the monster cfgIds, levels and names are the captured S13 roster (resolved-data/original-monsters.json); the level bands and zones are the captured world (resolved-data/world.json info.monst ranges and scene names, resolved-data/original-monster-spots.json); the boss set is monster type 2 (resolved-data/client-data/mobs.json types[\"2\"], 93 ids, plus resolved-data/volamcm/monster-models.json type 2), resolved by drops.cjs. These tables are additive on top of drop-rules.json generic pools: drops.cjs appends the pools of the band a monster's cfgId falls in and, for a type-2 boss, the boss bonus pools, then caps the kill at the tier's maxPerKill. A monster whose cfgId is not listed keeps the generic pools only. The newbie band has no themed pool on purpose (see its note). resolved-data/client-data/shouji.json gives real monster-name->collection-item links (e.g. \"Lãng Nhân\" drops item 20041 in scene 20009), but those collection item ids (20041-20240) are NOT in the server item catalog, so they cannot be used as drop entries without inventing definitions; they are recorded here as the one real monster->item source and deliberately left unused.",
+  "about": "A band matches a monster by cfgId (its captured level decides which band). Pools reuse the drop-rules.json pool shape: a boss uses bossChance/bossRolls, a normal monster uses chance; each item is gated by the monster level (minLevel/maxLevel), weighted, and gives a count in [lo,hi]. category maps onto the client auto-pickup checkboxes; quality is the client label colour (1 white, 2 blue).",
+  "bands": [
+    {
+      "name": "Tân Thủ",
+      "minLevel": 2,
+      "maxLevel": 8,
+      "zones": [
+        20001
+      ],
+      "cfgIds": [
+        1000,
+        1010,
+        5001,
+        1030,
+        1020
+      ],
+      "note": "Newbie zone: generic pools only, no themed pool (no catalog gear or material is level-appropriate below cấp 10; starter gear comes from the shops).",
+      "pools": [],
+      "zoneNames": [
+        "Chung Nam Sơn 2"
+      ]
+    },
+    {
+      "name": "Sơ Nhập",
+      "minLevel": 12,
+      "maxLevel": 18,
+      "zones": [
+        20003
+      ],
+      "cfgIds": [
+        1050,
+        1081,
+        1060,
+        1105,
+        1040,
+        5002,
+        1070,
+        1080
+      ],
+      "pools": [
+        {
+          "category": "drug",
+          "chance": 0.04,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 2001,
+              "name": "Sơ Tu Đơn",
+              "weight": 3,
+              "count": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": 1019,
+              "name": "Hồi Thành Phù",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 10
+            }
+          ]
+        },
+        {
+          "category": "material",
+          "chance": 0.03,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 1003,
+              "name": "Đá Tinh Luyện",
+              "weight": 3,
+              "count": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": 1010,
+              "name": "Kinh Mạch Đồng Nhân",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "zoneNames": [
+        "Đại Thắng Quan"
+      ]
+    },
+    {
+      "name": "Trung Cấp",
+      "minLevel": 22,
+      "maxLevel": 28,
+      "zones": [
+        20004
+      ],
+      "cfgIds": [
+        1100,
+        1110,
+        1120,
+        1090,
+        1150,
+        5003,
+        1130,
+        1140
+      ],
+      "pools": [
+        {
+          "category": "drug",
+          "chance": 0.04,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 2002,
+              "name": "Trung Tu Đơn",
+              "weight": 3,
+              "count": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": 1101,
+              "name": "Kinh Nghiệm Đơn x2",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "category": "material",
+          "chance": 0.03,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 1011,
+              "name": "Đá May Mắn",
+              "weight": 3,
+              "count": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": 6101,
+              "name": "Hồng Ngọc (loại 1)",
+              "weight": 1,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 20,
+              "quality": 2
+            },
+            {
+              "id": 6103,
+              "name": "Lam Thủy Tinh (loại 1)",
+              "weight": 1,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 20,
+              "quality": 2
+            }
+          ]
+        }
+      ],
+      "zoneNames": [
+        "Ngưu Gia Thôn"
+      ]
+    },
+    {
+      "name": "Cao Cấp",
+      "minLevel": 30,
+      "maxLevel": 38,
+      "zones": [
+        20005,
+        20006
+      ],
+      "cfgIds": [
+        1280,
+        1240,
+        1160,
+        1250,
+        1170,
+        1300,
+        5004,
+        5005,
+        1260,
+        1180,
+        1270,
+        1190
+      ],
+      "pools": [
+        {
+          "category": "drug",
+          "chance": 0.04,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 2003,
+              "name": "Cao Tu Đơn",
+              "weight": 3,
+              "count": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": 1102,
+              "name": "Chân Khí x2",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "category": "material",
+          "chance": 0.03,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 1021,
+              "name": "Đá Dưỡng Thiên",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 30
+            },
+            {
+              "id": 9106,
+              "name": "Tụ Linh Châu",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 30
+            },
+            {
+              "id": 6105,
+              "name": "Trân Châu (loại 1)",
+              "weight": 1,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 20,
+              "quality": 2
+            }
+          ]
+        }
+      ],
+      "zoneNames": [
+        "Tuyệt Tình Cốc",
+        "Ngư Thôn"
+      ]
+    },
+    {
+      "name": "Tinh Anh",
+      "minLevel": 40,
+      "maxLevel": 48,
+      "zones": [
+        20007
+      ],
+      "cfgIds": [
+        1360,
+        1320,
+        5006,
+        1380
+      ],
+      "pools": [
+        {
+          "category": "drug",
+          "chance": 0.04,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 2004,
+              "name": "Đặc Tu Đơn",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ]
+            },
+            {
+              "id": 1017,
+              "name": "Tẩy Tủy Đơn",
+              "weight": 1,
+              "count": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "category": "material",
+          "chance": 0.03,
+          "bossChance": 0.5,
+          "bossRolls": 1,
+          "quality": 1,
+          "items": [
+            {
+              "id": 1004,
+              "name": "Đá Thăng Cấp",
+              "weight": 1,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 40,
+              "quality": 2
+            },
+            {
+              "id": 9109,
+              "name": "Đá Huyền Tinh",
+              "weight": 2,
+              "count": [
+                1,
+                1
+              ],
+              "minLevel": 40
+            }
+          ]
+        }
+      ],
+      "zoneNames": [
+        "Tuyệt Tình Thác"
+      ]
+    }
+  ],
+  "boss": {
+    "typesSource": "resolved-data/client-data/mobs.json types[\"2\"] (93 ids) and resolved-data/volamcm/monster-models.json type 2; resolved by drops.cjs bossIds.",
+    "note": "A type-2 boss rolls these in addition to the generic pools and its band pools. Items are gated by the boss level so a low boss cannot pull a cấp-40 material. Rates stay modest; the kill is still capped at boss.maxPerKill in drop-rules.json.",
+    "bonus": [
+      {
+        "category": "material",
+        "chance": 0,
+        "bossChance": 0.5,
+        "bossRolls": 2,
+        "quality": 2,
+        "items": [
+          {
+            "id": 1007,
+            "name": "Tư Chất Đơn",
+            "weight": 3,
+            "count": [
+              1,
+              1
+            ]
+          },
+          {
+            "id": 1008,
+            "name": "Luyện Cốt Đơn",
+            "weight": 3,
+            "count": [
+              1,
+              1
+            ],
+            "minLevel": 20
+          },
+          {
+            "id": 1017,
+            "name": "Tẩy Tủy Đơn",
+            "weight": 2,
+            "count": [
+              1,
+              1
+            ],
+            "minLevel": 30
+          },
+          {
+            "id": 1004,
+            "name": "Đá Thăng Cấp",
+            "weight": 1,
+            "count": [
+              1,
+              1
+            ],
+            "minLevel": 40,
+            "quality": 2
+          },
+          {
+            "id": 9142,
+            "name": "Thăng Đoạn Thạch",
+            "weight": 1,
+            "count": [
+              1,
+              1
+            ],
+            "minLevel": 40
+          },
+          {
+            "id": 9150,
+            "name": "Đá Huyền Hoàng",
+            "weight": 1,
+            "count": [
+              1,
+              1
+            ],
+            "minLevel": 40
+          }
+        ]
+      }
+    ]
+  }
+}

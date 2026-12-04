@@ -9684,6 +9684,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9693,6 +9694,13 @@
    },
    "name": "Long Thiệt Cung",
    "model": 10111,
+   "look": {
+    "kind": 5,
+    "avatar": 10111
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 46,
    "defence": 23,
    "crit": 0,
@@ -9712,6 +9720,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9721,6 +9730,13 @@
    },
    "name": "Vạn Thạch Cung",
    "model": 10105,
+   "look": {
+    "kind": 5,
+    "avatar": 10105
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 133,
    "defence": 66,
    "crit": 0,
@@ -9740,6 +9756,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9749,6 +9766,13 @@
    },
    "name": "Du Tử Cung",
    "model": 10106,
+   "look": {
+    "kind": 5,
+    "avatar": 10106
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 308,
    "defence": 154,
    "crit": 0,
@@ -9768,6 +9792,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9777,6 +9802,13 @@
    },
    "name": "Thần Tí Cung",
    "model": 10108,
+   "look": {
+    "kind": 5,
+    "avatar": 10108
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 690,
    "defence": 345,
    "crit": 0,
@@ -9796,6 +9828,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9805,6 +9838,13 @@
    },
    "name": "Linh Bảo Cung",
    "model": 10107,
+   "look": {
+    "kind": 5,
+    "avatar": 10107
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 1443,
    "defence": 721,
    "crit": 0,
@@ -9824,6 +9864,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9833,6 +9874,13 @@
    },
    "name": "Chấn Thiên Cung",
    "model": 10110,
+   "look": {
+    "kind": 5,
+    "avatar": 10110
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 2813,
    "defence": 1406,
    "crit": 0,
@@ -9852,6 +9900,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9861,6 +9910,13 @@
    },
    "name": "Hiên Viên Cung",
    "model": 10109,
+   "look": {
+    "kind": 5,
+    "avatar": 10109
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 5658,
    "defence": 2829,
    "crit": 100,
@@ -9880,6 +9936,7 @@
    "src": {
     "name": "table:client-data/weapon.json#bow",
     "model": "table:client-data/weapon.json#bow",
+    "look": "table:client-data/weapon.json#bow",
     "attack": "table:client-data/weapon.json#bow",
     "defence": "table:client-data/weapon.json#bow",
     "crit": "table:client-data/weapon.json#bow",
@@ -9889,6 +9946,13 @@
    },
    "name": "Hậu Nghệ Thần Cung",
    "model": 10139,
+   "look": {
+    "kind": 5,
+    "avatar": 10139
+   },
+   "inferred": [
+    "look"
+   ],
    "attack": 24546,
    "defence": 15717,
    "crit": 100,
@@ -9908,10 +9972,18 @@
    "src": {
     "name": "table:client-data/weapon.json#dongxiao",
     "model": "table:client-data/weapon.json#dongxiao",
+    "look": "table:client-data/weapon.json#dongxiao",
     "desc": "table:client-data/weapon.json#dongxiao"
    },
    "name": "Ngọc Bình Tiêu",
    "model": 777820,
+   "look": {
+    "kind": 5,
+    "avatar": 777820
+   },
+   "inferred": [
+    "look"
+   ],
    "desc": "[Đoạn động tiêu này có thể thối khúc Táng Hoa Ngâm]<br>Hoa Tàn bay khắp trời,có ai thương xót thân phận đời hoa? Táng Hoa Ngâm là khắc tinh của Liên Châu Tiễn, sau khi học sẽ có khả năng tránh sự tấn công từ mưa tiễn Liên Châu.",
    "sources": [
     "table:client-data/weapon.json#dongxiao"
@@ -9926,10 +9998,18 @@
    "src": {
     "name": "table:client-data/weapon.json#dongxiao",
     "model": "table:client-data/weapon.json#dongxiao",
+    "look": "table:client-data/weapon.json#dongxiao",
     "desc": "table:client-data/weapon.json#dongxiao"
    },
    "name": "Hồ Lô Tiêu",
    "model": 777817,
+   "look": {
+    "kind": 5,
+    "avatar": 777817
+   },
+   "inferred": [
+    "look"
+   ],
    "desc": "[Đoạn động tiêu này có thể thối khúc Ly Huyền Công]<br>Tiếng tiêu trong như nước, nhịp tiêu động lòng người. Ly Huyền Công là khắc tinh của Xuyên Thích Tiễn, sau khi học sẽ có khả năng tránh được hiệu quả tấn công của Thích Xuyên Tiễn.",
    "sources": [
     "table:client-data/weapon.json#dongxiao"
@@ -9944,10 +10024,18 @@
    "src": {
     "name": "table:client-data/weapon.json#dongxiao",
     "model": "table:client-data/weapon.json#dongxiao",
+    "look": "table:client-data/weapon.json#dongxiao",
     "desc": "table:client-data/weapon.json#dongxiao"
    },
    "name": "Tử Mẫu Tiêu",
    "model": 777821,
+   "look": {
+    "kind": 5,
+    "avatar": 777821
+   },
+   "inferred": [
+    "look"
+   ],
    "desc": "[Đoạn động tiêu này có thể thối khúc Song Thanh Hận]<br>Song Thanh Hận là khắc tinh của Dụ Đạo Tiễn, sau khi học sẽ có khả năng tránh sự tấn công của Dụ Đạo Tiễn. Độ luyện càng cao, xác xuất càng tăng.",
    "sources": [
     "table:client-data/weapon.json#dongxiao"
@@ -9962,10 +10050,18 @@
    "src": {
     "name": "table:client-data/weapon.json#dongxiao",
     "model": "table:client-data/weapon.json#dongxiao",
+    "look": "table:client-data/weapon.json#dongxiao",
     "desc": "table:client-data/weapon.json#dongxiao"
    },
    "name": "Sách Hồn Tiêu",
    "model": 777819,
+   "look": {
+    "kind": 5,
+    "avatar": 777819
+   },
+   "inferred": [
+    "look"
+   ],
    "desc": "[Đoạn động tiêu này có thể thối khúc An Hồn Khúc]<br>An Hồn Khúc là khắc tinh của Âm Phong Tiễn, sau khi học sẽ có khả năng tránh sự tấn công của Âm Phong Tiễn. Độ luyện càng cao, xác suất càng tăng.",
    "sources": [
     "table:client-data/weapon.json#dongxiao"
@@ -9980,10 +10076,18 @@
    "src": {
     "name": "table:client-data/weapon.json#dongxiao",
     "model": "table:client-data/weapon.json#dongxiao",
+    "look": "table:client-data/weapon.json#dongxiao",
     "desc": "table:client-data/weapon.json#dongxiao"
    },
    "name": "Cốt Tiêu",
    "model": 777816,
+   "look": {
+    "kind": 5,
+    "avatar": 777816
+   },
+   "inferred": [
+    "look"
+   ],
    "desc": "[Đoạn động tiêu này có thể thối khúc Huyền Âm Khúc]<br>Huyền Âm Khúc là khắc tinh của Liệt Hỏa Tiễn, sau khi học sẽ có khả năng tránh sự tấn công của Liệt Hỏa Tiễn. Độ luyện càng cao, xác suất càng tăng.",
    "sources": [
     "table:client-data/weapon.json#dongxiao"
@@ -9998,10 +10102,18 @@
    "src": {
     "name": "table:client-data/weapon.json#dongxiao",
     "model": "table:client-data/weapon.json#dongxiao",
+    "look": "table:client-data/weapon.json#dongxiao",
     "desc": "table:client-data/weapon.json#dongxiao"
    },
    "name": "Cửu Tiết Tiêu",
    "model": 777818,
+   "look": {
+    "kind": 5,
+    "avatar": 777818
+   },
+   "inferred": [
+    "look"
+   ],
    "desc": "[Đoạn động tiêu này có thể thối khúc Mai Hoa Tam Lộng]<br>Mai Hoa Tam Lộng là khắc tinh của Trầm Thụy Tiễn, sau khi học sẽ có khả năng tránh sự tấn công của Trầm Thụy Tiễn. Độ luyện càng cao, xác suất càng tăng.",
    "sources": [
     "table:client-data/weapon.json#dongxiao"
@@ -10016,10 +10128,18 @@
    "src": {
     "name": "table:client-data/weapon.json#dongxiao",
     "model": "table:client-data/weapon.json#dongxiao",
+    "look": "table:client-data/weapon.json#dongxiao",
     "desc": "table:client-data/weapon.json#dongxiao"
    },
    "name": "Bạch Kim Trường Tiêu",
    "model": 777815,
+   "look": {
+    "kind": 5,
+    "avatar": 777815
+   },
+   "inferred": [
+    "look"
+   ],
    "desc": "[Đoạn động tiêu này có thể thối khúc Ma Âm Chướng]<br>Ma Âm Chướng sẽ tăng xác suất tránh sự tấn công của tất cả các loại tiễn. Độ luyện càng cao, xác suất tránh càng cao.",
    "sources": [
     "table:client-data/weapon.json#dongxiao"

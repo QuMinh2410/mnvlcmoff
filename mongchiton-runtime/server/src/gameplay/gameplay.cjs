@@ -161,7 +161,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   // Systems read out of the original client; each one's protocol and provenance is in docs/PROTOCOL-*.md.
   const refreshAll = ws => { sheet(ws); self(ws); inventory.snapshot(ws); };
   const roleById = id => roles().find(r => r.id === id);
-  const weapon = require("./weapon.cjs")({send,save,inventory,world,roleById,onChange:refreshAll});
+  // Showing or hiding a cung/ống tiêu changes the S116 look (appearance.weaponLooks), so its change
+  // also re-broadcasts the look, the way equipping gear does.
+  const refreshWeaponLook = ws => { refreshAll(ws); if(ws.entity)for(const peer of world.observers(ws.entity))send(peer,116,w=>{w.u32(ws.role.id);require("./appearance.cjs").write(w,ws.role)}); };
+  const weapon = require("./weapon.cjs")({send,save,inventory,world,roleById,onChange:refreshWeaponLook});
   const dugu = require("./dugu.cjs")({send,save,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
   // The other two tabs of the Công pháp panel; both grant skills, so 211/1212 follow a change.
   const dck = require("./dck.cjs")({send,save,onChange:refreshAll,onSkills:ws=>state(ws)});
