@@ -43,6 +43,18 @@ const itemAssets=require('../data/items.cjs');
 const defs=itemAssets.merge([...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))]);
 // An instance's colour byte (S241 record): its own quality, else the one the client tables give the item.
 const qualityOf=it=>it.quality??itemAssets.quality(it.id);
+// Variable-length instance tail (chunk-LTSCT4IL `I`): dur, innate, stars[], opts[], durMax, gems[],
+// cvFlags, cvVal, ascend. Byte-identical to the previous fixed tail for an item with no upgrades, and
+// the one place stars/opts/gems/innate/ascend reach the wire so the equip-upgrade systems show up
+// (gameplay/equip-upgrade.cjs, docs/PROTOCOL-REN-TRANG-BI.md). cvType/cvVal still carry Đồ Đằng.
+function writeInstanceTail(w,it){
+  w.i32(it.dur||0).u8(it.innate||0);
+  const stars=Array.isArray(it.stars)?it.stars:[];w.u8(stars.length);for(const s of stars)w.u8((s||0)&0xff);
+  const opts=Array.isArray(it.opts)?it.opts:[];w.u8(opts.length);for(const o of opts)w.u8((o.type||0)&0xff).i32(o.val||0);
+  w.i32(it.durMax||0);
+  const gems=Array.isArray(it.gems)?it.gems:[];w.u8(gems.length);for(const g of gems)w.i32(g.id||0).u8((g.type||0)&0xff).i32(g.val||0);
+  w.u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(it.ascend||0);
+}
 module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look }) {
   const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
   // Ids the local catalog once used and later had to give back to the originals. Each bump remaps
@@ -95,16 +107,14 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     const inv = ws.role.inventory;
     send(ws, 241, w => {
       w.u8(2).u8(inv.pages).u16(inv.slots.filter(it=>it.slot>=100).length);
-      for(const it of inv.slots.filter(it=>it.slot>=100)) w.i16(it.slot).i32(it.id).i32(it.count).u8(qualityOf(it)).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
+      for(const it of inv.slots.filter(it=>it.slot>=100)) { w.i16(it.slot).i32(it.id).i32(it.count).u8(qualityOf(it)).u8(1); writeInstanceTail(w,it); }
     });
   }
   function body(ws) {
     const worn=ws.role.inventory.slots.filter(it=>it.slot<100);
     send(ws,241,w=>{
       w.u8(1).u8(1).u16(worn.length);
-      for(const it of worn) w.i16(it.slot).i32(it.id).i32(1).u8(qualityOf(it)).u8(1).i32(it.dur||0)
-        .u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);
+      for(const it of worn) { w.i16(it.slot).i32(it.id).i32(1).u8(qualityOf(it)).u8(1); writeInstanceTail(w,it); }
     });
   }
   function bonuses(r) {
@@ -318,7 +328,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     inv.slots=inv.slots.filter(it=>it.count>0);
     save();snapshot(ws);return true;
   }
-  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(qualityOf(it)).u8(1).i32(it.dur||0).u8(0).u8(0).u8(0).i32(it.durMax||0).u8(0).u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(0);}
+  function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(qualityOf(it)).u8(1);writeInstanceTail(w,it);}
   function mountGear(ws,m,slot,equip){
     const r=ws.role;init(r);const inv=r.inventory;
     if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defs.find(v=>v.id===it?.id);
@@ -347,3 +357,5 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
 };
 
 module.exports.itemDefinitions=defs;
+// Exported so equip-upgrade.cjs and its tests can read/emit the same variable-length instance record.
+module.exports.writeInstanceTail=writeInstanceTail;
