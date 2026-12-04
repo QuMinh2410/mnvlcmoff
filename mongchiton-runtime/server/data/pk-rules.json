@@ -1,0 +1,28 @@
+{
+  "_comment": "LOCAL PvP rules. The client build 7c1bebf98598 carries the PK mode table, the mu/bu/ku checks and the guild-flag buff ids, but NOT the server-side numbers below. These are local, like EXP and coin drops elsewhere. See docs/PROTOCOL-PK.md.",
+  "guildFlagBuffs": {
+    "_comment": "Decoded from chunk-RULH24N7.js `ku` (sl/ol/al). 80005 always opens PK on a normally-safe map; 80002/80003 open it only for an attacker who is in a guild. The buff is read off the VICTIM (the flag carrier).",
+    "always": 80005,
+    "withGuild": [80002, 80003]
+  },
+  "hardLockedScenes": {
+    "_comment": "LOCAL. Safe hubs where PK is never allowed, even with a guild flag, and where the PK mode is fixed to Hoà Bình (S810 locked=1, C800 refused). The client's `bu` lifts every permitPvp===false map equally, so this harder tier is a local choice: the respawn town and the mall.",
+    "ids": [20002, 20230]
+  },
+  "protectLevel": 30,
+  "revengeReward": {
+    "_comment": "LOCAL. The Thích Khách Mật Lệnh reward table is cross-server and not in the client. A successful Báo thù (fuchou) grants this instead.",
+    "exp": 2000,
+    "copper": 5000
+  },
+  "cishaReward": {
+    "_comment": "LOCAL. Same as above for a completed Ám sát (cisha) contract target kill.",
+    "exp": 4000,
+    "copper": 8000
+  },
+  "duel": {
+    "_comment": "LOCAL. Build 7c1bebf98598 has no 1v1 consent-duel packet (only the cross-server Đại Hội Tỷ Võ tournament). This drives a server-side Tỷ võ: mutual consent, bounded to the scene it starts in, a timer, and no real death (death-notice mode 3 then revive in place).",
+    "inviteMs": 30000,
+    "matchMs": 120000
+  }
+}

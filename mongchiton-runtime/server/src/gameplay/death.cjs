@@ -1,5 +1,7 @@
 // Player death and revive, following the original client's pk module (decoded main.js `Q4`):
-//   S813 (0x32d) death notice: u8 0, u32 killerId, str killerName, u8 secs, u16 roses, u8 free, u8 mode (0 = field)
+//   S813 (0x32d) death notice: u8 0, u32 killerId, str killerName, u8 secs, u16 roses, u8 free, u8 mode
+//     mode (client reader `alo.left>0`): 0 field, 1 cisha (Ám sát), 3 tyvo (Tỷ võ). Mode 1/3 change the
+//     revive UI's item icon and the "Về thành" button label; the revive choice itself is the same.
 //   C801 (0x321) choice: u8 0 = revive here, 1 = return to town
 //   S115 EntityRevive: u32 id, i16 x, i16 y, i32 hp
 // Local rules (no captured table): reviving here is free below level 30 and otherwise costs one Hoa Hồng
@@ -35,13 +37,13 @@ module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice
     timer?.unref?.();
     timers.set(ws, timer);
   }
-  function prompt(ws, killer = {}) {
+  function prompt(ws, killer = {}, mode = 0) {
     const r = ws.role;
     send(ws, 0x32d, w => w.u8(0).u32(killer.id || 0).str(String(killer.name || '')).u8(AUTO_TOWN_SECS)
-      .u16(Math.min(65535, roses(r))).u8(r.level < FREE_LEVEL ? 1 : 0).u8(0));
+      .u16(Math.min(65535, roses(r))).u8(r.level < FREE_LEVEL ? 1 : 0).u8(mode));
     arm(ws);
   }
-  function died(ws, killer) { ws.role.combat.hp = 0; prompt(ws, killer); }
+  function died(ws, killer, mode = 0) { ws.role.combat.hp = 0; prompt(ws, killer, mode); }
 
   function announce(ws) {
     const r = ws.role;
@@ -77,5 +79,5 @@ module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice
     if (dead(ws)) stay(ws) ? revive(ws, 0, true) : revive(ws, b[0] === 0 ? 0 : 1);
     return true;
   }
-  return { died, revive, handle, login, stop, dead, FREE_LEVEL, AUTO_TOWN_SECS, TOWN };
+  return { died, revive, handle, login, stop, dead, restore, announce, FREE_LEVEL, AUTO_TOWN_SECS, TOWN };
 };
