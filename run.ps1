@@ -16,6 +16,7 @@ param(
   [switch]$Reset,             # Xoá dữ liệu game local (.local\state.json) trước
   [switch]$Test,              # Chạy bộ test thay vì chạy server
   [switch]$PortableNode,      # Dùng Node.js tải về kể cả khi máy đã có sẵn
+  [switch]$Offline,           # Không tải gì từ CDN gốc: file thiếu trả 404 (OFFLINE=1)
   [int]$NodeMajor = 24        # Phiên bản Node.js sẽ tải
 )
 
@@ -131,6 +132,7 @@ if ($OpenLogin) { $env:OPEN_LOGIN = '1'; $url = "http://localhost:$Port/choi/" }
 else { $env:OPEN_LOGIN = ''; $url = "http://localhost:$Port/" }
 # Trang quản trị không cần mã: server chỉ nghe trên 127.0.0.1 và chỉ nhận trang từ chính máy này.
 $env:ADMIN_LOCAL = '1'
+if ($Offline) { $env:OFFLINE = '1' } else { $env:OFFLINE = '' }
 $env:ADMIN_REMOTE = ''
 
 & $node -e "const s=require('net').createServer();s.once('error',()=>process.exit(1));s.listen(+process.argv[1],'127.0.0.1',()=>s.close())" $Port
