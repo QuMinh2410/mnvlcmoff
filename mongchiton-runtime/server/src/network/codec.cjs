@@ -56,6 +56,9 @@ const dckSizes = require('../gameplay/dck.cjs').packets.sizes;
 const gl18Sizes = require('../gameplay/gl18.cjs').packets.sizes;
 const dantianSizes = require('../gameplay/dantian.cjs').packets.sizes;
 const jingjieSizes = require('../gameplay/jingjie.cjs').packets.sizes;
+const feastSizes = require('../gameplay/feast.cjs').packets.sizes;
+const luckycardSizes = require('../gameplay/luckycard.cjs').packets.sizes;
+const amuletOpSizes = require('../gameplay/amulet.cjs').packets.opSizes;
 function validate(id, b) {
   const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
@@ -77,6 +80,8 @@ function validate(id, b) {
     2160: 6, 2161: 6,                                // Danh vọng
     880: 4, 882: 0, 884: 4, 885: 8, 887: 9, 889: 0, 893: 5, 897: 4, // Kết hôn (891/895 vary)
     650: 4, 651: 10, 652: 5, 654: 4, 655: 4, 657: 1, 658: 0, 950: 0, 951: 3, // Phó bản, Hoạt động
+    ...feastSizes,                                   // Yến tiệc C 1160/1161/1162/1166/1167
+    ...luckycardSizes,                               // Thẻ may mắn C 1105
   };
   if (systemSizes[id] !== undefined && b.length !== systemSizes[id]) throw Error("packet length");
   // Binh khí bodies depend on the leading op byte, so one size per packet will not do. Unknown ops
@@ -91,6 +96,12 @@ function validate(id, b) {
     if (!b.length) throw Error("weapon length");
     const want = weaponSizes[id][b[0]];
     if (want !== undefined && b.length !== want) throw Error("weapon length");
+  }
+  // Hộ Thân Phù bodies depend on the leading op byte, like Binh khí; amulet.cjs re-checks each size.
+  if (id === 1090) {
+    if (!b.length) throw Error("amulet length");
+    const want = amuletOpSizes[b[0]];
+    if (want !== undefined && b.length !== want) throw Error("amulet length");
   }
   if (id === 1) {
     if (b.length < 8) throw Error("hello length");

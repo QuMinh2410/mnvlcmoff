@@ -12,6 +12,8 @@ const tasksState = require('../gameplay/tasks.cjs');
 const dckState = require('../gameplay/dck.cjs');
 const duguState = require('../gameplay/dugu.cjs');
 const gl18State = require('../gameplay/gl18.cjs');
+const amuletState = require('../gameplay/amulet.cjs');
+const feastState = require('../gameplay/feast.cjs');
 const kungfuTable = require('../../../resolved-data/client-data/kungfu.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
 const { definitions: titleDefinitions } = require('../gameplay/titles.cjs');
@@ -647,8 +649,41 @@ function title(r, b) {
   return 'Đã cập nhật danh hiệu: ' + done.join(', ') + '.';
 }
 
+// Hộ Thân Phù: set the worn grade, the legendary refine and (optionally) fill it with top Xá Lợi.
+function amulet(r, b) {
+  const grade = int(b.grade, 0, amuletState.MAX_GRADE, 'Cấp Hộ Thân Phù');
+  const a = amuletState.init(r);
+  a.grade = grade;
+  if (grade < amuletState.MAX_GRADE) a.legend = false;
+  if (b.legend !== undefined) {
+    if (b.legend === true && grade < amuletState.MAX_GRADE) throw new AdminError(`Thần Long truyền thuyết cần Hộ Thân Phù cấp ${amuletState.MAX_GRADE}.`);
+    a.legend = b.legend === true;
+  }
+  if (b.relics !== undefined) {
+    const n = int(b.relics, 0, 5, 'Số Xá Lợi khảm');
+    const skills = amuletState.SKILLS, relics = amuletState.RELICS;
+    const top = relics[relics.length - 1];
+    a.relics = Array.from({ length: Math.min(n, skills.length) }, (_, i) => ({ id: top.id, skill: skills[i].id, level: top.grade }));
+  }
+  return `Hộ Thân Phù → cấp ${a.grade}${a.legend ? ' (truyền thuyết)' : ''}, ${a.relics.length} Xá Lợi.`;
+}
+function amuletSummary(r) {
+  const a = amuletState.init(r);
+  return { grade: a.grade, max: amuletState.MAX_GRADE, legend: a.legend === true, relics: a.relics.length };
+}
+// Yến tiệc: make fresh the daily dine counters and clear unclaimed lì xì.
+function feast(r, b) {
+  const f = feastState.init(r), done = [];
+  if (b.resetDaily === true) { f.day = ''; feastState.init(r); done.push('đã làm mới lượt dùng tiệc hôm nay'); }
+  if (b.clearGifts === true) { f.gifts = []; done.push('đã xóa lì xì chưa nhận'); }
+  if (!done.length) throw new AdminError('Không có thay đổi nào.');
+  return 'Yến tiệc: ' + done.join(', ') + '.';
+}
+
 const ACTIONS = {
   basic: { run: basic, live: true },
+  amulet: { run: amulet, live: true },
+  feast: { run: feast, live: true },
   'points-reset': { run: resetPoints, live: true },
   points: { run: setPoints, live: true },
   'item-add': { run: addItem, live: true },
@@ -677,6 +712,6 @@ const ACTIONS = {
 };
 
 module.exports = {
-  ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems, kungfuSummary,
+  ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems, kungfuSummary, amuletSummary,
   POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets,
 };
