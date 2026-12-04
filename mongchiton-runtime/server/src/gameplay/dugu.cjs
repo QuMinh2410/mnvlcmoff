@@ -8,7 +8,18 @@
 const data = require("../../../resolved-data/client-data/kungfu.json");
 const props = data.props || {};
 const special = data.special || {};
-const items = data.items || [];
+// The seven kungfu.json items (all three tabs). The table gives id, name and icon; the rest is the
+// shape the original mall gives the three of them it sells (1231, 2042, 9408): a stackable
+// material (kind 1, stack 99999, flags 11). inventory.cjs splices these into its catalog, and the
+// mall's own rows win where both exist.
+const items = (data.items || []).map((it) => ({
+  kind: 1,
+  stack: 99999,
+  flags: 11,
+  limitGrade: 0,
+  iconBig: it.icon,
+  ...it,
+}));
 // Nine chiêu, ids 1..9, in client order.
 const rows = (data.dugu || []).slice().sort((a, b) => a.id - b.id);
 
@@ -70,7 +81,8 @@ function add(r) {
   return sum;
 }
 const itemName = (id) => items.find((it) => it.id === id)?.name || "vật phẩm";
-const bag = (r) => (r.inventory?.slots || []).filter((it) => (it.slot || 0) < 100);
+// Bag slots only (slot >= 100); worn gear sits below 100, as in inventory.cjs and weapon.cjs.
+const bag = (r) => (r.inventory?.slots || []).filter((it) => (it.slot || 0) >= 100);
 const count = (r, id) =>
   id ? bag(r).reduce((n, it) => (it.id === id ? n + (it.count || 0) : n), 0) : 0;
 

@@ -26,6 +26,8 @@ const registerPage = path.join(__dirname, "../public/dang-ky.html");
 // The original portal's "Đăng ký" button points at the publisher's site; serve ours instead.
 const { encodeLiteral } = require("./auth/client-strings.cjs");
 const REGISTER_LINK = [encodeLiteral("https://id.tpl.vn/register?utm_source=MCT"), encodeLiteral("/dang-ky/")];
+// Exact-string patches applied to mirrored client files at serve time (CLIENT_PATCHES=0 disables).
+const clientPatches = require("./client-patches.cjs").createPatcher();
 // Public origin of this request (behind nginx: Host + X-Forwarded-Proto). The client only
 // accepts absolute URLs for the portal and game page links.
 function publicOrigin(req) {
@@ -258,17 +260,28 @@ const server = http.createServer(async (req, res) => {
       ".svg": "image/svg+xml",
       ".webmanifest": "application/manifest+json",
     };
-    if ([".html", ".js", ".css", ".json"].includes(ext))
-      data = Buffer.from(
-        data
-          .toString()
-          .replaceAll("https://cdn-mct.tepaylink.vn/h5", "/cdn")
-          .replaceAll("https://h5.mongchiton.vn", "")
-          .replaceAll(REGISTER_LINK[0], REGISTER_LINK[1]),
-      );
-    res.writeHead(200, {
-      "Content-Type": mime[ext] || "application/octet-stream",
-    });
+    let etag = null;
+    if ([".html", ".js", ".css", ".json"].includes(ext)) {
+      let text = data
+        .toString()
+        .replaceAll("https://cdn-mct.tepaylink.vn/h5", "/cdn")
+        .replaceAll("https://h5.mongchiton.vn", "")
+        .replaceAll(REGISTER_LINK[0], REGISTER_LINK[1]);
+      if (file.startsWith(CDN + path.sep))
+        ({ text, etag } = clientPatches.apply(path.relative(CDN, file).split(path.sep).join("/"), text));
+      data = Buffer.from(text);
+    }
+    // A patched file must never be served from a cache that holds the unpatched copy (or an older
+    // patch set): revalidate every time, against an ETag of the patched bytes.
+    const headers = { "Content-Type": mime[ext] || "application/octet-stream" };
+    if (etag) {
+      Object.assign(headers, { "Cache-Control": "no-cache", ETag: etag });
+      if (req.headers["if-none-match"] === etag) {
+        res.writeHead(304, headers);
+        return res.end();
+      }
+    }
+    res.writeHead(200, headers);
     res.end(data);
   } catch (e) {
     console.error(e);
@@ -344,7 +357,7 @@ const admin = require("./admin/http.cjs")({
     gameplay.tasks.sync(ws);
     gameplay.guild.login(ws);
     gameplay.jump.state(ws);                             // Ấn Lăng Ba and the jump pool
-    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
       gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
       gameplay.arena, gameplay.huashan]) m.login(ws);
     const look = w => { w.u32(r.id); appearance.write(w, r); };
@@ -515,11 +528,12 @@ wss.on("connection", (ws) => {
           gameplay.meridian.login(ws);
           gameplay.mounts.login(ws);
           gameplay.tasks.login(ws);
+          gameplay.unlocks.login(ws);
           titles.ready(ws);
           gameplay.social.login(ws);
           gameplay.guild.login(ws);
           // Systems read out of the original client; each answers the panel's "request" op.
-          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
             gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
             gameplay.arena, gameplay.huashan]) m.login(ws);
           gameplay.pvp.login(ws);

@@ -5,7 +5,7 @@ const definitions = require("../../data/skills.json");
 const { requiredExp, reward } = require("./progression.cjs");
 const itemBuffRules = require("./item-buffs.cjs");
 const DUMMY_MAX_HP = 2_000_000_000;
-const { passiveStats, drainAmount } = require("../combat/skill-stats.cjs");
+const { passiveStats, drainAmount, level: skillLevel } = require("../combat/skill-stats.cjs");
 const byId = new Map(definitions.map((d) => [d.id, d]));
 module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, landing = () => null, trainingDummy = !scenes.size }) {
   const dummies = new Map();
@@ -124,7 +124,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     self,
     sheet,
     // Items that open a panel or grant a weapon, tried before the generic buff rules.
-    useMount:(ws,item)=>mounts.use(ws,item)||tuteng.use(ws,item)||weapon.use(ws,item),
+    useMount:(ws,item)=>mounts.use(ws,item)||tuteng.use(ws,item)||weapon.use(ws,item)||dck.use(ws,item),
     useBuff: (ws,item,def,desc,count,notice) => require('../movement/jump-appearance.cjs').use(ws,item,count,{notify:notice,save,changed:syncJumpAppearance}) || itemBuffs.use(ws,item,def,desc,count,notice),
     transfer,
     resources,
@@ -159,6 +159,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const roleById = id => roles().find(r => r.id === id);
   const weapon = require("./weapon.cjs")({send,save,inventory,world,roleById,onChange:refreshAll});
   const dugu = require("./dugu.cjs")({send,save,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
+  // The other two tabs of the Công pháp panel; both grant skills, so 211/1212 follow a change.
+  const dck = require("./dck.cjs")({send,save,onChange:refreshAll,onSkills:ws=>state(ws)});
+  const gl18 = require("./gl18.cjs")({send,save,onChange:refreshAll,onSkills:ws=>state(ws)});
   const dantian = require("./dantian.cjs")({send,save,onChange:refreshAll,
     learnSkill:(ws,id)=>{const r=ws.role;r.known[id] ||= {level:1,slot:0};state(ws);}});
   const jingjie = require("./jingjie.cjs")({send,save,onChange:refreshAll});
@@ -203,6 +206,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     // weapon spends r.zhenqi, so it has to see the meridian state first.
     weapon.init(r);
     dugu.init(r);
+    dck.init(r);
+    gl18.init(r);
     dantian.init(r);
     jingjie.init(r);
     r.points ||= [0, 0, 0, 0];
@@ -227,9 +232,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const passive = passiveStats(r);
     passive.mp+=pet[1];passive.pp+=pet[2];passive.crit+=pet[5];passive.dodge+=pet[6];
     const meridianAdd = status(r,58004) ? Array(7).fill(0) : meridian.add(r);
-    // Độc Cô, Đan Điền and Cảnh giới use the same [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add;
-    // Binh khí reports the equipped bow/flute lines in its own named shape.
-    const systems = [dugu.add(r), dantian.add(r), jingjie.add(r)]
+    // Công pháp (Dịch Cân Kinh, Độc Cô, Giáng Long), Đan Điền and Cảnh giới use the same
+    // [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add; Binh khí reports the equipped bow/flute
+    // lines in its own named shape.
+    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r)]
       .reduce((sum, add) => sum.map((v, i) => v + (add[i] || 0)), Array(7).fill(0));
     const bk = weapon.bonuses(r);
     gear.hp += bk.hp; gear.atk += bk.atk; gear.def += bk.def;
@@ -303,11 +309,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (rule.kind === "heal")
       r.combat.hp = Math.min(
         stats(r).hp,
-        currentHp(r) + Math.max(1, Math.floor(stats(r).hp * Math.min(1,(r.known[skill]?.level||0)*(p.max_hp_ratio_per_level||0)))),
+        currentHp(r) + Math.max(1, Math.floor(stats(r).hp * Math.min(1,skillLevel(r,skill)*(p.max_hp_ratio_per_level||0)))),
       );
     else {
       if(skill===58002)r.combat.hp=currentHp(r);
-      const duration=p.duration_ms || Math.min(p.max_duration_ms||120000,(p.duration_per_level_ms||1000)*(r.known[skill]?.level||1));
+      const duration=p.duration_ms || Math.min(p.max_duration_ms||120000,(p.duration_per_level_ms||1000)*(skillLevel(r,skill)||1));
       r.combat.buffs[skill] = { until: now + duration };
       if (ws.entity)
         effects.apply(ws.entity, {
@@ -513,7 +519,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     // either order works; both return false for the other's system.
     if (dantian.handle(ws, id, b)) return true;
     if (jingjie.handle(ws, id, b)) return true;
-    if (dugu.handle(ws, id, b)) return true;
+    if (dugu.handle(ws, id, b) || dck.handle(ws, id, b) || gl18.handle(ws, id, b)) return true;
     if (weapon.handle(ws, id, b)) return true;
     if (tuteng.handle(ws, id, b)) return true;
     if (prestige.handle(ws, id, b)) return true;
@@ -650,21 +656,24 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       const viewers=new Set([ws]);
       for(const victim of victims)for(const peer of world.observers(victim.entity))viewers.add(peer);
       for(const peer of viewers)send(peer,214,w=>{w.u32(r.id).i32(skill).u8(victims.length);for(const victim of victims)w.u32(victim.id).u16(200)});
+      // Giáng Long tổ hợp: the skills in its open slots ride a cast of the learned chưởng.
+      const mix=gl18.mix(r,skill),drains=skill===52001||mix.includes(52001);
+      const procDef=mix.includes(53010)?{...def,party:r.party,showOrder:2}:def;
       for(const d of victims){
       const utility = runtime.direct(r,d.entity,skill);
       if(utility && ![53019,53021,53023,53025].includes(skill))continue;
-      let damage = Math.floor((stats(r).atk + k.level * 10)*runtime.beforeHit(r,d.entity,def));
+      let damage = Math.floor((stats(r).atk + skillLevel(r,skill) * 10)*runtime.beforeHit(r,d.entity,def)*runtime.mix(r,d.entity,mix));
       if(d.player){const removed=pvp.hit(ws,d.player,damage,skill);
-        if(skill===52001){r.combat.hp=Math.min(stats(r).hp,currentHp(r)+drainAmount(r,d.player.role,removed));self(ws);}
+        if(drains){r.combat.hp=Math.min(stats(r).hp,currentHp(r)+drainAmount(r,d.player.role,removed));self(ws);}
         if(currentHp(d.player.role)>0&&removed){if(runtime.onHit(r,d.entity,def))pvp.hit(ws,d.player,damage,skill);
-          const proc=acupoint({caster:r,target:d.entity,skill:def,definitions:byId});
+          const proc=acupoint({caster:r,target:d.entity,skill:procDef,definitions:byId});
           if(proc&&currentHp(d.player.role)>0){effects.apply(d.entity,proc);broadcast(d,216,w=>w.u32(d.id).i32(53010));}}
         continue;}
       damage = combo.damage(ws,d,damage);
       monsterAI.engage(d,ws);
       const removedHp = Math.min(d.hp, damage);
       d.hp = Math.max(0, d.hp - damage);
-      if (skill === 52001) {
+      if (drains) {
         r.combat.hp = Math.min(
           stats(r).hp,
           currentHp(r) + drainAmount(r, d.entity.peer?.role, removedHp),
@@ -681,7 +690,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         const proc = acupoint({
           caster: r,
           target: d.entity,
-          skill: def,
+          skill: procDef,
           definitions: byId,
         });
         if (proc && d.hp>0) {
@@ -696,6 +705,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     }
     return false;
   }
+  // Quest-gated features reported open; see docs/FEATURE-UNLOCKS.md.
+  const unlocks = require("./unlocks.cjs")({send,weapon});
   function tick(ws) {
     economy.tick(ws);
     if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);}
@@ -705,6 +716,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const actors=dummies.get(where(ws));
     if(actors)monsterAI.tick(where(ws),actors);
     social.tick(ws);
+    unlocks.tick(ws);
     combo.tick(ws);
     const langba=require('../movement/jump-appearance.cjs').flags(ws.role);
     if(ws.lastJumpAppearance!==langba)syncJumpAppearance(ws);
@@ -743,11 +755,12 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     mounts,
     tasks,
     meridian,
-    weapon, dugu, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan,
+    weapon, dugu, dck, gl18, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan,
     economy,
     instances, activity,
     resources,
     runtime, movementSpeed, jump,
     drops,
+    unlocks,
   };
 };

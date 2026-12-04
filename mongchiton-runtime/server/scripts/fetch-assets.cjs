@@ -273,7 +273,8 @@ function artImages(file, index) {
     for (let f = 2; f <= (im.frames || 1); f++) add('art', `${base}${key}@${f}.png`);
     for (const st of im.states || []) if (st !== 'up') add('art', `${base}${key}@${encodeURIComponent(st)}.png`);
     const ticks = im.live && im.live.ticks;
-    if (ticks > 1 && ticks <= 120 && !(im.frames > 1)) for (let t = 0; t < ticks; t++) add('art', `${base}${key}@t${t}.png`);
+    // Live sprites also have @t<tick> files when they have @<frame> ones (e.g. mc/gugu9jian/3.swf/0@t5.png).
+    if (ticks > 1 && ticks <= 120) for (let t = 0; t < ticks; t++) add('art', `${base}${key}@t${t}.png`);
   }
 }
 

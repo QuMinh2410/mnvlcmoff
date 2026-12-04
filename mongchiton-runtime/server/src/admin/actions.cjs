@@ -9,6 +9,10 @@ const growth = require('../gameplay/mount-growth.cjs');
 const meridianState = require('../gameplay/meridian.cjs');
 const meridianCfg = require('../../data/meridian.json');
 const tasksState = require('../gameplay/tasks.cjs');
+const dckState = require('../gameplay/dck.cjs');
+const duguState = require('../gameplay/dugu.cjs');
+const gl18State = require('../gameplay/gl18.cjs');
+const kungfuTable = require('../../../resolved-data/client-data/kungfu.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
 const { definitions: titleDefinitions } = require('../gameplay/titles.cjs');
 const skills = require('../../data/skills.json');
@@ -521,11 +525,55 @@ function meridian(r, b) {
 
 // Rèn luyện: the Dịch Cân Kinh stance. Only this field of the training system is read by gameplay
 // (skill 90001 Dịch Cân Hoạt Huyết), and only the stances with observed durations are accepted.
+// The stance is the Dịch Cân Kinh thức count (dck.cjs keeps the two in step), so this sets that.
 function training(r, b) {
-  if (b.stance === 0) { delete r.training?.dichCanKinhStance; return 'Đã xóa thức Dịch Cân Kinh.'; }
+  if (b.stance === 0) { dckState.set(r, { grade: 0 }); return 'Đã xóa thức Dịch Cân Kinh.'; }
   const stance = int(b.stance, TRAINING_STANCES[0], TRAINING_STANCES.at(-1), 'Thức Dịch Cân Kinh');
-  r.training = { ...r.training, dichCanKinhStance: stance };
+  dckState.set(r, { grade: stance });
   return `Thức Dịch Cân Kinh → ${stance} (Dịch Cân Hoạt Huyết miễn nhiễm Miên Cốt Đại Pháp).`;
+}
+
+// Công pháp: the three tabs' learned thức/chiêu and their bars. Each module clamps the bar to the
+// next row's luckyMax and grants or takes back the skills the new count gives.
+const KUNGFU = {
+  dck: { name: 'Dịch Cân Kinh', max: dckState.rows.length, set: dckState.set },
+  dugu: { name: 'Độc Cô Cửu Kiếm', max: duguState.rows.length },
+  gl18: { name: 'Giáng Long Thập Bát Chưởng', max: gl18State.TOP, set: gl18State.set },
+};
+function kungfu(r, b) {
+  const sys = KUNGFU[b.system];
+  if (!sys) throw new AdminError('Không có công pháp này.');
+  const grade = int(b.grade, 0, sys.max, `Số thức ${sys.name}`);
+  const lucky = b.lucky === undefined ? undefined : int(b.lucky, 0, 1e6, 'Điểm chúc phúc');
+  if (b.system === 'dugu') {
+    const d = duguState.init(r);
+    d.grade = grade;
+    d.lucky = Math.min(lucky ?? d.lucky, duguState.rows.find(v => v.id === grade + 1)?.luckyMax || 0);
+    if (b.hidden === true && grade < sys.max) throw new AdminError('Thuộc tính ẩn cần đủ chín thức Độc Cô Cửu Kiếm.');
+    if (grade < sys.max || b.hidden === false) { d.hidden = false; d.hiddenPoints = [0, 0, 0, 0]; }
+    if (grade < sys.max) d.aura = false;
+    if (b.hidden === true && !d.hidden) {
+      // Same roll as the in-game activation: props.duguHiddenPoints spread over the four attributes.
+      d.hiddenPoints = [0, 0, 0, 0];
+      for (let i = 0; i < kungfuTable.props.duguHiddenPoints; i++) d.hiddenPoints[Math.floor(Math.random() * 4)]++;
+      d.hidden = true;
+    }
+  } else {
+    const jiyuan = b.jiyuan === undefined ? undefined : int(b.jiyuan, 0, kungfuTable.props.dckJiyuanMax, 'Điểm cơ duyên');
+    sys.set(r, { grade, lucky, jiyuan });
+  }
+  return `${sys.name} → ${grade} / ${sys.max} thức.`;
+}
+function kungfuSummary(r) {
+  const d = dckState.init(r), u = duguState.init(r), g = gl18State.init(r);
+  return {
+    dck: { grade: d.grade, max: dckState.rows.length, lucky: d.lucky, jiyuan: d.jiyuan, jiyuanMax: kungfuTable.props.dckJiyuanMax },
+    dugu: { grade: u.grade, max: duguState.rows.length, lucky: u.lucky, hidden: u.hidden === true },
+    gl18: {
+      grade: g.grade, max: gl18State.TOP, lucky: g.lucky,
+      mix: g.mix.map(id => (id ? skillById.get(id)?.name || `#${id}` : '')),
+    },
+  };
 }
 
 function addMount(r, b) {
@@ -612,6 +660,7 @@ const ACTIONS = {
   skills: { run: setSkills, live: true },
   meridian: { run: meridian, live: true },
   training: { run: training, live: true },
+  kungfu: { run: kungfu, live: true },
   appearance: { run: appearance, live: true },
   task: { run: task, live: true },
   guild: { run: guild, live: true },
@@ -628,6 +677,6 @@ const ACTIONS = {
 };
 
 module.exports = {
-  ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems,
+  ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems, kungfuSummary,
   POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets,
 };
