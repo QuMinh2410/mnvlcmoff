@@ -193,7 +193,7 @@ const server = http.createServer(async (req, res) => {
       if (p.endsWith("/random-name"))
         return json({ ok: true, name: "Thiếu Hiệp" + db.next });
       if (p.endsWith("/role/create")) {
-        const role = createRole({ account: a || "local", name: b.name, party: b.party, head: b.head });
+        const role = createRole({ account: a || "local", name: b.name, party: b.party, head: b.head, sex: b.sex });
         save();
         await checkpoint.flush();
         return json({
