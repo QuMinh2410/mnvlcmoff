@@ -15,12 +15,15 @@ test('without the licensed directory the quest catalog is the original one',()=>
 });
 
 test('the volamcm layer adds quests under the original ones and drops broken chains',()=>{
+ // The base catalog is whatever server/data/tasks.json ships (the original 4010 plus the authored
+ // local story chain and dailies); the licensed layer appends its own ids beneath all of them.
+ const baseIds=require('../data/tasks.json').map(d=>d.id);
  const defs=withLayer(FIXTURE,()=>tasks.loadCatalog());
- assert.deepEqual(defs.map(d=>d.id),[4010,880001,880002]);
+ assert.deepEqual(defs.map(d=>d.id),[...baseIds,880001,880002]);
  assert.equal(defs[0].name,'Tỉnh Mộng','original 4010 wins the id');
  assert.doesNotThrow(()=>tasks.validate(defs));
  const t=withLayer(FIXTURE,()=>tasks({send(){},save(){},scenes:new Map(),reward(){},onChange(){},inventory:{grant:()=>false,snapshot(){}}}));
- assert.deepEqual(t.definitions.map(d=>d.id),[4010,880001,880002]);
+ assert.deepEqual(t.definitions.map(d=>d.id),[...baseIds,880001,880002]);
 });
 
 test('the quest importer converts resolvable quests and refuses unresolved ones with reasons',()=>{
