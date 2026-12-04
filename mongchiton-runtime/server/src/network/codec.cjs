@@ -71,6 +71,7 @@ function validate(id, b) {
     700: 7, 707: 7, 708: 4,                          // Đồ Đằng khắc thuộc tính
     2160: 6, 2161: 6,                                // Danh vọng
     880: 4, 882: 0, 884: 4, 885: 8, 887: 9, 889: 0, 893: 5, 897: 4, // Kết hôn (891/895 vary)
+    650: 4, 651: 10, 652: 5, 654: 4, 655: 4, 657: 1, 658: 0, 950: 0, 951: 3, // Phó bản, Hoạt động
   };
   if (systemSizes[id] !== undefined && b.length !== systemSizes[id]) throw Error("packet length");
   // Binh khí bodies depend on the leading op byte, so one size per packet will not do. Unknown ops

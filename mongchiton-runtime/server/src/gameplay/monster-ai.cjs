@@ -14,6 +14,7 @@ module.exports=({world,collision,effects,send,alive,hurt,random=Math.random})=>{
   world.move(d.entity,p.x,p.y);d.x=p.x;d.y=p.y;
   return true;
  }
+ // `scene` is the world place key: a scene ID, or a private dungeon copy's key.
  return {tick(scene,actors,now=Date.now()){
   if(now-(last.get(scene)||0)<200)return;last.set(scene,now);
   const players=[...(world.instances.get(scene)?.entities.values()||[])].filter(e=>e.peer&&e.peer.ready&&alive(e.peer));
@@ -29,7 +30,7 @@ module.exports=({world,collision,effects,send,alive,hurt,random=Math.random})=>{
    if(!target){ai.target=0;if(distance(d,home)>5){step(d,home);continue;}}
    if(target){
     if(distance(d,target)>1){step(d,target);continue;}
-    if(!collision.canStep(scene,d.x,d.y,target.x,target.y)||now<ai.attack)continue;
+    if(!collision.canStep(d.entity.scene,d.x,d.y,target.x,target.y)||now<ai.attack)continue;
     ai.attack=now+1600;
     for(const ws of world.observers(d.entity))send(ws,214,w=>w.u32(d.id).i32(50000).u8(1).u32(target.id).u16(200));
     hurt(target.peer,d);continue;
@@ -39,5 +40,5 @@ module.exports=({world,collision,effects,send,alive,hurt,random=Math.random})=>{
     ai.next=now+800+random()*1800;
    }else if(!step(d,ai.goal)){ai.goal=null;ai.next=now+1200;}
   }
- },engage(d,ws){if(d.cfgId&&![2456,2457].includes(d.cfgId)){d.ai ||= {next:0,attack:0,goal:null};d.ai.target=ws.role.id;}}};
+ },forget(place){last.delete(place);},engage(d,ws){if(d.cfgId&&![2456,2457].includes(d.cfgId)){d.ai ||= {next:0,attack:0,goal:null};d.ai.target=ws.role.id;}}};
 };

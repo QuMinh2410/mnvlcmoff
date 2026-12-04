@@ -9,6 +9,8 @@ const { passiveStats, drainAmount } = require("../combat/skill-stats.cjs");
 const byId = new Map(definitions.map((d) => [d.id, d]));
 module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, landing = () => null, trainingDummy = !scenes.size }) {
   const dummies = new Map();
+  // Monsters are kept per world place: the scene ID, or a private dungeon copy (instances.cjs).
+  const where = ws => ws.place?.scene === ws.role.scene ? ws.place.key : ws.role.scene;
   const combo = require("./pve-combo.cjs").createCombo({send,changed:ws=>{
     if(ws.entity)for(const peer of world.observers(ws.entity))
       send(peer,116,w=>{w.u32(ws.role.id);require('./appearance.cjs').write(w,ws.role);});
@@ -74,6 +76,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         save();
       }
     }
+    activity.killed(d,killer);
+    if(d.dungeon!==undefined){instances.killed(d);return;}
     const timer=setTimeout(()=>{
       // The client removes monster corpses after 3 seconds. S115 only revives
       // an entity still in its cache, so respawn needs a full AOI leave/enter.
@@ -88,7 +92,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     save,
     definitions,
     targets: (ws) => {
-      return [...(dummies.get(ws.role.scene)?.values() || [])].filter(d =>
+      return [...(dummies.get(where(ws))?.values() || [])].filter(d =>
         !d.respawning && (!ws.entity?.visible || ws.entity.visible.has(d.entity)));
     },
     cast: (ws, id, b) => {const ok=handle(ws,id,b);const skill=ws.role.autoConfig?.mountSkill;if(id===200&&skill>0){const packet=Buffer.alloc(4);packet.writeInt32BE(skill);mounts.handle(ws,2080,packet);}return ok;},
@@ -132,7 +136,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   });
   const mounts = require("./mounts.cjs")({send,save,world,speed:movementSpeed,
     inventory,combat:require("./mount-combat.cjs")({send,world,stats,
-      targets:ws=>dummies.get(ws.role.scene)?.values()||[],
+      targets:ws=>dummies.get(where(ws))?.values()||[],
       canAct:ws=>ws.ready&&!jump.flying(ws)&&!effects.blocked(ws.entity)&&currentHp(ws.role)>0,
       heal:(ws,id,n)=>{if(id===55001){if(!inventory.grant(ws.role,900025,1)){notice(ws,'Túi đầy, không thể nhận sữa ngựa.');return;}inventory.snapshot(ws);}else if(id===55006)ws.role.combat.mp=Math.min(stats(ws.role).mp,mana(ws)+n);else if(id===55007)ws.role.combat.pp=Math.min(stats(ws.role).pp,jump.pp(ws)+n);else ws.role.combat.hp=Math.min(stats(ws.role).hp,currentHp(ws.role)+n);resources(ws);self(ws);save();},
       hurt:(ws,d,id,n)=>{monsterAI.engage(d,ws);n=Math.min(combo.damage(ws,d,n),d.hp);d.hp-=n;broadcast(d,109,w=>w.u32(ws.role.id).u32(d.id).i32(d.hp).i32(n).u8(0).i32(id));broadcast(d,110,w=>w.u32(d.id).i32(d.hp).i32(d.maxHp));if(d.hp===0)killed(d,ws.role.id);save();}
@@ -170,6 +174,12 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       self(ws);resources(ws);save();},
     maxHp:ws=>stats(ws.role).hp,
     grant:(r,id,n)=>inventory.grant(r,id,n)});
+  const instances = require("./instances.cjs")({send,clients,save,world,scenes,collision,
+    team:ws=>social.team(ws),actors:key=>dummies.get(key),alive:ws=>currentHp(ws.role)>0,
+    stop:ws=>{meditation.stop(ws);auto.stop(ws);jump.stop(ws);},
+    reward:(r,exp,copper)=>reward(r,exp,copper),
+    drop:key=>{for(const d of dummies.get(key)?.values()||[]){effects.clear(d.entity);world.remove(d.entity);}dummies.delete(key);monsterAI.forget(key);}});
+  const activity = require("./activity.cjs")({send,clients,collision,actors:key=>dummies.get(key)});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -449,13 +459,14 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     for (const ws of world.observers(d.entity)) send(ws, id, fn);
   }
   function dummy(ws) {
-    const r = ws.role;
-    if (dummies.has(r.scene)) return;
+    const r = ws.role, place = where(ws);
+    if (dummies.has(place)) return;
     const actors = new Map();
-    dummies.set(r.scene, actors);
+    dummies.set(place, actors);
     function spawn(d) {
       d.spawnX = d.x; d.spawnY = d.y; d.hp = d.maxHp;
-      d.entity = { id: d.id, actor: d, scene: r.scene, x: d.x, y: d.y,
+      if (place !== r.scene) d.dungeon = place;
+      d.entity = { id: d.id, actor: d, scene: r.scene, place, x: d.x, y: d.y,
         write: w => w.u32(d.id).u8(3).str(d.name).i32(d.cfgId || 0).i32(d.model || 143)
           .u8(0).u16(d.level ?? 1).i16(d.x).i16(d.y).u8(d.direction || 0)
           .i32(d.hp).i32(d.maxHp).u8(d.hp <= 0 ? 1 : 0).u8(0).u16(0) };
@@ -483,6 +494,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if(id===819){jump.handle(ws,b);return true;}
     if ((id === 200 || id === 6) && jump.flying(ws))return true;
     if ((id === 200 || id === 6) && (effects.blocked(ws.entity) || (id===200 && b.readInt32BE()!==50000 && status(r,52002)))) return true;
+    if (instances.handle(ws, id, b) || activity.handle(ws, id, b)) return true;
     if (tasks.handle(ws, id, b)) return true;
     if (mounts.handle(ws, id, b)) return true;
     if (meridian.handle(ws, id, b)) return true;
@@ -569,7 +581,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       let skill = id === 200 ? b.readInt32BE() : 50000,
         target = b.readUInt32BE(id === 200 ? 4 : 0),
         k = r.known[skill],
-        d = dummies.get(r.scene)?.get(target) || (target === 0 ? [...(dummies.get(r.scene)?.values() || [])].filter(actor => actor.hp > 0).sort((a,b) => Math.hypot(a.x-r.x,a.y-r.y)-Math.hypot(b.x-r.x,b.y-r.y))[0] : undefined),
+        d = dummies.get(where(ws))?.get(target) || (target === 0 ? [...(dummies.get(where(ws))?.values() || [])].filter(actor => actor.hp > 0).sort((a,b) => Math.hypot(a.x-r.x,a.y-r.y)-Math.hypot(b.x-r.x,b.y-r.y))[0] : undefined),
         def = byId.get(skill);
       if(d)ws.mountTarget=d.id;
       if(skill===90001 && learned(r,def)) {
@@ -599,7 +611,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         notice(ws, "Mục tiêu ở quá xa.");
         return true;
       }
-      const victims=selectTargets(r,d,def,dummies.get(r.scene)?.values()||[]);
+      const victims=selectTargets(r,d,def,dummies.get(where(ws))?.values()||[]);
       if(!victims.length){notice(ws,"Không có mục tiêu trong phạm vi chiêu.");return true}
       const now = Date.now();
       if (
@@ -666,9 +678,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   }
   function tick(ws) {
     if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);}
+    instances.tick(ws);
     if (!ws.role || !ws.ready) return;
-    const actors=dummies.get(ws.role.scene);
-    if(actors)monsterAI.tick(ws.role.scene,actors);
+    const actors=dummies.get(where(ws));
+    if(actors)monsterAI.tick(where(ws),actors);
     social.tick(ws);
     combo.tick(ws);
     const langba=require('../movement/jump-appearance.cjs').flags(ws.role);
@@ -708,6 +721,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     tasks,
     meridian,
     weapon, dugu, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan,
+    instances, activity,
     resources,
     runtime, movementSpeed, jump,
   };
