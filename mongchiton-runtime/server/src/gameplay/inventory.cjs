@@ -17,6 +17,11 @@ const localDefs = [...gear,...vipGear,
   { id: 900013, name: 'Bùa Mở Rương (local miễn phí)', icon: 4003, drugType: 0, value: 0 },
   { id: 900001, name: 'Kim Sang Dược (local)', icon: 4003, drugType: 16, value: 300, buyPrice: 100, salePrice: 20 },
   { id: 900002, name: 'Nội Lực Đan (local)', icon: 4003, drugType: 17, value: 150, buyPrice: 80, salePrice: 16 },
+  // Bang Chủ Lệnh: guild.cjs requires it in the bag to found a guild, but no captured record defines it.
+  // The name is the client's own (the guild panel's token list); the icon is inferred from the lệnh-bài
+  // family (2031-2034 use small 3887-3890, big 3891-3894; Bang Chủ Lệnh's own icon was never captured);
+  // stack, flags and the general-store price are local.
+  { id: 1209, name: 'Bang Chủ Lệnh', icon: 3890, iconBig: 3894, kind: 1, stack: 99, flags: 11, drugType: 0, value: 0, buyPrice: 100000, salePrice: 0 },
 ];
 const originalIds = new Set(originalMall.items.map(d=>d.id));
 const mountItems=require('../../../resolved-data/mount-items.json');
