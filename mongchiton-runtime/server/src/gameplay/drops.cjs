@@ -38,8 +38,18 @@ const excluded = new Set(rules.excludeCfgIds);
 
 module.exports = function drops({ send, world, save, collision, notice, changed = () => {},
   members = ws => [ws.role.id], random = Math.random, now = Date.now,
-  itemDefs = require('./inventory.cjs').itemDefinitions, grant }) {
+  itemDefs = require('./inventory.cjs').itemDefinitions, grant, questDrops = [] }) {
   const defs = new Map(itemDefs.map(d => [d.id, d]));
+  // Publisher quest drops (resolved-data/publisher/quest-drops.json, wired in gameplay.cjs): a monster
+  // cfgId on a scene drops a specific quest item. It reuses this pipeline — the item spawns as a normal
+  // ground drop on the kill and is picked up through the same C270 path, so no parallel path is added.
+  // A cfgId with no spawn simply never fires. Items absent from the catalog are skipped.
+  const questByScene = new Map();           // scene -> Map(cfgId -> [itemId,...])
+  for (const q of questDrops) {
+    if (!defs.has(q.item)) continue;
+    let m = questByScene.get(q.sceneId); if (!m) questByScene.set(q.sceneId, m = new Map());
+    (m.get(q.cfgId) || m.set(q.cfgId, []).get(q.cfgId)).push(q.item);
+  }
   const ground = new Map();
   let nextId = FIRST_ID, lastSweep = 0;
   const distance = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
@@ -144,9 +154,13 @@ module.exports = function drops({ send, world, save, collision, notice, changed 
   function killed(ws, d) {
     if (!ws?.role || !d?.entity || !d.exp || excluded.has(d.cfgId) || d.id === 500001) return [];
     sweep();
+    const scene = d.entity.scene, place = d.entity.place ?? scene;
     const list = roll(d, ws.role);
+    // Publisher quest items this monster drops on this scene (guaranteed), added to the rolled loot.
+    for (const itemId of questByScene.get(scene)?.get(d.cfgId) || [])
+      list.push({ itemId, count: 1, quality: defs.get(itemId)?.quality || 1, rare: false, category: 'task' });
     if (!list.length) return [];
-    const owners = members(ws), scene = d.entity.scene, place = d.entity.place ?? scene, spots = places(scene, d.x, d.y, list.length, place);
+    const owners = members(ws), spots = places(scene, d.x, d.y, list.length, place);
     return list.slice(0, spots.length).map((drop, i) => spawn(scene, spots[i], drop, owners, place));
   }
 

@@ -145,6 +145,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     resources,
     // Gear with a known model changes the S116 look (appearance.cjs gearLooks).
     look: ws => { const look = w => { w.u32(ws.role.id); require('./appearance.cjs').write(w, ws.role); }; if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look); else send(ws, 116, look); },
+    // Publisher-authoritative per-scene shop lists when the optional layer is present (docs/PUBLISHER-DATA.md).
+    publisherShops: require("../data/publisher.cjs").shops,
   });
   const meridian = require("./meridian.cjs")({
     send,
@@ -168,7 +170,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     onChange:ws=>{sheet(ws);self(ws);resources(ws);jump.state(ws);send(ws,614,w=>w.u16(movementSpeed(ws)));if(ws.entity)for(const peer of world.observers(ws.entity)){send(peer,116,w=>{w.u32(ws.role.id);require("./appearance.cjs").write(w,ws.role)});}}
   });
   const tasks = require("./tasks.cjs")({send,save,scenes,reward,inventory,onChange:ws=>{sheet(ws);self(ws);}});
-  const drops = require("./drops.cjs")({send,world,save,collision,notice,members:ws=>social.members(ws),grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);inventory.snapshot(ws);}});
+  const drops = require("./drops.cjs")({send,world,save,collision,notice,members:ws=>social.members(ws),grant:(r,id,n)=>inventory.grant(r,id,n),changed:ws=>{self(ws);inventory.snapshot(ws);},questDrops:require("../data/publisher.cjs").questDrops});
   // Systems read out of the original client; each one's protocol and provenance is in docs/PROTOCOL-*.md.
   const refreshAll = ws => { sheet(ws); self(ws); inventory.snapshot(ws); };
   const roleById = id => roles().find(r => r.id === id);

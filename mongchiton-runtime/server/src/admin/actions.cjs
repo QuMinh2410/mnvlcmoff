@@ -67,7 +67,10 @@ const wearable = d => d.kind === 2 && d.position >= 1 && d.position < CHAR_SLOTS
 const power = d => (d.attack || 0) + (d.defence || 0) + (d.hp || 0) + (d.crit || 0) + (d.dodge || 0);
 function bySlot(rows) {
   const best = new Map();
-  for (const d of rows) if (power(d) > power(best.get(d.position) ?? { })) best.set(d.position, d);
+  // One piece per slot, the strongest. Forge-based gear (e.g. publisher prestige equipment) can carry
+  // zero base power — its strength is in preset stars/opts — so keep the first seen for a slot and only
+  // replace it when a strictly stronger piece appears, rather than requiring power > 0.
+  for (const d of rows) { const prev = best.get(d.position); if (!prev || power(d) > power(prev)) best.set(d.position, d); }
   return [...best.values()].sort((a, b) => a.position - b.position);
 }
 const GEAR_SETS = [

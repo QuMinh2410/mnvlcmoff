@@ -37,8 +37,9 @@ test('the loader fills only what the catalog lacks, so original-items.json and t
   assert.equal(same.iconBig, 2270);
   const [unknown] = items.merge([{ id: 987654321, name: 'local' }]);
   assert.deepEqual(unknown, { id: 987654321, name: 'local' });
-  // The live catalog: every original-items.json row keeps its own values.
-  const defs = new Map(createInventory.itemDefinitions.map(d => [d.id, d]));
+  // The project catalog (before the optional publisher layer, which legitimately overrides these ids):
+  // every original-items.json row keeps its own values.
+  const defs = new Map(createInventory.coreDefinitions.map(d => [d.id, d]));
   for (const row of require('../data/original-items.json').items) {
     const d = defs.get(row.id);
     if (!d || d.name !== row.name) continue; // an id another source owns first
@@ -53,7 +54,13 @@ test('every icon and avatar the catalog references is in the mirror or a known C
     else assert.equal(avatarOk(file), true, file);
   }
   for (const d of createInventory.itemDefinitions) {
-    assert.ok(onDisk(`res/data/ico_jpg/icon_${d.icon}.jpg`), `${d.id} small icon ${d.icon}`);
+    // Present on disk, or a known CDN 404 (the publisher catalog references icons that genuinely 404).
+    if (d.icon) assert.ok(plainOk(`res/data/ico_jpg/icon_${d.icon}.jpg`), `${d.id} small icon ${d.icon}`);
+  }
+  // The client renders an item's avatar only through a kind-5 look (section 2 above), never the S240
+  // `model` field, so only the project's look-bearing items need the avatar file. (Publisher defs carry
+  // a model id as a definition field the mirror client does not draw.)
+  for (const d of createInventory.coreDefinitions) {
     if (d.model) assert.ok(avatarOk(`data/avatar/clothes/mid${d.model}.tse`), `${d.id} model ${d.model}`);
   }
   for (const m of doc.ground.money) assert.ok(onDisk(reseName(m.file)), `money pile ${m.file}`);
@@ -121,7 +128,9 @@ test('item records carry the catalog quality, and S1442 tells the client the def
   packets.length = 0;
   const b = Buffer.alloc(4); b.writeInt32BE(102301);
   inv.handle(ws, 269, b);
-  assert.match(packets.find(p => p.id === 249).b.toString('utf8'), /Trang bị cấp 40/);
+  // The description is the catalog def's text: the captured "(Trang bị cấp 40)" line, or — when the
+  // optional publisher layer overrides this id — its authoritative description.
+  assert.match(packets.find(p => p.id === 249).b.toString('utf8'), /Trang bị cấp 40|khảm/);
 });
 
 test('ground drops send the catalog ground model and quality', () => {
