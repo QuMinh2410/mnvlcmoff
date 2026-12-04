@@ -357,7 +357,7 @@ const admin = require("./admin/http.cjs")({
     gameplay.tasks.sync(ws);
     gameplay.guild.login(ws);
     gameplay.jump.state(ws);                             // Ấn Lăng Ba and the jump pool
-    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+    for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
       gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
       gameplay.arena, gameplay.huashan]) m.login(ws);
     const look = w => { w.u32(r.id); appearance.write(w, r); };
@@ -533,7 +533,7 @@ wss.on("connection", (ws) => {
           gameplay.social.login(ws);
           gameplay.guild.login(ws);
           // Systems read out of the original client; each answers the panel's "request" op.
-          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
+          for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
             gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
             gameplay.arena, gameplay.huashan]) m.login(ws);
           gameplay.pvp.login(ws);
