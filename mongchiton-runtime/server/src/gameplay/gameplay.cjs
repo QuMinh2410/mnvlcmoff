@@ -6,6 +6,7 @@ const { requiredExp, reward } = require("./progression.cjs");
 const itemBuffRules = require("./item-buffs.cjs");
 const DUMMY_MAX_HP = 2_000_000_000;
 const { passiveStats, drainAmount, level: skillLevel } = require("../combat/skill-stats.cjs");
+const combatPower = require("./combat-power.cjs");
 const byId = new Map(definitions.map((d) => [d.id, d]));
 module.exports = function gameplay({ send, clients, save, world, collision, roles = () => [...clients].map(p=>p.role).filter(Boolean), scenes = new Map(), transfer, landing = () => null, trainingDummy = !scenes.size, createRole = null }) {
   const dummies = new Map();
@@ -321,6 +322,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       dodge: Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3])*(status(r,53023)?.8:1)*(active(58002)?.75:1)),
     });
   }
+  // Lực chiến (combat power): a single rankable number from the same stats() the server computes,
+  // weighted by a LOCAL formula (combat-power.cjs). Used by the ranking "Lực chiến" board so the client
+  // shows the player's own power and other players' power (inspect). docs/PROTOCOL-LUC-CHIEN.md.
+  function power(r) { return combatPower.compute(r, stats(r)); }
   function resources(ws) {
     send(ws,212,w=>w.i32(mana(ws)).i32(stats(ws.role).mp));
     send(ws,822,w=>w.i32(jump.pp(ws)).i32(stats(ws.role).pp));
@@ -839,6 +844,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     instances, activity, flying,
     doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao,
     resources,
+    power,
     runtime, movementSpeed, jump,
     drops,
     unlocks,
