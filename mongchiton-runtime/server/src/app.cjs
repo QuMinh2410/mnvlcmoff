@@ -527,7 +527,8 @@ wss.on("connection", (ws) => {
           let channel = b[p++],
             text = str().slice(0, 300);
           for (const peer of clients)
-            if (peer.role?.scene === r.scene)
+            // Same world key, so a private dungeon copy does not hear the shared scene or other copies.
+            if (peer.role?.scene === r.scene && (peer.entity?.place ?? peer.role.scene) === (ws.entity?.place ?? r.scene))
               send(peer, 108, (w) =>
                 w.u8(channel).u32(r.id).str(r.name).str(text),
               );
