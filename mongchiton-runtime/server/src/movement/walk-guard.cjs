@@ -33,7 +33,7 @@ function route(b) {
   return tiles;
 }
 
-function createWalkGuard({ collision, send }) {
+function createWalkGuard({ collision, send, speedGuard }) {
   const key = (x, y) => x + "," + y;
   function trail(ws) {
     const r = ws.role, t = ws.walkTrail;
@@ -69,6 +69,8 @@ function createWalkGuard({ collision, send }) {
     let ok = known(ws, sx, sy);
     for (let i = 1; ok && i < tiles.length; i++) ok = canStep(grid, tiles[i - 1][0], tiles[i - 1][1], tiles[i][0], tiles[i][1]);
     if (!ok) { correct(ws); return null; }
+    // Timing/rate check (move-speed-guard.cjs): reject a route faster than the player's move speed.
+    if (speedGuard && !speedGuard.charge(ws, tiles)) { correct(ws); return null; }
     remember(ws, tiles);
     const end = tiles[tiles.length - 1];
     settle(ws, end[0], end[1]);

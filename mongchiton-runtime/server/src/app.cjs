@@ -333,7 +333,12 @@ const world = new World({
   leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
 });
 const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"),sceneMapLayerDirs);
-const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send });
+// Move-speed guard: bounds the walk rate to the player's server-known move speed (gameplay.movementSpeed,
+// read lazily so it sees mounts/slow). walk-guard repositions anything faster. docs/PROTOCOL-MOVE-SPEED.md.
+const speedGuard = require("./movement/move-speed-guard.cjs").createSpeedGuard({ speed: ws => gameplay.movementSpeed(ws) });
+const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send, speedGuard });
+// Dead-actor packet policy: while a player is dead, gameplay mutations are rejected. docs/PROTOCOL-DEAD-ACTOR.md.
+const deadPolicy = require("./gameplay/dead-policy.cjs")({ send });
 const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint, createRole });
 // Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
 function landingPoint(sceneId) {
@@ -356,7 +361,7 @@ function transferScene(ws,sceneId) {
 }
 const titles = require("./gameplay/titles.cjs")({send,roles:()=>db.roles,clients,save});
 const titleTimer=setInterval(()=>titles.sync(),2000);titleTimer.unref();
-const ranking = require("./gameplay/ranking.cjs")({send, roles:()=>db.roles, clients, writeItem:gameplay.inventory.writeItem});
+const ranking = require("./gameplay/ranking.cjs")({send, roles:()=>db.roles, clients, writeItem:gameplay.inventory.writeItem, power:r=>gameplay.power(r)});
 const appearance=require("./gameplay/appearance.cjs");
 let accounts;
 const admin = require("./admin/http.cjs")({
@@ -509,6 +514,8 @@ wss.on("connection", (ws) => {
         }
         if (titles.handle(ws, id, b)) continue;
         if (ranking(ws, id, b)) continue;
+        // A dead player may only read/panel/chat/revive: reject gameplay mutations centrally.
+        if (gameplay.death.dead(ws) && deadPolicy.blocks(id)) { deadPolicy.reject(ws, id); continue; }
         if (gameplay.handle(ws, id, b)) continue;
         // Local world travel costs 1 tpoint. Quote and charge use the same fee.
         if (id === 2040) {
