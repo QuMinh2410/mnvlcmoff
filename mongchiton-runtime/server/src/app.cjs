@@ -295,6 +295,7 @@ const world = new World({
   leave: (peer, entity) => send(peer, 104, w => w.u16(1).u32(entity.id)),
 });
 const collision = new (require("./map/collision.cjs").CollisionMaps)(scenes,path.join(ROOT,"resolved-data/map"));
+const walkGuard = require("./movement/walk-guard.cjs").createWalkGuard({ collision, send });
 const gameplay = require("./gameplay/gameplay.cjs")({ send, clients, save, world, collision, scenes, roles:()=>db.roles, trainingDummy: process.env.TRAINING_DUMMY === "1", transfer: transferScene, landing: landingPoint });
 // Walkable tile nearest the scene's first NPC (or its centre): where transfers and town revives land.
 function landingPoint(sceneId) {
@@ -355,6 +356,7 @@ const admin = require("./admin/http.cjs")({
 if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN ngắn hơn 16 ký tự: trang quản trị bị tắt");
 if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 bị bỏ qua khi có ADMIN_REMOTE=1: trang quản trị cần ADMIN_TOKEN");
 function writeEntity(w, r) {
+  const [hp, maxHp] = gameplay.pvp.vitals(r);
   w.u32(r.id)
     .u8(1)
     .str(r.name)
@@ -365,9 +367,9 @@ function writeEntity(w, r) {
     .i16(r.x)
     .i16(r.y)
     .u8(0)
-    .i32(1000)
-    .i32(1000)
-    .u8(0);
+    .i32(hp)
+    .i32(maxHp)
+    .u8(hp <= 0 ? 1 : 0); // dead flag: a fallen player enters AOI as a corpse
   appearance.write(w,r).u16(0);
 }
 const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},50);
@@ -516,6 +518,7 @@ wss.on("connection", (ws) => {
           for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dantian, gameplay.jingjie,
             gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
             gameplay.arena, gameplay.huashan]) m.login(ws);
+          gameplay.pvp.login(ws);
           send(ws,116,w=>{w.u32(r.id);appearance.write(w,r)});
           continue;
         }
@@ -533,6 +536,7 @@ wss.on("connection", (ws) => {
           if (!ws.ready) continue;
           const x = b.readInt16BE(0), y = b.readInt16BE(2), scene = scenes.get(r.scene);
           if (x < 0 || y < 0 || x >= scene.w || y >= scene.h) continue;
+          if (!walkGuard.stop(ws, x, y)) continue;
           r.x = x; r.y = y;
           world.move(ws.entity, x, y);
           for (const peer of world.observers(ws.entity))
@@ -561,6 +565,7 @@ wss.on("connection", (ws) => {
             x += dx[d];
             y += dy[d];
           }
+          if (!walkGuard.walk(ws, b)) continue;
           let s = scenes.get(r.scene);
           if (x >= 0 && y >= 0 && x < s.w && y < s.h) {
             r.x = x;

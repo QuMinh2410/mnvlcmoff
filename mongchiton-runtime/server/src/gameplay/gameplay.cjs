@@ -101,6 +101,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     refresh:(ws,bag)=>{self(ws);sheet(ws);resources(ws);if(bag)inventory.snapshot(ws);}});
   const guild = require("./guild.cjs")({send,clients,roles,save,changed:ws=>{self(ws);inventory.snapshot(ws);}});
   const social = require("./social.cjs")({send,clients,roles,save,scenes,stats});
+  const pvp = require("./pvp.cjs")({send,clients,world,scenes,roles,save,notice,members:id=>social.members(id),
+    hp:r=>currentHp(r),maxHp:r=>stats(r).hp,def:r=>stats(r).def,flying:ws=>jump.flying(ws),
+    died:(ws,killer)=>{auto.stop(ws);meditation.stop(ws);death.died(ws,killer);},refresh:ws=>{self(ws);resources(ws);}});
   const meditation = require("./meditation.cjs")({send,world,auto,notice,
     allowed: ws => currentHp(ws.role)>0 && !jump.flying(ws) && !effects.blocked(ws.entity)
       && !require('./mounts.cjs').ridden(ws.role)
@@ -478,6 +481,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (death.dead(ws) && [6,200,819,351,1120].includes(id)) return true;
     if (guild.handle(ws,id,b)) return true;
     if (social.handle(ws,id,b)) return true;
+    if (pvp.handle(ws,id,b)) return true;
     if (meditation.handle(ws,id,b)) return true;
     if ([3,10061,10051,819,200,6,351].includes(id)) meditation.stop(ws);
     if(id===819){jump.handle(ws,b);return true;}
@@ -569,9 +573,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       let skill = id === 200 ? b.readInt32BE() : 50000,
         target = b.readUInt32BE(id === 200 ? 4 : 0),
         k = r.known[skill],
-        d = dummies.get(r.scene)?.get(target) || (target === 0 ? [...(dummies.get(r.scene)?.values() || [])].filter(actor => actor.hp > 0).sort((a,b) => Math.hypot(a.x-r.x,a.y-r.y)-Math.hypot(b.x-r.x,b.y-r.y))[0] : undefined),
+        d = dummies.get(r.scene)?.get(target) || (target === 0 ? [...(dummies.get(r.scene)?.values() || [])].filter(actor => actor.hp > 0).sort((a,b) => Math.hypot(a.x-r.x,a.y-r.y)-Math.hypot(b.x-r.x,b.y-r.y))[0] : pvp.victim(ws,target)),
         def = byId.get(skill);
-      if(d)ws.mountTarget=d.id;
+      if(d&&!d.player)ws.mountTarget=d.id;
       if(skill===90001 && learned(r,def)) {
         const stance=r.training?.dichCanKinhStance;
         const duration=runtime.rule(90001).parameters.duration_by_training_stance_ms[stance];
@@ -595,11 +599,12 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         notice(ws, "Chọn quái còn sống để tấn công.");
         return true;
       }
+      if(d.player){const why=pvp.reason(ws,d.player);if(why){pvp.refuse(ws,d.player,why);return true;}}
       if (Math.max(Math.abs(r.x - d.x), Math.abs(r.y - d.y)) > def.range + 1) {
         notice(ws, "Mục tiêu ở quá xa.");
         return true;
       }
-      const victims=selectTargets(r,d,def,dummies.get(r.scene)?.values()||[]);
+      const victims=selectTargets(r,d,def,[...(dummies.get(r.scene)?.values()||[]),...pvp.candidates(ws)]);
       if(!victims.length){notice(ws,"Không có mục tiêu trong phạm vi chiêu.");return true}
       const now = Date.now();
       if (
@@ -628,6 +633,12 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       const utility = runtime.direct(r,d.entity,skill);
       if(utility && ![53019,53021,53023,53025].includes(skill))continue;
       let damage = Math.floor((stats(r).atk + k.level * 10)*runtime.beforeHit(r,d.entity,def));
+      if(d.player){const removed=pvp.hit(ws,d.player,damage,skill);
+        if(skill===52001){r.combat.hp=Math.min(stats(r).hp,currentHp(r)+drainAmount(r,d.player.role,removed));self(ws);}
+        if(currentHp(d.player.role)>0&&removed){if(runtime.onHit(r,d.entity,def))pvp.hit(ws,d.player,damage,skill);
+          const proc=acupoint({caster:r,target:d.entity,skill:def,definitions:byId});
+          if(proc&&currentHp(d.player.role)>0){effects.apply(d.entity,proc);broadcast(d,216,w=>w.u32(d.id).i32(53010));}}
+        continue;}
       damage = combo.damage(ws,d,damage);
       monsterAI.engage(d,ws);
       const removedHp = Math.min(d.hp, damage);
@@ -692,6 +703,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     combo,
     meditation,
     social,
+    pvp,
     guild,
     init,
     sheet,
