@@ -60,6 +60,7 @@ const flyingSizes = require('../gameplay/flying-effects.cjs').packets.sizes;
 const feastSizes = require('../gameplay/feast.cjs').packets.sizes;
 const luckycardSizes = require('../gameplay/luckycard.cjs').packets.sizes;
 const amuletOpSizes = require('../gameplay/amulet.cjs').packets.opSizes;
+const pvpSizes = require('../gameplay/pvp.cjs').packets.sizes;
 function validate(id, b) {
   const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
@@ -84,6 +85,7 @@ function validate(id, b) {
     650: 4, 651: 10, 652: 5, 654: 4, 655: 4, 657: 1, 658: 0, 950: 0, 951: 3, // Phó bản, Hoạt động
     ...feastSizes,                                   // Yến tiệc C 1160/1161/1162/1166/1167
     ...luckycardSizes,                               // Thẻ may mắn C 1105
+    ...pvpSizes,                                     // PK: Báo thù Avenge 0x79b (4), Reward 0x799 (1)
   };
   if (systemSizes[id] !== undefined && b.length !== systemSizes[id]) throw Error("packet length");
   // Binh khí bodies depend on the leading op byte, so one size per packet will not do. Unknown ops

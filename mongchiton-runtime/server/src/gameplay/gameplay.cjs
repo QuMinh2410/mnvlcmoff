@@ -18,6 +18,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const { Effects, acupoint } = require("../combat/effects.cjs");
   const effects = new Effects({ send, world, onPulse: (entity,e,elapsed) => {
     if(itemBuffRules.recover(entity.peer,e,elapsed,{stats,mana})){sheet(entity.peer);self(entity.peer);jump.state(entity.peer);send(entity.peer,212,w=>w.i32(entity.peer.role.combat.mp??stats(entity.peer.role).mp).i32(stats(entity.peer.role).mp));save();return;}
+    // Damage-over-time on a PLAYER victim (poison 53012, etc.): the monster branch below has no actor
+    // for a player, so route it through pvp.dot, which respects PK rules. (Bug fix.)
+    if(entity.peer){if(e.perSecond)pvp.dot(entity,e,elapsed);return;}
     const actor=entity.actor;
     if(!actor || actor.hp<=0)return;
     const exact=(e.fractionalDamage||0)+(actor.maxHp||DUMMY_MAX_HP)*e.perSecond*elapsed/1000;
@@ -104,16 +107,23 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     loot: (ws, c, a, t) => drops.autoPick(ws, c, a, t),
   });
   const death = require("./death.cjs")({send,world,stats,save,landing,notice,
-    transfer:(ws,scene)=>transfer?.(ws,scene),stay:ws=>arena.inArena(ws),
+    transfer:(ws,scene)=>transfer?.(ws,scene),stay:ws=>arena.inArena(ws)||duel.inDuel(ws),
     refresh:(ws,bag)=>{self(ws);sheet(ws);resources(ws);if(bag)inventory.snapshot(ws);}});
   const guild = require("./guild.cjs")({send,clients,roles,save,changed:ws=>{self(ws);inventory.snapshot(ws);}});
   // Solo play: offline consent, stand-ins and arena bots. Every rule is in data/solo-rules.json (LOCAL).
   const solo = require("./solo.cjs")({clients,roles,save,createRole,init:r=>init(r)});
   const social = require("./social.cjs")({send,clients,roles,save,scenes,stats,solo});
+  // Tỷ võ (1v1 consent duel): server-driven, no real death (death-notice mode 3 then revive in place).
+  const duel = require("./duel.cjs")({send,clients,world,save,notice,hp:r=>currentHp(r),maxHp:r=>stats(r).hp,
+    placeKey:ws=>where(ws),revive:ws=>death.revive(ws,0,true),
+    restore:ws=>{const r=ws.role;r.combat.hp=stats(r).hp;r.combat.mp=stats(r).mp;delete r.combat.inCombatUntil;
+      if(ws.entity)for(const peer of world.observers(ws.entity))send(peer,110,w=>w.u32(r.id).i32(r.combat.hp).i32(stats(r).hp));self(ws);resources(ws);}});
   const pvp = require("./pvp.cjs")({send,clients,world,scenes,roles,save,notice,members:id=>social.members(id),
     hp:r=>currentHp(r),maxHp:r=>stats(r).hp,locked:ws=>arena.pkLocked(ws),def:r=>stats(r).def,flying:ws=>jump.flying(ws),
-    died:(ws,killer)=>{auto.stop(ws);meditation.stop(ws);death.died(ws,killer);
-      const by=[...clients].find(p=>p.ready&&p.role?.id===killer.id);if(by&&!arena.kill(by,ws))huashan.kill(by,ws);},refresh:ws=>{self(ws);resources(ws);}});
+    duelOpp:(ws,id)=>duel.isOpp(ws,id),duelMatch:(ws,peer)=>duel.inMatch(ws,peer),onDuelDeath:peer=>duel.onDeath(peer),
+    arenaMatch:(ws,peer)=>arena.inArena(ws)&&arena.inArena(peer),
+    died:(ws,killer,mode=0)=>{auto.stop(ws);meditation.stop(ws);death.died(ws,killer,mode);
+      const by=[...clients].find(p=>p.ready&&p.role?.id===killer.id);if(by&&!arena.kill(by,ws))huashan.kill(by,ws);},refresh:ws=>{self(ws);resources(ws);sheet(ws);}});
   const meditation = require("./meditation.cjs")({send,world,auto,notice,
     allowed: ws => currentHp(ws.role)>0 && !jump.flying(ws) && !effects.blocked(ws.entity)
       && !require('./mounts.cjs').ridden(ws.role)
@@ -736,7 +746,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const unlocks = require("./unlocks.cjs")({send,weapon});
   function tick(ws) {
     economy.tick(ws);
-    if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);}
+    if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);pvp.tick(ws);duel.tick();}
     instances.tick(ws);
     if (!ws.role || !ws.ready) return;
     drops.tick();
@@ -767,6 +777,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     meditation,
     social,
     pvp,
+    duel,
     guild,
     init,
     sheet,
