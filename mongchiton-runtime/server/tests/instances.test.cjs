@@ -3,9 +3,14 @@ const fs=require('node:fs'),path=require('node:path');
 const {World}=require('../src/world/world.cjs');
 const {Writer}=require('../src/network/codec.cjs');
 const {CollisionMaps}=require('../src/map/collision.cjs');
+const {loadScenes}=require('../src/world/scene-layers.cjs');
 const ROOT=path.resolve(__dirname,'../..');
-const scenes=new Map(fs.readdirSync(path.join(ROOT,'resolved-data/scene')).map(f=>{const s=JSON.parse(fs.readFileSync(path.join(ROOT,'resolved-data/scene',f)));return [s.id,s];}));
-const collision=new CollisionMaps(scenes,path.join(ROOT,'resolved-data/map'));
+// Match app.cjs: the base build 7c1bebf98598 plus the optional 29ee050459b0 scene/map layer (where
+// chains such as Tàng Kinh Các live), so the loaded dungeon catalog is the same as in production.
+const sceneLayer=path.join(ROOT,'resolved-data/scene-29ee050459b0');
+const mapLayer=path.join(ROOT,'resolved-data/map-29ee050459b0');
+const {scenes}=loadScenes(path.join(ROOT,'resolved-data/scene'),fs.existsSync(sceneLayer)?[sceneLayer]:[]);
+const collision=new CollisionMaps(scenes,path.join(ROOT,'resolved-data/map'),fs.existsSync(mapLayer)?[mapLayer]:[]);
 const catalog=require('../data/instances.json');
 const body=fn=>{const w=new Writer();fn?.(w);return w.bytes();};
 
@@ -39,7 +44,24 @@ function harness(){
  return {game,world,packets,clients,player,of,last,settle,enter,kill,teamUp,actors,ready,close(){game.effects.close();game.jump.close();}};
 }
 const boss=catalog.dungeons.find(d=>d.floors[0]===20198),tower=catalog.dungeons.find(d=>d.id===2);
+const doanh=catalog.dungeons.find(d=>d.id===113),mecung=catalog.dungeons.find(d=>d.id===114),cangjing=catalog.dungeons.find(d=>d.id===115);
 const sees=(h,a,b)=>a.entity.visible.has(b.entity);
+const nextPort=(def,i)=>def.nexts?(Array.isArray(def.nexts[i])?{x:def.nexts[i][0],y:def.nexts[i][1]}:null):(def.next||null);
+function hudRounds(b){let o=4;o+=2+b.readUInt16BE(o);o+=4+4+1;return {round:b.readUInt16BE(o),rounds:b.readUInt16BE(o+2)};}
+function stepFloor(h,ws,def){const p=nextPort(def,ws.place.floor);ws.role.x=p.x;ws.role.y=p.y;h.world.move(ws.entity,p.x,p.y);h.game.handle(ws,654,body(w=>w.i16(p.x).i16(p.y)));h.settle();}
+// Walk a chain end to end, clearing every floor that holds monsters. Returns per-floor spawn info.
+function traverse(h,ws,def){
+ const visited=[],spawns=[];
+ for(let guard=0;guard<def.floors.length+2;guard++){
+  const idx=ws.place.floor,here=h.actors(ws);
+  visited.push(idx);for(const d of here)spawns.push(d);
+  for(const d of here)h.kill(ws,d);
+  h.settle();
+  if(idx>=def.floors.length-1)break;
+  stepFloor(h,ws,def);
+ }
+ return {visited,spawns};
+}
 
 test('NPC Truyền Tống offers the instance function and lists the catalog in the client layout',t=>{
  const h=harness();
@@ -204,5 +226,81 @@ test('activity BOSS tab lists verified scheduled bosses; card tabs answer an emp
   assert.equal(p.readInt32BE(o),10019);o+=4;assert.equal(str(),'Xích Doan');assert.equal(p.readInt32BE(o),20160);
   h.game.handle(a,951,body(w=>w.u8(1).u16(1)));
   assert.deepEqual([...h.last(a,971).b],[1,0,1,0,1,0]);
+ }finally{h.close();}
+});
+
+test('the Truyền Tống list now carries the three extra chains with their floor counts',()=>{
+ const h=harness();
+ try{
+  const a=h.player('A');
+  h.game.handle(a,650,body(w=>w.i32(1656)));
+  const b=h.last(a,670).b;
+  assert.equal(b[4],catalog.dungeons.length,'every loaded dungeon is offered');
+  assert.equal(doanh.floors.length,20);assert.equal(mecung.floors.length,16);assert.equal(cangjing.floors.length,10);
+  // The three chains and their scenes resolve and are walkable in the loaded world.
+  for(const def of [doanh,mecung,cangjing])for(const f of def.floors){assert.ok(scenes.has(f),'scene '+f+' loaded');assert.ok(collision.maps.get(f),'grid '+f);}
+ }finally{h.close();}
+});
+
+test('Doanh Trại: solo private copy, HUD, reference-pack monsters only, full 20-floor traverse and cleanup',t=>{
+ t.mock.timers.enable({apis:['Date','setTimeout'],now:new Date(2026,11,4,10,0,0)});
+ const h=harness();
+ try{
+  const a=h.player('A'),b=h.player('B');
+  h.enter(a,doanh);h.enter(b,doanh);
+  assert.equal(a.role.scene,doanh.floors[0]);assert.equal(h.last(a,102).b.readInt32BE(0),doanh.floors[0],'protocol scene id unchanged');
+  assert.notEqual(a.place.key,b.place.key);assert.equal(h.world.instances.has(doanh.floors[0]),false,'no shared copy');
+  assert.equal(sees(h,a,b),false);
+  const hud=h.last(a,675).b;assert.equal(hud.readInt32BE(0),113);
+  assert.deepEqual(hudRounds(hud),{round:1,rounds:20},'HUD shows floor 1/20');
+  const {visited,spawns}=traverse(h,a,doanh);
+  assert.deepEqual(visited,doanh.floors.map((_,i)=>i),'reached every one of the 20 floors in order');
+  assert.ok(spawns.length>0,'at least some floors spawned monsters');
+  for(const d of spawns){assert.ok(Number.isInteger(d.cfgId)&&d.cfgId>0,'verified cfgId '+d.cfgId);assert.equal(d.placement,'reference-pack','reference-pack source only');}
+  const run=h.game.instances.runs.get(a.place.run);assert.equal(run.done,true,'finished the chain');
+  assert.ok((a.role.exp||0)>0);
+  const key=a.place.key;
+  t.mock.timers.tick(catalog.closeAfterClearSecs*1000);h.game.instances.sweep();h.settle();
+  assert.equal(a.role.scene,20002);assert.equal(a.place,null);assert.equal(h.world.instances.has(key),false,'copy cleaned up');
+ }finally{h.close();}
+});
+
+test('Mê Cung: 16-floor chain where only one floor has verified monsters still traverses and completes',t=>{
+ t.mock.timers.enable({apis:['Date','setTimeout'],now:new Date(2026,11,4,10,0,0)});
+ const h=harness();
+ try{
+  const a=h.player('A');h.enter(a,mecung);
+  assert.equal(a.role.scene,20033);assert.equal(h.last(a,675).b.readInt32BE(0),114);
+  const {visited,spawns}=traverse(h,a,mecung);
+  assert.deepEqual(visited,mecung.floors.map((_,i)=>i),'reached all 16 floors');
+  assert.ok(spawns.length>0,'the one populated floor spawned');
+  for(const d of spawns){assert.ok(Number.isInteger(d.cfgId)&&d.cfgId>0);assert.equal(d.placement,'reference-pack');}
+  assert.equal(h.game.instances.runs.get(a.place.run).done,true);
+ }finally{h.close();}
+});
+
+test('Tàng Kinh Các: data-less chain is enterable, traversable and exitable with no monsters at all',t=>{
+ t.mock.timers.enable({apis:['Date','setTimeout'],now:new Date(2026,11,4,10,0,0)});
+ const h=harness();
+ try{
+  const a=h.player('A'),b=h.player('B');
+  h.enter(a,cangjing);h.enter(b,cangjing);
+  assert.equal(a.role.scene,20231);assert.notEqual(a.place.key,b.place.key,'private copy per player');
+  assert.equal(h.last(a,675).b.readInt32BE(0),115,'HUD names the instance');
+  assert.deepEqual(hudRounds(h.last(a,675).b),{round:1,rounds:10});
+  // Empty floors open their gate on arrival, so the chain walks straight through.
+  assert.equal(h.last(a,678).b.at(-1),1,'first gate already open (no monsters to clear)');
+  const {visited,spawns}=traverse(h,a,cangjing);
+  assert.deepEqual(visited,cangjing.floors.map((_,i)=>i),'reached all 10 floors');
+  assert.equal(spawns.length,0,'no monsters anywhere in the data-less chain');
+  const run=h.game.instances.runs.get(a.place.run);assert.equal(run.done,true,'final empty floor still completes the run');
+  const key=a.place.key;
+  t.mock.timers.tick(catalog.closeAfterClearSecs*1000);h.game.instances.sweep();h.settle();
+  assert.equal(a.role.scene,20002);assert.equal(a.place,null);assert.equal(h.world.instances.has(key),false);
+  // The other copy can also simply walk out of the entrance exit.
+  const exit=scenes.get(20231).trans.find(tr=>tr.target===20002);
+  b.role.x=exit.x;b.role.y=exit.y;h.world.move(b.entity,exit.x,exit.y);
+  h.game.handle(b,654,body(w=>w.i16(exit.x).i16(exit.y)));h.game.instances.sweep();h.settle();
+  assert.equal(b.role.scene,20002);assert.equal(b.place,null);
  }finally{h.close();}
 });
