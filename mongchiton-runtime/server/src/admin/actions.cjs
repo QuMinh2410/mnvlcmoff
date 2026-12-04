@@ -20,6 +20,9 @@ const lucLongState = require('../gameplay/luc-long.cjs');
 const thienPhuState = require('../gameplay/thien-phu.cjs');
 const yuanpanState = require('../gameplay/yuanpan.cjs');
 const vanBaoState = require('../gameplay/van-bao.cjs');
+// Mirrored-build features read out of this client's chunks.
+const biguanState = require('../gameplay/biguan.cjs');
+const voiceState = require('../gameplay/voice.cjs');
 const partyChangeRules = require('../../data/party-change.json');
 const kungfuTable = require('../../../resolved-data/client-data/kungfu.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
@@ -769,8 +772,31 @@ function vanBao(r, b) {
   return `Vạn Bảo Các: ${v.picks.length} lệnh đang đặt.`;
 }
 
+// Bế Quan (biguan): set how much seclusion time has accrued, or reset the accumulator. The reward
+// (exp + chân khí) is derived from the accrued seconds at claim time, so this is the one lever.
+function biguan(r, b) {
+  if (b.reset === true) { delete r.biguan; return 'Đã đặt lại Bế Quan (chưa tích lũy).'; }
+  const max = biguanState.packets.MAX_SECONDS;
+  const sec = b.full === true ? max : int(b.seconds, 0, max, 'Số giây bế quan');
+  biguanState.init(r).startAt = Date.now() - sec * 1000;
+  return `Bế Quan → đã tích lũy ${sec}/${max} giây.`;
+}
+
+// Thoại trong game: clear a character's voice-mute list (the only persistent voice role state).
+function voice(r, b) {
+  const v = voiceState.init(r);
+  if (b.clearMutes === true) {
+    const n = v.muted.length;
+    v.muted = [];
+    return `Đã xóa danh sách chặn thoại (${n} người).`;
+  }
+  return `Chặn thoại: ${v.muted.length} người. Dùng { clearMutes: true } để xóa.`;
+}
+
 const ACTIONS = {
   basic: { run: basic, live: true },
+  biguan: { run: biguan, live: true },
+  voice: { run: voice, live: true },
   sect: { run: sect, live: true },
   'hon-hoan': { run: honHoan, live: true },
   'luc-long': { run: lucLong, live: true },

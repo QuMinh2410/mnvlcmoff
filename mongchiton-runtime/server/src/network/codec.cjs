@@ -68,6 +68,9 @@ const honHoanSizes = require('../gameplay/hon-hoan.cjs').packets.sizes;
 const lucLongSizes = require('../gameplay/luc-long.cjs').packets.sizes;
 const thienPhuSizes = require('../gameplay/thien-phu.cjs').packets.sizes;
 const yuanpanSizes = require('../gameplay/yuanpan.cjs').packets.sizes;
+// Mirrored-build features read out of this client's chunks.
+const biguanSizes = require('../gameplay/biguan.cjs').packets.sizes;
+const voiceSizes = require('../gameplay/voice.cjs').packets.sizes;
 function validate(id, b) {
   const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
@@ -99,6 +102,8 @@ function validate(id, b) {
     ...lucLongSizes,                                 // Lục Long C 3154 (newer build)
     ...thienPhuSizes,                                // Thiên Phú C 58251-58305 fixed (newer build; Inlay/Fuse vary)
     ...yuanpanSizes,                                 // Bàn Quay C 3180/3182/3184 + Open2 74275 (newer build)
+    ...biguanSizes,                                  // Bế Quan C 740 (system 4) / 744
+    ...voiceSizes,                                   // Thoại C 2322 play (4) / 2323 mute (5); 2320/2321 variable, self-checked
   };
   if (systemSizes[id] !== undefined && b.length !== systemSizes[id]) throw Error("packet length");
   // Binh khí bodies depend on the leading op byte, so one size per packet will not do. Unknown ops

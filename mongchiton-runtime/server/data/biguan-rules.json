@@ -1,0 +1,15 @@
+{
+  "_doc": "Bế Quan (biguan / 闭关) tuning. See docs/PROTOCOL-BE-QUAN.md.",
+  "maxSeconds": 43200,
+  "maxSeconds_source": "client: features/voice sibling 'Biguan' panel cap r=0x2309... no — biguan store chunk-VBLOGMJZ, r=0xa8c0=43200 (12h). The panel text 'Bế quan sau 12 giờ sẽ tự động dừng' confirms it. CAPTURED.",
+  "doubleItem": 1015,
+  "doubleItem_source": "client: biguan store m=0x3f7=1015 (Bùa Bế Quan). CAPTURED. Real catalog item (resolved-data/original-mall.json id 1015).",
+  "doubleMultiplier": 2,
+  "doubleMultiplier_source": "client: panel 'Phần thưởng x2' / 'Dùng 1 Bùa Bế Quan lợi ích x2'. CAPTURED.",
+  "expPerHour": 500,
+  "expPerHour_source": "LOCAL. The client carries no accrual rate. 500 exp/h -> 6000 over the 12h cap, a modest fraction of a mid-level's requiredExp.",
+  "zhenqiPerHour": 2000,
+  "zhenqiPerHour_source": "LOCAL. 2000 chan khi/h -> 24000 over the 12h cap (zhenqi max is 1,000,000).",
+  "claimCooldownMs": 0,
+  "claimCooldownMs_source": "LOCAL. Claiming only resets the accumulator; no extra cooldown is enforced beyond 'nothing to claim'."
+}

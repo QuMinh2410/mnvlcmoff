@@ -237,6 +237,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const thienPhu = require("./thien-phu.cjs")({send,save});
   const yuanpan = require("./yuanpan.cjs")({send,save,grant:(r,id,n)=>inventory.grant(r,id,n),onChange:ws=>inventory.snapshot(ws)});
   const vanBao = require("./van-bao.cjs")({send,save});
+  // Bế Quan (biguan): passive seclusion cultivation (mirrored build). Shares packet 740 (system 4)
+  // with the Mạch family; claimed for exp (progression.reward) + chân khí (r.zhenqi). docs/PROTOCOL-BE-QUAN.md.
+  const biguan = require("./biguan.cjs")({send,save,reward,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
+  // Thoại trong game (voice): recorded push-to-talk clips relayed over chat channels. docs/PROTOCOL-THOAI.md.
+  const voice = require("./voice.cjs")({send,clients,save});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -589,6 +594,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (thienPhu.handle(ws, id, b)) return true;
     if (yuanpan.handle(ws, id, b)) return true;
     if (vanBao.handle(ws, id, b)) return true;
+    if (biguan.handle(ws, id, b)) return true;
+    if (voice.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -827,5 +834,6 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     drops,
     unlocks,
     equipUpgrade,
+    biguan, voice,
   };
 };
