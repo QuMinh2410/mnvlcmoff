@@ -242,6 +242,12 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const biguan = require("./biguan.cjs")({send,save,reward,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
   // Thoại trong game (voice): recorded push-to-talk clips relayed over chat channels. docs/PROTOCOL-THOAI.md.
   const voice = require("./voice.cjs")({send,clients,save});
+  // Phúc lợi (điểm danh / quà online / giftcode), read out of the client; see docs/PROTOCOL-WELFARE.md.
+  const welfare = require("./welfare.cjs")({send,save,roles,grant:(r,id,n)=>inventory.grant(r,id,n),
+    onChange:ws=>{sheet(ws);self(ws);inventory.snapshot(ws);inventory.wallet(ws);}});
+  // Quái theo nhiệm vụ (server-side only, no client packet); see docs/PROTOCOL-QUEST-SPAWNS.md.
+  const questSpawns = require("./quest-spawns.cjs")({send,world,collision,save,effects,
+    actors:key=>dummies.get(key),placeKey:ws=>where(ws),definitions:tasks.definitions});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -596,6 +602,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (vanBao.handle(ws, id, b)) return true;
     if (biguan.handle(ws, id, b)) return true;
     if (voice.handle(ws, id, b)) return true;
+    if (welfare.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -786,6 +793,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     social.tick(ws);
     unlocks.tick(ws);
     combo.tick(ws);
+    welfare.tick(ws);                             // quà online: accrue online time, auto-grant tiers
+    questSpawns.tick(ws);                          // spawn/clean quest monsters absent from the scene
     const langba=require('../movement/jump-appearance.cjs').flags(ws.role);
     if(ws.lastJumpAppearance!==langba)syncJumpAppearance(ws);
     const buffs = ws.role.combat?.buffs;
@@ -835,5 +844,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     unlocks,
     equipUpgrade,
     biguan, voice,
+    welfare,
+    questSpawns,
   };
 };
