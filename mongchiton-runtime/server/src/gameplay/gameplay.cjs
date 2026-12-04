@@ -694,6 +694,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     }
     return false;
   }
+  // Quest-gated features reported open; see docs/FEATURE-UNLOCKS.md.
+  const unlocks = require("./unlocks.cjs")({send,weapon});
   function tick(ws) {
     economy.tick(ws);
     if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);}
@@ -703,6 +705,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const actors=dummies.get(where(ws));
     if(actors)monsterAI.tick(where(ws),actors);
     social.tick(ws);
+    unlocks.tick(ws);
     combo.tick(ws);
     const langba=require('../movement/jump-appearance.cjs').flags(ws.role);
     if(ws.lastJumpAppearance!==langba)syncJumpAppearance(ws);
@@ -747,5 +750,6 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     resources,
     runtime, movementSpeed, jump,
     drops,
+    unlocks,
   };
 };
