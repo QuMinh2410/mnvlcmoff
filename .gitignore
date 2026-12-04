@@ -3,3 +3,6 @@ node_modules/
 mongchiton-runtime/server/storage/backups/*.sql
 .runtime/
 .local/
+mongchiton-runtime/server/storage/**/*.json
+mongchiton-runtime/server/storage/**/*.tmp
+.claude/worktrees/

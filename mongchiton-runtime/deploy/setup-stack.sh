@@ -47,6 +47,7 @@ systemctl enable mongchiton >/dev/null 2>&1
 characters="$(mysql -N -e 'SELECT COUNT(*) FROM mongchiton.characters')"
 if [ "$characters" = 0 ] && [ -f "$state" ]; then
   systemctl stop mongchiton
+  mkdir -p "$app/server/storage/backups"
   backup="$app/server/storage/backups/before-mysql-import-$(date +%s).json"
   cp -p "$state" "$backup"
   (cd "$app" && IMPORT_STATE_FILE="$state" node server/scripts/import-state.cjs --apply)
