@@ -170,6 +170,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       self(ws);resources(ws);save();},
     maxHp:ws=>stats(ws.role).hp,
     grant:(r,id,n)=>inventory.grant(r,id,n)});
+  // Giao dịch, Phi Cáp Truyền Thư, bày bán: economy.cjs.
+  const economy = require("./economy.cjs")({send,clients,roles,save,inventory,refresh:ws=>{self(ws);sheet(ws);}});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -498,6 +500,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (wedding.handle(ws, id, b)) return true;
     if (arena.handle(ws, id, b)) return true;
     if (huashan.handle(ws, id, b)) return true;
+    if (economy.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -665,6 +668,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     return false;
   }
   function tick(ws) {
+    economy.tick(ws);
     if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);}
     if (!ws.role || !ws.ready) return;
     const actors=dummies.get(ws.role.scene);
@@ -708,6 +712,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     tasks,
     meridian,
     weapon, dugu, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan,
+    economy,
     resources,
     runtime, movementSpeed, jump,
   };

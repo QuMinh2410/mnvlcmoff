@@ -311,7 +311,21 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     return null;
   }
   function mountBonuses(m){const out=Array(9).fill(0);for(const it of m.gear||[]){const d=defs.find(v=>v.id===it.id);if(!d)continue;for(const [i,key]of [[0,'hp'],[1,'mp'],[2,'sp'],[3,'attack'],[4,'defence'],[5,'crit'],[6,'dodge'],[8,'moveSpeed'],[7,'attackSpeed']])out[i]+=d[key]||0;}return out;}
-  return {init,login,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
+  // Trade, mail and stall move whole item instances between bags. Both helpers are all-or-nothing:
+  // take() removes exact {slot,id,count} stacks from the bag, receive() places instances (a plain
+  // stack merges like a purchase, one carrying its own state keeps a slot of its own). On failure
+  // the bag is left exactly as it was.
+  function take(r,picks){init(r);const inv=r.inventory,found=picks.map(p=>inv.slots.find(it=>it.slot===p.slot&&valid(r,it.slot)&&it.id===p.id&&it.count>=p.count));
+    if(found.some(it=>!it)||new Set(found).size!==found.length)return null;
+    const out=found.map((it,i)=>({...it,count:picks[i].count}));
+    found.forEach((it,i)=>{it.count-=picks[i].count;});inv.slots=inv.slots.filter(it=>it.count>0);return out;}
+  function receive(r,items){init(r);const inv=r.inventory,before=inv.slots.map(it=>({...it}));
+    for(const it of items){const d=defs.find(d=>d.id===it.id);let ok=!!d&&Number.isSafeInteger(it.count)&&it.count>0;
+      if(ok&&Object.keys(it).some(k=>!['slot','id','count'].includes(k))){let s=100;while(s<100+inv.pages*30&&inv.slots.some(v=>v.slot===s))s++;ok=s<100+inv.pages*30;if(ok){const {slot,...rest}=it;inv.slots.push({...rest,slot:s});}}
+      else if(ok)ok=add(r,d,it.count);
+      if(!ok){inv.slots=before;return false;}}
+    return true;}
+  return {init,login,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,take,receive,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
 };
 
 module.exports.itemDefinitions=defs;
