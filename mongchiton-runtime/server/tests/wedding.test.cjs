@@ -221,7 +221,9 @@ test('Song Phi needs the learned tier, a live spouse, a warp hook and its 40 s c
   assert.deepEqual(warps, [], 'an unlearned Song Phi tier is refused');
   api.handle(a, 897, body(w => w.i32(BETTER.skill1)));
   assert.deepEqual(warps, [[1, 20001, 5, 6]]);
-  assert.equal(parseSelf(last(898, a).b).cooldownMs, 40000, 'the Self cooldownMs is the captured 40 s');
+  // Real clock: a loaded machine can tick a few ms between the cast and the Self packet.
+  const cooldownMs = parseSelf(last(898, a).b).cooldownMs;
+  assert.ok(cooldownMs <= 40000 && cooldownMs > 39500, `the Self cooldownMs is the captured 40 s (got ${cooldownMs})`);
   api.handle(a, 897, body(w => w.i32(BETTER.skill1)));
   assert.equal(warps.length, 1, 'the cooldown blocks the second cast');
 });
