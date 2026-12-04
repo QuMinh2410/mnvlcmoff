@@ -88,7 +88,8 @@ test("every kungfu.json item and every learning material sits in the item catalo
     assert.ok(d, "catalog has " + id);
     const named = table.items.find((x) => x.id === id);
     if (named) assert.equal(d.name, named.name);
-    assert.equal(d.kind, 1);
+    // A usable material, never worn equipment (the publisher layer may give it a finer kind than 1).
+    assert.notEqual(d.kind, 2, id + " is usable, not equipment");
     assert.ok(d.stack >= 99, id + " stacks");
   }
   assert.equal(itemDefinitions.find((x) => x.id === 9408).name, "Dịch Cân Đơn");

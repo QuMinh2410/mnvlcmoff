@@ -1,0 +1,1142 @@
+[
+  {
+    "sceneId": 20004,
+    "cfgId": 1140,
+    "item": 20001,
+    "name": "Túi Tiền"
+  },
+  {
+    "sceneId": 20004,
+    "cfgId": 1120,
+    "item": 20029,
+    "name": "Sâm Trường Bạch"
+  },
+  {
+    "sceneId": 20004,
+    "cfgId": 1130,
+    "item": 20030,
+    "name": "Ngọc Gia Truyền"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1270,
+    "item": 20032,
+    "name": "Thoa-Công Tôn Lục Ngạc"
+  },
+  {
+    "sceneId": 20007,
+    "cfgId": 1330,
+    "item": 20033,
+    "name": "Giải Độc Dược"
+  },
+  {
+    "sceneId": 20007,
+    "cfgId": 1320,
+    "item": 20034,
+    "name": "Linh Tê Thảo"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1540,
+    "item": 20035,
+    "name": "Lạc Dương Sản"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1620,
+    "item": 20022,
+    "name": "Sữa Ong"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1070,
+    "item": 20039,
+    "name": "Lông Cáo Đỏ"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1081,
+    "item": 20039,
+    "name": "Lông Cáo Đỏ"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1080,
+    "item": 20039,
+    "name": "Lông Cáo Đỏ"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1060,
+    "item": 20039,
+    "name": "Lông Cáo Đỏ"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1050,
+    "item": 20039,
+    "name": "Lông Cáo Đỏ"
+  },
+  {
+    "sceneId": 20001,
+    "cfgId": 1030,
+    "item": 20036,
+    "name": "Lộc Bì"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1050,
+    "item": 20007,
+    "name": "Khăn Lưu Khấu"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1080,
+    "item": 20008,
+    "name": "Cáo Đỏ Nội Đơn"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1070,
+    "item": 20009,
+    "name": "Giải Độc Đơn"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1081,
+    "item": 20009,
+    "name": "Giải Độc Đơn"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1080,
+    "item": 20009,
+    "name": "Giải Độc Đơn"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1060,
+    "item": 20009,
+    "name": "Giải Độc Đơn"
+  },
+  {
+    "sceneId": 20003,
+    "cfgId": 1050,
+    "item": 20009,
+    "name": "Giải Độc Đơn"
+  },
+  {
+    "sceneId": 20004,
+    "cfgId": 1130,
+    "item": 20010,
+    "name": "Đại Chùy"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1240,
+    "item": 20011,
+    "name": "Thịt Gấu"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1260,
+    "item": 20012,
+    "name": "Quân Tử Kiếm"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1250,
+    "item": 20012,
+    "name": "Quân Tử Kiếm"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1240,
+    "item": 20012,
+    "name": "Quân Tử Kiếm"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1270,
+    "item": 20012,
+    "name": "Quân Tử Kiếm"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1260,
+    "item": 20013,
+    "name": "Tuyệt Tình Đơn"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1250,
+    "item": 20013,
+    "name": "Tuyệt Tình Đơn"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1240,
+    "item": 20013,
+    "name": "Tuyệt Tình Đơn"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1270,
+    "item": 20013,
+    "name": "Tuyệt Tình Đơn"
+  },
+  {
+    "sceneId": 20007,
+    "cfgId": 1380,
+    "item": 20015,
+    "name": "Linh Chi"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1460,
+    "item": 20018,
+    "name": "Y Điển"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1530,
+    "item": 20020,
+    "name": "Sữa Hổ"
+  },
+  {
+    "sceneId": 20008,
+    "cfgId": 1390,
+    "item": 20016,
+    "name": "Đoạn Trường Thảo"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1620,
+    "item": 20021,
+    "name": "Mật Ong"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1620,
+    "item": 21011,
+    "name": "Hổ Đầu Hộ Uyển"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1630,
+    "item": 21011,
+    "name": "Hổ Đầu Hộ Uyển"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1610,
+    "item": 21011,
+    "name": "Hổ Đầu Hộ Uyển"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1640,
+    "item": 21011,
+    "name": "Hổ Đầu Hộ Uyển"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1647,
+    "item": 21011,
+    "name": "Hổ Đầu Hộ Uyển"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1650,
+    "item": 21011,
+    "name": "Hổ Đầu Hộ Uyển"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1620,
+    "item": 21012,
+    "name": "Mật Thư Quy Hàng"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1630,
+    "item": 21012,
+    "name": "Mật Thư Quy Hàng"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1610,
+    "item": 21012,
+    "name": "Mật Thư Quy Hàng"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1640,
+    "item": 21012,
+    "name": "Mật Thư Quy Hàng"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1647,
+    "item": 21012,
+    "name": "Mật Thư Quy Hàng"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1650,
+    "item": 21012,
+    "name": "Mật Thư Quy Hàng"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1620,
+    "item": 21013,
+    "name": "Thẻ Bài Khắc Chữ"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1630,
+    "item": 21013,
+    "name": "Thẻ Bài Khắc Chữ"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1610,
+    "item": 21013,
+    "name": "Thẻ Bài Khắc Chữ"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1640,
+    "item": 21013,
+    "name": "Thẻ Bài Khắc Chữ"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1647,
+    "item": 21013,
+    "name": "Thẻ Bài Khắc Chữ"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1650,
+    "item": 21013,
+    "name": "Thẻ Bài Khắc Chữ"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1640,
+    "item": 21014,
+    "name": "Bắc Đẩu Thanh Phong Kiếm"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1610,
+    "item": 30508,
+    "name": "Hạt Đơn"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1700,
+    "item": 21015,
+    "name": "Thuốc Giải Khói Độc"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1690,
+    "item": 21015,
+    "name": "Thuốc Giải Khói Độc"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1680,
+    "item": 21015,
+    "name": "Thuốc Giải Khói Độc"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1710,
+    "item": 21015,
+    "name": "Thuốc Giải Khói Độc"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1724,
+    "item": 21015,
+    "name": "Thuốc Giải Khói Độc"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20023,
+    "name": "Mũ Phượng"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20023,
+    "name": "Mũ Phượng"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20023,
+    "name": "Mũ Phượng"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20023,
+    "name": "Mũ Phượng"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20024,
+    "name": "Hà Phí"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20024,
+    "name": "Hà Phí"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20024,
+    "name": "Hà Phí"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20024,
+    "name": "Hà Phí"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1620,
+    "item": 20266,
+    "name": "Hạt Vĩ Châm"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1630,
+    "item": 20266,
+    "name": "Hạt Vĩ Châm"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1610,
+    "item": 20266,
+    "name": "Hạt Vĩ Châm"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1640,
+    "item": 20266,
+    "name": "Hạt Vĩ Châm"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1647,
+    "item": 20266,
+    "name": "Hạt Vĩ Châm"
+  },
+  {
+    "sceneId": 20012,
+    "cfgId": 1650,
+    "item": 20266,
+    "name": "Hạt Vĩ Châm"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20268,
+    "name": "Sữa Ong Chúa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20268,
+    "name": "Sữa Ong Chúa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20268,
+    "name": "Sữa Ong Chúa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20268,
+    "name": "Sữa Ong Chúa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20269,
+    "name": "Mảnh vải"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20269,
+    "name": "Mảnh vải"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20269,
+    "name": "Mảnh vải"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20269,
+    "name": "Mảnh vải"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20270,
+    "name": "Hàn Dạ Thảo"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20270,
+    "name": "Hàn Dạ Thảo"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20270,
+    "name": "Hàn Dạ Thảo"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20270,
+    "name": "Hàn Dạ Thảo"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20273,
+    "name": "Cương Thi Nội Đơn"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20278,
+    "name": "Dầu hỏa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20278,
+    "name": "Dầu hỏa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20278,
+    "name": "Dầu hỏa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20278,
+    "name": "Dầu hỏa"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20279,
+    "name": "Võ Mục Di Thư"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20279,
+    "name": "Võ Mục Di Thư"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20279,
+    "name": "Võ Mục Di Thư"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20279,
+    "name": "Võ Mục Di Thư"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1810,
+    "item": 20280,
+    "name": "Thịt Gấu Tuyết"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1240,
+    "item": 20281,
+    "name": "Tay Gấu Xám"
+  },
+  {
+    "sceneId": 20005,
+    "cfgId": 1250,
+    "item": 20282,
+    "name": "Mật Gấu Vàng"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1810,
+    "item": 20283,
+    "name": "Xương Gấu Tuyết"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1700,
+    "item": 20284,
+    "name": "Dưỡng Tâm Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1690,
+    "item": 20284,
+    "name": "Dưỡng Tâm Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1680,
+    "item": 20284,
+    "name": "Dưỡng Tâm Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1710,
+    "item": 20284,
+    "name": "Dưỡng Tâm Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1724,
+    "item": 20284,
+    "name": "Dưỡng Tâm Thảo"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20285,
+    "name": "Thanh Tâm Cô"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20285,
+    "name": "Thanh Tâm Cô"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20285,
+    "name": "Thanh Tâm Cô"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20285,
+    "name": "Thanh Tâm Cô"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20286,
+    "name": "Thất Mạch Tâm Diệp"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20286,
+    "name": "Thất Mạch Tâm Diệp"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20286,
+    "name": "Thất Mạch Tâm Diệp"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20286,
+    "name": "Thất Mạch Tâm Diệp"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1810,
+    "item": 20288,
+    "name": "Mật Gấu Tuyết"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1700,
+    "item": 20289,
+    "name": "Liệt Dương Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1690,
+    "item": 20289,
+    "name": "Liệt Dương Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1680,
+    "item": 20289,
+    "name": "Liệt Dương Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1710,
+    "item": 20289,
+    "name": "Liệt Dương Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1724,
+    "item": 20289,
+    "name": "Liệt Dương Thảo"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1700,
+    "item": 20290,
+    "name": "Viêm Hỏa Tinh"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1690,
+    "item": 20290,
+    "name": "Viêm Hỏa Tinh"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1680,
+    "item": 20290,
+    "name": "Viêm Hỏa Tinh"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1710,
+    "item": 20290,
+    "name": "Viêm Hỏa Tinh"
+  },
+  {
+    "sceneId": 20013,
+    "cfgId": 1724,
+    "item": 20290,
+    "name": "Viêm Hỏa Tinh"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1820,
+    "item": 20291,
+    "name": "Hoa Hướng Dương"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1830,
+    "item": 20291,
+    "name": "Hoa Hướng Dương"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1810,
+    "item": 20291,
+    "name": "Hoa Hướng Dương"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1840,
+    "item": 20291,
+    "name": "Hoa Hướng Dương"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1820,
+    "item": 20292,
+    "name": "Phượng Vĩ Vũ"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1830,
+    "item": 20292,
+    "name": "Phượng Vĩ Vũ"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1810,
+    "item": 20292,
+    "name": "Phượng Vĩ Vũ"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1840,
+    "item": 20292,
+    "name": "Phượng Vĩ Vũ"
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20294,
+    "name": "\"Ngự Phong Quyết-Tổng\""
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20294,
+    "name": "\"Ngự Phong Quyết-Tổng\""
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20294,
+    "name": "\"Ngự Phong Quyết-Tổng\""
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1730,
+    "item": 20294,
+    "name": "\"Ngự Phong Quyết-Tổng\""
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1740,
+    "item": 20295,
+    "name": "\"Ngự Phong Quyết-Thượng\""
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1750,
+    "item": 20296,
+    "name": "\"Ngự Phong Quyết-Trung\""
+  },
+  {
+    "sceneId": 20014,
+    "cfgId": 1760,
+    "item": 20297,
+    "name": "\"Ngự Phong Quyết-Hạ\""
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1820,
+    "item": 20299,
+    "name": "Băng Giao"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1830,
+    "item": 20299,
+    "name": "Băng Giao"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1810,
+    "item": 20299,
+    "name": "Băng Giao"
+  },
+  {
+    "sceneId": 20015,
+    "cfgId": 1840,
+    "item": 20299,
+    "name": "Băng Giao"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1560,
+    "item": 20254,
+    "name": "Phản Loạn Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1550,
+    "item": 20254,
+    "name": "Phản Loạn Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1540,
+    "item": 20254,
+    "name": "Phản Loạn Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1530,
+    "item": 20254,
+    "name": "Phản Loạn Yêu Bài"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1460,
+    "item": 20257,
+    "name": "Phản Loạn Mật Tín"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1440,
+    "item": 20257,
+    "name": "Phản Loạn Mật Tín"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1450,
+    "item": 20257,
+    "name": "Phản Loạn Mật Tín"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1470,
+    "item": 20257,
+    "name": "Phản Loạn Mật Tín"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1472,
+    "item": 20257,
+    "name": "Phản Loạn Mật Tín"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1473,
+    "item": 20257,
+    "name": "Phản Loạn Mật Tín"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1560,
+    "item": 20259,
+    "name": "Phản Loạn Đầu Khôi"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1550,
+    "item": 20259,
+    "name": "Phản Loạn Đầu Khôi"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1540,
+    "item": 20259,
+    "name": "Phản Loạn Đầu Khôi"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1530,
+    "item": 20259,
+    "name": "Phản Loạn Đầu Khôi"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1460,
+    "item": 20261,
+    "name": "Trinh Sát Lệnh"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1440,
+    "item": 20261,
+    "name": "Trinh Sát Lệnh"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1450,
+    "item": 20261,
+    "name": "Trinh Sát Lệnh"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1470,
+    "item": 20261,
+    "name": "Trinh Sát Lệnh"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1472,
+    "item": 20261,
+    "name": "Trinh Sát Lệnh"
+  },
+  {
+    "sceneId": 20010,
+    "cfgId": 1473,
+    "item": 20261,
+    "name": "Trinh Sát Lệnh"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1560,
+    "item": 20262,
+    "name": "Thủ Lĩnh Thương Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1550,
+    "item": 20262,
+    "name": "Thủ Lĩnh Thương Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1540,
+    "item": 20262,
+    "name": "Thủ Lĩnh Thương Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1530,
+    "item": 20262,
+    "name": "Thủ Lĩnh Thương Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1560,
+    "item": 20263,
+    "name": "Thủ Lĩnh Kỵ Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1550,
+    "item": 20263,
+    "name": "Thủ Lĩnh Kỵ Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1540,
+    "item": 20263,
+    "name": "Thủ Lĩnh Kỵ Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1530,
+    "item": 20263,
+    "name": "Thủ Lĩnh Kỵ Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1560,
+    "item": 20264,
+    "name": "Thủ Lĩnh Đao Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1550,
+    "item": 20264,
+    "name": "Thủ Lĩnh Đao Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1540,
+    "item": 20264,
+    "name": "Thủ Lĩnh Đao Yêu Bài"
+  },
+  {
+    "sceneId": 20011,
+    "cfgId": 1530,
+    "item": 20264,
+    "name": "Thủ Lĩnh Đao Yêu Bài"
+  },
+  {
+    "sceneId": 20160,
+    "cfgId": 1082,
+    "item": 20241,
+    "name": "Thiết Phiến"
+  },
+  {
+    "sceneId": 20160,
+    "cfgId": 1070,
+    "item": 20241,
+    "name": "Thiết Phiến"
+  },
+  {
+    "sceneId": 20166,
+    "cfgId": 1141,
+    "item": 20242,
+    "name": "Ngũ Độc Châm"
+  },
+  {
+    "sceneId": 20166,
+    "cfgId": 1110,
+    "item": 20242,
+    "name": "Ngũ Độc Châm"
+  },
+  {
+    "sceneId": 20164,
+    "cfgId": 1271,
+    "item": 20243,
+    "name": "Âm Dương Nhẫn"
+  },
+  {
+    "sceneId": 20165,
+    "cfgId": 1351,
+    "item": 20244,
+    "name": "Chiến Thiên Phục Ma Trượng"
+  },
+  {
+    "sceneId": 20173,
+    "cfgId": 1191,
+    "item": 20245,
+    "name": "Khốc Tang Bổng"
+  },
+  {
+    "sceneId": 20172,
+    "cfgId": 1231,
+    "item": 20246,
+    "name": "Bích Hải Triều Thanh Kiếm"
+  },
+  {
+    "sceneId": 20163,
+    "cfgId": 1431,
+    "item": 20247,
+    "name": "Độc Nang"
+  },
+  {
+    "sceneId": 20168,
+    "cfgId": 1471,
+    "item": 20248,
+    "name": "Vương Kỳ"
+  },
+  {
+    "sceneId": 20167,
+    "cfgId": 1561,
+    "item": 20249,
+    "name": "Thiết Xà Tiên"
+  },
+  {
+    "sceneId": 20169,
+    "cfgId": 1641,
+    "item": 20250,
+    "name": "Thất Tinh Kiếm"
+  },
+  {
+    "sceneId": 20174,
+    "cfgId": 1711,
+    "item": 20251,
+    "name": "Khai Sơn Phủ"
+  },
+  {
+    "sceneId": 20161,
+    "cfgId": 1761,
+    "item": 20252,
+    "name": "Thiết Phất Trần"
+  },
+  {
+    "sceneId": 20171,
+    "cfgId": 1841,
+    "item": 20253,
+    "name": "Kim Luân"
+  }
+]

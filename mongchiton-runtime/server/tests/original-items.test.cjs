@@ -138,8 +138,9 @@ test("captured values are copied verbatim, not re-derived", () => {
     assert.equal(d.name, row.name);
     assert.equal(d.icon, row.icon);
     assert.equal(d.iconBig, row.iconBig);
-    // The shape mirrors the one captured sibling, original-mall 2007 "Lệnh Ân Sư".
-    const ansu = catalog.find((v) => v.id === 2007);
+    // The shape mirrors the one captured sibling, original-mall 2007 "Lệnh Ân Sư". Read it from the
+    // project catalog before the optional publisher layer, which overrides captured economy fields.
+    const ansu = require("../src/gameplay/inventory.cjs").coreDefinitions.find((v) => v.id === 2007);
     assert.equal(d.kind, ansu.kind);
     assert.equal(d.drugType, ansu.drugType, "drugType 12 = grant exp");
     assert.ok(d.drugValue > 0);

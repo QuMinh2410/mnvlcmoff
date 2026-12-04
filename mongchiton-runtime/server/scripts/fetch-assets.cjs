@@ -56,6 +56,10 @@ const CONCURRENCY = Math.max(1, Math.min(6, Number(opt('concurrency', 6)) || 6))
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const SRC = require('./asset-sources.cjs');
 const FROM_MISSES = flag('from-misses');
+// Focused mode: download only the icons the item catalog references (server/src/gameplay/inventory.cjs
+// itemDefinitions), i.e. every item's small icon_<icon>.jpg and big ico<iconBig>.png — the publisher
+// layer (docs/PUBLISHER-DATA.md) adds thousands of these. Honours --dry-run / --verify / --concurrency.
+const CATALOG_ICONS = flag('catalog-icons');
 
 // ---------- resenc names ----------
 const RES = readJson(path.join(ROOT, 'server/config/resources.json'));
@@ -317,8 +321,40 @@ function save(rel, body) {
   fs.renameSync(file + '.part', file);
 }
 
+// ---------- catalog icons (focused) ----------
+async function catalogIcons() {
+  const absent = fs.existsSync(ABSENT_FILE) ? new Set(readJson(ABSENT_FILE).paths) : new Set();
+  const saveAbsent = () => fs.writeFileSync(ABSENT_FILE, JSON.stringify({ about: 'CDN paths enumerated by server/scripts/fetch-assets.cjs that the CDN answers 404 for (build ' + BUILD + ').', paths: [...absent].sort() }, null, 0) + '\n');
+  const defs = require('../src/gameplay/inventory.cjs').itemDefinitions;
+  const rels = new Set();
+  for (const d of defs) {
+    if (d.icon) rels.add(`res/data/ico_jpg/icon_${d.icon}.jpg`);
+    const big = d.iconBig ?? d.icon;
+    if (big) rels.add(`res/data/ico_big/ico${big}.png`);
+  }
+  const all = [...rels];
+  const present = all.filter(rel => fs.existsSync(localPath(rel)));
+  const known404 = all.filter(rel => !fs.existsSync(localPath(rel)) && absent.has(rel));
+  const missing = all.filter(rel => !fs.existsSync(localPath(rel)) && !absent.has(rel));
+  console.log(`catalog icons: ${defs.length} items, ${rels.size} icon files referenced; ${present.length} present, ${known404.length} known CDN 404, ${missing.length} to ${MODE === 'dry' ? 'probe' : 'fetch'}`);
+  if (MODE === 'verify') { for (const rel of missing) console.log('MISSING', rel); if (missing.length) process.exitCode = 1; return; }
+  let fetched = 0, bytes = 0, cdn404 = 0, failed = 0, lastSave = Date.now();
+  await pool(missing, async rel => {
+    const r = await request(rel, MODE === 'dry' ? 'HEAD' : 'GET');
+    if (r.status === 404) { cdn404++; absent.add(rel); }
+    else if (r.status !== 200) { failed++; console.log('FAILED', rel, r.error || ''); }
+    else if (MODE === 'dry') { bytes += r.size; }
+    else { save(rel, r.body); fetched++; bytes += r.body.length; }
+    if (Date.now() - lastSave > 30000) { lastSave = Date.now(); if (MODE === 'fetch') saveAbsent(); }
+  });
+  if (MODE === 'fetch') saveAbsent();
+  const mb = n => (n / 1048576).toFixed(1) + ' MB';
+  console.log(`\n${MODE === 'dry' ? 'would download' : 'downloaded'} ${MODE === 'dry' ? missing.length - cdn404 : fetched} files, ${mb(bytes)}; ${cdn404} new CDN 404s; ${failed} failed`);
+}
+
 // ---------- main ----------
 async function main() {
+  if (CATALOG_ICONS) return catalogIcons();
   const absent = fs.existsSync(ABSENT_FILE) ? new Set(readJson(ABSENT_FILE).paths) : new Set();
   const saveAbsent = () => { if (MODE === 'fetch') fs.writeFileSync(ABSENT_FILE, JSON.stringify({ about: 'CDN paths enumerated by server/scripts/fetch-assets.cjs that the CDN answers 404 for (build ' + BUILD + ').', paths: [...absent].sort() }, null, 0) + '\n'); };
 

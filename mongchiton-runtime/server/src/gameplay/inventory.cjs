@@ -43,9 +43,51 @@ const base=[...localDefs.filter(d=>!originalIds.has(d.id)),...originalMall.items
 const taken=new Set(base.map(d=>d.id));
 // Visuals and details read out of the client fill what the catalog lacks (src/data/items.cjs).
 const itemAssets=require('../data/items.cjs');
-const defs=itemAssets.merge([...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))]);
+// The project's own catalog: captured originals + system modules + item-assets visuals + local items.
+const coreDefs=itemAssets.merge([...base,...systemItems.filter(d=>!taken.has(d.id)&&(taken.add(d.id),true))]);
+// Optional authoritative PUBLISHER layer (docs/PUBLISHER-DATA.md). Precedence: task-items.json >
+// goods.json > existing. A publisher definition overrides the project's fields for that id, and the
+// 4299 ids the project lacked are added. item-assets fills the visual fields (quality/look/ground) the
+// publisher does not carry, as the lowest layer. EXCEPTION: the project's own authored LOCAL items
+// (`localDefs`: 900xxx plus the reused ids 1209/2011/2012) are the local economy/gameplay layer and
+// are NOT overridden — otherwise the publisher's buyPrice:0 on the guild token (1209) would make a
+// guild impossible to found. When the layer is absent (a fresh clone) the project catalog is used as-is.
+const publisher=require('../data/publisher.cjs');
+const localIds=new Set(localDefs.map(d=>d.id));
+const defs=(()=>{
+  if(!publisher.present) return coreDefs;
+  const byId=new Map(coreDefs.map(d=>[d.id,d]));
+  for(const [id,pdef] of publisher.catalog){
+    if(localIds.has(id)) continue;
+    const cur=byId.get(id);
+    const out=cur?{...cur,...pdef}:{...pdef};
+    if(cur){
+      // A drug behaviour the project assigned (drugType/drugValue) is a LOCAL rule layered on a captured
+      // item — e.g. 2007 Lệnh Ân Sư grants exp via mentor.cjs, which the publisher's S240 dump marks as
+      // drugType 0 (not a generic potion). Keep the project's behaviour so those systems still work.
+      if(cur.drugType){out.drugType=cur.drugType;out.drugValue=cur.drugValue;}
+    }else{const a=itemAssets.asset(id);if(a){if(out.quality==null&&a.quality!=null)out.quality=a.quality;if(out.look==null&&a.look)out.look=a.look;if(out.ground==null&&a.ground)out.ground=a.ground;}}
+    byId.set(id,out);
+  }
+  return [...byId.values()];
+})();
+const defById=new Map(defs.map(d=>[d.id,d]));
+// The wire frame length is u16-capped (app.cjs send), so the full 4000+ catalog cannot ride one S240.
+// The client merges defs by id (chunk-LTSCT4IL) and lazily asks for the rest with C1663 (DefAsk),
+// answered per id in handle(). The single login S240 carries the project's core catalog (with publisher
+// overrides applied), which keeps the login packet order protocol.test.cjs pins.
+const loginDefs=defs.filter(d=>taken.has(d.id));
 // An instance's colour byte (S241 record): its own quality, else the one the client tables give the item.
 const qualityOf=it=>it.quality??itemAssets.quality(it.id);
+// Preset forge state carried by a catalog definition (task-items.json): a shop-bought/granted weapon
+// arrives already starred/opted/innate. Reuses the existing instance stars/opts/innate fields.
+function presetTail(d){
+  const t={};
+  if(Array.isArray(d.presetStars)&&d.presetStars.length)t.stars=d.presetStars.map(s=>s|0);
+  if(Array.isArray(d.presetOpts)&&d.presetOpts.length)t.opts=d.presetOpts.map(o=>({type:o.type||0,val:o.val||0}));
+  if(d.presetInnate)t.innate=d.presetInnate|0;
+  return t;
+}
 // Variable-length instance tail (chunk-LTSCT4IL `I`): dur, innate, stars[], opts[], durMax, gems[],
 // cvFlags, cvVal, ascend. Byte-identical to the previous fixed tail for an item with no upgrades, and
 // the one place stars/opts/gems/innate/ascend reach the wire so the equip-upgrade systems show up
@@ -58,7 +100,7 @@ function writeInstanceTail(w,it){
   const gems=Array.isArray(it.gems)?it.gems:[];w.u8(gems.length);for(const g of gems)w.i32(g.id||0).u8((g.type||0)&0xff).i32(g.val||0);
   w.u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(it.ascend||0);
 }
-module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look }) {
+module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look, publisherShops }) {
   const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
   // Ids the local catalog once used and later had to give back to the originals. Each bump remaps
   // what a saved character is carrying, or the item silently becomes whatever now owns that id.
@@ -80,10 +122,10 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     r.wallet ??= {gold:1000,locked:0};
     r.inventory ??= { pages: 1, slots: [ { slot: 100, id: 900001, count: 20 }, { slot: 101, id: 900002, count: 20 } ], cooldown: 0, originalCatalogVersion: CATALOG_VERSION };
   }
-  function definitions(ws) {
+  function definitions(ws, list = loginDefs) {
     send(ws, 240, w => {
-      w.u16(defs.length);
-      for (const d of defs) {
+      w.u16(list.length);
+      for (const d of list) {
         w.i32(d.id).u8(d.kind ?? 1).u16(d.limitGrade ?? 1).str(d.name).u8(d.party || 0).i32(d.position || 0);
         for (const key of ['attack','defence','crit','dodge']) w.f64(d[key] || 0);
         w.i32(d.attackSpeed||0).i32(d.moveSpeed||0).f64(d.hp||0).f64(d.mp||0).i32(d.sp||0)
@@ -99,9 +141,10 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
   }
   // S1442 DefMore (chunk-LTSCT4IL): u16 n, n x {i32 id, u16 grade}, n x u8 quality, then n x empty
   // preset stars/opts/hidden. Sets the tooltip name colour of every def whose quality is known.
-  // Sent once the scene is ready (app.cjs) and after every S240 resend, which replaces the defs.
-  function qualities(ws) {
-    const known=defs.filter(d=>d.quality>0);
+  // Sent once the scene is ready (app.cjs, for the login defs) and after a C1663 DefAsk (for the asked
+  // ids). `list` defaults to the login defs, the only ones the client holds at scene-ready.
+  function qualities(ws, list = loginDefs) {
+    const known=list.filter(d=>d.quality>0);
     if(!known.length)return;
     send(ws,1442,w=>{w.u16(known.length);for(const d of known)w.i32(d.id).u16(d.grade||0);for(const d of known)w.u8(d.quality);for(let i=0;i<known.length;i++)w.u8(0).u8(0).u8(0);});
   }
@@ -123,7 +166,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
   function bonuses(r) {
     const result={atk:0,def:0,hp:0,weaponAtk:0,armorDef:0};
     for(const it of r.inventory.slots.filter(it=>it.slot<100)) {
-      const d=defs.find(d=>d.id===it.id);
+      const d=defById.get(it.id);
       if(d?.position===it.slot) {result.atk+=d.attack||0;result.def+=d.defence||0;result.hp+=d.hp||0;if(d.position===1)result.weaponAtk+=d.attack||0;else result.armorDef+=d.defence||0;}
     }
     return result;
@@ -134,15 +177,18 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     if(stacks.reduce((n,it)=>n+limit-it.count,0)+(inv.pages*30-bag.length)*limit<count)return false;
     let left=count;
     for(const it of stacks){const n=Math.min(limit-it.count,left);it.count+=n;left-=n;}
+    // A fresh instance carries the definition's preset forge state (task-items.json), so a bought or
+    // granted weapon arrives with its stars/opts/innate. Stackable items never have presets.
+    const preset=presetTail(d);
     for(let slot=100;left>0;slot++)if(!inv.slots.some(it=>it.slot===slot)){
-      const n=Math.min(limit,left);inv.slots.push({slot,id:d.id,count:n});left-=n;
+      const n=Math.min(limit,left);inv.slots.push({slot,id:d.id,count:n,...preset});left-=n;
     }
     return true;
   }
   function wallet(ws) {send(ws,850,w=>w.f64(ws.role.wallet.gold).f64(ws.role.wallet.locked).f64(0));}
   const mallRows=originalMall.tabs.flatMap(t=>t.rows.map(row=>({...row,tab:t.tab})));
   const mallLimits=new Map((originalMall.limits||[]).flatMap(t=>t.rows.map(row=>[row.id,row.limit])));
-  const description=id=>mallRows.find(row=>row.itemId===id)?.desc || defs.find(d=>d.id===id)?.desc || '';
+  const description=id=>mallRows.find(row=>row.itemId===id)?.desc || defById.get(id)?.desc || '';
   function limitState(r) {
     const day=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
     if(r.mallPurchases?.day!==day)r.mallPurchases={day,rows:{}};
@@ -166,7 +212,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     }
     const row=mallRows.find(row=>(id===841?row.id:row.itemId)===b.readInt32BE());
     if(!row)return true;
-    const d=defs.find(d=>d.id===row.itemId);
+    const d=defById.get(row.itemId);
     if(id===842){send(ws,853,w=>w.i32(row.id).i32(d.id).i32(row.price).i32(mallLimits.has(row.id)?Math.max(0,mallLimits.get(row.id)-(limitState(ws.role)[row.id]||0)):-1).u8(row.tab).str(row.name).i32(row.iconBig).str(row.effect));return true;}
     const count=b.readInt32BE(4),cost=count*row.price,key=row.tab===5?'locked':'gold',purchases=limitState(ws.role);
     if(mallLimits.has(row.id)&&(purchases[row.id]||0)+count>mallLimits.get(row.id)){send(ws,112,w=>w.u8(1).str('Đã vượt giới hạn mua hôm nay.'));return true;}
@@ -194,6 +240,41 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     return scenes.get(r.scene).npcs?.find(n => n.id === id && n.type === 3 &&
       ['Thuốc', 'Tạp Hóa', 'Thợ Rèn', 'Gấm Vóc', 'Trang Sức', 'Luyện Ngựa', 'Thú Cưỡi'].includes(n.nickname) && Math.max(Math.abs(n.x-r.x),Math.abs(n.y-r.y)) <= 8);
   }
+  // --- Publisher shops (docs/PUBLISHER-DATA.md). When the layer is present, a scene's merchants sell
+  // exactly the ids in shop-items.json for that scene, split among the scene's merchant NPCs by the
+  // existing NPC-type gating. The publisher's shopType (4 drug / 99 equipment) does not map 1:1 to the
+  // five merchant kinds, so items are gated by position/kind instead, with an orphan-category fallback
+  // (a scene missing a category's dedicated merchant assigns those items to a present one) so the union
+  // across a scene's merchants equals the full publisher list. ---
+  const MERCHANT_CATS={'Thợ Rèn':['weapon'],'Gấm Vóc':['armor'],'Trang Sức':['jewelry'],'Thuốc':['consumable'],'Tạp Hóa':['consumable'],'Luyện Ngựa':['mount'],'Thú Cưỡi':['mount']};
+  function shopCategory(d){
+    if((d.kind||1)!==2) return 'consumable';
+    const p=d.position||0;
+    if(p>=21&&p<=31) return 'mount';
+    if(p>=1&&p<=2) return 'weapon';
+    if(p>=3&&p<=6) return 'armor';
+    return 'jewelry';                       // 7..20 trang sức / dây chuyền / nhẫn / thủ trạc / ngọc bội / phi phong
+  }
+  const shopAssign=new Map();               // scene -> Map(nickname -> Set(itemId))
+  function sceneMerchantNicks(scene){
+    try { return (require('../../../resolved-data/scene/'+scene+'.json').npcs||[]).filter(n=>n.type===3&&MERCHANT_CATS[n.nickname]).map(n=>n.nickname); }
+    catch { return []; }
+  }
+  function publisherAssignment(scene){
+    if(shopAssign.has(scene)) return shopAssign.get(scene);
+    const ids=publisherShops.get(scene)||[], nicks=sceneMerchantNicks(scene), byNick=new Map(nicks.map(n=>[n,new Set()]));
+    const present=cat=>nicks.find(n=>MERCHANT_CATS[n].includes(cat));
+    const firstEquip=nicks.find(n=>['Thợ Rèn','Gấm Vóc','Trang Sức'].includes(n));
+    const firstConsum=nicks.find(n=>['Tạp Hóa','Thuốc'].includes(n));
+    const firstMount=nicks.find(n=>['Luyện Ngựa','Thú Cưỡi'].includes(n));
+    for(const id of ids){ const d=defById.get(id); if(!d) continue; const cat=shopCategory(d);
+      let nick=present(cat) || (cat==='consumable'?firstConsum:cat==='mount'?firstMount:firstEquip) || nicks[0];
+      if(nick) byNick.get(nick).add(id);
+    }
+    shopAssign.set(scene,byNick); return byNick;
+  }
+  const publisherScene=scene=>!!publisherShops?.has(scene);
+  function publisherGoods(scene,nickname){ const set=publisherAssignment(scene).get(nickname); return set?[...set].map(id=>defById.get(id)).filter(Boolean):[]; }
   function shop(ws,id,b) {
     const sizes={300:4,266:4,267:12,268:14};
     if(b.length!==sizes[id]) throw Error('shop packet length');
@@ -202,7 +283,9 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     if(!npc) { notice('Hãy đến gần tiệm Thuốc hoặc Tạp Hóa để mua bán.'); return true; }
     const type=({'Thuốc':4,'Tạp Hóa':5,'Thợ Rèn':1,'Gấm Vóc':3,'Trang Sức':3,'Luyện Ngựa':6,'Thú Cưỡi':6})[npc.nickname];
     const petIds=new Set([900020,900021,900022,900023,900024,1007,1008,1009,1011,1227,1230,1218,1224,9120]);
-    const goods=type===6?defs.filter(d=>petIds.has(d.id)).map(d=>({...d,buyPrice:d.id===900020?100:1000})):defs.filter(d=>!originalIds.has(d.id) && d.buyPrice && (d.shopType || 4)===(type===5?4:type) && (npc.nickname!=='Gấm Vóc'||d.position===3) && (npc.nickname!=='Trang Sức'||d.position===9));
+    const pub=publisherScene(r.scene);
+    const goods=pub?publisherGoods(r.scene,npc.nickname)
+      :type===6?defs.filter(d=>petIds.has(d.id)).map(d=>({...d,buyPrice:d.id===900020?100:1000})):defs.filter(d=>!originalIds.has(d.id) && d.buyPrice && (d.shopType || 4)===(type===5?4:type) && (npc.nickname!=='Gấm Vóc'||d.position===3) && (npc.nickname!=='Trang Sức'||d.position===9));
     if(id===300) {
       send(ws,320,w=>w.i32(npc.id).i32(npc.icon).i32(type)
         .u8(1).i32(1).str('Mua bán vật phẩm').u8(1).u8(0).u8(0).u8(1).u8(0));
@@ -214,13 +297,16 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
       return true;
     }
     if(ws.itemShop?.npcId!==npc.id || ws.itemShop.scene!==r.scene) return true;
-    const itemId=b.readInt32BE(4), count=b.readInt32BE(8),d=defs.find(d=>d.id===itemId);
+    const itemId=b.readInt32BE(4), count=b.readInt32BE(8),d=defById.get(itemId);
     if(!d || count<1 || count>9999) return true;
     const inv=r.inventory;
     let amount;
     if(id===267) {
-      if(type!==6&&!d.buyPrice) return true;
-      amount=(type===6?(d.id===900020?100:1000):d.buyPrice)*count;
+      // Publisher scenes price from the definition's own buyPrice; the legacy type-6 pet shop keeps its
+      // local fixed prices for items that have no buyPrice.
+      const unit=pub?d.buyPrice:(type===6?(d.id===900020?100:1000):d.buyPrice);
+      if(!unit) return true;
+      amount=unit*count;
       if(r.copper<amount) {notice('Không đủ đồng.');return true;}
       if(!goods.some(g=>g.id===itemId)||!add(r,d,count)){notice('Túi đồ không đủ chỗ hoặc tiệm không bán vật phẩm này.');return true;}
       r.copper-=amount;
@@ -243,7 +329,12 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     if([266,267,268,300].includes(id)) return shop(ws,id,b);
     const inv=r.inventory, slots=inv.slots;
     const notice = text => send(ws,112,w=>w.u8(1).str(text));
-    if(id===1663) { if(!b.length || b.length!==1+b[0]*4) throw Error('item definitions length'); definitions(ws);menus(ws);qualities(ws); return true; }
+    // C1663 DefAsk (chunk-LTSCT4IL): the client asks for defs of item ids it does not yet hold. Answer
+    // with just those ids from the full catalog (the client merges them by id), plus their quality
+    // colours. This is how the client fills in publisher items it meets in shops, bags, drops and mail.
+    if(id===1663) { if(!b.length || b.length!==1+b[0]*4) throw Error('item definitions length');
+      const asked=[]; for(let i=0;i<b[0];i++){const d=defById.get(b.readInt32BE(1+i*4)); if(d)asked.push(d);}
+      definitions(ws,asked);menus(ws);qualities(ws,asked); return true; }
     if(id===269) { if(b.length!==4) throw Error('item desc length'); const itemId=b.readInt32BE();send(ws,249,w=>w.i32(itemId).str(description(itemId))); return true; }
     const sizes={260:10,261:5,262:2,263:6,264:0,265:0};
     if(b.length!==sizes[id]) throw Error('inventory packet length');
@@ -260,11 +351,11 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     const item=slots.find(it=>it.slot===slot);
     const empty=()=>{for(let s=100;s<100+inv.pages*30;s++) if(!slots.some(it=>it.slot===s)) return s; return null;};
     if(id===261 && item) {
-      const d=defs.find(d=>d.id===item.id);
+      const d=defById.get(item.id);
       if(b[2]===1 && valid(r,slot) && d?.kind===2 && d.position<21 && (r.level||1)>=1) {
         const old=slots.find(it=>it.slot===d.position);
         if(old)old.slot=slot;item.slot=d.position;
-        save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d.look||defs.find(v=>v.id===old?.id)?.look)look?.(ws);return true;
+        save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d.look||defById.get(old?.id)?.look)look?.(ws);return true;
       }
       if(slot<100 && b[2]===2) {
         let target=b.readInt16BE(3);if(target===0)target=empty();
@@ -278,7 +369,7 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
       const worn=slots.filter(it=>it.slot<100);
       const bag=slots.filter(it=>it.slot>=100).sort((a,b)=>a.id-b.id||a.slot-b.slot);
       const merged=[];
-      for(const it of bag) { let left=it.count;const limit=defs.find(d=>d.id===it.id)?.stack||99; for(const old of merged) if(old.id===it.id && old.count<limit) { const n=Math.min(limit-old.count,left);old.count+=n;left-=n; } if(left) merged.push({...it,count:left}); }
+      for(const it of bag) { let left=it.count;const limit=defById.get(it.id)?.stack||99; for(const old of merged) if(old.id===it.id && old.count<limit) { const n=Math.min(limit-old.count,left);old.count+=n;left-=n; } if(left) merged.push({...it,count:left}); }
       inv.slots=[...worn,...merged.map((it,i)=>({...it,slot:100+i}))];
     } else if(!item || !valid(r,slot)) return true;
     else if(id===262) slots.splice(slots.indexOf(item),1);
@@ -292,10 +383,10 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
       if(target===0) target=empty();
       if(!valid(r,target)||target===slot) return true;
       const other=slots.find(it=>it.slot===target);
-      if(other?.id===item.id) { const n=Math.min((defs.find(d=>d.id===item.id)?.stack||99)-other.count,item.count);other.count+=n;item.count-=n; }
+      if(other?.id===item.id) { const n=Math.min((defById.get(item.id)?.stack||99)-other.count,item.count);other.count+=n;item.count-=n; }
       else { if(other) other.slot=slot; item.slot=target; }
     } else if(id===260) {
-      const d=defs.find(d=>d.id===item.id), count=b.readInt32BE(6);
+      const d=defById.get(item.id), count=b.readInt32BE(6);
       if(!d || b.readInt32BE(0)!==item.id || count<1 || count>item.count) return true;
       if(useMount?.(ws,item)){inv.slots=inv.slots.filter(it=>it.count>0);snapshot(ws);return true;}
       if(useBuff?.(ws,item,d,description(item.id),count,notice)){
@@ -334,14 +425,14 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
   function writeItem(w,it){w.i16(it.slot).i32(it.id).i32(it.count||1).u8(qualityOf(it)).u8(1);writeInstanceTail(w,it);}
   function mountGear(ws,m,slot,equip){
     const r=ws.role;init(r);const inv=r.inventory;
-    if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defs.find(v=>v.id===it?.id);
+    if(equip){const it=inv.slots.find(v=>v.slot===slot&&slot>=100),d=defById.get(it?.id);
       if(!it||it.count!==1||d?.kind!==2||d.position<21||d.position>31)return 'Cần chọn đúng trang bị thú cưỡi trong túi.';
       if((d.limitGrade||1)>(r.level||1))return 'Chưa đủ cấp mặc trang bị.';
       const old=m.gear.find(v=>v.slot===d.position);m.gear=m.gear.filter(v=>v!==old);inv.slots=inv.slots.filter(v=>v!==it);m.gear.push({...it,slot:d.position});if(old)inv.slots.push({...old,slot});
     }else{const it=m.gear.find(v=>v.slot===slot);if(!it)return 'Không tìm thấy trang bị thú.';let target;for(let i=100;i<100+inv.pages*30;i++)if(!inv.slots.some(v=>v.slot===i)){target=i;break;}if(target===undefined)return 'Túi đồ đã đầy.';m.gear=m.gear.filter(v=>v!==it);inv.slots.push({...it,slot:target});}
     return null;
   }
-  function mountBonuses(m){const out=Array(9).fill(0);for(const it of m.gear||[]){const d=defs.find(v=>v.id===it.id);if(!d)continue;for(const [i,key]of [[0,'hp'],[1,'mp'],[2,'sp'],[3,'attack'],[4,'defence'],[5,'crit'],[6,'dodge'],[8,'moveSpeed'],[7,'attackSpeed']])out[i]+=d[key]||0;}return out;}
+  function mountBonuses(m){const out=Array(9).fill(0);for(const it of m.gear||[]){const d=defById.get(it.id);if(!d)continue;for(const [i,key]of [[0,'hp'],[1,'mp'],[2,'sp'],[3,'attack'],[4,'defence'],[5,'crit'],[6,'dodge'],[8,'moveSpeed'],[7,'attackSpeed']])out[i]+=d[key]||0;}return out;}
   // Trade, mail and stall move whole item instances between bags. Both helpers are all-or-nothing:
   // take() removes exact {slot,id,count} stacks from the bag, receive() places instances (a plain
   // stack merges like a purchase, one carrying its own state keeps a slot of its own). On failure
@@ -351,14 +442,18 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     const out=found.map((it,i)=>({...it,count:picks[i].count}));
     found.forEach((it,i)=>{it.count-=picks[i].count;});inv.slots=inv.slots.filter(it=>it.count>0);return out;}
   function receive(r,items){init(r);const inv=r.inventory,before=inv.slots.map(it=>({...it}));
-    for(const it of items){const d=defs.find(d=>d.id===it.id);let ok=!!d&&Number.isSafeInteger(it.count)&&it.count>0;
+    for(const it of items){const d=defById.get(it.id);let ok=!!d&&Number.isSafeInteger(it.count)&&it.count>0;
       if(ok&&Object.keys(it).some(k=>!['slot','id','count'].includes(k))){let s=100;while(s<100+inv.pages*30&&inv.slots.some(v=>v.slot===s))s++;ok=s<100+inv.pages*30;if(ok){const {slot,...rest}=it;inv.slots.push({...rest,slot:s});}}
       else if(ok)ok=add(r,d,it.count);
       if(!ok){inv.slots=before;return false;}}
     return true;}
-  return {init,login,qualities,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,take,receive,grant(r,id,count){init(r);const d=defs.find(d=>d.id===id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
+  return {init,login,qualities,handle,snapshot,body,wallet,bonuses,writeItem,mountGear,mountBonuses,take,receive,grant(r,id,count){init(r);const d=defById.get(id);return !!d&&Number.isSafeInteger(count)&&count>0&&add(r,d,count);}};
 };
 
 module.exports.itemDefinitions=defs;
+// The project's own catalog BEFORE the publisher layer (task-items/goods) is applied. The publisher
+// layer overrides captured/original defs, so tests that guard the project's own capture pipeline read
+// this instead of itemDefinitions, and it equals itemDefinitions when the layer is absent.
+module.exports.coreDefinitions=coreDefs;
 // Exported so equip-upgrade.cjs and its tests can read/emit the same variable-length instance record.
 module.exports.writeInstanceTail=writeInstanceTail;
