@@ -28,6 +28,7 @@ const systemItems=[
   ...require('./dugu.cjs').items,
   ...require('../../data/dantian.json').items,
   ...require('../../data/jingjie.json').items,
+  ...require('./amulet.cjs').items,
 ];
 const base=[...localDefs.filter(d=>!originalIds.has(d.id)),...originalMall.items,...mountItems.filter(d=>!originalIds.has(d.id)&&!localDefs.some(v=>v.id===d.id))];
 // First definition of an id wins, so nothing already in the catalog is silently replaced.

@@ -376,7 +376,7 @@ const admin = require("./admin/http.cjs")({
     gameplay.jump.state(ws);                             // Ấn Lăng Ba and the jump pool
     for (const m of [gameplay.weapon, gameplay.dugu, gameplay.dck, gameplay.gl18, gameplay.dantian, gameplay.jingjie,
       gameplay.tuteng, gameplay.prestige, gameplay.mentor, gameplay.wedding,
-      gameplay.arena, gameplay.huashan, gameplay.flying]) m.login(ws);
+      gameplay.arena, gameplay.huashan, gameplay.flying, gameplay.amulet, gameplay.feast, gameplay.luckycard]) m.login(ws);
     const look = w => { w.u32(r.id); appearance.write(w, r); };
     if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look);
     else send(ws, 116, look);

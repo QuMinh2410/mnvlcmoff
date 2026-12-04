@@ -211,6 +211,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   // Hiệu ứng bay (newer build 29ee050459b0, fresh pair C 0xc9e / S 0xc9f). Dormant for the mirrored
   // build 7c1bebf98598, which has no such panel. See docs/BUILD-29ee050459b0.md.
   const flying = require("./flying-effects.cjs")({send,save});
+  // Hộ Thân Phù, Yến tiệc, Thẻ may mắn — read out of the client; see docs/PROTOCOL-HO-PHU.md,
+  // docs/PROTOCOL-YEN-TIEC.md, docs/PROTOCOL-THE-MAY-MAN.md.
+  const amulet = require("./amulet.cjs")({send,save,inventory,onChange:refreshAll});
+  const feast = require("./feast.cjs")({send,save,roles,wedding,reward,onChange:ws=>{sheet(ws);self(ws);},onZhenqi:ws=>meridian.qi(ws)});
+  const luckycard = require("./luckycard.cjs")({send,save,inventory,onChange:ws=>inventory.snapshot(ws)});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -253,7 +258,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     // Công pháp (Dịch Cân Kinh, Độc Cô, Giáng Long), Đan Điền and Cảnh giới use the same
     // [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add; Binh khí reports the equipped bow/flute
     // lines in its own named shape.
-    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r)]
+    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r), amulet.add(r)]
       .reduce((sum, add) => sum.map((v, i) => v + (add[i] || 0)), Array(7).fill(0));
     const bk = weapon.bonuses(r);
     gear.hp += bk.hp; gear.atk += bk.atk; gear.def += bk.def;
@@ -545,6 +550,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (wedding.handle(ws, id, b)) return true;
     if (arena.handle(ws, id, b)) return true;
     if (huashan.handle(ws, id, b)) return true;
+    if (amulet.handle(ws, id, b)) return true;
+    if (feast.handle(ws, id, b)) return true;
+    if (luckycard.handle(ws, id, b)) return true;
     if (drops.handle(ws, id, b)) return true;
     if (economy.handle(ws, id, b)) return true;
     if (flying.handle(ws, id, b)) return true;
@@ -775,6 +783,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     tasks,
     meridian,
     weapon, dugu, dck, gl18, dantian, jingjie, tuteng, prestige, mentor, wedding, arena, huashan, solo,
+    amulet, feast, luckycard,
     economy,
     instances, activity, flying,
     resources,
