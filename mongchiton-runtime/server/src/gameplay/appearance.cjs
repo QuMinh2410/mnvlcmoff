@@ -15,7 +15,13 @@ const langba=require('../movement/jump-appearance.cjs').flags(role);const li=loo
 // holds the sword type, 0 when empty.
 const carried=role.huashan?.sword&&require('../../data/huashan.json').swords.find(s=>s.type===role.huashan.sword);
 const wi=look.findIndex(e=>e.kind===1);if(wi>=0)look.splice(wi,1);if(carried)look.push({kind:1,avatar:carried.look});
+// Worn gear whose model the client tables name (server/data/item-assets.json `look`, merged into
+// the catalog by src/data/items.cjs) fills the look kind it draws in, unless something above already
+// holds that kind. Gear without a known model leaves the look unchanged.
+for(const e of gearLooks(role))if(!look.some(v=>v.kind===e.kind))look.push(e);
 if(role.meditating)look.push({kind:7,avatar:1});
 return look}
+function gearLooks(role){const defs=gearDefs();return (role.inventory?.slots||[]).filter(it=>it.slot<100).map(it=>defs.get(it.id)).filter(d=>d?.look?.kind>0&&d.look.avatar>0).map(d=>({kind:d.look.kind,avatar:d.look.avatar}))}
+let defsById=null;const gearDefs=()=>defsById??=new Map(require('./inventory.cjs').itemDefinitions.map(d=>[d.id,d]));
 function write(w,role){const look=entries(role);w.u8(look.length);for(const e of look)w.u8(e.kind).i32(e.avatar);return w}
-module.exports={realm,entries,write};
+module.exports={realm,entries,write,gearLooks};

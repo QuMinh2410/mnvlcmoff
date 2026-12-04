@@ -103,7 +103,8 @@ function chunkStrings(text) {
 
 // ---------- ids from data ----------
 const ids = { icon: new Set(), iconBig: new Set(), iconAny: new Set(), model: new Set(), gear: new Set(), effect: new Set(), bgm: new Set() };
-const put = (set, v) => { v = Number(v); if (Number.isInteger(v) && v > 0 && v < 1e6) set.add(v); };
+// Model ids run past a million (mountfight.json: Phong Lôi / Huyết mounts 7778348xx, 777834xx).
+const put = (set, v) => { v = Number(v); if (Number.isInteger(v) && v > 0 && v < (set === ids.model ? 2 ** 31 : 1e6)) set.add(v); };
 const KEYMAP = [
   [/^(icon|itemIcon)$/, 'icon'], [/^(iconBig|bookIcon)$/, 'iconBig'], [/^(iconId|speakerIcon)$/, 'iconAny'],
   [/^(model|avatarId|minMountModel)$/, 'model'], [/^(avatar|look)$/, 'gear'],

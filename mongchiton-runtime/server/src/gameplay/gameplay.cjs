@@ -128,6 +128,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     useBuff: (ws,item,def,desc,count,notice) => require('../movement/jump-appearance.cjs').use(ws,item,count,{notify:notice,save,changed:syncJumpAppearance}) || itemBuffs.use(ws,item,def,desc,count,notice),
     transfer,
     resources,
+    // Gear with a known model changes the S116 look (appearance.cjs gearLooks).
+    look: ws => { const look = w => { w.u32(ws.role.id); require('./appearance.cjs').write(w, ws.role); }; if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look); else send(ws, 116, look); },
   });
   const meridian = require("./meridian.cjs")({
     send,
