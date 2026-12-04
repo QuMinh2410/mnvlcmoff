@@ -14,6 +14,13 @@ const duguState = require('../gameplay/dugu.cjs');
 const gl18State = require('../gameplay/gl18.cjs');
 const amuletState = require('../gameplay/amulet.cjs');
 const feastState = require('../gameplay/feast.cjs');
+// Newer-build 29ee050459b0 ADD-SAFE modules; editors for their persistent role state.
+const honHoanState = require('../gameplay/hon-hoan.cjs');
+const lucLongState = require('../gameplay/luc-long.cjs');
+const thienPhuState = require('../gameplay/thien-phu.cjs');
+const yuanpanState = require('../gameplay/yuanpan.cjs');
+const vanBaoState = require('../gameplay/van-bao.cjs');
+const partyChangeRules = require('../../data/party-change.json');
 const kungfuTable = require('../../../resolved-data/client-data/kungfu.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
 const { definitions: titleDefinitions } = require('../gameplay/titles.cjs');
@@ -709,8 +716,67 @@ function feast(r, b) {
   return 'Yến tiệc: ' + done.join(', ') + '.';
 }
 
+// Đổi phái (newer build m-doi-phai): set the character's môn phái. The sect skill conversion is the
+// same the in-game change does; refresh() re-pushes the skill sheet so a running client updates.
+function sect(r, b) {
+  const party = int(b.party, 1, 6, 'Môn phái');
+  const rule = partyChangeRules.parties.find((p) => p.party === party);
+  if (!rule) throw new AdminError('Không có môn phái này.');
+  r.party = party;
+  return `Đã đổi môn phái → ${rule.name} (${party}).`;
+}
+// Hồn Hoàn (newer build m-hon-hoan): set the level (broken milestones follow it) or clear the progress.
+function honHoan(r, b) {
+  if (b.clear === true) { delete r.honhoan; return 'Đã xóa tiến trình Hồn Hoàn.'; }
+  const h = honHoanState.init(r);
+  if (b.lv !== undefined) {
+    const lv = int(b.lv, 0, honHoanState.rules.maxLevel, 'Cấp Hồn Hoàn');
+    h.lv = lv; h.broken = [];
+    for (let m = honHoanState.rules.breakEvery; m <= lv; m += honHoanState.rules.breakEvery) h.broken.push(m);
+  }
+  return `Hồn Hoàn → cấp ${h.lv}.`;
+}
+// Lục Long (newer build m-luc-long): toggle ownership of each dragon kind.
+function lucLong(r, b) {
+  const l = lucLongState.init(r);
+  if (b.long !== undefined) l.long = b.long === true;
+  if (b.dieu !== undefined) l.dieu = b.dieu === true;
+  return `Lục Long: ${l.long ? 'có' : 'không'} Lục Long, ${l.dieu ? 'có' : 'không'} Kim Phụng Điêu.`;
+}
+// Thiên Phú (newer build m-thien-phu): grant a talent by id, set free đoán-mệnh draws, or clear.
+function thienPhu(r, b) {
+  if (b.clear === true) { delete r.thienphu; return 'Đã xóa Thiên Phú.'; }
+  const t = thienPhuState.init(r);
+  if (b.grant !== undefined) {
+    const id = int(b.grant, 1, 2 ** 31 - 1, 'Mã thiên phú');
+    if (!thienPhuState.talentInfo(id)) throw new AdminError('Mã thiên phú không hợp lệ.');
+    if (!t.talents.some((v) => v.id === id)) t.talents.push({ id, hot: false });
+  }
+  if (b.free !== undefined) t.free.doan = int(b.free, 0, 9999, 'Lượt đoán mệnh miễn phí');
+  return `Thiên Phú: ${t.talents.length} thiên phú, ${t.free.doan} lượt đoán miễn phí.`;
+}
+// Bàn Quay (newer build m-yuanpan): reset the spin state or mark every prize as already won.
+function yuanpan(r, b) {
+  if (b.clear === true) { delete r.yuanpan; return 'Đã đặt lại Bàn Quay May Mắn.'; }
+  const y = yuanpanState.init(r);
+  if (b.unlockAll === true) { for (const s of yuanpanState.rules.wheel) y.owned[s.itemId] = true; }
+  return `Bàn Quay: đã nhận ${Object.keys(y.owned).length}/${yuanpanState.rules.wheel.length} phần thưởng.`;
+}
+// Vạn Bảo Các (newer build m-van-bao): cancel an open giám-bảo round.
+function vanBao(r, b) {
+  const v = vanBaoState.init(r);
+  if (b.clear === true) { v.picks = []; v.startedAt = 0; v.revealed = false; return 'Đã hủy lượt giám bảo đang mở.'; }
+  return `Vạn Bảo Các: ${v.picks.length} lệnh đang đặt.`;
+}
+
 const ACTIONS = {
   basic: { run: basic, live: true },
+  sect: { run: sect, live: true },
+  'hon-hoan': { run: honHoan, live: true },
+  'luc-long': { run: lucLong, live: true },
+  'thien-phu': { run: thienPhu, live: true },
+  yuanpan: { run: yuanpan, live: true },
+  'van-bao': { run: vanBao, live: true },
   amulet: { run: amulet, live: true },
   feast: { run: feast, live: true },
   'points-reset': { run: resetPoints, live: true },

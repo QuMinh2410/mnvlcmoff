@@ -62,6 +62,12 @@ const luckycardSizes = require('../gameplay/luckycard.cjs').packets.sizes;
 const amuletOpSizes = require('../gameplay/amulet.cjs').packets.opSizes;
 const equipUpgradeSizes = require('../gameplay/equip-upgrade.cjs').packets.sizes;
 const pvpSizes = require('../gameplay/pvp.cjs').packets.sizes;
+// Newer-build (29ee050459b0) ADD-SAFE modules; dormant for the mirrored build 7c1bebf98598.
+const doiPhaiSizes = require('../gameplay/doi-phai.cjs').packets.sizes;
+const honHoanSizes = require('../gameplay/hon-hoan.cjs').packets.sizes;
+const lucLongSizes = require('../gameplay/luc-long.cjs').packets.sizes;
+const thienPhuSizes = require('../gameplay/thien-phu.cjs').packets.sizes;
+const yuanpanSizes = require('../gameplay/yuanpan.cjs').packets.sizes;
 function validate(id, b) {
   const rankSizes = {570:4,571:0,572:4,576:0,577:5,578:1,500:4,502:0,503:4,504:5,505:4,506:1,507:0};
   if (rankSizes[id] !== undefined && b.length !== rankSizes[id]) throw Error("packet length");
@@ -88,6 +94,11 @@ function validate(id, b) {
     ...feastSizes,                                   // Yến tiệc C 1160/1161/1162/1166/1167
     ...luckycardSizes,                               // Thẻ may mắn C 1105
     ...pvpSizes,                                     // PK: Báo thù Avenge 0x79b (4), Reward 0x799 (1)
+    ...doiPhaiSizes,                                 // Đổi phái C 3021/3023/3025 (newer build)
+    ...honHoanSizes,                                 // Hồn Hoàn C 3160/3162-3166 (newer build)
+    ...lucLongSizes,                                 // Lục Long C 3154 (newer build)
+    ...thienPhuSizes,                                // Thiên Phú C 58251-58305 fixed (newer build; Inlay/Fuse vary)
+    ...yuanpanSizes,                                 // Bàn Quay C 3180/3182/3184 + Open2 74275 (newer build)
   };
   if (systemSizes[id] !== undefined && b.length !== systemSizes[id]) throw Error("packet length");
   // Binh khí bodies depend on the leading op byte, so one size per packet will not do. Unknown ops

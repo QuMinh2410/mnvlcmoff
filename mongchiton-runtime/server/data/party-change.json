@@ -1,0 +1,20 @@
+{
+ "_about": "LOCAL rules for Đổi phái (change sect), newer build 29ee050459b0 module m-doi-phai. Wire is fully decoded (chunk-G3EORUUW.js, C 3021/3023/3025, S 3020/3022/3024/3026; see resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-DOI-PHAI.md). The party NAMES below are from the client. Everything else is LOCAL balance the client does not carry: which sects are open, the sect-change token item id and the equipment-conversion cost/rate. The mirrored build 7c1bebf98598 has no Đổi phái panel and never sends these packets, so the handler is dormant for it.",
+ "parties": [
+  { "party": 1, "name": "Thiếu Lâm", "open": true },
+  { "party": 2, "name": "Toàn Chân", "open": true },
+  { "party": 3, "name": "Cổ Mộ", "open": true },
+  { "party": 4, "name": "Đào Hoa", "open": true },
+  { "party": 5, "name": "Bạch Đà", "open": false, "_note": "LOCAL: closed because the server skill catalog (server/data/skills.json) has no party-5 skill set to convert into." },
+  { "party": 6, "name": "Minh Giáo", "open": false, "_note": "LOCAL: closed, no party-6 skill set in the catalog." }
+ ],
+ "token": 740860,
+ "_tokenNote": "LOCAL: 'Bùa Đổi Môn Phái' item id. The client ships no id for it (introTip only names it), so this is a local placeholder in the newer-build item-id range; one Bùa is spent per sect change.",
+ "equip": {
+  "requiredLevel": 60,
+  "material": 40826,
+  "copper": 100000,
+  "rate": 10000,
+  "_note": "LOCAL: equipment-sect conversion cost. material 40826 is the item the client's matFace shows (Lôi Đại Thiết region material). copper and rate (per-10000, 10000 = 100%) are local balance; the client only renders them."
+ }
+}

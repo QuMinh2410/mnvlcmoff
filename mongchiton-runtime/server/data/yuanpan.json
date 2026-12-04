@@ -1,0 +1,25 @@
+{
+ "_about": "LOCAL rules for Bàn Quay May Mắn / Viên Bàn (lucky spin wheel), newer build 29ee050459b0 module m-yuanpan. Wire fully decoded (chunk-VHO53SYQ.js, spin wheel C 3180/3182/3184, S 3181/3183/3185; see resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-YUANPAN.md). The prize wheel (which item per slot and its weight) plus the spin/re-spin costs are LOCAL balance the client does not carry. The mirrored build 7c1bebf98598 has no spin-wheel panel and never sends these packets (dormant). The shared generic beast/attribute channel 74275-74277 is consumed but left a documented safe no-op.",
+ "materials": {
+  "tinhThach": 740870,
+  "maThach": 740871
+ },
+ "_materialsNote": "LOCAL: Bàn Quay Tinh Thạch (per-spin currency) and Bàn Quay Ma Thạch (re-spin). The client names them but ships no id; these are local placeholders in the newer-build item-id range.",
+ "spinCostTinh": 1,
+ "respinCostMa": 1,
+ "wheel": [
+  { "itemId": 992001, "weight": 20 },
+  { "itemId": 992002, "weight": 20 },
+  { "itemId": 992003, "weight": 15 },
+  { "itemId": 992004, "weight": 15 },
+  { "itemId": 992005, "weight": 10 },
+  { "itemId": 992006, "weight": 10 },
+  { "itemId": 992007, "weight": 4 },
+  { "itemId": 992008, "weight": 2 },
+  { "itemId": 992009, "weight": 2 },
+  { "itemId": 992010, "weight": 1 },
+  { "itemId": 992011, "weight": 1 },
+  { "itemId": 992012, "weight": 1 }
+ ],
+ "_wheelNote": "LOCAL: 12-slot prize wheel. itemId points at real catalog items; weights are local balance (higher = more likely). The reward is granted to the bag on Claim."
+}

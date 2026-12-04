@@ -229,6 +229,14 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   // Rèn trang bị: cường hóa / khảm ngọc / tẩy luyện / thiên sinh / thăng cấp on an equipped item.
   // Mutates the instance record (stars/gems/opts/innate/ascend); bonuses() reaches combat via stats().
   const equipUpgrade = require("./equip-upgrade.cjs")({send,save,inventory,self,sheet,resources});
+  // Newer-build 29ee050459b0 ADD-SAFE modules (fresh packet ranges). Each is dormant for the mirrored
+  // build 7c1bebf98598, which ships none of these panels. See docs/BUILD-29ee050459b0.md + PROTOCOL-*.md.
+  const doiPhai = require("./doi-phai.cjs")({send,save,onChange:ws=>{self(ws);sheet(ws);}});
+  const honHoan = require("./hon-hoan.cjs")({send,save,onChange:ws=>{self(ws);sheet(ws);}});
+  const lucLong = require("./luc-long.cjs")({send,save});
+  const thienPhu = require("./thien-phu.cjs")({send,save});
+  const yuanpan = require("./yuanpan.cjs")({send,save,grant:(r,id,n)=>inventory.grant(r,id,n),onChange:ws=>inventory.snapshot(ws)});
+  const vanBao = require("./van-bao.cjs")({send,save});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -574,6 +582,12 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (drops.handle(ws, id, b)) return true;
     if (economy.handle(ws, id, b)) return true;
     if (flying.handle(ws, id, b)) return true;
+    if (doiPhai.handle(ws, id, b)) return true;
+    if (honHoan.handle(ws, id, b)) return true;
+    if (lucLong.handle(ws, id, b)) return true;
+    if (thienPhu.handle(ws, id, b)) return true;
+    if (yuanpan.handle(ws, id, b)) return true;
+    if (vanBao.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -756,6 +770,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     economy.tick(ws);
     if(ws.ready&&ws.role){tasks.refresh(ws);mounts.tick(ws);mentor.tick(ws);wedding.tick(ws);arena.tick(ws);huashan.tick(ws);pvp.tick(ws);duel.tick();}
     instances.tick(ws);
+    vanBao.tick(ws);                              // Vạn Bảo Các giám-bảo round reveal (newer build)
     if (!ws.role || !ws.ready) return;
     drops.tick();
     const actors=dummies.get(where(ws));
@@ -805,6 +820,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     amulet, feast, luckycard,
     economy,
     instances, activity, flying,
+    doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao,
     resources,
     runtime, movementSpeed, jump,
     drops,

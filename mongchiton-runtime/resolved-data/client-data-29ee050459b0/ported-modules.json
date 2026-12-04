@@ -1,0 +1,117 @@
+{
+ "about": "Field-decoded packet layouts and in-client constant tables for the six packet-bearing newer-build (29ee050459b0) modules ported in this change set (đổi phái, hồn hoàn, lục long, thiên phú, bàn quay/mâm xoay, vạn bảo các). Every id/layout below was read out of the newer build's src chunks and main.js: each store chunk defines its ids (var/Object.freeze), the reader functions (r.i32()/r.u8()/...) and config arrays; main.js registers socket.on(enum)/socket.send(enum) by property. Decoder: server/scripts/decode-chunk.cjs. This file is the capture of what the CLIENT carries; balance numbers the client does NOT carry live as LOCAL rules in server/data/<module>.json and are marked there. Correction to docs/build-delta: m-van-bao's real packets are 0xbfe-0xc01 (not 0xc4f-0xc51, which belong to m-tinh-linh).",
+ "doiPhai": {
+  "storeChunk": "chunk-G3EORUUW.js",
+  "cToS": { "PartyChange": 3021, "PartyEquipInfo": 3023, "PartyEquipChange": 3025 },
+  "sToC": { "PartyChangeOpen": 3020, "PartyChangeResult": 3022, "PartyEquipInfo": 3024, "PartyEquipResult": 3026 },
+  "bodies": {
+   "C3021": "u8 party",
+   "C3023": "i16 slot, i32 id, u8 party",
+   "C3025": "i16 slot, i32 id, u8 party",
+   "S3020": "u8 current, u8 count, count*(u8 party, u8 open)",
+   "S3022": "u8 ok, u8 party",
+   "S3024": "i16 slot, i32 id, u8 party, i32 next, i32 material, i32 count, u32 copper, u16 rate",
+   "S3026": "u8 ok"
+  },
+  "parties": { "1": "Thiếu Lâm", "2": "Toàn Chân", "3": "Cổ Mộ", "4": "Đào Hoa", "5": "Bạch Đà", "6": "Minh Giáo" },
+  "npcFuncEquipPanel": 62,
+  "equipConvertMaterial": 40826,
+  "note": "S3020 is pushed by the server when the player talks to the Đổi Phái NPC; there is no C open packet. rate is per-10000 (client shows floor(rate/100)%)."
+ },
+ "honHoan": {
+  "storeChunk": "chunk-V25OWYHH.js",
+  "cToS": { "Open": 3160, "Up": 3162, "Break": 3163, "Pick": 3164, "Move": 3165, "Unlock": 3166 },
+  "sToC": { "State": 3161 },
+  "bodies": {
+   "C3160": "(empty)",
+   "C3162": "(empty)",
+   "C3163": "u8 guard",
+   "C3164": "i32 skill, u8 flag",
+   "C3165": "i16 pos, u8 kind(9=khảm,2=tháo), i16 target",
+   "C3166": "i16 pos",
+   "S3161": "i32 who, u8 open, i32 lv, i32 needUp, i32 skillLv, i32 needBreak, i32 needGuard, f64 bao, f64 ne, f64 wg, f64 wf, u8 slotCount, slotCount*(i16 pos, u8 open, i32 unlock, i32 tier, u8 hasInst, [item-instance if hasInst]), i32 pick"
+  },
+  "itemInstanceReader": "chunk-NYNBJRZB.js#c (== server inventory.writeItem, build-identical)",
+  "cells": 6,
+  "skills": [80003197, 80003198, 80003199, 80003200],
+  "skillMilestones": [10, 40, 70, 100],
+  "cotSlotMilestones": [30, 60, 90, 100],
+  "materials": { "honNguyenDon": 741513, "dotPhaHonLuc": 741514, "linhPhachHoThe": 741515, "honCotTinhPhach": 741517, "honCotKhaiGioi": 741518 },
+  "materialsNote": "741513 (upgrade) and 741514 (break) are confirmed from matUp/matBreak; the guard/unsocket/unlock material assignment (741515/741517/741518) is best-effort from the help text order and marked LOCAL in server/data/hon-hoan.json."
+ },
+ "lucLong": {
+  "storeChunk": "chunk-RNZ24AE2.js",
+  "cToS": { "Open": 3154 },
+  "sToC": { "State": 3155, "Cfg": 3156 },
+  "bodies": {
+   "C3154": "(empty)",
+   "S3155": "u8 long, u8 dieu, i32 (ignored), i32 (ignored)",
+   "S3156": "u8 slotCount, slotCount*(i32 pos, u8 slot, i32 ma0, i32 mon10, i32 skill), u16 monCount, monCount*(i32 monId, u8 star, f64 attack, f64 defence, f64 crit, f64 dodge, f64 hp, i32 voCong), i32 voCongMax"
+  },
+  "kinds": {
+   "long": { "label": "Lục Long", "first": 26, "mon10": [723417, 723428, 723439, 723450, 723461, 723472], "skills": [80003160, 80003161, 80003162, 80003163, 80003164, 80003165], "greens": ["Long Thần Phổ", "Cửu Long Cầu Phúc"] },
+   "dieu": { "label": "Kim Phụng Điêu", "first": 32, "mon10": [723518, 723529, 723540, 723551, 723562, 723573], "skills": [80003174, 80003175, 80003176, 80003177, 80003178, 80003179], "greens": ["Phi Thăng Điêu"] }
+  },
+  "note": "slot structure (mon10/skills) captured from client config G; the mon star-stat table (attack/defence/crit/dodge/hp/voCong per star) and voCongMax are server-authoritative, not in the client -> LOCAL in server/data/luc-long.json (empty by default, dormant)."
+ },
+ "thienPhu": {
+  "storeChunk": "chunk-ETJ6J24R.js",
+  "cToS": { "View": 58251, "Refresh": 58253, "Guess": 58255, "Claim": 58259, "InlayView": 58301, "Forget": 58303, "Wake": 58305, "Inlay": 58307, "Fuse": 58325 },
+  "sToC": { "Info": 58252, "Guess": 58256, "Claim": 58260, "Inlay": 58302, "Result": 58304, "Fuse": 58328 },
+  "bodies": {
+   "C58251": "(empty)", "C58253": "(empty)", "C58255": "(empty)", "C58259": "(empty)", "C58301": "(empty)",
+   "C58303": "u8 slot",
+   "C58305": "u8 slot, u8 flag",
+   "C58307": "op-dispatched: op0 -> u8(0), i32 id, i16 slot, u8 flag ; op1 -> u8(1), u8 from, u8 to",
+   "C58325": "u8 count, count*i32 id",
+   "S58252": "u8 flags, i32 doanFree, i32 nghichLan, i32 moiFree, i32 moiGia, i32 cho, u8 choO, u8 vongCount, vongCount*(i32 id, u8 hot), i64 hp, i64 mp, i64 pp, i64 atk, i64 crit, i64 def, i64 dodge, i32 pctMp, i32 pctPp, i32 strong, i64 tang",
+   "S58256": "u8 result, i32 (ignored)",
+   "S58302": "i32 hoanTinh, i32 soHoanTinh, u8 oCount, oCount*(u8 he, i32 id, u8 state, i64 gia, u32 han, i32 dong, i32 khi, i32 tang)",
+   "S58328": "u8 ok, i32 (ignored)"
+  },
+  "sPacketsDeclaredButNotHandledByClient": [58260, 58304],
+  "talents": { "permBase": 9811, "tempBase": 9881, "heOrder": [1, 2, 5, 3, 4, 7, 6], "loaiPerHe": 10 },
+  "attrNames": { "1": "Tấn công", "2": "Phòng thủ", "3": "Bạo kích", "4": "Né tránh", "5": "Sinh lực", "6": "Thể lực", "7": "Nội lực" },
+  "inlayOps": { "forget": 1, "wake": 2, "inlay": 3, "move": 4 },
+  "note": "S58252/S58302 use i64 stat fields (written big-endian via Buffer.writeBigInt64BE). The talent stat magnitudes, fortune odds and fuse recipes are server-authoritative -> LOCAL in server/data/thien-phu.json. Claim(58260)/Result(58304) have no client on() handler, so the server never emits them (it re-pushes Info/Inlay after each action)."
+ },
+ "yuanpan": {
+  "storeChunk": "chunk-VHO53SYQ.js",
+  "spinWheel": {
+   "cToS": { "Open": 3180, "Spin": 3182, "Claim": 3184 },
+   "sToC": { "Info": 3181, "Spin": 3183, "Claim": 3185 },
+   "bodies": {
+    "C3180": "i32 (-1 reserved)",
+    "C3182": "u8 mode (0=quay, 1=lại/re-spin)",
+    "C3184": "(empty)",
+    "S3181": "i32 (ignored), u8 waiting, i32 o, i32 ma, u8 monCount, monCount*(i32 itemId, u8 own), i32 tinhId, i32 tinhN, i32 maTId, i32 maTN, u8 maPer, [optional u8 tinhPer]",
+    "S3183": "u8 ok, u8 kind, i32 o (landed slot), i32 ma",
+    "S3185": "u8 ok, i32 ma"
+   },
+   "slots": 12
+  },
+  "genericBeastChannel": {
+   "cToS": { "Open2": 74275 },
+   "sToC": { "State": 74276, "Cfg": 74277 },
+   "bodies": {
+    "C74275": "i32 (-1), u8 kind",
+    "S74276": "i32 (ignored), u8 kind, <kind-specific state>",
+    "S74277": "u8 kind, <kind-specific cfg>"
+   },
+   "note": "74275-74277 is a SHARED multi-kind state/cfg channel used by several no-packet sub-views (hoàng đạo, bàn quay beast, tinh linh beast...). Each kind has its own reader; the server cannot emit one generic empty body safely, so it consumes C74275 and stays dormant (sends nothing) -> safe no-op, documented."
+  }
+ },
+ "vanBao": {
+  "storeStrings": "chunk-PZPPDXP5.js (panel strings); wiring + readers inline in main.js",
+  "cToS": { "Op": 3070 },
+  "sToC": { "Info": 3071, "SubmitAck": 3072, "Reveal": 3073 },
+  "bodies": {
+   "C3070": "op-dispatched: op1 -> u8(1) (info request) ; op2 -> u8(2), u8 count, count*(u8 group, u8 cell, i32 lenh)",
+   "S3071": "i32 left(ms,-1=chờ), i32 price, i32 token(held), u8 groupCount, groupCount*(u16 mult*10, u8 cellCount, cellCount*(u8 gemCount, gemCount*i32 gemId, i32 mine))",
+   "S3072": "u8 ok",
+   "S3073": "i32 gem, u32 mob"
+  },
+  "npcFunc": { "open": 45, "rules": 46 },
+  "note": "Gem-appraisal betting (Giám Bảo Lệnh). The group/cell/gem reward table, the lệnh price and the round timing are server-authoritative -> LOCAL in server/data/van-bao.json."
+ }
+}
