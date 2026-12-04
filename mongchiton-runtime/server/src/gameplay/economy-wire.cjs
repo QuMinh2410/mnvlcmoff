@@ -18,9 +18,14 @@ function reader(b, start = 0, label = 'packet') {
 // u8 stars[], u8 opts[], i32 durMax, u8 gems[], u8 cv, u8 cvVal, u8 ascend. inventory.writeItem
 // writes the same layout but always sets the bound bit; trade and stall windows show the
 // instance's real `bind` so a tradeable item does not wear a lock icon there.
+// The tail (stars, opts, gems, innate, ascend from Rèn trang bị) and the colour byte come from the
+// same helpers inventory.writeItem uses, so an upgraded item looks the same in a trade, mail or stall
+// window as in the bag. Required lazily: inventory.cjs requires this module's users at load time.
 function writeRecord(w, it, slot = it.slot) {
-  return w.i16(slot).i32(it.id).i32(it.count || 1).u8(0).u8(it.bind ? 1 : 0).i32(it.dur || 0)
-    .u8(0).u8(0).u8(0).i32(it.durMax || 0).u8(0).u8((it.cvType || 0) & 0x3f).u8(it.cvVal || 0).u8(0);
+  const inv = require('./inventory.cjs'), assets = require('../data/items.cjs');
+  w.i16(slot).i32(it.id).i32(it.count || 1).u8(it.quality ?? assets.quality(it.id)).u8(it.bind ? 1 : 0);
+  inv.writeInstanceTail(w, it);
+  return w;
 }
 
 const itemName = id => require('./inventory.cjs').itemDefinitions.find(d => d.id === id)?.name || `Vật phẩm ${id}`;
