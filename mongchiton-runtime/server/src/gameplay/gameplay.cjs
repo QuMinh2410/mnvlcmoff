@@ -237,6 +237,12 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const thienPhu = require("./thien-phu.cjs")({send,save});
   const yuanpan = require("./yuanpan.cjs")({send,save,grant:(r,id,n)=>inventory.grant(r,id,n),onChange:ws=>inventory.snapshot(ws)});
   const vanBao = require("./van-bao.cjs")({send,save});
+  // Phúc lợi (điểm danh / quà online / giftcode), read out of the client; see docs/PROTOCOL-WELFARE.md.
+  const welfare = require("./welfare.cjs")({send,save,roles,grant:(r,id,n)=>inventory.grant(r,id,n),
+    onChange:ws=>{sheet(ws);self(ws);inventory.snapshot(ws);inventory.wallet(ws);}});
+  // Quái theo nhiệm vụ (server-side only, no client packet); see docs/PROTOCOL-QUEST-SPAWNS.md.
+  const questSpawns = require("./quest-spawns.cjs")({send,world,collision,save,effects,
+    actors:key=>dummies.get(key),placeKey:ws=>where(ws),definitions:tasks.definitions});
   function syncJumpAppearance(ws) {
     const flags=require('../movement/jump-appearance.cjs').flags(ws.role);
     ws.lastJumpAppearance=flags;jump.state(ws);
@@ -589,6 +595,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (thienPhu.handle(ws, id, b)) return true;
     if (yuanpan.handle(ws, id, b)) return true;
     if (vanBao.handle(ws, id, b)) return true;
+    if (welfare.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -779,6 +786,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     social.tick(ws);
     unlocks.tick(ws);
     combo.tick(ws);
+    welfare.tick(ws);                             // quà online: accrue online time, auto-grant tiers
+    questSpawns.tick(ws);                          // spawn/clean quest monsters absent from the scene
     const langba=require('../movement/jump-appearance.cjs').flags(ws.role);
     if(ws.lastJumpAppearance!==langba)syncJumpAppearance(ws);
     const buffs = ws.role.combat?.buffs;
@@ -827,5 +836,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     drops,
     unlocks,
     equipUpgrade,
+    welfare,
+    questSpawns,
   };
 };

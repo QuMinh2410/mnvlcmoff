@@ -685,6 +685,26 @@ function title(r, b) {
   return 'Đã cập nhật danh hiệu: ' + done.join(', ') + '.';
 }
 
+// Phúc lợi: inspect/reset the persistent welfare state on the role (role.welfare). Operators can
+// reset điểm danh (so the player may check in again this month), reset the quà-online accumulator,
+// clear every redeemed giftcode, or clear one code so it can be redeemed again. Nothing here grants
+// items; the player claims through the normal welfare packets afterwards.
+function welfare(r, b) {
+  const w = (r.welfare ||= { sign: { month: '', mask: 0, claimed: {} },
+    online: { day: '', seconds: 0, tiers: {}, loginDate: '', loginTotal: 0, logins: {} }, codes: {} });
+  const done = [];
+  if (b.resetSign === true) { w.sign = { month: '', mask: 0, claimed: {} }; done.push('đã đặt lại điểm danh'); }
+  if (b.resetOnline === true) { w.online = { day: '', seconds: 0, tiers: {}, loginDate: '', loginTotal: 0, logins: {} }; done.push('đã đặt lại quà online'); }
+  if (b.clearCodes === true) { w.codes = {}; done.push('đã xóa toàn bộ giftcode đã nhận'); }
+  if (typeof b.clearCode === 'string' && b.clearCode.trim()) {
+    const code = b.clearCode.trim().toUpperCase();
+    if (w.codes) delete w.codes[code];
+    done.push(`đã mở lại giftcode ${code}`);
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi phúc lợi nào.');
+  return 'Phúc lợi: ' + done.join(', ') + '.';
+}
+
 // Hộ Thân Phù: set the worn grade, the legendary refine and (optionally) fill it with top Xá Lợi.
 function amulet(r, b) {
   const grade = int(b.grade, 0, amuletState.MAX_GRADE, 'Cấp Hộ Thân Phù');
@@ -805,6 +825,7 @@ const ACTIONS = {
   'mount-gear-remove': { run: removeMountGear, live: true },
   vip: { run: vip, live: true },
   title: { run: title, live: true },
+  welfare: { run: welfare, live: true },
 };
 
 module.exports = {
