@@ -5,7 +5,7 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
 // recorded and answered 404 locally, so the test itself never touches the network.
 const SPY=`const fs=require('fs');globalThis.fetch=async(u)=>{fs.appendFileSync(process.env.FETCH_LOG,String(u)+'\\n');return new Response('',{status:404});};`;
 async function serve(dir,port,extra){
- const child=spawn(process.execPath,['--require',path.join(dir,'spy.cjs'),'server/index.cjs'],{env:{...process.env,MYSQL_URL:'',REDIS_URL:'',OFFLINE:'',PORT:String(port),STATE_FILE:path.join(dir,'state-'+port+'.json'),FETCH_LOG:path.join(dir,'fetch-'+port+'.log'),...extra},stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,['--require',path.join(dir,'spy.cjs'),'server/index.cjs'],{env:{...process.env,MYSQL_URL:'',REDIS_URL:'',OFFLINE:'',PORT:String(port),STATE_FILE:path.join(dir,'state-'+port+'.json'),FETCH_LOG:path.join(dir,'fetch-'+port+'.log'),CDN_MISS_LOG:path.join(dir,'misses-'+port+'.json'),...extra},stdio:['ignore','pipe','pipe']});
  await once(child.stdout,'data');return child;
 }
 const missing='/cdn/rese/1/zz/offline-test-does-not-exist.vres';
