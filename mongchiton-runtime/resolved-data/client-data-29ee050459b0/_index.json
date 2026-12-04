@@ -21,6 +21,13 @@
    "source": "@data/mountfight.json (models subtree)",
    "status": "captured-by-earlier-agent",
    "usedBy": "Bạch Long mount (id 20077, model 777837122) and its per-action frame offsets; already merged where the mirror can show it (resolved-data/item-assets-live.json)."
+  },
+  {
+   "name": "ported-modules.json",
+   "source": "src chunks (G3EORUUW/V25OWYHH/RNZ24AE2/ETJ6J24R/VHO53SYQ/PZPPDXP5) + main.js, decoded with server/scripts/decode-chunk.cjs",
+   "status": "captured-in-this-change-set",
+   "usedBy": "Field-decoded packet layouts and in-client constant tables (party list, hồn hoàn/lục long/thiên phú ids, yuanpan slots, van-bao strings) for the six packet-bearing modules ported here.",
+   "serverModule": "server/src/gameplay/{doi-phai,hon-hoan,luc-long,thien-phu,yuanpan,van-bao}.cjs; LOCAL balance in server/data/<module>.json; protocol docs in docs/PROTOCOL-*.md"
   }
  ]
 }

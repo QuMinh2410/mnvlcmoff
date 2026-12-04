@@ -1,0 +1,18 @@
+{
+ "_about": "LOCAL rules for Lục Long (six-dragons) + Kim Phụng Điêu, newer build 29ee050459b0 module m-luc-long. Wire fully decoded (chunk-RNZ24AE2.js, C 3154, S 3155/3156; see resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-LUC-LONG.md). The per-kind slot skill/mon10 ids are captured from the client config; the dragon-god beast star-stat table (the S3156 `mon` map: attack/defence/crit/dodge/hp/voCong per star) and voCongMax are server-authoritative and NOT carried by the client, so they default empty here (dormant) and are marked LOCAL. The mirrored build 7c1bebf98598 has no Lục Long panel and never sends C 3154.",
+ "kinds": {
+  "long": {
+   "label": "Lục Long",
+   "skills": [80003160, 80003161, 80003162, 80003163, 80003164, 80003165],
+   "mon10": [723417, 723428, 723439, 723450, 723461, 723472]
+  },
+  "dieu": {
+   "label": "Kim Phụng Điêu",
+   "skills": [80003174, 80003175, 80003176, 80003177, 80003178, 80003179],
+   "mon10": [723518, 723529, 723540, 723551, 723562, 723573]
+  }
+ },
+ "mon": [],
+ "voCongMax": 0,
+ "_monNote": "LOCAL: the dragon-god beast star-stat table is server-authoritative and empty by default. Each entry would be {monId,star,attack,defence,crit,dodge,hp,voCong}; left empty so the panel is dormant (nothing owned) and no balance is invented."
+}

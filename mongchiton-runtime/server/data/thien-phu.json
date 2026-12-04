@@ -1,0 +1,22 @@
+{
+ "_about": "LOCAL rules for Thiên Phú (talents: đoán mệnh / inlay / awaken / fuse), newer build 29ee050459b0 module m-thien-phu. Wire fully decoded (chunk-ETJ6J24R.js, C 58251/58253/58255/58259/58301/58303/58305/58307/58325, S 58252/58256/58302/58328; see resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-THIEN-PHU.md). Talent ids are derived from the captured bases (perm 9811, temp 9881; 7 hệ x 10 loại). Everything numeric below is LOCAL balance the client does not carry: the fortune odds and free-draw counts, the per-talent stat magnitudes (shown as i64 in the panel) and the fuse recipe. The mirrored build 7c1bebf98598 has no Thiên Phú panel and never sends these packets (dormant).",
+ "permBase": 9811,
+ "tempBase": 9881,
+ "heOrder": [1, 2, 5, 3, 4, 7, 6],
+ "loaiPerHe": 10,
+ "attrNames": { "1": "Tấn công", "2": "Phòng thủ", "3": "Bạo kích", "4": "Né tránh", "5": "Sinh lực", "6": "Thể lực", "7": "Nội lực" },
+ "fortune": {
+  "segments": 10,
+  "doanFree": 1,
+  "moiFree": 1,
+  "moiGia": 50,
+  "permChance": 3000,
+  "_note": "LOCAL: the đoán mệnh wheel has `segments` loại; doanFree free guesses and moiFree free refreshes per session; moiGia is the refresh price (Tinh Thạch-locked, display only); permChance is the per-10000 chance a drawn talent is permanent."
+ },
+ "statPerTalent": { "atk": 20, "def": 15, "crit": 10, "dodge": 10, "hp": 200, "pp": 30, "mp": 30 },
+ "_statNote": "LOCAL display-only: each owned talent adds this much of its hệ attribute to the panel totals (written as i64). The server does NOT fold these into combat stats (kept additive, like flying-effects).",
+ "fuse": {
+  "need": 3,
+  "_note": "LOCAL: fusing `need` talents of the same hệ yields one talent of the next loại in that hệ."
+ }
+}
