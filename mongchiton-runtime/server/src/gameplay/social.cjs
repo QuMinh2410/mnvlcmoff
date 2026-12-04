@@ -32,5 +32,5 @@ module.exports = function ({send,clients,roles,save,scenes,stats}) {
     return true;
   }
   function presence(ws,isOnline){for(const peer of clients)if(peer.ready&&peer!==ws&&peer.role?.friends?.includes(ws.role.id))send(peer,404,w=>w.u32(ws.role.id).u8(isOnline?1:0).u16(ws.role.level).str(isOnline?scenes.get(ws.role.scene)?.name||'':''));}
-  return {handle,info,login:ws=>{info(ws);presence(ws,true);},tick:ws=>{if(team(ws)&&Date.now()-(ws.socialUpdated||0)>2000){ws.socialUpdated=Date.now();info(ws);}},logout:ws=>{leave(ws);presence(ws,false);}};
+  return {handle,info,members:ws=>team(ws)?.members.slice()||[ws.role.id],login:ws=>{info(ws);presence(ws,true);},tick:ws=>{if(team(ws)&&Date.now()-(ws.socialUpdated||0)>2000){ws.socialUpdated=Date.now();info(ws);}},logout:ws=>{leave(ws);presence(ws,false);}};
 };

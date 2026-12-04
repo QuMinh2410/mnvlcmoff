@@ -1,0 +1,75 @@
+{
+  "source": "LOCAL rules, not original tables. No drop table, drop rate, protection window or despawn timer was ever captured from the original server, so every number in this file is this server's own balance, the same way the EXP and copper formulas are. What IS original: every item id below exists in captured data (resolved-data/original-mall.json or server/data/original-items.json, which is read out of the decrypted client tables), and the ground-item wire format (S250/S251, C270, money item id -1) is decoded from the client; see server/src/gameplay/drops.cjs. Categories map items onto the client's auto-pickup checkboxes (isAutoPickUpDrug/CaiLiao/Equip/Task/Other/Money). quality indexes the client's ground label colours (1 white, 2 blue, 3 green, 4 purple). Guards (2456, 2457) and the training dummy never drop.",
+  "protectMs": 30000,
+  "despawnMs": 120000,
+  "pickRange": 2,
+  "maxPerScene": 300,
+  "itemAvatar": 0,
+  "excludeCfgIds": [2456, 2457],
+  "normal": { "maxPerKill": 3, "money": { "chance": 0.25, "base": 5, "perLevel": 2, "multiplier": 1 } },
+  "boss": { "maxPerKill": 8, "money": { "chance": 1, "base": 5, "perLevel": 2, "multiplier": 10 } },
+  "pools": [
+    {
+      "category": "drug", "chance": 0.04, "bossChance": 0.6, "bossRolls": 2, "quality": 1,
+      "items": [
+        { "id": 2014, "name": "Tục Mệnh Đơn", "weight": 4, "count": [1, 2] },
+        { "id": 2015, "name": "Tụ Pháp Đơn", "weight": 4, "count": [1, 2] },
+        { "id": 2016, "name": "Hồi Thể Đơn", "weight": 2, "count": [1, 1] },
+        { "id": 2018, "name": "Thuốc Tấn Công", "weight": 1, "count": [1, 1], "bossOnly": true },
+        { "id": 2019, "name": "Thuốc Sức Khỏe", "weight": 1, "count": [1, 1], "bossOnly": true },
+        { "id": 2020, "name": "Thuốc Phòng Thủ", "weight": 1, "count": [1, 1], "bossOnly": true },
+        { "id": 2021, "name": "Thuốc Thân Pháp", "weight": 1, "count": [1, 1], "bossOnly": true }
+      ]
+    },
+    {
+      "category": "material", "chance": 0.03, "bossChance": 0.6, "bossRolls": 3, "quality": 1,
+      "items": [
+        { "id": 1001, "name": "Đá Kim Cương", "weight": 6, "count": [1, 2] },
+        { "id": 1007, "name": "Tư Chất Đơn", "weight": 2, "count": [1, 1] },
+        { "id": 1003, "name": "Đá Tinh Luyện", "weight": 4, "count": [1, 1], "minLevel": 10 },
+        { "id": 1010, "name": "Kinh Mạch Đồng Nhân", "weight": 2, "count": [1, 1], "minLevel": 20 },
+        { "id": 1011, "name": "Đá May Mắn", "weight": 2, "count": [1, 1], "minLevel": 20 },
+        { "id": 6101, "name": "Hồng Ngọc (loại 1)", "weight": 1, "count": [1, 1], "minLevel": 20, "quality": 2 },
+        { "id": 6102, "name": "Mã Não (loại 1)", "weight": 1, "count": [1, 1], "minLevel": 20, "quality": 2 },
+        { "id": 6103, "name": "Lam Thủy Tinh (loại 1)", "weight": 1, "count": [1, 1], "minLevel": 20, "quality": 2 },
+        { "id": 6104, "name": "Phỉ Thúy (loại 1)", "weight": 1, "count": [1, 1], "minLevel": 20, "quality": 2 },
+        { "id": 6105, "name": "Trân Châu (loại 1)", "weight": 1, "count": [1, 1], "minLevel": 20, "quality": 2 },
+        { "id": 6106, "name": "Hắc Noãn (loại 1)", "weight": 1, "count": [1, 1], "minLevel": 20, "quality": 2 },
+        { "id": 1021, "name": "Đá Dưỡng Thiên", "weight": 2, "count": [1, 1], "minLevel": 30 },
+        { "id": 9106, "name": "Tụ Linh Châu", "weight": 1, "count": [1, 1], "minLevel": 30 },
+        { "id": 1004, "name": "Đá Thăng Cấp", "weight": 1, "count": [1, 1], "minLevel": 40, "bossOnly": true, "quality": 2 },
+        { "id": 9105, "name": "Đá Ám Khí", "weight": 2, "count": [1, 3], "minLevel": 60 },
+        { "id": 1227, "name": "Long Thú Cân", "weight": 1, "count": [1, 1], "minLevel": 60 }
+      ]
+    },
+    {
+      "category": "other", "chance": 0.01, "bossChance": 0.3, "bossRolls": 1, "quality": 1,
+      "items": [
+        { "id": 1201, "name": "Hoa Hồng Đỏ", "weight": 2, "count": [1, 1] },
+        { "id": 1019, "name": "Hồi Thành Phù", "weight": 2, "count": [1, 1], "minLevel": 10 },
+        { "id": 2031, "name": "Thanh Long Lệnh", "weight": 1, "count": [1, 1], "minLevel": 20 },
+        { "id": 2032, "name": "Bạch Hổ Lệnh", "weight": 1, "count": [1, 1], "minLevel": 20 },
+        { "id": 2033, "name": "Chu Tước Lệnh", "weight": 1, "count": [1, 1], "minLevel": 20 },
+        { "id": 2034, "name": "Huyền Vũ Lệnh", "weight": 1, "count": [1, 1], "minLevel": 20 }
+      ]
+    },
+    {
+      "category": "equip", "chance": 0.002, "bossChance": 0.2, "bossRolls": 1, "quality": 3, "rare": true,
+      "note": "The only captured level-gated equipment with original ids: the twelve Danh vọng rows (limitGrade 40, party 0). They drop from monsters within 5 levels below to 20 above the gear's level. None of them is class-bound; drops.cjs still skips class-bound gear of another sect if one is ever added here.",
+      "items": [
+        { "id": 102301, "name": "Lượng Ngân Phủ", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 102302, "name": "Tân Thiết Chùy", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 107301, "name": "Kim Huyền Quán", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 108301, "name": "Linh Lung Phù", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 109301, "name": "Chấn Hồn Giới", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 110301, "name": "Thu Thủy Trạc", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 111301, "name": "Ngọc Quan Âm", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 112301, "name": "Tàm Ti Bào", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 121301, "name": "Tàm Ti Yên", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 122301, "name": "Dây Tơ", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 123301, "name": "Thanh Đồng Đăng", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 },
+        { "id": 124301, "name": "Bạch Ngân Đề", "weight": 1, "count": [1, 1], "minLevel": 35, "maxLevel": 60 }
+      ]
+    }
+  ]
+}
