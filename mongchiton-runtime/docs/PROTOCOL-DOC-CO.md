@@ -21,9 +21,9 @@ loads it as `data/kungfu.json`. The few numbers it does not carry are local rule
 `server/data/kungfu-rules.json` (Dịch Cân Kinh, Giáng Long) or as marked constants (Độc Cô).
 
 The tabs show only when the client's feature map (`game.features`, filled by S1190) has the tab's
-`Bi[].feature` open: 2090 `dck`, 2070 `dugu`, 2077 `gl18`. That gate is the login/feature flow's
-business, not these modules'; the level gates (`Bi[].level` 61 / 62 / 70) are checked server-side
-on every learn.
+`Bi[].feature` open: 2090 `dck`, 2070 `dugu`, 2077 `gl18`. `gameplay/unlocks.cjs` sends them open
+at login (`docs/FEATURE-UNLOCKS.md`); the level gates (`Bi[].level` 61 / 62 / 70) stay, in the
+client and server-side on every learn.
 
 All integers are big-endian (`network/codec.cjs`).
 
