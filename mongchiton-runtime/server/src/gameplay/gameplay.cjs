@@ -248,6 +248,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   // Phúc lợi (điểm danh / quà online / giftcode), read out of the client; see docs/PROTOCOL-WELFARE.md.
   const welfare = require("./welfare.cjs")({send,save,roles,grant:(r,id,n)=>inventory.grant(r,id,n),
     onChange:ws=>{sheet(ws);self(ws);inventory.snapshot(ws);inventory.wallet(ws);}});
+  // Thành tựu (achievement half of the unified "Thành tựu và danh hiệu" panel). Owns the shared
+  // Catalog(570->580)/Info(571->581) packets plus Claim/Search/Compare; see docs/PROTOCOL-THANH-TUU.md.
+  const achievements = require("./achievements.cjs")({send,roles,clients,save,
+    grant:(r,id,n)=>inventory.grant(r,id,n),notice});
   // Quái theo nhiệm vụ (server-side only, no client packet); see docs/PROTOCOL-QUEST-SPAWNS.md.
   const questSpawns = require("./quest-spawns.cjs")({send,world,collision,save,effects,
     actors:key=>dummies.get(key),placeKey:ws=>where(ws),definitions:tasks.definitions});
@@ -610,6 +614,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if (biguan.handle(ws, id, b)) return true;
     if (voice.handle(ws, id, b)) return true;
     if (welfare.handle(ws, id, b)) return true;
+    if (achievements.handle(ws, id, b)) return true;
     if (inventory.handle(ws, id, b)) return true;
     if (auto.handle(ws, id, b)) return true;
     if (id === 370) {
@@ -801,6 +806,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     unlocks.tick(ws);
     combo.tick(ws);
     welfare.tick(ws);                             // quà online: accrue online time, auto-grant tiers
+    achievements.tick(ws);                        // Thành tựu: accrue online time, detect new completions
     questSpawns.tick(ws);                          // spawn/clean quest monsters absent from the scene
     const langba=require('../movement/jump-appearance.cjs').flags(ws.role);
     if(ws.lastJumpAppearance!==langba)syncJumpAppearance(ws);
@@ -853,6 +859,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     equipUpgrade,
     biguan, voice,
     welfare,
+    achievements,
     questSpawns,
   };
 };
