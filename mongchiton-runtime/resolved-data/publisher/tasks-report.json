@@ -11,5 +11,5 @@
    "count": 70
   }
  ],
- "note": "Inert quests are structurally valid but their kill/collect objectives name monsters with no verified spawn here (42 cfgIds). No spawns were invented (data-fidelity rule); they activate once spawn data for those cfgIds arrives."
+ "note": "438 of 507 resolve to a field spawn. The other 69 target elite/instance monsters not placed in the field by the training catalog or volamcm; they are still completable because quest-spawns.cjs spawns the target beside the player on accept, with name/model/HP from the play.volamcm.com reference models (volamcm/monster-models.json) and level from the quest. Only spawn position is local; no monster stats invented. All 507 finishable."
 }

@@ -99,3 +99,20 @@ test('a target monster with no verified data is skipped, never invented', () => 
   q.reconcile(ws);
   assert.equal([...dummies.get(SCENE).values()].length, 0, 'unverified cfgId 4242 is never spawned');
 });
+
+test('DEFAULT_VERIFY falls back to the play.volamcm.com reference models for quest-only monsters', () => {
+  const { DEFAULT_VERIFY } = create;
+  // 1562 "Độc Hồ Thủ" is an elite quest target with no captured open-world data and no field spawn
+  // anywhere, so without the fallback its quests could never be completed.
+  const t = DEFAULT_VERIFY(1562);
+  assert.ok(t, '1562 resolves through the volamcm reference-model fallback');
+  assert.equal(t.modelSource, 'play.volamcm.com', 'provenance is recorded, not laundered');
+  assert.ok(t.model > 0 && t.maxHp > 0, 'real model and HP come from the reference models');
+  assert.ok(t.level > 1, 'the level is taken from the quest that targets it, not a bare default');
+  // A genuinely unknown cfgId still resolves to nothing (the fallback does not invent monsters).
+  assert.equal(DEFAULT_VERIFY(424242), null, 'an unknown cfgId is still never invented');
+  // Every publisher quest kill-target must resolve, so none of the 507 is unfinishable.
+  const defs = require('../data/tasks.json').filter(d => d.source === 'publisher');
+  for (const d of defs) for (const o of d.objectives) if (o.kind === 1)
+    assert.ok(DEFAULT_VERIFY(o.id), `publisher quest ${d.id} kill target ${o.id} must resolve`);
+});

@@ -19,6 +19,25 @@ const DEFAULT_VERIFY = (() => {
   for (const row of Object.values(orig.scenes).flat())
     if (row.cfgId && row.model > 0 && row.maxHp > 0 && !byCfg.has(row.cfgId))
       byCfg.set(row.cfgId, { cfgId: row.cfgId, name: row.name, level: row.level || 1, model: row.model, maxHp: row.maxHp, direction: row.direction || 0 });
+  // Fallback for quest-target monsters with no captured open-world data — the elite/instance variants
+  // that neither the training catalog nor volamcm place in the field, so they never spawn naturally and
+  // their quests could be accepted but never finished. Take name/model/HP from the operator-supplied
+  // play.volamcm.com reference models (resolved-data/volamcm/monster-models.json; provenance kept in
+  // its source.json), and the level from the quest that targets the monster (tasks.json kind-1
+  // objectives). Only the spawn position is local. Absent on a bare checkout → original coverage only.
+  try {
+    const models = require('../../../resolved-data/volamcm/monster-models.json');
+    const questLevel = new Map();
+    for (const d of require('../../data/tasks.json'))
+      for (const o of d.objectives || [])
+        if (o.kind === 1 && o.id && !questLevel.has(o.id)) questLevel.set(o.id, d.level || d.endLevel || 1);
+    for (const [key, c] of Object.entries(models)) {
+      const cfgId = Number(key);
+      if (byCfg.has(cfgId) || !c || !(c.avatarId > 0) || !(c.hp > 0)) continue;
+      byCfg.set(cfgId, { cfgId, name: c.name || ('Quái ' + cfgId), level: questLevel.get(cfgId) || 1,
+        model: c.avatarId, maxHp: c.hp, direction: 0, modelSource: 'play.volamcm.com' });
+    }
+  } catch { /* volamcm reference models absent: original-monsters coverage still applies */ }
   return cfgId => byCfg.get(cfgId) || null;
 })();
 const FIRST_ID = 1_800_000_000, LAST_ID = 1_899_999_999;
@@ -125,3 +144,6 @@ module.exports = function questSpawns({ send, world, collision, save = () => {},
 
   return { tick, logout, reconcile, clear, wanted, spawnOne, despawn, mobs: ws => ws.questMobs };
 };
+// The default monster-template lookup (captured data + play.volamcm.com reference-model fallback),
+// exposed so tests can assert coverage of quest-only monsters.
+module.exports.DEFAULT_VERIFY = DEFAULT_VERIFY;

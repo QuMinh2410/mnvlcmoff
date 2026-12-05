@@ -7,6 +7,7 @@ const { test } = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const create = require('../src/gameplay/tasks.cjs'), { Writer } = require('../src/network/codec.cjs');
 const { serverContext, unresolved } = require('../scripts/volamcm-import-tasks.cjs');
+const { DEFAULT_VERIFY } = require('../src/gameplay/quest-spawns.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
 const defs = require('../data/tasks.json');
@@ -28,22 +29,27 @@ test('the publisher 507-quest table is the base catalog, intro first, authored c
   assert.equal(ids.size, defs.length, 'no duplicate quest ids');
 });
 
-test('the resolvable publisher quests reference only real captured data; the rest are inert, not broken', () => {
+test('publisher quests reference only real data; field-inert ones are still playable via quest-spawns', () => {
   const ctx = serverContext();
-  let resolvable = 0, inert = 0;
+  let fieldResolvable = 0, fieldInert = 0;
   for (const d of publisher) {
     const why = unresolved(d, ctx);
-    if (why.length === 0) resolvable++;
+    if (why.length === 0) fieldResolvable++;
     else {
-      inert++;
-      // The only acceptable reason a publisher quest is inert is an unspawned monster (and nothing worse
-      // like a missing item or a malformed row): those would be real data corruption.
+      fieldInert++;
+      // The only reason a publisher quest lacks a field spawn is an unspawned monster — never anything
+      // worse (missing item, malformed row), which would be real data corruption.
       for (const r of why) assert.match(r, /not spawned/, `quest ${d.id} inert for an unexpected reason: ${r}`);
     }
   }
-  assert.ok(resolvable >= 180, `expected most entry quests resolvable, got ${resolvable}`);
-  // Sanity: the split is the one documented in PUBLISHER-DATA.md (well over half resolvable or inert-by-spawn).
-  assert.equal(resolvable + inert, publisher.length);
+  assert.ok(fieldResolvable >= 180, `expected most entry quests field-resolvable, got ${fieldResolvable}`);
+  assert.equal(fieldResolvable + fieldInert, publisher.length);
+  // Crucially, NO publisher quest is actually dead: every kill target resolves through quest-spawns'
+  // default lookup (captured data + the play.volamcm.com reference-model fallback), so a field-inert
+  // quest still spawns its monster next to the player on accept and can be completed.
+  for (const d of publisher)
+    for (const o of d.objectives)
+      if (o.kind === 1) assert.ok(DEFAULT_VERIFY(o.id), `quest ${d.id} kill target ${o.id} must be spawnable`);
 });
 
 test('a resolvable publisher talk quest runs accept -> talk -> hand in over the tasks module', () => {

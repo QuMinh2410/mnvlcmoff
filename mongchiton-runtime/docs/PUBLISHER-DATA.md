@@ -126,12 +126,15 @@ The publisher's full **507-quest table** was later supplied and is now the **bas
 `source:'local'`. `scripts/volamcm-import-tasks.cjs` (`convert`/`unresolved`) is the resolver used to
 classify them; `{link#…npc:-1}` is a coordinate-only map link, not an NPC reference.
 
-Of the 507, **438 fully resolve** to real captured NPCs/monsters/items and run end to end. **69 are
-inert**: structurally valid, but their kill/collect objectives name monsters with **no verified spawn
-here** (42 cfgIds). No monster spawns were invented (data-fidelity rule), so those 69 activate the
-moment the publisher supplies monster + spawn data for those cfgIds.
-`resolved-data/publisher/tasks-report.json` records the split. (Identify authored local quests by
-`source:'local'`, not by id range — the publisher table also uses ids in the 5000+/6000+ range.)
+Of the 507, **438 resolve to a field spawn** and run end to end as ordinary open-world quests. The other
+**69 target elite/instance monsters** that neither the S13 training catalog nor volamcm place in the
+open field. They are **still completable**: `quest-spawns.cjs` already spawns a quest's kill target
+beside the player (private to them) when it is otherwise absent, and its `DEFAULT_VERIFY` now falls back
+to the operator-supplied play.volamcm.com reference models
+(`resolved-data/volamcm/monster-models.json`) for the monster's name/model/HP, with the **level taken
+from the quest itself**. Only the spawn position is local — no monster stats are invented. So **all 507
+are finishable**. `resolved-data/publisher/tasks-report.json` records the field-spawn split. (Identify
+authored local quests by `source:'local'`, not id range — the publisher table also uses 5000+/6000+ ids.)
 
 The **achievement catalog** (`resolved-data/publisher/achievements.json`, 157 rows — the client resource
 `vlcm.achieve.catalog.v1`) and the richer **original-tasks capture** (`resolved-data/original-tasks.json`)
