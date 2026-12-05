@@ -1,0 +1,36 @@
+{
+  "source": "LOCAL. The Thành tựu / Accomplishment wire protocol (packets 570/571/573/574/575 -> 580/581/582/583/584/585) is decoded from the mirrored client (build 7c1bebf98598, chunk-OZKQYQFC.js; see docs/PROTOCOL-THANH-TUU.md). The publisher's authoritative catalog resolved-data/publisher/achievements.json is NOT present in this tree; when it IS present achievements.cjs loads it in preference to this file. Until then this is a LOCAL catalog, like the EXP/coin/drop curves and the welfare/giftcode tables: every row, threshold (count), achievement point (point) and reward below is a LOCAL rule. All reward item ids (goodId) are real publisher catalog ids. The `childKind` codes are a LOCAL enum (see achievements.cjs CONDITIONS) mapping each row to server state the engine already tracks; if the publisher table lands with its own childKind numbering, reconcile the CONDITIONS map with it.",
+  "childKindLegend": {
+    "1": "account login days (welfare.online.loginTotal)",
+    "2": "cumulative online hours (role.achievements.onlineSeconds / 3600)",
+    "10": "character level (role.level)",
+    "11": "cultivation realm tier (appearance.realm)",
+    "12": "meridian fully opened (meridian tier 1 + hoThe + all process)",
+    "13": "Doc Co Cuu Kiem moves learned (role.dugu.learned.length)",
+    "20": "married at least once (role.wedding.spouse)",
+    "21": "member of a guild (any guildData.members contains the role)",
+    "22": "wealth in copper (role.copper)",
+    "30": "highest mount grade owned (role.mounts.list[].grade)",
+    "31": "number of mounts owned (role.mounts.list.length)",
+    "32": "highest equipment star owned (role.inventory.slots[].stars)",
+    "40": "INERT - players defeated in PvP (no backing server state yet)",
+    "41": "INERT - siege/war participation (no backing server state yet)"
+  },
+  "rows": [
+    { "id": 1,  "kind": 0, "childKind": 1,  "count": 7,      "point": 10, "ico": 1,  "goodId": 2014, "goodNum": 5, "goodName": "Tục Mệnh Đơn x5", "name": "Chuyên Cần",            "title": "Người Chăm Chỉ",     "desc": "Đăng nhập tích lũy 7 ngày.",                 "note": "" },
+    { "id": 2,  "kind": 0, "childKind": 2,  "count": 10,     "point": 20, "ico": 2,  "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Miệt Mài",             "title": "Lão Làng",           "desc": "Trực tuyến tích lũy 10 giờ.",                "note": "" },
+    { "id": 10, "kind": 1, "childKind": 20, "count": 1,      "point": 30, "ico": 3,  "goodId": 2016, "goodNum": 2, "goodName": "Hồi Thể Đơn x2",     "name": "Kết Tóc Se Duyên",     "title": "Thần Tiên Quyến Lữ", "desc": "Thành hôn lần đầu.",                         "note": "" },
+    { "id": 11, "kind": 1, "childKind": 21, "count": 1,      "point": 15, "ico": 4,  "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Gia Nhập Bang Hội",    "title": "Người Trong Bang",   "desc": "Gia nhập một bang hội.",                     "note": "" },
+    { "id": 12, "kind": 1, "childKind": 22, "count": 100000, "point": 20, "ico": 5,  "goodId": 9318, "goodNum": 3, "goodName": "Đĩnh Sắt x3",        "name": "Tiểu Phú",             "title": "Phú Hào",            "desc": "Tích lũy 100.000 đồng.",                     "note": "" },
+    { "id": 20, "kind": 2, "childKind": 10, "count": 30,     "point": 20, "ico": 6,  "goodId": 2015, "goodNum": 5, "goodName": "Tụ Pháp Đơn x5",     "name": "Sơ Nhập Giang Hồ",     "title": "Hậu Khởi Chi Tú",    "desc": "Đạt cấp 30.",                                "note": "" },
+    { "id": 21, "kind": 2, "childKind": 10, "count": 60,     "point": 40, "ico": 7,  "goodId": 9298, "goodNum": 3, "goodName": "Nguyên liệu cao cấp x3", "name": "Danh Chấn Võ Lâm",  "title": "Cao Thủ",            "desc": "Đạt cấp 60.",                                "note": "" },
+    { "id": 22, "kind": 2, "childKind": 11, "count": 7,      "point": 50, "ico": 8,  "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Cảnh Giới Thần Thông", "title": "Võ Học Tông Sư",     "desc": "Đạt cảnh giới tu luyện thứ 7.",              "note": "" },
+    { "id": 23, "kind": 2, "childKind": 12, "count": 1,      "point": 60, "ico": 9,  "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Thông Mạch",           "title": "Kinh Mạch Đại Thành","desc": "Khai thông toàn bộ kinh mạch.",              "note": "" },
+    { "id": 24, "kind": 2, "childKind": 13, "count": 9,      "point": 70, "ico": 10, "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Cửu Kiếm Đại Thành",   "title": "Độc Cô Cầu Bại",     "desc": "Lĩnh ngộ đủ 9 chiêu Độc Cô Cửu Kiếm.",       "note": "" },
+    { "id": 30, "kind": 3, "childKind": 30, "count": 100,    "point": 40, "ico": 11, "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Bảo Mã Lương Câu",     "title": "Thần Kỵ",            "desc": "Sở hữu tọa kỵ phẩm giai 100 trở lên.",       "note": "" },
+    { "id": 31, "kind": 3, "childKind": 31, "count": 3,      "point": 20, "ico": 12, "goodId": 9318, "goodNum": 5, "goodName": "Đĩnh Sắt x5",        "name": "Mã Phu",               "title": "",                   "desc": "Sở hữu đồng thời 3 tọa kỵ.",                 "note": "" },
+    { "id": 32, "kind": 3, "childKind": 32, "count": 5,      "point": 30, "ico": 13, "goodId": 9298, "goodNum": 2, "goodName": "Nguyên liệu cao cấp x2", "name": "Rèn Đúc Tinh Xảo",  "title": "",                   "desc": "Cường hóa một trang bị đạt 5 sao.",          "note": "" },
+    { "id": 40, "kind": 4, "childKind": 40, "count": 100,    "point": 50, "ico": 14, "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Bách Chiến Bách Thắng","title": "Sát Thần",           "desc": "Hạ gục 100 người chơi (PvP).",               "note": "Chưa có dữ liệu máy chủ: tạm thời chưa thể hoàn thành." },
+    { "id": 41, "kind": 4, "childKind": 41, "count": 1,      "point": 40, "ico": 15, "goodId": 0,    "goodNum": 0, "goodName": "",                   "name": "Công Thành Chiến",     "title": "Hộ Quốc Anh Hùng",   "desc": "Tham gia một trận công thành chiến.",        "note": "Chưa có dữ liệu máy chủ: tạm thời chưa thể hoàn thành." }
+  ]
+}
