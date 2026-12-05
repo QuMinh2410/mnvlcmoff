@@ -585,6 +585,7 @@ function socialTab(r) {
               h('button', { type: 'button', text: 'Giao', onclick: () => act('task', { taskId: d.id, state: 'active' }) }),
               h('button', { type: 'button', text: 'Xong mục tiêu', onclick: () => act('task', { taskId: d.id, state: 'ready' }) }),
               h('button', { type: 'button', text: 'Đánh dấu hoàn thành', onclick: () => act('task', { taskId: d.id, state: 'completed' }) }),
+              h('button', { type: 'button', text: 'Hoàn thành chuỗi', title: 'Hoàn thành nhiệm vụ này và toàn bộ nhiệm vụ tiền đề của nó', onclick: () => act('task', { taskId: d.id, completeChain: true }) }),
               active.has(d.id) || completed.has(d.id)
                 ? h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('task', { taskId: d.id, state: 'clear' }) })
                 : null));
@@ -606,8 +607,13 @@ function socialTab(r) {
     h('div', { class: 'card' }, h('h2', { text: `Nhiệm vụ (${r.tasks.active.length} đang làm, ${r.tasks.completed.length} đã xong)` }),
       joinable,
       h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: 'Hoàn thành tất cả nhiệm vụ', onclick: () => act('task', { completeAll: true }, `Đánh dấu hoàn thành TẤT CẢ nhiệm vụ cho ${r.name}? (không trao thưởng)`) }),
         h('button', { type: 'button', class: 'danger', text: 'Xóa toàn bộ nhiệm vụ', disabled: !r.tasks.active.length && !r.tasks.completed.length, onclick: () => act('task', { clearAll: true }, `Xóa toàn bộ nhiệm vụ của ${r.name}?`) }),
-        h('span', { class: 'muted', text: '"Xong mục tiêu" chỉ đánh dấu các mục tiêu server tự đếm; mục tiêu nộp vật phẩm hoặc thú cưỡi vẫn tính theo túi đồ và chuồng thú. "Đánh dấu hoàn thành" không trao thưởng.' }))),
+        h('span', { class: 'muted', text: '"Xong mục tiêu" chỉ đánh dấu các mục tiêu server tự đếm; mục tiêu nộp vật phẩm hoặc thú cưỡi vẫn tính theo túi đồ và chuồng thú. "Đánh dấu hoàn thành" / "Hoàn thành tất cả" / "Hoàn thành chuỗi" không trao thưởng.' })),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', text: 'Mở khóa tất cả thành tựu', title: 'Trao mọi thành tựu + danh hiệu thưởng (vật phẩm nhận trong bảng Thành tựu)', onclick: () => act('achievement', { unlockAll: true }, `Mở khóa TẤT CẢ thành tựu (và danh hiệu thưởng) cho ${r.name}?`) }),
+        h('button', { type: 'button', class: 'danger', text: 'Xóa tiến trình thành tựu', onclick: () => act('achievement', { clearAll: true }, `Xóa toàn bộ tiến trình thành tựu của ${r.name}?`) }),
+        h('span', { class: 'muted', text: 'Thành tựu: "Mở khóa tất cả" trao điểm + danh hiệu thưởng của mọi thành tựu; phần thưởng vật phẩm người chơi tự nhận trong bảng Thành tựu. Trao từng mã qua API: { id, state:"completed"|"clear" }.' }))),
     g
       ? h('div', {},
           h('div', { class: 'card' }, h('h2', { text: `Bang ${g.name}` }),

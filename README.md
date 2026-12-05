@@ -48,7 +48,7 @@ Khi server lên, màn hình in ra:
 |---|---|
 | `http://localhost:3100/dang-ky/` | Đăng ký tài khoản (tên 4–32 ký tự `a-z 0-9 _`, mật khẩu từ 6 ký tự) |
 | `http://localhost:3100/` | Đăng nhập, chọn server rồi vào game |
-| `http://localhost:3100/admin/` | Trang quản trị nhân vật: cấp, tiền, điểm tiềm năng, ngoại hình, vật phẩm và vật phẩm nâng cấp, mặc nguyên bộ trang bị, kỹ năng (phái / Giang Hồ / khác), thú cưỡi kèm trang bị và ảo hóa, kinh mạch, rèn luyện, 14 danh hiệu, nhiệm vụ, bang hội, buff, tài khoản (khoá, tạo/xoá nhân vật), gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
+| `http://localhost:3100/admin/` | Trang quản trị nhân vật: cấp, tiền, điểm tiềm năng, ngoại hình, vật phẩm và vật phẩm nâng cấp, mặc nguyên bộ trang bị, kỹ năng (phái / Giang Hồ / khác), thú cưỡi kèm trang bị và ảo hóa, kinh mạch, rèn luyện, 14 danh hiệu, **thành tựu** (mở khóa tất cả / trao từng mã), nhiệm vụ (giao, hoàn thành, **hoàn thành tất cả / hoàn thành chuỗi**), bang hội, buff, tài khoản (khoá, tạo/xoá nhân vật), gói VIP. Không cần mã khi chạy bằng `run` trên máy mình |
 
 Dừng server bằng **Ctrl+C**. Lần chạy sau dùng lại đúng lệnh `run.bat` / `./run.sh`, nhân vật vẫn còn.
 
@@ -92,7 +92,8 @@ Thêm vào sau lệnh chạy, ví dụ `.\run.bat -Port 3200 -OpenLogin` hoặc 
 - **Giao dịch** giữa người chơi, **thư** (Phi Cáp Truyền Thư), **quầy bày bán** và chợ.
 - **PK nâng cao:** báo thù, ám sát, tỷ võ 1v1, bùa bang mở PK, chế độ PK khoá theo map; độc trừ máu theo thời gian cả trên người chơi.
 - **16 phó bản** riêng cho từng người hoặc tổ đội: Thiên Quan 13 tầng, 12 phó bản boss, Doanh Trại 20 tầng, Mê Cung 16 tầng, Tàng Kinh Các 10 tầng. Tầng thiếu dữ liệu quái được lấp bằng quái thật mượn từ tầng trước (đánh dấu local); cổng chỉ mở khi diệt hết quái. Vào qua NPC Truyền Tống ở Tương Dương; có bảng boss thế giới.
-- **Nhiệm vụ:** 28 nhiệm vụ chính (cấp 2–48) và 6 nhiệm vụ hằng ngày, tự viết dùng NPC/quái thật (`source: "local"`), nối sau nhiệm vụ gốc 4010.
+- **Nhiệm vụ:** trọn bộ **507 nhiệm vụ gốc** của nhà phát hành (bảng chính thức) — 438 nhiệm vụ gắn quái sinh ngoài field, 69 nhiệm vụ còn lại nhắm quái elite/phó bản được sinh riêng khi nhận nhiệm vụ (model/HP thật, chỉ vị trí là local) nên **cả 507 đều hoàn thành được**. Kèm 28 nhiệm vụ chính + 6 nhiệm vụ hằng ngày tự viết (`source: "local"`).
+- **Thành tựu & danh hiệu:** hệ Thành tựu 5 nhóm (đăng nhập/online, hướng dẫn, cấp & tu luyện, nâng cấp trang bị/thú, PvP) — cộng điểm thành tựu, trao danh hiệu và vật phẩm thưởng; dùng chung bảng với hệ danh hiệu trên đầu.
 - **Công pháp** đủ 3 tab (Độc Cô Cửu Kiếm, Dịch Cân Kinh, Giáng Long Thập Bát Chưởng); **Binh khí** (Ám khí, Cung, Ống Tiêu); **Hộ Phù**, **Yến tiệc**, **Bùa May Mắn**.
 - **Rèn trang bị:** cường hóa (+15), khảm ngọc, tẩy luyện dòng thuộc tính, thiên sinh, thăng cấp — chỉ số cộng thật vào chiến đấu; cấp càng cao càng khó.
 - **Chơi một mình:** đấu trường có bot, kết hôn/sư đồ/kết bạn với nhân vật offline hoặc nhân vật thay thế.
@@ -101,7 +102,7 @@ Thêm vào sau lệnh chạy, ví dụ `.\run.bat -Port 3200 -OpenLogin` hoặc 
 - Mọi chức năng từng khoá sau nhiệm vụ (Ám khí, Công pháp, ...) đều đã mở; chỉ còn giới hạn theo cấp.
 - Túi đồ, trang bị (hiện cung/tiêu lên lưng), cửa hàng, mall, thú cưỡi, kinh mạch, bang hội, tổ đội, bạn bè, xếp hạng, danh hiệu, ngồi thiền, khinh công, liên trảm, Đan Điền, Cảnh giới, Hoa Sơn Luận Kiếm, kết hôn, danh vọng, Đồ Đằng.
 
-Còn thiếu (cần bảng dữ liệu của server gốc, không có trong client): cốt truyện nhiệm vụ gốc đầy đủ, danh mục vật phẩm/trang bị tổng, mã hình cho phần lớn trang bị và thú cưỡi, bảng rơi đồ và cân bằng kỹ năng gốc. Phần tự đặt đều ghi rõ là local.
+Còn thiếu (cần bảng dữ liệu của server gốc, không có trong client): mã hình cho phần lớn trang bị và thú cưỡi, bảng rơi đồ và cân bằng kỹ năng gốc. Danh mục 4.526 vật phẩm/trang bị và trọn bộ 507 nhiệm vụ đã có (dữ liệu nhà phát hành). Phần tự đặt đều ghi rõ là local.
 
 ## Cấu trúc repo
 

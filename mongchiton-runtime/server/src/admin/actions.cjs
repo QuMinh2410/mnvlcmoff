@@ -27,6 +27,7 @@ const partyChangeRules = require('../../data/party-change.json');
 const kungfuTable = require('../../../resolved-data/client-data/kungfu.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
 const { definitions: titleDefinitions } = require('../gameplay/titles.cjs');
+const { loadCatalog: loadAchievementCatalog } = require('../gameplay/achievements.cjs');
 const skills = require('../../data/skills.json');
 const mountModels = require('../../data/mount-models.json');
 const { itemDefinitions } = require('../gameplay/inventory.cjs');
@@ -216,6 +217,21 @@ function task(r, b) {
     if (!n) throw new AdminError('Nhân vật chưa nhận nhiệm vụ nào.');
     r.tasks = { active: {}, completed: {} };
     return `Đã xóa toàn bộ ${n} nhiệm vụ đang làm và đã hoàn thành.`;
+  }
+  if (b.completeAll) {
+    let n = 0;
+    for (const def of taskDefinitions) if (!s.completed[def.id]) { delete s.active[def.id]; s.completed[def.id] = Date.now(); n++; }
+    return `Đã đánh dấu hoàn thành toàn bộ ${n} nhiệm vụ còn lại (không trao thưởng).`;
+  }
+  if (b.completeChain) {
+    const target = taskById.get(int(b.taskId, 1, 2 ** 31 - 1, 'Mã nhiệm vụ'));
+    if (!target) throw new AdminError('Không có nhiệm vụ này trong danh mục.');
+    // Walk the premise links back from the target, marking the whole chain completed.
+    const chain = []; const seen = new Set();
+    for (let d = target; d && !seen.has(d.id); d = d.premise ? taskById.get(d.premise) : null) { seen.add(d.id); chain.push(d); }
+    let n = 0;
+    for (const d of chain) if (!s.completed[d.id]) { delete s.active[d.id]; s.completed[d.id] = Date.now(); n++; }
+    return `Đã hoàn thành chuỗi ${chain.length} nhiệm vụ tới ${target.name} (${n} mới, không trao thưởng).`;
   }
   const d = taskById.get(int(b.taskId, 1, 2 ** 31 - 1, 'Mã nhiệm vụ'));
   if (!d) throw new AdminError(`Không có nhiệm vụ này trong danh mục gốc (${taskDefinitions.length} nhiệm vụ đã bắt được).`);
@@ -691,6 +707,48 @@ function title(r, b) {
   return 'Đã cập nhật danh hiệu: ' + done.join(', ') + '.';
 }
 
+// Thành tựu (achievement system, achievements.cjs). Grant a single achievement (award its points and
+// record its reward title, granting the matching head danh-hiệu when one exists), unlock them all, or
+// clear progress. Reward ITEMS are not fabricated here — the player claims those in the Thành tựu panel
+// (packet 573), exactly as for a normally-earned achievement.
+let achCatalogCache = null;
+const achievementCatalog = () => (achCatalogCache ||= loadAchievementCatalog().rows);
+function achievement(r, b) {
+  const cat = achievementCatalog();
+  if (!cat.length) throw new AdminError('Danh mục thành tựu trống.');
+  const s = (r.achievements ||= { points: 0, completed: [], claimed: [], titles: [], onlineSeconds: 0 });
+  s.completed ||= []; s.claimed ||= []; s.titles ||= []; s.points ||= 0;
+  const give = row => {
+    if (s.completed.includes(row.id)) return false;
+    s.completed.push(row.id); s.points += row.point || 0;
+    if (row.title && !s.titles.includes(row.title)) {
+      s.titles.push(row.title);
+      const def = titleDefinitions.find(d => d.name === row.title);
+      if (def) { r.titlesGranted ||= []; if (!r.titlesGranted.includes(def.id)) r.titlesGranted.push(def.id); }
+    }
+    return true;
+  };
+  if (b.clearAll) {
+    r.achievements = { points: 0, completed: [], claimed: [], titles: [], onlineSeconds: s.onlineSeconds || 0 };
+    return 'Đã xóa toàn bộ tiến trình thành tựu.';
+  }
+  if (b.unlockAll) {
+    let n = 0; for (const row of cat) if (give(row)) n++;
+    return `Đã mở khóa ${n} thành tựu (tổng ${s.points} điểm thành tựu). Phần thưởng vật phẩm nhận trong bảng Thành tựu.`;
+  }
+  const row = cat.find(x => x.id === int(b.id, 1, 2 ** 31 - 1, 'Mã thành tựu'));
+  if (!row) throw new AdminError(`Không có thành tựu này trong danh mục (${cat.length} thành tựu).`);
+  if (String(b.state || '') === 'clear') {
+    const had = s.completed.includes(row.id);
+    s.completed = s.completed.filter(id => id !== row.id);
+    s.claimed = s.claimed.filter(id => id !== row.id);
+    if (had) s.points = Math.max(0, s.points - (row.point || 0));
+    return `Đã gỡ thành tựu ${row.name}.`;
+  }
+  if (!give(row)) throw new AdminError(`Nhân vật đã có thành tựu ${row.name}.`);
+  return `Đã trao thành tựu ${row.name} (+${row.point || 0} điểm${row.title ? `, danh hiệu "${row.title}"` : ''}). Thưởng vật phẩm nhận trong bảng Thành tựu.`;
+}
+
 // Phúc lợi: inspect/reset the persistent welfare state on the role (role.welfare). Operators can
 // reset điểm danh (so the player may check in again this month), reset the quà-online accumulator,
 // clear every redeemed giftcode, or clear one code so it can be redeemed again. Nothing here grants
@@ -854,6 +912,7 @@ const ACTIONS = {
   'mount-gear-remove': { run: removeMountGear, live: true },
   vip: { run: vip, live: true },
   title: { run: title, live: true },
+  achievement: { run: achievement, live: true },
   welfare: { run: welfare, live: true },
 };
 

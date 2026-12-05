@@ -582,3 +582,46 @@ test('admin HTTP: auth, loopback only, edits persist, online player refreshed or
     await server.stop();
   }
 });
+
+// ---- new quick-admin actions: achievements and bulk quest completion -----------------------------
+const achCatalog = require('../src/gameplay/achievements.cjs').loadCatalog().rows;
+const allTasks = require('../data/tasks.json');
+
+test('admin achievement: grant one by id awards points + reward title, and clears', () => {
+  const r = role();
+  const withTitle = achCatalog.find(a => a.title) || achCatalog[0];
+  const msg = run('achievement', r, { id: withTitle.id });
+  assert.match(msg, /Đã trao thành tựu/);
+  assert.ok(r.achievements.completed.includes(withTitle.id), 'marked completed');
+  assert.equal(r.achievements.points, withTitle.point || 0, 'points awarded');
+  if (withTitle.title) assert.ok(r.achievements.titles.includes(withTitle.title), 'reward title recorded');
+  assert.throws(() => run('achievement', r, { id: withTitle.id }), AdminError, 'granting twice is refused');
+  run('achievement', r, { id: withTitle.id, state: 'clear' });
+  assert.ok(!r.achievements.completed.includes(withTitle.id), 'cleared');
+  assert.equal(r.achievements.points, 0, 'points rolled back');
+});
+
+test('admin achievement: unlockAll completes the whole catalog, clearAll wipes it', () => {
+  const r = role();
+  const msg = run('achievement', r, { unlockAll: true });
+  assert.match(msg, /Đã mở khóa/);
+  assert.equal(r.achievements.completed.length, achCatalog.length, 'every achievement completed');
+  assert.equal(r.achievements.points, achCatalog.reduce((s, a) => s + (a.point || 0), 0), 'all points summed');
+  run('achievement', r, { clearAll: true });
+  assert.equal(r.achievements.completed.length, 0, 'progress wiped');
+});
+
+test('admin task: completeAll marks every quest done; completeChain walks the premise chain', () => {
+  const r = role();
+  run('task', r, { completeAll: true });
+  assert.equal(Object.keys(r.tasks.completed).length, allTasks.length, 'all quests completed');
+  assert.equal(Object.keys(r.tasks.active).length, 0, 'none left active');
+
+  // Pick a quest that sits at the end of a premise chain and complete only up to it.
+  const r2 = role();
+  const chained = allTasks.find(d => d.premise && allTasks.some(p => p.id === d.premise));
+  const msg = run('task', r2, { completeChain: true, taskId: chained.id });
+  assert.match(msg, /Đã hoàn thành chuỗi/);
+  assert.ok(r2.tasks.completed[chained.id], 'the target is completed');
+  assert.ok(r2.tasks.completed[chained.premise], 'its premise is completed too');
+});

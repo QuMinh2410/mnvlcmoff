@@ -24,7 +24,30 @@ function reader(buf) {
   };
 }
 
-// Build a module instance over a stub `send`/`grant`, capturing outgoing packets.
+// A fixed fixture catalog, injected so the pure tests do not depend on which catalog ships. It uses the
+// catalog's REAL childKind codes (see docs/PROTOCOL-THANH-TUU.md) and spans all five kinds (0–4). The
+// role in fullRole() completes exactly the ids asserted below.
+const FIXTURE = [
+  { id: 1,  kind: 0, childKind: 2,  count: 10,     point: 2,  name: 'Đăng nhập 10 ngày' },            // login days ✓
+  { id: 2,  kind: 0, childKind: 3,  count: 999,    point: 5,  name: 'Online 999 giờ' },               // online hours ✗
+  { id: 10, kind: 1, childKind: 63, count: 1,      point: 10, goodId: 2016, goodNum: 2,
+    title: 'Thần Tiên Quyến Lữ', name: 'Kết hôn' },                                                    // married ✓ (reward)
+  { id: 11, kind: 1, childKind: 10, count: 1,      point: 3,  name: 'Lập bang' },                      // guild ✗
+  { id: 12, kind: 1, childKind: 27, count: 100000, point: 5,  goodId: 7004, name: 'Phú hào' },         // wealth ✓ (item)
+  { id: 20, kind: 2, childKind: 30, count: 30,     point: 10, name: 'Cấp 30' },                        // level ✓
+  { id: 21, kind: 2, childKind: 30, count: 60,     point: 10, name: 'Cấp 60' },                        // level ✓
+  { id: 22, kind: 2, childKind: 32, count: 1,      point: 5,  name: 'Thông 1 mạch' },                  // meridian ✗
+  { id: 23, kind: 1, childKind: 28, count: 100,    point: 5,  name: '100 nhiệm vụ' },                  // quests ✗
+  { id: 24, kind: 2, childKind: 30, count: 40,     point: 5,  name: 'Cấp 40' },                        // level ✓ (not at 30)
+  { id: 30, kind: 3, childKind: 34, count: 1,      point: 5,  name: 'Trang bị 1 sao' },                // stars ✓
+  { id: 31, kind: 1, childKind: 27, count: 1,      point: 2,  name: 'Có tiền' },                       // wealth ✓
+  { id: 32, kind: 3, childKind: 33, count: 6,      point: 5,  name: 'Vũ khí 6 sao' },                  // stars ✓
+  { id: 40, kind: 4, childKind: 56, count: 10,     point: 5,  name: 'PK tử vong 10' },                 // inert ✗
+  { id: 41, kind: 4, childKind: 61, count: 500,    point: 10, name: 'Ám khí 500' },                    // inert ✗
+];
+
+// Build a module instance over a stub `send`/`grant`, capturing outgoing packets. Uses the FIXTURE
+// catalog unless the caller overrides it.
 function make(overrides = {}) {
   const sent = [];
   const send = (ws, id, fn) => { const w = new codec.Writer(); fn(w); sent.push({ ws, id, body: w.bytes() }); };
@@ -38,6 +61,7 @@ function make(overrides = {}) {
     save: () => {},
     grant: overrides.grant || ((r, id, n) => { grants.push({ id, n }); return true; }),
     notice: (ws, t) => notices.push(t),
+    catalog: overrides.catalog || FIXTURE,
   });
   return { ach, sent, notices, grants, roster };
 }
@@ -45,10 +69,8 @@ function make(overrides = {}) {
 const fullRole = () => ({
   id: 1, name: 'Hiệp Khách', level: 65, party: 1, copper: 500000,
   welfare: { online: { loginTotal: 12 } },
-  dugu: { learned: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
   wedding: { spouse: 2 },
-  mounts: { list: [{ grade: 150, quality: 3 }, { grade: 10 }, { grade: 5 }] },
-  inventory: { slots: [{ id: 100, stars: [6, 2] }] },
+  inventory: { slots: [{ id: 100, slot: 0, stars: [6, 2] }] },
 });
 
 // ---------------------------------------------------------------------------------------------------
