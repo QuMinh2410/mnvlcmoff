@@ -1,0 +1,10 @@
+{
+ "name": "tiaoyue",
+ "tileSize": 400,
+ "cols": 16,
+ "rows": 10,
+ "tiles": 160,
+ "pixelWidth": 6400,
+ "pixelHeight": 4000,
+ "missingTiles": []
+}

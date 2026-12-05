@@ -1,0 +1,10 @@
+{
+ "name": "jueqinggudadian",
+ "tileSize": 400,
+ "cols": 11,
+ "rows": 7,
+ "tiles": 77,
+ "pixelWidth": 4400,
+ "pixelHeight": 2800,
+ "missingTiles": []
+}

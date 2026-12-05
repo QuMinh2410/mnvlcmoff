@@ -1,0 +1,10 @@
+{
+ "name": "diaosuchenlie",
+ "tileSize": 400,
+ "cols": 14,
+ "rows": 10,
+ "tiles": 140,
+ "pixelWidth": 5600,
+ "pixelHeight": 4000,
+ "missingTiles": []
+}

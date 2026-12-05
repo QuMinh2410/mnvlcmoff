@@ -1,0 +1,10 @@
+{
+ "name": "liangyizhen",
+ "tileSize": 400,
+ "cols": 20,
+ "rows": 15,
+ "tiles": 200,
+ "pixelWidth": 8000,
+ "pixelHeight": 6000,
+ "missingTiles": []
+}

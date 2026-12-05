@@ -1,0 +1,27 @@
+{
+ "id": "eid2866",
+ "family": "effect",
+ "statuses": {
+  "stand": {
+   "msPerFrame": 50,
+   "frames": 1,
+   "parts": [
+    {
+     "a": 0,
+     "f": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 34,
+     "h": 26,
+     "tx": 16,
+     "ty": 8,
+     "ox": 0,
+     "oy": 0
+    }
+   ],
+   "sheet": "stand.png",
+   "sheetWidth": 34,
+   "sheetHeight": 26
+  }
+ }
+}

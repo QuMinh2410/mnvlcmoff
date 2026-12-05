@@ -1,0 +1,10 @@
+{
+ "name": "hushuitiaoyue",
+ "tileSize": 400,
+ "cols": 19,
+ "rows": 20,
+ "tiles": 200,
+ "pixelWidth": 7600,
+ "pixelHeight": 8000,
+ "missingTiles": []
+}

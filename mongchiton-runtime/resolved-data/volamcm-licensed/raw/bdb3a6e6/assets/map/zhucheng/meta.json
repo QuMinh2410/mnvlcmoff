@@ -1,0 +1,10 @@
+{
+ "name": "zhucheng",
+ "tileSize": 400,
+ "cols": 35,
+ "rows": 20,
+ "tiles": 700,
+ "pixelWidth": 14000,
+ "pixelHeight": 8000,
+ "missingTiles": []
+}

@@ -1,0 +1,10 @@
+{
+ "name": "wangzhediaoxiang",
+ "tileSize": 400,
+ "cols": 13,
+ "rows": 9,
+ "tiles": 117,
+ "pixelWidth": 5200,
+ "pixelHeight": 3600,
+ "missingTiles": []
+}

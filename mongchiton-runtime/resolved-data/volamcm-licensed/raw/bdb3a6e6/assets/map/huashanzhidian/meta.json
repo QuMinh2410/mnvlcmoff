@@ -1,0 +1,10 @@
+{
+ "name": "huashanzhidian",
+ "tileSize": 400,
+ "cols": 15,
+ "rows": 10,
+ "tiles": 150,
+ "pixelWidth": 6000,
+ "pixelHeight": 4000,
+ "missingTiles": []
+}

@@ -1,0 +1,10 @@
+{
+ "name": "zuqiu",
+ "tileSize": 400,
+ "cols": 8,
+ "rows": 5,
+ "tiles": 40,
+ "pixelWidth": 3200,
+ "pixelHeight": 2000,
+ "missingTiles": []
+}

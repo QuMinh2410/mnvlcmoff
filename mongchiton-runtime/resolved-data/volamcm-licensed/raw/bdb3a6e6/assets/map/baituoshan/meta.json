@@ -1,0 +1,10 @@
+{
+ "name": "baituoshan",
+ "tileSize": 400,
+ "cols": 25,
+ "rows": 20,
+ "tiles": 500,
+ "pixelWidth": 10000,
+ "pixelHeight": 8000,
+ "missingTiles": []
+}

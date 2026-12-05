@@ -1,0 +1,15 @@
+{
+ "generatedAt": "2026-12-05T05:56:54.254Z",
+ "source": "publisher tasks.json (507 quests)",
+ "approach": "integrated as the authoritative base catalog server/data/tasks.json, overriding the original; authored local quests (source:local) kept beneath",
+ "total": 507,
+ "resolvable": 438,
+ "inert": 69,
+ "inertReasonSummary": [
+  {
+   "reason": "objective #: monster # not spawned in scene #",
+   "count": 70
+  }
+ ],
+ "note": "438 of 507 resolve to a field spawn. The other 69 target elite/instance monsters not placed in the field by the training catalog or volamcm; they are still completable because quest-spawns.cjs spawns the target beside the player on accept, with name/model/HP from the play.volamcm.com reference models (volamcm/monster-models.json) and level from the quest. Only spawn position is local; no monster stats invented. All 507 finishable."
+}

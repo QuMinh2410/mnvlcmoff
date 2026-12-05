@@ -1,0 +1,10 @@
+{
+ "name": "xinfuqijingjichang",
+ "tileSize": 400,
+ "cols": 20,
+ "rows": 12,
+ "tiles": 240,
+ "pixelWidth": 8000,
+ "pixelHeight": 4800,
+ "missingTiles": []
+}

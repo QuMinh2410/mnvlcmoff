@@ -1,0 +1,10 @@
+{
+ "name": "babaililianying1",
+ "tileSize": 400,
+ "cols": 12,
+ "rows": 7,
+ "tiles": 84,
+ "pixelWidth": 4800,
+ "pixelHeight": 2800,
+ "missingTiles": []
+}

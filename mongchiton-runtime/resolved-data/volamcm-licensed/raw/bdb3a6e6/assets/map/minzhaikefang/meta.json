@@ -1,0 +1,10 @@
+{
+ "name": "minzhaikefang",
+ "tileSize": 400,
+ "cols": 6,
+ "rows": 4,
+ "tiles": 24,
+ "pixelWidth": 2400,
+ "pixelHeight": 1600,
+ "missingTiles": []
+}

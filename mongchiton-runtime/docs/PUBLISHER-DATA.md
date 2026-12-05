@@ -118,8 +118,25 @@ publisher layer added ~4427 missing icons; the run downloaded **4415 files (26.1
 does not render (it draws avatars only through a kind-5 `look`), so publisher model ids are **not**
 fetched as avatars.
 
-## What was NOT changed
+## Quest table
 
-The quest **definition** table (`server/data/tasks.json`) is untouched: the publisher did not supply the
-507-quest table here, so the project's 35 quests stay as they are. `quest-drops.json` only adds *drop
-behaviour* — the full quest table is still needed before these drops can be fully exercised in play.
+The publisher's full **507-quest table** was later supplied and is now the **base quest catalog**
+(`server/data/tasks.json`), overriding the original: `4010` (Tỉnh Mộng) stays first and is marked
+`source:'publisher'`, and the earlier authored story chain + dailies are kept beneath it, still
+`source:'local'`. `scripts/volamcm-import-tasks.cjs` (`convert`/`unresolved`) is the resolver used to
+classify them; `{link#…npc:-1}` is a coordinate-only map link, not an NPC reference.
+
+Of the 507, **438 resolve to a field spawn** and run end to end as ordinary open-world quests. The other
+**69 target elite/instance monsters** that neither the S13 training catalog nor volamcm place in the
+open field. They are **still completable**: `quest-spawns.cjs` already spawns a quest's kill target
+beside the player (private to them) when it is otherwise absent, and its `DEFAULT_VERIFY` now falls back
+to the operator-supplied play.volamcm.com reference models
+(`resolved-data/volamcm/monster-models.json`) for the monster's name/model/HP, with the **level taken
+from the quest itself**. Only the spawn position is local — no monster stats are invented. So **all 507
+are finishable**. `resolved-data/publisher/tasks-report.json` records the field-spawn split. (Identify
+authored local quests by `source:'local'`, not id range — the publisher table also uses 5000+/6000+ ids.)
+
+The **achievement catalog** (`resolved-data/publisher/achievements.json`, 157 rows — the client resource
+`vlcm.achieve.catalog.v1`) and the richer **original-tasks capture** (`resolved-data/original-tasks.json`)
+were supplied in the same batch. `quest-drops.json` and `client-data/mobs.json` the publisher sent are
+byte-identical to what the repo already carried, so they are unchanged.

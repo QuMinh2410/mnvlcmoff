@@ -12,8 +12,12 @@ const create = require('../src/gameplay/tasks.cjs'), { Writer } = require('../sr
 
 const ROOT = path.join(__dirname, '..', '..');
 const defs = require('../data/tasks.json');
-const mains = defs.filter(d => d.id >= 5000 && d.id < 6000);
-const dailies = defs.filter(d => d.id >= 6000 && d.id < 7000);
+// The authored local quests are identified by provenance, not id range: the publisher's real 507-quest
+// table (now the base catalog) also uses ids in the 5000+/6000+ range, so filtering by id would mix them
+// in. source:'local' is exactly the authored story chain (type 1) and dailies.
+const authored = defs.filter(d => d.source === 'local');
+const mains = authored.filter(d => d.type === 1);
+const dailies = authored.filter(d => d.repeat === 'daily');
 
 // ---- real-data lookups used to cross-check every reference -----------------------------------
 const sceneCache = new Map();
@@ -44,9 +48,10 @@ test('the authored chain is present, marked local, chained by premise and never 
   create.validate(defs);
   assert.ok(mains.length >= 20 && mains.length <= 30, `expected 20-30 main quests, got ${mains.length}`);
   assert.ok(dailies.length >= 3, `expected a handful of dailies, got ${dailies.length}`);
-  // 4010 stays first and unchanged.
+  // 4010 (Tỉnh Mộng, the intro) stays first; it now comes from the publisher's real quest table.
   assert.equal(defs[0].id, 4010);
-  assert.ok(/captured/.test(defs[0].source), '4010 must keep its captured-data provenance');
+  assert.equal(defs[0].name, 'Tỉnh Mộng', '4010 is the original intro quest');
+  assert.equal(defs[0].source, 'publisher', '4010 comes from the publisher quest table');
   for (const d of [...mains, ...dailies]) assert.equal(d.source, 'local', `quest ${d.id} must be marked local`);
   // The main chain is one storyline: sorted by id, each premise is the previous quest, opening on 4010.
   const chain = [...mains].sort((a, b) => a.id - b.id);

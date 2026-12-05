@@ -1,0 +1,10 @@
+{
+ "name": "cangjinggeshangceng",
+ "tileSize": 400,
+ "cols": 18,
+ "rows": 11,
+ "tiles": 198,
+ "pixelWidth": 7200,
+ "pixelHeight": 4400,
+ "missingTiles": []
+}

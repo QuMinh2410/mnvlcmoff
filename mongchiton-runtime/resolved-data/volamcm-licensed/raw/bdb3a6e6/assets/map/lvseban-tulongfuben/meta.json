@@ -1,0 +1,10 @@
+{
+ "name": "lvseban-tulongfuben",
+ "tileSize": 400,
+ "cols": 18,
+ "rows": 18,
+ "tiles": 324,
+ "pixelWidth": 7200,
+ "pixelHeight": 7200,
+ "missingTiles": []
+}

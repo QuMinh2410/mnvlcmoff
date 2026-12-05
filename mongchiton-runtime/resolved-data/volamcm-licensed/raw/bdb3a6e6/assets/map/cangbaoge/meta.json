@@ -1,0 +1,10 @@
+{
+ "name": "cangbaoge",
+ "tileSize": 400,
+ "cols": 13,
+ "rows": 8,
+ "tiles": 104,
+ "pixelWidth": 5200,
+ "pixelHeight": 3200,
+ "missingTiles": []
+}

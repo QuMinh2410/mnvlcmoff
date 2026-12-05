@@ -1,0 +1,10 @@
+{
+ "name": "migong",
+ "tileSize": 400,
+ "cols": 19,
+ "rows": 11,
+ "tiles": 200,
+ "pixelWidth": 7600,
+ "pixelHeight": 4400,
+ "missingTiles": []
+}

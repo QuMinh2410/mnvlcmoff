@@ -1,0 +1,20 @@
+{
+ "name": "taohuadao",
+ "tileSize": 400,
+ "cols": 19,
+ "rows": 20,
+ "tiles": 200,
+ "pixelWidth": 7600,
+ "pixelHeight": 8000,
+ "missingTiles": [
+  "1_19",
+  "2_19",
+  "3_19",
+  "4_19",
+  "5_19",
+  "6_19",
+  "7_19",
+  "8_19",
+  "9_19"
+ ]
+}

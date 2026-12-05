@@ -1,0 +1,10 @@
+{
+ "name": "xiangyangqingrenjie",
+ "tileSize": 400,
+ "cols": 40,
+ "rows": 32,
+ "tiles": 1280,
+ "pixelWidth": 16000,
+ "pixelHeight": 12800,
+ "missingTiles": []
+}

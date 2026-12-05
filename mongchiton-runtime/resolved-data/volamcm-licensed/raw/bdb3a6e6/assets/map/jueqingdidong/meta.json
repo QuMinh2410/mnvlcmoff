@@ -1,0 +1,10 @@
+{
+ "name": "jueqingdidong",
+ "tileSize": 400,
+ "cols": 15,
+ "rows": 15,
+ "tiles": 200,
+ "pixelWidth": 6000,
+ "pixelHeight": 6000,
+ "missingTiles": []
+}

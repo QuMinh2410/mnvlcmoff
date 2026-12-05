@@ -1,0 +1,10 @@
+{
+ "name": "tianguan",
+ "tileSize": 400,
+ "cols": 13,
+ "rows": 10,
+ "tiles": 130,
+ "pixelWidth": 5200,
+ "pixelHeight": 4000,
+ "missingTiles": []
+}

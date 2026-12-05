@@ -1,0 +1,10 @@
+{
+ "name": "baihutang",
+ "tileSize": 400,
+ "cols": 10,
+ "rows": 6,
+ "tiles": 60,
+ "pixelWidth": 4000,
+ "pixelHeight": 2400,
+ "missingTiles": []
+}

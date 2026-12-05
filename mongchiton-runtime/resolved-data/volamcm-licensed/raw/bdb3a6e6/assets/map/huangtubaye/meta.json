@@ -1,0 +1,10 @@
+{
+ "name": "huangtubaye",
+ "tileSize": 400,
+ "cols": 35,
+ "rows": 25,
+ "tiles": 875,
+ "pixelWidth": 14000,
+ "pixelHeight": 10000,
+ "missingTiles": []
+}

@@ -1,0 +1,10 @@
+{
+ "name": "kunlun",
+ "tileSize": 400,
+ "cols": 25,
+ "rows": 27,
+ "tiles": 675,
+ "pixelWidth": 10000,
+ "pixelHeight": 10800,
+ "missingTiles": []
+}
