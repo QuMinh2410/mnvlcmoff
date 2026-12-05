@@ -118,8 +118,20 @@ publisher layer added ~4427 missing icons; the run downloaded **4415 files (26.1
 does not render (it draws avatars only through a kind-5 `look`), so publisher model ids are **not**
 fetched as avatars.
 
-## What was NOT changed
+## Quest table
 
-The quest **definition** table (`server/data/tasks.json`) is untouched: the publisher did not supply the
-507-quest table here, so the project's 35 quests stay as they are. `quest-drops.json` only adds *drop
-behaviour* — the full quest table is still needed before these drops can be fully exercised in play.
+The publisher's full **507-quest table** was later supplied and integrated as the committed layer
+`resolved-data/publisher/tasks.json`, built by `scripts/volamcm-import-tasks.cjs`. The importer keeps
+only quests every reference of which resolves to real captured data here (both NPCs in their scenes,
+each objective's NPC/monster/item, every reward item, and the scenes/NPCs its `{link#…}` text points at;
+`{link#…npc:-1}` is a coordinate-only map link, not an NPC). **188 of 507** resolve and are appended
+under the original catalog by `tasks.loadCatalog()` (precedence original > publisher > volamcm); `4010`
+stays the original intro. The **319** skipped are, almost entirely, quests whose kill/collect objectives
+name monsters with no verified spawn here (42 cfgIds) plus the quests chained off them —
+`resolved-data/publisher/tasks-report.json` lists the counts. No monster spawns were invented
+(data-fidelity rule), so closing the rest needs the publisher's monster + spawn data for those cfgIds.
+
+The **achievement catalog** (`resolved-data/publisher/achievements.json`, 157 rows — the client resource
+`vlcm.achieve.catalog.v1`) and the richer **original-tasks capture** (`resolved-data/original-tasks.json`)
+were supplied in the same batch. `quest-drops.json` and `client-data/mobs.json` the publisher sent are
+byte-identical to what the repo already carried, so they are unchanged.

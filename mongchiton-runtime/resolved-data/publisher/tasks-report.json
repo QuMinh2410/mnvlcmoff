@@ -1,0 +1,21 @@
+{
+ "generatedAt": "2026-12-05T05:34:53.290Z",
+ "source": "publisher tasks.json (507 rows)",
+ "imported": 188,
+ "skipped": 319,
+ "reasons": [
+  {
+   "reason": "premise # skipped",
+   "count": 249
+  },
+  {
+   "reason": "objective #: monster # not spawned in scene #",
+   "count": 70
+  },
+  {
+   "reason": "id belongs to an original quest",
+   "count": 1
+  }
+ ],
+ "note": "Skips are monsters without verified spawn data (42 cfgIds) and the quests chained off them, plus original id 4010. No spawns were invented (data-fidelity rule)."
+}

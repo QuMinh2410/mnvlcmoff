@@ -93,10 +93,17 @@ function validate(defs){
  for(const d of defs)if(d.premise&&!ids.has(d.premise))throw Error(`tasks: task ${d.id} premise ${d.premise} is not in the catalog`);
  return defs;
 }
-// server/data/tasks.json plus the optional volamcm layer (resolved-data/volamcm-licensed/tasks.json,
-// built by scripts/volamcm-import-tasks.cjs). The original catalog wins every id; a layer quest that
-// does not validate, repeats an id, or whose premise is missing is dropped, and so is its chain.
-function loadCatalog(layer=require('./volamcm-layer.cjs').read('tasks.json')){
+// The committed publisher quest layer (resolved-data/publisher/tasks.json: 188 of the publisher's 507
+// quests that resolve to real captured NPCs/monsters/items here, built by scripts/volamcm-import-tasks).
+// Always present once integrated; absent on a bare checkout is tolerated.
+const publisherTasksFile=path.join(__dirname,'../../../resolved-data/publisher/tasks.json');
+function publisherTasks(){try{const d=JSON.parse(fs.readFileSync(publisherTasksFile));return Array.isArray(d)?d:[];}catch{return [];}}
+// server/data/tasks.json, then the publisher layer, then the optional volamcm layer
+// (resolved-data/volamcm-licensed/tasks.json). Precedence: original > publisher > volamcm — the
+// original catalog wins every id, then publisher, then volamcm beneath it. A layer quest that does not
+// validate, repeats an id already taken, or whose premise is missing is dropped, and so is its chain.
+function loadCatalog(layer){
+ if(layer===undefined)layer=[...publisherTasks(),...(require('./volamcm-layer.cjs').read('tasks.json')||[])];
  const base=fs.existsSync(catalogFile)?JSON.parse(fs.readFileSync(catalogFile)):[];
  if(!Array.isArray(layer))return base;
  const ids=new Set(base.map(d=>d.id));

@@ -1,7 +1,7 @@
 {
   "source": "https://h5.mongchiton.vn",
   "build": "7c1bebf98598",
-  "capturedAt": "2026-11-21T19:53:41.897Z",
+  "capturedAt": "2026-11-22T13:52:01.224Z",
   "scope": "Tasks visible to Rogue77 level 10 on S13",
   "tasks": [
     {
@@ -70,16 +70,1707 @@
           ]
         }
       ]
+    },
+    {
+      "id": 4020,
+      "type": 1,
+      "name": "Bước Vào Giang Hồ",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4010,
+      "acceptNpc": {
+        "id": 1000,
+        "name": "Khúc Linh Lung",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 85,
+        "y": 92
+      },
+      "endNpc": {
+        "id": 1010,
+        "name": "Khúc Liên Thành",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 45,
+        "y": 96
+      },
+      "exp": 100,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1010,
+          "need": 1,
+          "name": "Khúc Liên Thành",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 45,
+          "y": 96
+        }
+      ],
+      "publishDes": "Tìm đến Khúc Linh Lung, cô ấy nói rằng đã cứu ngươi ở ngoài thôn. Nghe xong lời của {link#scene:20001,x:85,y:92,dis:0,npc:1000}Khúc Linh Lung{/link} mới biết rằng vài ngày trước mình bị hôn mê. Lúc này Khúc Linh Lung nói, cha cô ấy có việc cần nhờ.",
+      "unEndDes": "Khúc Linh Lung đã cứu ngươi lúc hôn mê ở hang động ngoài thôn, để trả ơn, hãy mau đi xem {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link} có gì cần giúp gì không.",
+      "endDes": "Nghe thử {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link} nói gì với ngươi.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1000,
+          "pages": [
+            {
+              "speakerId": 1000,
+              "speakerName": "Khúc Linh Lung",
+              "speakerIcon": 2084,
+              "text": "Từ lúc ngươi hôn mê ở cửa núi được ta phát hiện cho đến nay đã được hơn một tháng rồi. Ta thường thấy ngươi hay thẫn thờ nên đoán chắc ngươi có tâm sự gì?",
+              "reply": "Xin đa tạ Khúc cô nương đã tận tình chăm sóc."
+            },
+            {
+              "speakerId": 1000,
+              "speakerName": "Khúc Linh Lung",
+              "speakerIcon": 2084,
+              "text": "Xin đừng khách sáo. Xem ra tinh thần ngươi khá rồi đấy. Hồi nãy cha ta bảo ta đến tìm ngươi, không biết có chuyện gì, ngươi hãy qua xem thử.",
+              "reply": "Được, để ta đến gặp Khúc lão bá xem sao. (Nếu như không phải cha con họ cứu giúp thì ta sớm đã xuống suối vàng rồi.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1010,
+          "pages": [
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Đến rồi à, đã bình phục chưa?",
+              "reply": "Cũng khỏe nhiều rồi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4021,
+      "type": 1,
+      "name": "Vũ Khí Tân Thủ",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4020,
+      "acceptNpc": {
+        "id": 1010,
+        "name": "Khúc Liên Thành",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 45,
+        "y": 96
+      },
+      "endNpc": {
+        "id": 1010,
+        "name": "Khúc Liên Thành",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 45,
+        "y": 96
+      },
+      "exp": 150,
+      "copper": 0,
+      "rewards": [
+        {
+          "id": 101141,
+          "count": 1,
+          "party": 4,
+          "name": "Phân Thủy Thích",
+          "icon": 2904
+        },
+        {
+          "id": 101131,
+          "count": 1,
+          "party": 3,
+          "name": "Thiết Khuyên",
+          "icon": 2884
+        },
+        {
+          "id": 101121,
+          "count": 1,
+          "party": 2,
+          "name": "Hùng Hoàng Kiếm",
+          "icon": 2873
+        },
+        {
+          "id": 101111,
+          "count": 1,
+          "party": 1,
+          "name": "Mộc Côn",
+          "icon": 2894
+        }
+      ],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1010,
+          "need": 1,
+          "name": "Khúc Liên Thành",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 45,
+          "y": 96
+        }
+      ],
+      "publishDes": "Khúc Linh Lung bảo cha cô ấy muốn gặp ngươi, mau đến chỗ Thợ Rèn {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link}.",
+      "unEndDes": "Thợ Rèn {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link} cảm thấy vui khi thấy ngươi chăm chỉ luyện tập võ nghệ, ông ấy quay sang tìm gì đó cho ngươi.",
+      "endDes": "{link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link} lo ngươi tay không hành tẩu giang hồ sẽ thua thiệt người khác, nên tặng cho ngươi một món binh khí do chính tay ông ấy chế tạo, mau đa tạ ông ấy!",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1010,
+          "pages": [
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Kể từ khi tiểu nữ cứu ngươi về, ta thấy căn cốt của ngươi không phải tầm thường, đã truyền cho ngươi vài chiêu võ công, không biết ngươi luyện đến đâu rồi?",
+              "reply": "Tại hạ ngày đêm chăm chỉ tập luyện, đa tạ Khúc lão bá chỉ bảo."
+            },
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Lúc ta còn trẻ cũng từng bôn tẩu giang hồ, về già thì cùng tiểu nữ ẩn cư ở đây, gặp ngươi cũng là duyên phận. Hiện nay đang thời loạn lạc, mạng người như cỏ rác, một mình ngươi hành tẩu bên ngoài thật nguy hiểm, ta truyền cho ngươi vài chiêu thức cũng là",
+              "reply": "Lòng tốt của Khúc lão bá, tại hạ vô cùng cảm kích."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1010,
+          "pages": [
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Hành tẩu giang hồ, không có thứ gì để phòng thân cũng không được, ta sẽ tặng cho ngươi 1 món vũ khí.",
+              "reply": "Đa tạ Khúc lão bá!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4022,
+      "type": 1,
+      "name": "Trang Bị Vũ Khí",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4021,
+      "acceptNpc": {
+        "id": 1010,
+        "name": "Khúc Liên Thành",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 45,
+        "y": 96
+      },
+      "endNpc": {
+        "id": 1010,
+        "name": "Khúc Liên Thành",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 45,
+        "y": 96
+      },
+      "exp": 150,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1010,
+          "need": 1,
+          "name": "Khúc Liên Thành",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 45,
+          "y": 96
+        }
+      ],
+      "publishDes": "Thợ Rèn {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link} cảm thấy mến và tặng ngươi một món vũ khí do chính tay ông ấy chế tạo. Bên cạnh đó còn hướng dẫn ngươi cách sử dụng, hãy chú ý nghe đừng phụ tấm lòng của ông ấy.",
+      "unEndDes": "Khúc Linh Lung bảo cha cô ấy có chuyện muốn gặp ngươi, mau đến gặp Thợ Rèn {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link}.",
+      "endDes": "Học được cách sử dụng vũ khí, mau đa tạ lòng tốt của {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link}.",
+      "targetDes": "Có thể tìm thấy vũ khí này trong túi",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1010,
+          "pages": [
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Vũ khí đã giao cho ngươi rồi, giờ ngươi mở túi thì có thể thấy. (Nhấp trái vào biểu tượng [Túi ]ở thanh gợi ý bên góc trái.)",
+              "reply": "Tại hạ đã mở túi."
+            },
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Đúng, giờ hãy trang bị vũ khí của ngươi vào, có 1 món vũ khí tốt, có thể khiến lực tấn công của ngươi tăng đáng kể. (Nhấp trái vào vũ khí, chọn dòng [Đeo vào].)",
+              "reply": "Tại hạ đã trang bị vũ khí."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1010,
+          "pages": [
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Tốt lắm, đợi năng lực của ngươi nâng cao, thì có thể dùng vũ khí tốt hơn, phát huy uy lực cao hơn.",
+              "reply": "Tại hạ hiểu rồi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4040,
+      "type": 1,
+      "name": "Trả Nợ",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4022,
+      "acceptNpc": {
+        "id": 1010,
+        "name": "Khúc Liên Thành",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 45,
+        "y": 96
+      },
+      "endNpc": {
+        "id": 1020,
+        "name": "Ngô Mãn Nguyệt",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 29,
+        "y": 72
+      },
+      "exp": 150,
+      "copper": 0,
+      "rewards": [
+        {
+          "id": 30101,
+          "count": 20,
+          "party": 0,
+          "name": "Quy Đơn",
+          "icon": 2469
+        },
+        {
+          "id": 103141,
+          "count": 1,
+          "party": 4,
+          "name": "Miên Bố Quần",
+          "icon": 2654
+        },
+        {
+          "id": 103131,
+          "count": 1,
+          "party": 3,
+          "name": "Tố Ti Y",
+          "icon": 2561
+        },
+        {
+          "id": 103121,
+          "count": 1,
+          "party": 2,
+          "name": "Khôi Bố Bào",
+          "icon": 2518
+        },
+        {
+          "id": 103111,
+          "count": 1,
+          "party": 1,
+          "name": "Bì Giáp",
+          "icon": 2601
+        }
+      ],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1020,
+          "need": 1,
+          "name": "Ngô Mãn Nguyệt",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 29,
+          "y": 72
+        }
+      ],
+      "publishDes": "Nhận vũ khí của Khúc Liên Thành tặng cho ngươi, ngươi rất vui mừng vì đã có vũ khí như một đại hiệp. Hãy xem {link#scene:20001,x:45,y:96,dis:0,npc:1010}Khúc Liên Thành{/link} còn việc gì không.",
+      "unEndDes": "Khúc Liên Thành không hỏi nhiều về lai lịch của ngươi, nhưng nhờ ngươi đem Túi Tiền đến tiệm vải giao cho {link#scene:20001,x:29,y:72,dis:0,npc:1020}Ngô Mãn Nguyệt{/link} để trả nợ, cũng như để làm quen với mọi người trong thôn.",
+      "endDes": "Giúp Khúc Liên Thành trả nợ cho Ngô Mãn Nguyệt. Khi trò chuyện với {link#scene:20001,x:29,y:72,dis:0,npc:1020}Ngô Mãn Nguyệt{/link}, chị ta đã tặng ngươi một bộ trang phục.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1010,
+          "pages": [
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Ta nghe Linh Lung nói ngươi thường bị ác mộng ám ảnh khiến cho thức giấc, lúc cứu ngươi chỉ thấy một mình ngươi hôn mê, không biết ngươi từ đâu đến. Ngươi nói bị đánh nên mất trí, bây giờ không nhớ gì cả sao?",
+              "reply": "Vâng, hiện tại không nghĩ được gì cả. (Quả thật không nên để cho họ biết thân phận của ta.)"
+            },
+            {
+              "speakerId": 1010,
+              "speakerName": "Khúc Liên Thành",
+              "speakerIcon": 2115,
+              "text": "Ta thấy ngươi vốn hiền lành nếu không cũng không truyền thụ cho ngươi. Vài hôm trước ta có mua thiếu của Ngô Mãn Nguyệt một khúc vải, ngươi hãy giúp ta giao túi tiền cho cô ấy.",
+              "reply": "Được, ta đi ngay. (Trong khoảng thời gian này ta ẩn cư, hầu như đã lâu chưa đi lại trong thôn, tiện thể đi dạo một chút xem sao.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1020,
+          "pages": [
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Khách quan! Xin hỏi đến mua vải hay mua quần áo?",
+              "reply": "Xin chào Ngô tỉ tỉ, tại hạ đến trả tiền giúp Khúc lão bá."
+            },
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Ngươi thay Lão Khúc đến trả tiền tiền vải à? Ngươi trông hơi lạ, chắc là người được Linh Lung cứu vài ngày trước đây chứ gì. Lần đầu gặp mặt ta tặng ngươi bộ quần áo!",
+              "reply": "Đa tạ Ngô tỷ tỷ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4050,
+      "type": 1,
+      "name": "Xua Đuổi Cáo Trắng",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4040,
+      "acceptNpc": {
+        "id": 1020,
+        "name": "Ngô Mãn Nguyệt",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 29,
+        "y": 72
+      },
+      "endNpc": {
+        "id": 1020,
+        "name": "Ngô Mãn Nguyệt",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 29,
+        "y": 72
+      },
+      "exp": 300,
+      "copper": 0,
+      "rewards": [
+        {
+          "id": 51041,
+          "count": 1,
+          "party": 4,
+          "name": "Phân Hoa Phất Liễu",
+          "icon": 2454
+        },
+        {
+          "id": 51031,
+          "count": 1,
+          "party": 3,
+          "name": "Phi Yến Hàn Quyết",
+          "icon": 2454
+        },
+        {
+          "id": 51021,
+          "count": 1,
+          "party": 2,
+          "name": "Thuần Dương Kiếm Quyết",
+          "icon": 2454
+        },
+        {
+          "id": 51011,
+          "count": 1,
+          "party": 1,
+          "name": "Vi Đà Côn Pháp",
+          "icon": 2454
+        }
+      ],
+      "objectives": [
+        {
+          "kind": 1,
+          "id": 1000,
+          "need": 3,
+          "name": "Cáo Trắng",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 72,
+          "y": 32
+        }
+      ],
+      "publishDes": "Ngô Mãn Nguyệt thấy ngươi nhận trang phục mà không cần thử, nhưng ngươi không thể nói rõ lý do (Không biết mặc trang phục cổ đại). Song dường như {link#scene:20001,x:29,y:72,dis:0,npc:1020}Ngô Mãn Nguyệt{/link} đã đoán được nên đã chỉ ngươi cách mặc vào.",
+      "unEndDes": "Thấy Ngô Mãn Nguyệt mặt mày ủ rũ nên hỏi thăm, thì ra {link#scene:20001,x:68,y:149,dis:1,npc:-1}Cáo Trắng{/link} đang phá hoại nương dâu, khiến Ngô Mãn Nguyệt rất đau đầu. Ngươi hãy giúp bà ta xua đuổi bọn Cáo Trắng.",
+      "endDes": "Xua đuổi Cáo Trắng thành công, mau đi báo với {link#scene:20001,x:29,y:72,dis:0,npc:1020}Ngô Mãn Nguyệt{/link}.",
+      "targetDes": "Nhấp chuột vào quái để tấn công",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1020,
+          "pages": [
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Hãy mở túi sẽ thấy bộ trang phục ta tặng cho ngươi, bộ trang phục này bền hơn bộ ngươi đang mặc đấy, hãy đổi bộ trang phục mới đi. (Tìm bộ trang phục trong túi, nhấp chuột trái vào nó rồi chọn dòng [Sử dụng].)",
+              "reply": "Ta đã mặc quần áo mới rồi."
+            },
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Ruộng dâu của ta gần đây thường bị Cáo Trắng phá hoại. Ta nghe lão Khúc nói đã truyền võ công cho ngươi, vậy có thể giúp ta tiêu diệt bọn Cáo Trắng không? (Nhấp chuột trái chọn chiêu thức trong khung kỹ năng, rồi nhấp vào quái vật để tấn công.)",
+              "reply": "Được, để ta thử xem. (Tiện thể xem thử hiệu quả của những chiêu thức này.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1020,
+          "pages": [
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Quả nhiên là thân thủ bất phàm, chả trách lão Khúc nói ngươi có tài năng thiên bẩm, quyển bí kíp này xin tặng cho ngươi.",
+              "reply": "Đa tạ Ngô tỷ tỷ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4060,
+      "type": 1,
+      "name": "Ghé Tiệm Thuốc",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4050,
+      "acceptNpc": {
+        "id": 1020,
+        "name": "Ngô Mãn Nguyệt",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 29,
+        "y": 72
+      },
+      "endNpc": {
+        "id": 1030,
+        "name": "Lưu Thủ Nghĩa",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 65,
+        "y": 57
+      },
+      "exp": 120,
+      "copper": 150,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1030,
+          "need": 1,
+          "name": "Lưu Thủ Nghĩa",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 65,
+          "y": 57
+        }
+      ],
+      "publishDes": "Sau khi xua đuổi Cáo Trắng, báo tin cho {link#scene:20001,x:29,y:72,dis:0,npc:1020}Ngô Mãn Nguyệt{/link}, cô ta tặng ngươi một quyển bí kíp và nói là của Khúc Liên Thành cho. Mau luyện tập thôi.",
+      "unEndDes": "Ngô Mãn Nguyệt nói ngươi cứ xem qua bí kíp sẽ học được chiêu thức. Nếu không có việc gì nữa thì có thể đến tiệm thuốc của {link#scene:20001,x:65,y:57,dis:0,npc:1030}Lưu Thủ Nghĩa{/link} xem thử.",
+      "endDes": "Nghe nói y thuật của Lưu Thủ Nghĩa rất giỏi, hãy đến gặp {link#scene:20001,x:65,y:57,dis:0,npc:1030}Lưu Thủ Nghĩa{/link} xem sao.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1020,
+          "pages": [
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Ngươi cũng là đồ đệ của Lão Khúc, ông ấy nhờ ta chuyển lời với ngươi, ngươi xem mật tịch thì có thể học được chiêu thức, uy lực mạnh hay yếu tùy vào sự tập luyện của ngươi. (Mở túi nhấp vào mật tịch, học chiêu thức võ công.)",
+              "reply": "Ta nhớ rồi."
+            },
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Ta nghe Linh Lung nói, lúc phát hiện ra ngươi ngươi đã hôn mê, quên hết chuyện trước đây, có chuyện này không?",
+              "reply": "Đúng thế."
+            },
+            {
+              "speakerId": 1020,
+              "speakerName": "Ngô Mãn Nguyệt",
+              "speakerIcon": 2079,
+              "text": "Thật đáng thương! Cạnh tiệm vải của ta là tiệm thuốc, chủ tiệm thuốc Lưu Thủ Nghĩa khám bệnh bán thuốc, hay là ngươi tìm ông ta khám thử, không chừng có thể trị khỏi bệnh. Còn nữa, sau này ngươi hành tẩu giang hồ, chắc chắn cũng sẽ cần tìm đến đó.",
+              "reply": "Đa tạ tỷ tỷ, tại hạ sẽ đến đó. (Bệnh của ta chắc chắn ông ta không thể trị, mặc kệ đi thử xem sao.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1030,
+          "pages": [
+            {
+              "speakerId": 1030,
+              "speakerName": "Lưu Thủ Nghĩa",
+              "speakerIcon": 2106,
+              "text": "Khách quan, đến khám bệnh hay bốc thuốc?",
+              "reply": "Tại hạ chỉ đến viếng thăm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4061,
+      "type": 1,
+      "name": "Mua Thuốc",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4060,
+      "acceptNpc": {
+        "id": 1030,
+        "name": "Lưu Thủ Nghĩa",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 65,
+        "y": 57
+      },
+      "endNpc": {
+        "id": 1030,
+        "name": "Lưu Thủ Nghĩa",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 65,
+        "y": 57
+      },
+      "exp": 300,
+      "copper": 0,
+      "rewards": [
+        {
+          "id": 30101,
+          "count": 20,
+          "party": 0,
+          "name": "Quy Đơn",
+          "icon": 2469
+        },
+        {
+          "id": 30201,
+          "count": 20,
+          "party": 0,
+          "name": "Ninh Hoàn",
+          "icon": 2468
+        }
+      ],
+      "objectives": [
+        {
+          "kind": 3,
+          "id": 30301,
+          "need": 1,
+          "name": "Linh Lộ",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 67,
+          "y": 57
+        }
+      ],
+      "publishDes": "Ngươi nói rõ nguyên nhân đến đây, không ngờ {link#scene:20001,x:65,y:57,dis:0,npc:1030}Lưu Thủ Nghĩa{/link} lại nhiệt tình như thế, xem xem ông ấy muốn làm gì.",
+      "unEndDes": "Lưu Thủ Nghĩa đúng là một người giỏi kinh doanh, chỉ sau vài câu khen ngợi, đã hướng dẫn ngươi cách mua thuốc ở tiệm, khiến ngươi dở khóc dở cười. Mau đến tiệm của ông ấy mua {link#scene:20001,x:65,y:57,dis:0,npc:1030}Linh Tuyền Lộ{/link}.",
+      "endDes": "{link#scene:20001,x:65,y:57,dis:0,npc:1030}Lưu Thủ Nghĩa{/link} thật tốt bụng, thấy ngươi mua thuốc trị thương theo hướng dẫn, ông ấy đã tặng một số vật phẩm, tuy chưa thấy ai tặng thuốc bao giờ nhưng vẫn vô cùng biết ơn ông ta.",
+      "targetDes": "Nhấn vào NPC Lưu Thủ Nghĩa để mua thuốc",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1030,
+          "pages": [
+            {
+              "speakerId": 1030,
+              "speakerName": "Lưu Thủ Nghĩa",
+              "speakerIcon": 2106,
+              "text": "Thì ra ngươi chính là cậu thanh niên mà lão Khúc đã nhắc đến, trẻ như thế mà đã hành tẩu giang hồ, đúng là hậu sinh khả úy. Nhưng giang hồ vô cùng hiểm ác, cho dù thân thủ của ngươi như thế nào, thì ngươi cũng cần trang bị 1 ít dược phẩm theo người, sau n",
+              "reply": "Không biết làm thế nào mới có thể mua được dược phẩm? (Biết làm ăn ghê.)"
+            },
+            {
+              "speakerId": 1030,
+              "speakerName": "Lưu Thủ Nghĩa",
+              "speakerIcon": 2106,
+              "text": "Ngươi có thể mua thuốc ở các tiệm thuốc, chỉ cần đối thoại với ta thì có thể mua các loại thuốc ngươi muốn. (Nhấp chuột trái vào chủ tiệm thuốc, chọn [Giao Dịch], sẽ hiện ra giao diện giao dịch. Trong giao diện giao dịch nhấp vào vật phẩm cần dùng, nhập s",
+              "reply": "Ta mua bình Linh Tuyền Lộ thử xem."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1030,
+          "pages": [
+            {
+              "speakerId": 1030,
+              "speakerName": "Lưu Thủ Nghĩa",
+              "speakerIcon": 2106,
+              "text": "Chúng ta lần đầu gặp mặt, ta xin tặng ngươi 1 ít thuốc làm quà, sau khi dùng hết thì đến đây mua thêm nhé.",
+              "reply": "Đa tạ ông chủ Lưu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4070,
+      "type": 1,
+      "name": "Trở Về Chốn Cũ",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4061,
+      "acceptNpc": {
+        "id": 1030,
+        "name": "Lưu Thủ Nghĩa",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 65,
+        "y": 57
+      },
+      "endNpc": {
+        "id": 1075,
+        "name": "Thạch Đầu",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 100,
+        "y": 26
+      },
+      "exp": 120,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1075,
+          "need": 1,
+          "name": "Thạch Đầu",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 100,
+          "y": 26
+        }
+      ],
+      "publishDes": "Nhận thuốc do {link#scene:20001,x:65,y:57,dis:0,npc:1030}Lưu Thủ Nghĩa{/link} tặng và không quên gửi lời cám ơn. Lúc này thấy ông ấy lại có chuyện muốn nói.",
+      "unEndDes": "Lưu Thủ Nghĩa nói ngươi mắc phải chứng mất trí, bảo ra ngoài đi dạo hay là đến {link#scene:20029,x:46,y:19,dis:0,npc:1077}hang động{/link} nơi phát hiện ra bản thân xem thử có nhớ ra chuyện gì không.",
+      "endDes": "Đến hang động thì thấy một {link#scene:20001,x:100,y:26,dis:0,npc:1075}Thợ Săn{/link}, sự xuất hiện của ngươi khiến bầy thú hoảng sợ nên hắn tỏ vẻ không vui, hãy giải thích.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1030,
+          "pages": [
+            {
+              "speakerId": 1030,
+              "speakerName": "Lưu Thủ Nghĩa",
+              "speakerIcon": 2106,
+              "text": "Nghe lão Khúc nói ngươi không nhớ chuyện trước kia. Y thuật của ta có hạn chỉ có thể chữa những bệnh nhẹ, chứng mất trí e rằng lực bất tòng tâm, hãy đến những nơi có ấn tượng sâu sắc nhất, không chừng sẽ có kỳ tích xảy ra.",
+              "reply": "Ừm, nói cũng có lý. (Nếu quả thật là mất trí, như thế sẽ có hiệu quả hơn.)"
+            },
+            {
+              "speakerId": 1030,
+              "speakerName": "Lưu Thủ Nghĩa",
+              "speakerIcon": 2106,
+              "text": "Ta thấy ngươi đã tỉnh táo hơn rồi, chắc là không nghiêm trọng, hay là ngươi hãy đến nơi được phát hiện xem sao, không chừng sẽ giúp ngươi nhớ ra gì đó. Hãy mang theo số thuốc này đề phòng bất trắc.",
+              "reply": "Đa tạ ông chủ Lưu. (Ông ấy thật là nhiệt tình.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1075,
+          "pages": [
+            {
+              "speakerId": 1075,
+              "speakerName": "Thạch Đầu",
+              "speakerIcon": 2955,
+              "text": "Này! Cẩn thận!",
+              "reply": "Làm ta hết hồn, chuyện gì thế?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4080,
+      "type": 1,
+      "name": "Bắt Heo Rừng",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4070,
+      "acceptNpc": {
+        "id": 1075,
+        "name": "Thạch Đầu",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 100,
+        "y": 26
+      },
+      "endNpc": {
+        "id": 1075,
+        "name": "Thạch Đầu",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 100,
+        "y": 26
+      },
+      "exp": 300,
+      "copper": 0,
+      "rewards": [
+        {
+          "id": 51042,
+          "count": 1,
+          "party": 4,
+          "name": "Song Phụng Xuyên Vân",
+          "icon": 2454
+        },
+        {
+          "id": 51032,
+          "count": 1,
+          "party": 3,
+          "name": "Phong Lôi Thiểm Kích",
+          "icon": 2454
+        },
+        {
+          "id": 51022,
+          "count": 1,
+          "party": 2,
+          "name": "Thái Ất Kiếm Quyết",
+          "icon": 2454
+        },
+        {
+          "id": 51012,
+          "count": 1,
+          "party": 1,
+          "name": "Canh Phong Tảo Diệp",
+          "icon": 2454
+        }
+      ],
+      "objectives": [
+        {
+          "kind": 1,
+          "id": 1010,
+          "need": 5,
+          "name": "Heo Rừng",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 127,
+          "y": 19
+        }
+      ],
+      "publishDes": "Theo kiến nghị của Lưu Thủ Nghĩa đến hang động từng bị hôn mê xem thử. Đang suy nghĩ thì bị một {link#scene:20001,x:100,y:26,dis:0,npc:1075}Thợ Săn{/link} chặn lại, nghe thử hắn nói gì.",
+      "unEndDes": "Thạch Đầu đang bắt Heo Rừng bị ngươi làm phiền nên tỏ ra không vui, lấy cớ Heo Rừng hung dữ để dọa ngươi; thấy hắn xem thường mình nên ra tay giết vài con {link#scene:20001,x:149,y:124,dis:1,npc:-1}Heo Rừng{/link} cho hắn xem.",
+      "endDes": "Xem ra giết vài con Heo Rừng chỉ là chuyện nhỏ mà thôi, mau đi nói với Thạch Đầu{link#scene:20001,x:100,y:26,dis:0,npc:1075}{/link}.",
+      "targetDes": "Nhấp chuột vào quái để tấn công",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1075,
+          "pages": [
+            {
+              "speakerId": 1075,
+              "speakerName": "Thạch Đầu",
+              "speakerIcon": 2955,
+              "text": "Heo Rừng ở đây thật hung hãn, ngươi không nên chọc giận nó, kẻo bị thương và gây cản trở ta bắt chúng.",
+              "reply": "Quá xem thường ta rồi, ta đến giúp ngươi bắt Heo Rừng đấy. (Luyện công nhiều rồi, thể hiện cho hắn xem thử.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1075,
+          "pages": [
+            {
+              "speakerId": 1075,
+              "speakerName": "Thạch Đầu",
+              "speakerIcon": 2955,
+              "text": "Quả nhiên anh hùng thiếu niên, thất lễ.",
+              "reply": "Quá khen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4090,
+      "type": 1,
+      "name": "Hang Động",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4080,
+      "acceptNpc": {
+        "id": 1075,
+        "name": "Thạch Đầu",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 100,
+        "y": 26
+      },
+      "endNpc": {
+        "id": 1077,
+        "name": "Thần Bí Lão Nhân",
+        "sceneId": 20029,
+        "sceneName": "Động",
+        "x": 46,
+        "y": 19
+      },
+      "exp": 120,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1077,
+          "need": 1,
+          "name": "Thần Bí Lão Nhân",
+          "sceneId": 20029,
+          "sceneName": "Động",
+          "x": 46,
+          "y": 19
+        }
+      ],
+      "publishDes": "Giúp Thợ Săn giết vài con Heo Rừng. {link#scene:20001,x:100,y:26,dis:0,npc:1075}Thạch Đầu{/link} nhìn ngươi bằng cặp mắt khác, xem thử hắn nói gì.",
+      "unEndDes": "Giúp Thạch Đầu đuổi bắt Heo Rừng, thấy trước mặt có Sơn Động nên đi vào. Không ngờ bên trong không chỉ có nhiều Heo Rừng, mà còn có  một {link#scene:20029,x:46,y:19,dis:0,npc:1077}Thần Bí Lão Nhân{/link}. Tò mò nên đến hỏi ông ta từ đâu đến.",
+      "endDes": "Trong Sơn Động phát hiện một {link#scene:20029,x:46,y:19,dis:0,npc:1077}Thần Bí Lão Nhân{/link}, cảm thấy rất quen nên hỏi thăm, dường như ông lão không muốn nói, thử dùng lòng thành để làm ông ta cảm động.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1075,
+          "pages": [
+            {
+              "speakerId": 1075,
+              "speakerName": "Thạch Đầu",
+              "speakerIcon": 2955,
+              "text": "Ta đã thất lễ, mong người bỏ qua cho. Đám heo rừng sợ quá chạy tán loạn, giờ muốn bắt sẽ rất khó. Nhìn kìa, chúng chạy về phía bên kia, ta vòng phía sau chặn chúng, hãy giúp ta một tay.",
+              "reply": "Bên kia dường như có thứ gì……Được, để ta sang bên đó. (Heo rừng đã chạy vào trong vách núi, giống như sơn động……Đây chẳng phải là sơn động trong mơ của ta sao?!)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1077,
+          "pages": [
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Cuối cùng ngươi cũng đến",
+              "reply": "Ngươi là ai? Đây là đâu?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4100,
+      "type": 1,
+      "name": "Thử Thách",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4090,
+      "acceptNpc": {
+        "id": 1077,
+        "name": "Thần Bí Lão Nhân",
+        "sceneId": 20029,
+        "sceneName": "Động",
+        "x": 46,
+        "y": 19
+      },
+      "endNpc": {
+        "id": 1077,
+        "name": "Thần Bí Lão Nhân",
+        "sceneId": 20029,
+        "sceneName": "Động",
+        "x": 46,
+        "y": 19
+      },
+      "exp": 250,
+      "copper": 0,
+      "rewards": [
+        {
+          "id": 53001,
+          "count": 1,
+          "party": 0,
+          "name": "Đan Điền Thổ Nạp",
+          "icon": 2453
+        }
+      ],
+      "objectives": [
+        {
+          "kind": 1,
+          "id": 1010,
+          "need": 5,
+          "name": "Heo Rừng",
+          "sceneId": 20029,
+          "sceneName": "Động",
+          "x": 44,
+          "y": 31
+        }
+      ],
+      "publishDes": "Ngươi tò mò nên đi vào hang động, gặp {link#scene:20029,x:46,y:19,dis:0,npc:1077}Thần Bí Lão Nhân{/link}. Ông ấy thấy ngươi chân thành nên cho ngươi biết một vài bí mật.",
+      "unEndDes": "Nghe Thần Bí Lão Nhân trong Sơn Động nói lai lịch của ngươi và thân thế của ông ta, mới biết rằng ông ta cũng vượt thời gian để đến đây! Để thử thách năng lực, Thần Bí Lão Nhân nhờ ngươi tiêu diệt một số {link#scene:20029,x:30,y:20,dis:1,npc:-1}Heo Rừng{/link}.",
+      "endDes": "Giết Heo Rừng rồi, ông lão thấy ngươi đúng là người mình cần tìm. Ngươi dự định sẽ nói chuyện với {link#scene:20029,x:46,y:19,dis:0,npc:1077}Thần Bí Lão Nhân{/link} thêm một lần nữa, có lẽ sẽ biết được bí mật gì đó.",
+      "targetDes": "Nhấp chuột vào quái để tấn công",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1077,
+          "pages": [
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Ngươi không cần phải hoang mang, ta không có ác ý gì cả. Mặc dù ngươi không muốn nhắc đến, nhưng ta có thể hiểu được tâm trạng của ngươi và cũng muốn giúp ngươi.",
+              "reply": "Ngươi là ai? Sao lại biết ta? (Đúng là tà môn, nơi này là nơi mà ta thường thấy trong mộng.)"
+            },
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Ngươi không cần biết ta là ai, ta biết ngươi từ đâu đến, ngươi không thuộc thời đại này. Ta đã đợi ngươi rất lâu rồi, có lẽ ngươi là người có thể thay đổi thế cục.",
+              "reply": "Sao ngươi lại biết những việc này, lẽ nào……ngươi cũng đến từ tương lai?"
+            },
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Ngươi đúng là người đến từ tương lai. Nhưng ngươi cũng phải chứng minh năng lực của mình, trong động có rất nhiều Heo Rừng, mau diệt sạch bọn chúng.",
+              "reply": "Được thôi."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1077,
+          "pages": [
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Quả nhiên, ngươi chính là người được chọn.",
+              "reply": "Được chọn? Ta không hiểu."
+            },
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Ngươi đã đến thế giới này thì hãy giúp ta làm một số việc. Thật ra thế giới này không hề xa lạ đối với ngươi, chỉ có người nắm rõ về tương lai mới có thể thay đổi, ta tặng ngươi 1 quyển mật tịch, sau khi học xong sẽ có thể nâng cao năng lực cho ngươi.",
+              "reply": "Đa tạ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4110,
+      "type": 1,
+      "name": "Về Thôn",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4100,
+      "acceptNpc": {
+        "id": 1077,
+        "name": "Thần Bí Lão Nhân",
+        "sceneId": 20029,
+        "sceneName": "Động",
+        "x": 46,
+        "y": 19
+      },
+      "endNpc": {
+        "id": 1040,
+        "name": "Tạ Đỉnh Thiên",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 153,
+        "y": 67
+      },
+      "exp": 120,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1040,
+          "need": 1,
+          "name": "Tạ Đỉnh Thiên",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 153,
+          "y": 67
+        }
+      ],
+      "publishDes": "Thần Bí Lão Nhân thấy ngươi còn có kế hoạch quay về thế giới tương lai, nên nói tình hình hiện tại cho ngươi biết, đi nghe thử {link#scene:20029,x:46,y:19,dis:0,npc:1077}Thần Bí Lão Nhân{/link} nói gì.",
+      "unEndDes": "Sau khi nghe ông lão nói, ngươi biết không còn hy vọng trở về thế giới tương lại, không thể trở về thì hãy sống cho thật tốt. Trước tiên hãy quay {link#scene:20001,x:153,y:67,dis:0,npc:1040}về thôn{/link}, có lẽ sẽ còn cách khác.",
+      "endDes": "Hình như Chủ Tạp Hóa {link#scene:20001,x:153,y:67,dis:0,npc:1040}Tạ Đỉnh Thiên{/link} có chuyện đau đầu, đi xem thử.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1077,
+          "pages": [
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Nếu có thể quay về thì việc gì ta phải ở đây đợi ngươi? Ta e rằng sẽ không đợi được, nếu số ngươi may mắn thì sẽ có cơ hội. Hiện giờ đang thời loạn thế, một mình ngươi muốn sinh tồn không phải là việc dễ, ta cho ngươi 1 quyển sách, hãy chuyên tâm nghiên cứu.",
+              "reply": "Chỉ có thế thôi."
+            },
+            {
+              "speakerId": 1077,
+              "speakerName": "Thần Bí Lão Nhân",
+              "speakerIcon": 2100,
+              "text": "Ta quan sát rất lâu, người trong làng này rất chất phác, tạm thời ngươi sống ở đây, cũng không phải đợi lâu đâu, sẽ sớm quay về thôi.",
+              "reply": "Được, người cũng bảo trọng nhé. (Nếu đã đến đây rồi, cho dù không thể quay về, thì cũng phải làm được 1 việc gì đó.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1040,
+          "pages": [
+            {
+              "speakerId": 1040,
+              "speakerName": "Tạ Đỉnh Thiên",
+              "speakerIcon": 2085,
+              "text": "Anh bạn trẻ, hãy qua xem thử.",
+              "reply": "Ông chủ gọi tại hạ có việc gì?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4120,
+      "type": 1,
+      "name": "Da Hươu",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4110,
+      "acceptNpc": {
+        "id": 1040,
+        "name": "Tạ Đỉnh Thiên",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 153,
+        "y": 67
+      },
+      "endNpc": {
+        "id": 1040,
+        "name": "Tạ Đỉnh Thiên",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 153,
+        "y": 67
+      },
+      "exp": 300,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 3,
+          "id": 20036,
+          "need": 6,
+          "name": "Lộc Bì",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 100,
+          "y": 136
+        }
+      ],
+      "publishDes": "Đi ngang qua tiệm tạp hóa, được Chủ Tạp Hóa {link#scene:20001,x:153,y:67,dis:0,npc:1040}Tạ Đỉnh Thiên{/link} gọi lại, xem thử có chuyện gì.",
+      "unEndDes": "Tạ Đỉnh Thiên biết ngươi bản lĩnh hơn người, muốn nhờ ngươi lấy một ít Da Hươu, để bổ sung nguồn hàng của tiệm. Ở cây cầu phía nam Chung Nam Sơn 2 thường có {link#scene:20001,x:100,y:136,dis:1,npc:-1}Hươu{/link} xuất hiện, hãy đi lấy một ít về.",
+      "endDes": "Thu thập đủ Da Hươu, mau giao nó cho Chủ Tạp Hóa {link#scene:20001,x:153,y:67,dis:0,npc:1040}Tạ Đỉnh Thiên{/link} để nhận thù lao.",
+      "targetDes": "Tiêu diệt Hươu nhận được Da Hươu",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1040,
+          "pages": [
+            {
+              "speakerId": 1040,
+              "speakerName": "Tạ Đỉnh Thiên",
+              "speakerIcon": 2085,
+              "text": "Ngươi chính là người thanh niên mà lão Khúc cứu về sao, ta nghe thợ săn nói thân thủ của ngươi cũng không tệ, có thể nhờ ngươi một việc không, ta sẽ trả thù lao.",
+              "reply": "Không biết đã xảy ra chuyện gì?"
+            },
+            {
+              "speakerId": 1040,
+              "speakerName": "Tạ Đỉnh Thiên",
+              "speakerIcon": 2085,
+              "text": "Việc này nói thì khó nhưng làm thì dễ. Từ đây đi về hướng nam qua 1 cây cầu nhỏ rời thôn đến 1 khu rừng, bên trong có rất nhiều hươu, ta đang cần một ít da hươu, hãy giúp ta, ta nhất định sẽ báo đáp.",
+              "reply": "Việc này nói thì khó nhưng làm thì dễ. Từ đây đi về hướng nam qua 1 cây cầu nhỏ rời thôn đến 1 khu rừng, bên trong có rất nhiều hươu, ta đang cần 1 ít da hươu, hãy giúp ta, ta nhất định sẽ báo đáp."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1040,
+          "pages": [
+            {
+              "speakerId": 1040,
+              "speakerName": "Tạ Đỉnh Thiên",
+              "speakerIcon": 2085,
+              "text": "Quá tốt rồi, đây là thù lao của ngươi.",
+              "reply": "Thế ta không khách sáo đâu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4130,
+      "type": 1,
+      "name": "Giao Hàng",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4120,
+      "acceptNpc": {
+        "id": 1040,
+        "name": "Tạ Đỉnh Thiên",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 153,
+        "y": 67
+      },
+      "endNpc": {
+        "id": 1050,
+        "name": "Ôn Như Ngọc",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 149,
+        "y": 106
+      },
+      "exp": 150,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1050,
+          "need": 1,
+          "name": "Ôn Như Ngọc",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 149,
+          "y": 106
+        }
+      ],
+      "publishDes": "Ngươi giúp Tạ Đỉnh Thiên lấy được Da Hươu, khiến ông ấy rất vui vẻ, hình như {link#scene:20001,x:153,y:67,dis:0,npc:1040}Tạ Đỉnh Thiên{/link} còn chuyện cần giúp đỡ, hãy hỏi thử xem.",
+      "unEndDes": "Ông chủ Tạ thấy ngươi không những nhiệt tình còn có bản lĩnh tài giỏi, nên nhờ ngươi giao hàng cho chủ tiệm trang sức {link#scene:20001,x:149,y:106,dis:0,npc:1050}Ôn Như Ngọc{/link}, xem ra rất coi trọng ngươi, còn nói rằng Ôn Như Ngọc sẽ có quà cho ngươi.",
+      "endDes": "Thấy ông chủ Tạ tin tưởng mình nên thế nên không tiện chối từ, nhận được hàng lập tức giao đến chỗ của {link#scene:20001,x:149,y:106,dis:0,npc:1050}Ôn Như Ngọc{/link}.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1040,
+          "pages": [
+            {
+              "speakerId": 1040,
+              "speakerName": "Tạ Đỉnh Thiên",
+              "speakerIcon": 2085,
+              "text": "Nhìn dáng dấp của ngươi có vài nét giống với ta năm xưa.",
+              "reply": "……Không dám không dám (Người này thật không biết xấu hổ)."
+            },
+            {
+              "speakerId": 1040,
+              "speakerName": "Tạ Đỉnh Thiên",
+              "speakerIcon": 2085,
+              "text": "À, xem ra cũng là một nhân tài. Ôn Như Ngọc ở tiệm trang sức có đặt hàng tiệm ta, ngươi thay ta giao hàng cho cô ấy, chỗ cô ấy có rất nhiều hàng tốt, không chừng ngươi sẽ được tặng 1 món để ra mắt đấy.",
+              "reply": "Nghe có vẻ rất đúng."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1050,
+          "pages": [
+            {
+              "speakerId": 1050,
+              "speakerName": "Ôn Như Ngọc",
+              "speakerIcon": 2118,
+              "text": "À, thật khiến người ta phải suy nghĩ.",
+              "reply": "Tôi đến giao hàng, mau ký nhận!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4140,
+      "type": 1,
+      "name": "Em Gái Tinh Nghịch",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4130,
+      "acceptNpc": {
+        "id": 1050,
+        "name": "Ôn Như Ngọc",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 149,
+        "y": 106
+      },
+      "endNpc": {
+        "id": 1060,
+        "name": "Ôn Song Song",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 125,
+        "y": 134
+      },
+      "exp": 200,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1060,
+          "need": 1,
+          "name": "Ôn Song Song",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 125,
+          "y": 134
+        }
+      ],
+      "publishDes": "Sau khi giúp ông chủ Tạ giao hàng cho Ôn Như Ngọc, thấy {link#scene:20001,x:149,y:106,dis:0,npc:1050}Ôn Như Ngọc{/link} có vẻ buồn rầu, hỏi xem có chuyện gì.",
+      "unEndDes": "Ôn Như Ngọc nói rằng: Ngọc Thoa yêu thích của cô ta đã bị muội muội {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link} lén lấy đi, hãy đi tìm cô bé để lấy lại.",
+      "endDes": "Mau đi tìm {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link}, đừng để cô bé làm mất Ngọc Thoa.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1050,
+          "pages": [
+            {
+              "speakerId": 1050,
+              "speakerName": "Ôn Như Ngọc",
+              "speakerIcon": 2118,
+              "text": "À, những thứ này cứ đặt ở đây, thật phiền lòng quá.",
+              "reply": "Có chuyện gì à?"
+            },
+            {
+              "speakerId": 1050,
+              "speakerName": "Ôn Như Ngọc",
+              "speakerIcon": 2118,
+              "text": "Ngọc thoa ta yêu thích nhất đã biến mất, đó là vật hồi môn của mẹ! Chắc là con a đầu Song Song trộm cầm đi chơi, không biết khi nào nó mới quay về, hy vọng là không bị mất.",
+              "reply": "Người đã biết là ai lấy, sao không đi tìm."
+            },
+            {
+              "speakerId": 1050,
+              "speakerName": "Ôn Như Ngọc",
+              "speakerIcon": 2118,
+              "text": "Ta bận trông cửa hàng, sao có thể đi đâu được? Ngươi giúp ta đi tìm nó, đem ngọc thoa về, nó thường đến thác nước ở phía bắc làng, ngươi đến đó sẽ tìm được nó.",
+              "reply": "Được, tôi sẽ đi ngay."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1060,
+          "pages": [
+            {
+              "speakerId": 1060,
+              "speakerName": "Ôn Song Song",
+              "speakerIcon": 2098,
+              "text": "Công phu tuyệt đẹp!",
+              "reply": "Quá khen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4150,
+      "type": 1,
+      "name": "Trả Ngọc Thoa",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4140,
+      "acceptNpc": {
+        "id": 1060,
+        "name": "Ôn Song Song",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 125,
+        "y": 134
+      },
+      "endNpc": {
+        "id": 1050,
+        "name": "Ôn Như Ngọc",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 149,
+        "y": 106
+      },
+      "exp": 200,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1050,
+          "need": 1,
+          "name": "Ôn Như Ngọc",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 149,
+          "y": 106
+        }
+      ],
+      "publishDes": "Theo sự hướng dẫn của Ôn Như Ngọc tìm được {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link}, không biết cô bé có chịu trao trả Ngọc Thoa không.",
+      "unEndDes": "Nói rõ với Ôn Song Song rằng ngươi được tỷ tỷ của cô bé nhờ đến lấy lại Ngọc Thoa, khiến {link#scene:20001,x:125,y:134,dis:0,npc:1060}Ôn Song Song{/link} không phục nhưng vẫn phải đưa Ngọc Thoa cho ngươi.",
+      "endDes": "Ngọc Thoa này thật đẹp, mau đem trả cho {link#scene:20001,x:149,y:106,dis:0,npc:1050}Ôn Như Ngọc{/link}.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1060,
+          "pages": [
+            {
+              "speakerId": 1060,
+              "speakerName": "Ôn Song Song",
+              "speakerIcon": 2098,
+              "text": "Tỷ tỷ của ta bảo ngươi đến tìm ta à? Tỷ ấy thật phiền phức. Ta đã lớn thế rồi, còn không được tự do chạy nhảy, ngươi nói đúng không?",
+              "reply": "Ồ, thật lợi hại. (Thật khó tưởng tượng được.)"
+            },
+            {
+              "speakerId": 1060,
+              "speakerName": "Ôn Song Song",
+              "speakerIcon": 2098,
+              "text": "Sẽ có một ngày ta rời khỏi nơi này để bôn tẩu giang hồ. Đây là cây trâm, ngươi giúp ta giao cho tỷ tỷ.",
+              "reply": "Được, ta đi đây."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1050,
+          "pages": [
+            {
+              "speakerId": 1050,
+              "speakerName": "Ôn Như Ngọc",
+              "speakerIcon": 2118,
+              "text": "Sao? Tìm được cô ấy chưa?",
+              "reply": "Đương nhiên tìm được rồi, đây là Ngọc Thoa của người."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4160,
+      "type": 1,
+      "name": "Giúp Đỡ Trưởng Thôn",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4150,
+      "acceptNpc": {
+        "id": 1050,
+        "name": "Ôn Như Ngọc",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 149,
+        "y": 106
+      },
+      "endNpc": {
+        "id": 1070,
+        "name": "Lý Thiện Tài",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 124,
+        "y": 96
+      },
+      "exp": 120,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 2,
+          "id": 1070,
+          "need": 1,
+          "name": "Lý Thiện Tài",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 124,
+          "y": 96
+        }
+      ],
+      "publishDes": "Giao Ngọc Thoa cho {link#scene:20001,x:149,y:106,dis:0,npc:1050}Ôn Như Ngọc{/link}, hình như cô ấy có chuyện muốn nói với ngươi.",
+      "unEndDes": "Trả Ngọc Thoa rồi, Ôn Như Ngọc cho biết Trưởng Thôn {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} cần gặp ngươi. Mau đi hỏi ông ta xem.",
+      "endDes": "Chắc đây là Trưởng Thôn {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link}, trông bộ dạng u sầu thì chắc là đang gặp chuyện nan giải rồi.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1050,
+          "pages": [
+            {
+              "speakerId": 1050,
+              "speakerName": "Ôn Như Ngọc",
+              "speakerIcon": 2118,
+              "text": "Lúc ngươi không có ở đây, trưởng thôn Lý lão bá có đến nhờ ta chuyển lời, bảo ngươi đến tìm ông ấy, dường như có việc gì cần thương lượng.",
+              "reply": "Trưởng làng tìm ta có việc sao? Để ta đến đó thử."
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1070,
+          "pages": [
+            {
+              "speakerId": 1070,
+              "speakerName": "Lý Thiện Tài",
+              "speakerIcon": 2106,
+              "text": "Ta đợi ngươi đã lâu.",
+              "reply": "Xem ra sự việc có vẻ nghiêm trọng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4170,
+      "type": 1,
+      "name": "Diệt Sơn Tặc",
+      "level": 0,
+      "upLevel": 0,
+      "endLevel": 0,
+      "canAbandon": true,
+      "premise": 4160,
+      "acceptNpc": {
+        "id": 1070,
+        "name": "Lý Thiện Tài",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 124,
+        "y": 96
+      },
+      "endNpc": {
+        "id": 1070,
+        "name": "Lý Thiện Tài",
+        "sceneId": 20001,
+        "sceneName": "Chung Nam Sơn 2",
+        "x": 124,
+        "y": 96
+      },
+      "exp": 500,
+      "copper": 0,
+      "rewards": [],
+      "objectives": [
+        {
+          "kind": 1,
+          "id": 1020,
+          "need": 10,
+          "name": "Sơn Tặc",
+          "sceneId": 20001,
+          "sceneName": "Chung Nam Sơn 2",
+          "x": 54,
+          "y": 139
+        }
+      ],
+      "publishDes": "Trưởng Thôn {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link} nghe nói ngươi bản lĩnh hơn người nên muốn nhờ giúp đỡ, hỏi ông ấy thử xem.",
+      "unEndDes": "Sơn Tặc muốn thừa cơ để tấn công thôn. Vì sự an nguy của người dân trong thôn Trưởng Thôn nhờ ngươi đánh lui {link#scene:20001,x:54,y:139,dis:1,npc:-1}Sơn Tặc{/link}.",
+      "endDes": "Đã đánh lui Sơn Tặc, mau đi báo tin vui cho Trưởng Thôn {link#scene:20001,x:124,y:96,dis:0,npc:1070}Lý Thiện Tài{/link}.",
+      "targetDes": "",
+      "dialogs": [
+        {
+          "type": 1,
+          "npcId": 1070,
+          "pages": [
+            {
+              "speakerId": 1070,
+              "speakerName": "Lý Thiện Tài",
+              "speakerIcon": 2106,
+              "text": "Ta đã từng nghe dân làng đánh giá về ngươi, thân thủ tốt lại nhiệt tình, giúp họ giải quyết rất nhiều rắc rối. Hiện tại đang có việc muốn nhờ ngươi ra tay giúp đỡ.",
+              "reply": "Không biết chuyện gì nữa? (Ta không phải nhiệt tình mà là thực sự cần thù lao đó.)"
+            },
+            {
+              "speakerId": 1070,
+              "speakerName": "Lý Thiện Tài",
+              "speakerIcon": 2106,
+              "text": "Phía đông bắc trong thôn có Sơn Tặc cản đường, điều này ngươi cũng biết, bọn chúng vốn không dám động đến dân làng, nhưng do thời thế khó khăn, quân Mông Cổ không biết khi nào đánh tới, người đi đường thì ít, lũ Sơn Tặc ấy túng quá làm liều, xuống tay với dân làng.",
+              "reply": "Việc này đúng là nan giải đây."
+            },
+            {
+              "speakerId": 1070,
+              "speakerName": "Lý Thiện Tài",
+              "speakerIcon": 2106,
+              "text": "Chỉ cần ngươi giúp đỡ đánh lui Sơn Tặc thì thôn trưởng sẽ có quà tặng, tuy rằng {thiếu hiệp/nữ hiệp} hành hiệp trượng nghĩa vì sự nhiệt tình, nhưng món quà mọn này thể hiện tấm lòng của chúng tôi.",
+              "reply": "Khách sáo quá, những việc như thế này sao ta có thể bỏ qua được chứ. (Đã nói đúng trọng tâm.)"
+            }
+          ]
+        },
+        {
+          "type": 2,
+          "npcId": 1070,
+          "pages": [
+            {
+              "speakerId": 1070,
+              "speakerName": "Lý Thiện Tài",
+              "speakerIcon": 2106,
+              "text": "Đa tạ {Thiếu hiệp/Nữ hiệp}, bọn chúng đã bị trừng trị, chắc chắn sẽ không dám làm bậy nữa.",
+              "reply": "Đó là điều nên làm."
+            }
+          ]
+        }
+      ]
     }
   ],
   "state": [
     {
-      "id": 4010,
-      "state": 1,
+      "id": 4020,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4021,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4022,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4040,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4050,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4060,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4061,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4070,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4080,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4090,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4100,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4110,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4120,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4130,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4140,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4150,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4160,
+      "state": 3,
+      "counts": []
+    },
+    {
+      "id": 4170,
+      "state": 2,
       "counts": [
-        0
-      ],
-      "seq": 1
+        10
+      ]
     }
   ]
 }

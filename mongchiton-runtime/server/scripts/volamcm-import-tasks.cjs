@@ -72,7 +72,9 @@ function unresolved(d, ctx) {
     for (const m of String(d[key] || '').matchAll(/\{link#([^}]*)\}/g)) {
       const f = Object.fromEntries(m[1].split(',').map(p => p.split(':')).filter(p => p.length === 2).map(([k, v]) => [k, Number(v)]));
       if (f.scene && !ctx.scenes.has(f.scene)) why.push(`${key}: link scene ${f.scene} not in server`);
-      else if (f.npc) npcIn(f.npc, f.scene, `${key} link`);
+      // npc:-1 (and 0) is a coordinate-only {link} to a map spot (scene/x/y/dis), not an NPC reference;
+      // only a positive npc id names a real NPC to resolve.
+      else if (f.npc > 0) npcIn(f.npc, f.scene, `${key} link`);
     }
   }
   if (!why.length) { try { validate([{ ...d, premise: 0 }]); } catch (e) { why.push(e.message); } }
