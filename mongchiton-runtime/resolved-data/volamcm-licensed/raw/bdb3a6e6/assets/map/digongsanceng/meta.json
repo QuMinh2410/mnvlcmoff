@@ -1,0 +1,10 @@
+{
+ "name": "digongsanceng",
+ "tileSize": 400,
+ "cols": 19,
+ "rows": 13,
+ "tiles": 247,
+ "pixelWidth": 7600,
+ "pixelHeight": 5200,
+ "missingTiles": []
+}

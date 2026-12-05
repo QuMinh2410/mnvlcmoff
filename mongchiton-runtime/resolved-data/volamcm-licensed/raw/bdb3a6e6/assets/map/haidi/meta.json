@@ -1,0 +1,10 @@
+{
+ "name": "haidi",
+ "tileSize": 400,
+ "cols": 5,
+ "rows": 5,
+ "tiles": 25,
+ "pixelWidth": 2000,
+ "pixelHeight": 2000,
+ "missingTiles": []
+}

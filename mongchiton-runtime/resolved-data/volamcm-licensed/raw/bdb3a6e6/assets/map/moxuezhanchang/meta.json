@@ -1,0 +1,10 @@
+{
+ "name": "moxuezhanchang",
+ "tileSize": 400,
+ "cols": 20,
+ "rows": 20,
+ "tiles": 400,
+ "pixelWidth": 8000,
+ "pixelHeight": 8000,
+ "missingTiles": []
+}

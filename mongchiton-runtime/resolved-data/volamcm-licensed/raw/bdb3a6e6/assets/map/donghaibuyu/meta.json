@@ -1,0 +1,10 @@
+{
+ "name": "donghaibuyu",
+ "tileSize": 400,
+ "cols": 17,
+ "rows": 6,
+ "tiles": 102,
+ "pixelWidth": 6800,
+ "pixelHeight": 2400,
+ "missingTiles": []
+}

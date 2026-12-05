@@ -1,0 +1,10 @@
+{
+ "name": "BossFubenGumu",
+ "tileSize": 400,
+ "cols": 9,
+ "rows": 5,
+ "tiles": 45,
+ "pixelWidth": 3600,
+ "pixelHeight": 2000,
+ "missingTiles": []
+}

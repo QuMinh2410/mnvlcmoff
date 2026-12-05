@@ -1,0 +1,10 @@
+{
+ "name": "xuanmei",
+ "tileSize": 400,
+ "cols": 11,
+ "rows": 10,
+ "tiles": 110,
+ "pixelWidth": 4400,
+ "pixelHeight": 4000,
+ "missingTiles": []
+}

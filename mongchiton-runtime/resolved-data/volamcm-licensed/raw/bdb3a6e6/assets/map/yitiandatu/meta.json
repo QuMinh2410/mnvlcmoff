@@ -1,0 +1,10 @@
+{
+ "name": "yitiandatu",
+ "tileSize": 400,
+ "cols": 28,
+ "rows": 13,
+ "tiles": 364,
+ "pixelWidth": 11200,
+ "pixelHeight": 5200,
+ "missingTiles": []
+}

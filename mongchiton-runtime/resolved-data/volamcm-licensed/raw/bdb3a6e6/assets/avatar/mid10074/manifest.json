@@ -1,0 +1,27 @@
+{
+ "id": "mid10074",
+ "family": "clothes",
+ "statuses": {
+  "stand": {
+   "msPerFrame": 1000,
+   "frames": 1,
+   "parts": [
+    {
+     "a": 0,
+     "f": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 231,
+     "h": 159,
+     "tx": 98,
+     "ty": 75,
+     "ox": 0,
+     "oy": 0
+    }
+   ],
+   "sheet": "stand.png",
+   "sheetWidth": 231,
+   "sheetHeight": 159
+  }
+ }
+}

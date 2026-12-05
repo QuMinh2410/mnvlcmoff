@@ -1,0 +1,10 @@
+{
+ "name": "zhizhanzhishang",
+ "tileSize": 400,
+ "cols": 22,
+ "rows": 22,
+ "tiles": 484,
+ "pixelWidth": 8800,
+ "pixelHeight": 8800,
+ "missingTiles": []
+}

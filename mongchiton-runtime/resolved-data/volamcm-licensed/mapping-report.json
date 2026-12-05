@@ -1,0 +1,237 @@
+{
+ "generatedAt": "2026-12-04T11:18:03.598Z",
+ "volamcm": {
+  "sha": "bdb3a6e6",
+  "manifest": "v20261128-1ebb7a36",
+  "referencePack": "e40fe908"
+ },
+ "mct": {
+  "build": "7c1bebf98598"
+ },
+ "scenes": {
+  "note": "Scene ids: the e40fe908 reference pack (scene-table export). Path names: map/*/meta.json of the current build.",
+  "ids": {
+   "mct": 144,
+   "volamcmReference": 154,
+   "both": 143,
+   "samePathName": 143,
+   "pathConflicts": [],
+   "nameConflicts": [],
+   "volamcmOnly": [
+    20231,
+    20232,
+    20233,
+    20234,
+    20235,
+    20236,
+    20237,
+    20238,
+    20239,
+    20240,
+    20268
+   ]
+  },
+  "pathNames": {
+   "mct": 65,
+   "volamcm": 126,
+   "both": 65,
+   "volamcmOnly": [
+    "aojian2-niujiacun",
+    "baituoshan",
+    "baituoshanxia",
+    "bangpaijindi",
+    "bangpaizhudi",
+    "biwudao",
+    "biwuleitai02",
+    "biwuleitai03",
+    "biwuzhaoqin",
+    "cangjingge",
+    "cangjinggeshangceng",
+    "dafo",
+    "diaosuchenlie",
+    "digongerceng",
+    "digongercengwaijia",
+    "digongsanceng",
+    "digongyiceng",
+    "diwangbaoku",
+    "donghaibuyu",
+    "dongxue02",
+    "fuqijingjichang",
+    "haidi",
+    "haidixunbao",
+    "huangtubaye",
+    "huangtubayemidao",
+    "jianbian",
+    "kuafuleitai",
+    "kunlun",
+    "lianyu",
+    "lvseban-gumu",
+    "lvseban-niujiacun",
+    "lvseban-tulongfuben",
+    "lvseban-xiangyangcheng",
+    "lvseban-xiangyangzhanchang",
+    "lvseban-xinshoucun",
+    "lvseban-xuyuanfuben",
+    "machang02",
+    "moxuezhanchang",
+    "shouweishendiaofeng",
+    "shouweishendiaofeng-heitian",
+    "songmengzhanchang",
+    "tiaoyue",
+    "tiaoyueleitai",
+    "wangzhediaoxiang",
+    "wangzhezhibang",
+    "wohucanglong",
+    "xiangyangqingrenjie",
+    "xinfuqijingjichang",
+    "xinshoucun02",
+    "xuanmei",
+    "xuanyatiaoshu",
+    "xuesechengbao",
+    "yitiandatu",
+    "yiyu",
+    "zhanchang",
+    "zhizhanzhishang",
+    "zhizhanzhishangmidao",
+    "zhucheng",
+    "zhuxianjianzhen",
+    "zunrongwanbaoge",
+    "zuqiu"
+   ],
+   "mctOnly": []
+  }
+ },
+ "monsters": {
+  "note": "cfgIds: the e40fe908 reference pack (monster-model export) against observed Mộng Chí Tôn monsters and the original spot catalog. The current build ships monster-model.json only in the sealed pack.",
+  "mct": 43,
+  "volamcmReference": 1327,
+  "both": 41,
+  "sameName": 41,
+  "conflicts": {
+   "name": [],
+   "model": [],
+   "hp": {
+    "count": 0,
+    "sample": []
+   }
+  },
+  "volamcmModelRenderableByMirror": 1312
+ },
+ "avatars": {
+  "note": "Avatar ids named by the current build (avatar/<id>/manifest.json) checked against the mirrored client. mid777xxxxxx ids are volamcm's own numbering and never exist in the mirror.",
+  "volamcm": 4151,
+  "byKind": {
+   "eid": {
+    "volamcm": 2379,
+    "inMirror": 168,
+    "highIds": 0
+   },
+   "mid": {
+    "volamcm": 1091,
+    "inMirror": 290,
+    "highIds": 662
+   },
+   "midf": {
+    "volamcm": 479,
+    "inMirror": 8,
+    "highIds": 437
+   },
+   "midfw": {
+    "volamcm": 7,
+    "inMirror": 0,
+    "highIds": 3
+   },
+   "midm": {
+    "volamcm": 159,
+    "inMirror": 16,
+    "highIds": 122
+   },
+   "midw": {
+    "volamcm": 36,
+    "inMirror": 0,
+    "highIds": 24
+   }
+  },
+  "mctModelsUsed": 116,
+  "mctModelsNamedByVolamcm": 114
+ },
+ "goodsIcons": {
+  "volamcm": 6177,
+  "mirror": 528,
+  "both": 444,
+  "identicalBytes": 444,
+  "differentBytes": [],
+  "mctCatalogIcons": 164,
+  "mctCatalogIconsInMirror": 164,
+  "mctCatalogIconsInVolamcm": 152,
+  "mctCatalogIconsOnlyInVolamcm": [],
+  "file": "goods-ico/icon_<id>.jpg vs res/data/ico_jpg/icon_<id>.jpg"
+ },
+ "skillIcons": {
+  "volamcm": 858,
+  "mirror": 528,
+  "both": 192,
+  "identicalBytes": 192,
+  "differentBytes": [],
+  "mctCatalogIcons": 164,
+  "mctCatalogIconsInMirror": 164,
+  "mctCatalogIconsInVolamcm": 21,
+  "mctCatalogIconsOnlyInVolamcm": [],
+  "file": "skill-ico/ico_jpg/icon_<id>.jpg vs res/data/ico_jpg/icon_<id>.jpg"
+ },
+ "npcs": {
+  "mct": 197,
+  "volamcm": {
+   "status": "sealed",
+   "table": "npc-table.json"
+  }
+ },
+ "items": {
+  "mct": 210,
+  "volamcm": {
+   "status": "sealed",
+   "table": "goods-table.json"
+  }
+ },
+ "skills": {
+  "volamcm": {
+   "status": "sealed",
+   "table": "skill-table.json"
+  }
+ },
+ "quests": {
+  "mct": 1,
+  "volamcm": [
+   {
+    "status": "sealed",
+    "table": "task-table.json"
+   },
+   {
+    "status": "sealed",
+    "table": "task-dialog-table.json"
+   }
+  ]
+ },
+ "spawns": {
+  "volamcm": {
+   "status": "sealed",
+   "table": "monster-point-table.json"
+  },
+  "reference": "resolved-data/volamcm/monster-points.json (already used by reference-packs.cjs)"
+ },
+ "shops": {
+  "volamcm": {
+   "status": "sealed",
+   "table": "shengwang-shop-table.json"
+  }
+ },
+ "instances": {
+  "volamcm": {
+   "status": "sealed",
+   "table": "instance-table.json"
+  }
+ },
+ "drops": {
+  "volamcm": "no drop table is named by the client; drops are decided by the volamcm server"
+ }
+}

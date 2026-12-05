@@ -1,0 +1,10 @@
+{
+ "name": "bangpaizhudi",
+ "tileSize": 400,
+ "cols": 30,
+ "rows": 20,
+ "tiles": 600,
+ "pixelWidth": 12000,
+ "pixelHeight": 8000,
+ "missingTiles": []
+}

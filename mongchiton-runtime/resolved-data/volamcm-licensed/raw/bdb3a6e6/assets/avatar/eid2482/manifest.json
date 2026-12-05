@@ -1,0 +1,39 @@
+{
+ "id": "eid2482",
+ "family": "effect",
+ "statuses": {
+  "stand": {
+   "msPerFrame": 150,
+   "frames": 2,
+   "parts": [
+    {
+     "a": 0,
+     "f": 0,
+     "sx": 0,
+     "sy": 0,
+     "w": 79,
+     "h": 45,
+     "tx": 38,
+     "ty": 0,
+     "ox": 0,
+     "oy": 0
+    },
+    {
+     "a": 0,
+     "f": 1,
+     "sx": 0,
+     "sy": 45,
+     "w": 78,
+     "h": 44,
+     "tx": 37,
+     "ty": -1,
+     "ox": 0,
+     "oy": 0
+    }
+   ],
+   "sheet": "stand.png",
+   "sheetWidth": 79,
+   "sheetHeight": 89
+  }
+ }
+}

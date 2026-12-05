@@ -1,0 +1,10 @@
+{
+ "name": "zhanchang",
+ "tileSize": 400,
+ "cols": 40,
+ "rows": 40,
+ "tiles": 1600,
+ "pixelWidth": 16000,
+ "pixelHeight": 16000,
+ "missingTiles": []
+}

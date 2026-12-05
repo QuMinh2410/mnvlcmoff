@@ -1,0 +1,51 @@
+{
+ "id": "eid2625",
+ "family": "effect",
+ "statuses": {
+  "stand": {
+   "msPerFrame": 250,
+   "frames": 3,
+   "parts": [
+    {
+     "a": 0,
+     "f": 0,
+     "sx": 0,
+     "sy": 24,
+     "w": 27,
+     "h": 22,
+     "tx": 112,
+     "ty": 115,
+     "ox": 0,
+     "oy": 0
+    },
+    {
+     "a": 0,
+     "f": 1,
+     "sx": 26,
+     "sy": 0,
+     "w": 26,
+     "h": 22,
+     "tx": 111,
+     "ty": 115,
+     "ox": 0,
+     "oy": 0
+    },
+    {
+     "a": 0,
+     "f": 2,
+     "sx": 0,
+     "sy": 0,
+     "w": 26,
+     "h": 24,
+     "tx": 111,
+     "ty": 116,
+     "ox": 0,
+     "oy": 0
+    }
+   ],
+   "sheet": "stand.png",
+   "sheetWidth": 52,
+   "sheetHeight": 46
+  }
+ }
+}

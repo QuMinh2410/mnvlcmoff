@@ -1,0 +1,10 @@
+{
+ "name": "haidixunbao",
+ "tileSize": 400,
+ "cols": 6,
+ "rows": 5,
+ "tiles": 30,
+ "pixelWidth": 2400,
+ "pixelHeight": 2000,
+ "missingTiles": []
+}

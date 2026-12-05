@@ -1,0 +1,10 @@
+{
+ "name": "machang",
+ "tileSize": 400,
+ "cols": 10,
+ "rows": 10,
+ "tiles": 100,
+ "pixelWidth": 4000,
+ "pixelHeight": 4000,
+ "missingTiles": []
+}

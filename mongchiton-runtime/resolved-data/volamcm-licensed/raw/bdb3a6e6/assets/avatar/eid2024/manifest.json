@@ -1,0 +1,51 @@
+{
+ "id": "eid2024",
+ "family": "effect",
+ "statuses": {
+  "stand": {
+   "msPerFrame": 100,
+   "frames": 3,
+   "parts": [
+    {
+     "a": 0,
+     "f": 0,
+     "sx": 0,
+     "sy": 50,
+     "w": 54,
+     "h": 36,
+     "tx": 34,
+     "ty": 54,
+     "ox": 0,
+     "oy": 0
+    },
+    {
+     "a": 0,
+     "f": 1,
+     "sx": 0,
+     "sy": 0,
+     "w": 65,
+     "h": 50,
+     "tx": 29,
+     "ty": 53,
+     "ox": 0,
+     "oy": 0
+    },
+    {
+     "a": 0,
+     "f": 2,
+     "sx": 54,
+     "sy": 50,
+     "w": 40,
+     "h": 35,
+     "tx": 7,
+     "ty": 42,
+     "ox": 0,
+     "oy": 0
+    }
+   ],
+   "sheet": "stand.png",
+   "sheetWidth": 94,
+   "sheetHeight": 86
+  }
+ }
+}

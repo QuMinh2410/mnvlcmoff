@@ -1,0 +1,10 @@
+{
+ "name": "BossFubenXiangyangzhanchang",
+ "tileSize": 400,
+ "cols": 10,
+ "rows": 7,
+ "tiles": 70,
+ "pixelWidth": 4000,
+ "pixelHeight": 2800,
+ "missingTiles": []
+}

@@ -1,0 +1,10 @@
+{
+ "name": "sishengshou",
+ "tileSize": 400,
+ "cols": 16,
+ "rows": 9,
+ "tiles": 144,
+ "pixelWidth": 6400,
+ "pixelHeight": 3600,
+ "missingTiles": []
+}

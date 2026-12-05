@@ -1,0 +1,10 @@
+{
+ "name": "xuesechengbao",
+ "tileSize": 400,
+ "cols": 25,
+ "rows": 15,
+ "tiles": 375,
+ "pixelWidth": 10000,
+ "pixelHeight": 6000,
+ "missingTiles": []
+}
