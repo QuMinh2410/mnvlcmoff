@@ -1,21 +1,15 @@
 {
- "generatedAt": "2026-12-05T05:34:53.290Z",
- "source": "publisher tasks.json (507 rows)",
- "imported": 188,
- "skipped": 319,
- "reasons": [
-  {
-   "reason": "premise # skipped",
-   "count": 249
-  },
+ "generatedAt": "2026-12-05T05:56:54.254Z",
+ "source": "publisher tasks.json (507 quests)",
+ "approach": "integrated as the authoritative base catalog server/data/tasks.json, overriding the original; authored local quests (source:local) kept beneath",
+ "total": 507,
+ "resolvable": 438,
+ "inert": 69,
+ "inertReasonSummary": [
   {
    "reason": "objective #: monster # not spawned in scene #",
    "count": 70
-  },
-  {
-   "reason": "id belongs to an original quest",
-   "count": 1
   }
  ],
- "note": "Skips are monsters without verified spawn data (42 cfgIds) and the quests chained off them, plus original id 4010. No spawns were invented (data-fidelity rule)."
+ "note": "Inert quests are structurally valid but their kill/collect objectives name monsters with no verified spawn here (42 cfgIds). No spawns were invented (data-fidelity rule); they activate once spawn data for those cfgIds arrives."
 }

@@ -6,26 +6,24 @@ const tasks=require('../src/gameplay/tasks.cjs');
 const FIXTURE=path.join(__dirname,'fixtures/volamcm-licensed');
 const withLayer=(dir,fn)=>{const old=process.env.VOLAMCM_LICENSED_DIR;process.env.VOLAMCM_LICENSED_DIR=dir;try{return fn();}finally{if(old===undefined)delete process.env.VOLAMCM_LICENSED_DIR;else process.env.VOLAMCM_LICENSED_DIR=old;}};
 
-// The always-on catalog is server/data/tasks.json (original 4010 + authored local chain/dailies) with
-// the committed publisher layer appended beneath it; the volamcm layer, when present, appends last.
-const baseThenPublisher=()=>[...require('../data/tasks.json').map(d=>d.id),...require('../../resolved-data/publisher/tasks.json').map(d=>d.id)];
-
-test('without the licensed directory the catalog is the original plus the committed publisher layer',()=>{
+test('without the licensed directory the quest catalog is the original one',()=>{
  const empty=fs.mkdtempSync(path.join(os.tmpdir(),'vlcm-none-'));
  try{
   const ids=withLayer(path.join(empty,'absent'),()=>tasks.loadCatalog()).map(d=>d.id);
-  assert.deepEqual(ids,baseThenPublisher());
+  assert.deepEqual(ids,require('../data/tasks.json').map(d=>d.id));
  }finally{fs.rmSync(empty,{recursive:true,force:true});}
 });
 
-test('the volamcm layer adds quests under the original and publisher ones and drops broken chains',()=>{
- // Precedence original > publisher > volamcm: the licensed layer appends its own ids beneath both.
+test('the volamcm layer adds quests under the original ones and drops broken chains',()=>{
+ // The base catalog is whatever server/data/tasks.json ships (the original 4010 plus the authored
+ // local story chain and dailies); the licensed layer appends its own ids beneath all of them.
+ const baseIds=require('../data/tasks.json').map(d=>d.id);
  const defs=withLayer(FIXTURE,()=>tasks.loadCatalog());
- assert.deepEqual(defs.map(d=>d.id),[...baseThenPublisher(),880001,880002]);
+ assert.deepEqual(defs.map(d=>d.id),[...baseIds,880001,880002]);
  assert.equal(defs[0].name,'Tỉnh Mộng','original 4010 wins the id');
  assert.doesNotThrow(()=>tasks.validate(defs));
  const t=withLayer(FIXTURE,()=>tasks({send(){},save(){},scenes:new Map(),reward(){},onChange(){},inventory:{grant:()=>false,snapshot(){}}}));
- assert.deepEqual(t.definitions.map(d=>d.id),[...baseThenPublisher(),880001,880002]);
+ assert.deepEqual(t.definitions.map(d=>d.id),[...baseIds,880001,880002]);
 });
 
 test('the quest importer converts resolvable quests and refuses unresolved ones with reasons',()=>{

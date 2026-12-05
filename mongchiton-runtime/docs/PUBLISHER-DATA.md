@@ -120,16 +120,18 @@ fetched as avatars.
 
 ## Quest table
 
-The publisher's full **507-quest table** was later supplied and integrated as the committed layer
-`resolved-data/publisher/tasks.json`, built by `scripts/volamcm-import-tasks.cjs`. The importer keeps
-only quests every reference of which resolves to real captured data here (both NPCs in their scenes,
-each objective's NPC/monster/item, every reward item, and the scenes/NPCs its `{link#…}` text points at;
-`{link#…npc:-1}` is a coordinate-only map link, not an NPC). **188 of 507** resolve and are appended
-under the original catalog by `tasks.loadCatalog()` (precedence original > publisher > volamcm); `4010`
-stays the original intro. The **319** skipped are, almost entirely, quests whose kill/collect objectives
-name monsters with no verified spawn here (42 cfgIds) plus the quests chained off them —
-`resolved-data/publisher/tasks-report.json` lists the counts. No monster spawns were invented
-(data-fidelity rule), so closing the rest needs the publisher's monster + spawn data for those cfgIds.
+The publisher's full **507-quest table** was later supplied and is now the **base quest catalog**
+(`server/data/tasks.json`), overriding the original: `4010` (Tỉnh Mộng) stays first and is marked
+`source:'publisher'`, and the earlier authored story chain + dailies are kept beneath it, still
+`source:'local'`. `scripts/volamcm-import-tasks.cjs` (`convert`/`unresolved`) is the resolver used to
+classify them; `{link#…npc:-1}` is a coordinate-only map link, not an NPC reference.
+
+Of the 507, **438 fully resolve** to real captured NPCs/monsters/items and run end to end. **69 are
+inert**: structurally valid, but their kill/collect objectives name monsters with **no verified spawn
+here** (42 cfgIds). No monster spawns were invented (data-fidelity rule), so those 69 activate the
+moment the publisher supplies monster + spawn data for those cfgIds.
+`resolved-data/publisher/tasks-report.json` records the split. (Identify authored local quests by
+`source:'local'`, not by id range — the publisher table also uses ids in the 5000+/6000+ range.)
 
 The **achievement catalog** (`resolved-data/publisher/achievements.json`, 157 rows — the client resource
 `vlcm.achieve.catalog.v1`) and the richer **original-tasks capture** (`resolved-data/original-tasks.json`)
