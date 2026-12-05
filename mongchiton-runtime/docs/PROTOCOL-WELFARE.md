@@ -63,10 +63,11 @@ list** is `u8 n` followed by `n` rewards.
 - **Giftcode** (`CodeRedeem` → `Code` + `CodeDone`): redeem a code (matched case-insensitively) once
   per account for its copper / tpoint / items; a used, unknown or already-redeemed code is refused with
   a notice (S112). The event id argument is accepted and ignored (single local code namespace).
-- **Thành tựu**: already covered by `server/src/gameplay/titles.cjs` (packets 570/571/572/576/577/578 →
-  580/581/586/587). The achievement panel `m-thanh-tuu-TL37TIN7.js` (`askTitles`, `useTitle`,
-  `toggleTitle`, `toggleAllTitles`) maps one-to-one onto those; the title/achievement catalog is sent
-  entirely from the server in packet 580, as titles.cjs documents. No extra server data was needed.
+- **Thành tựu**: the danh-hiệu (title) half is in `server/src/gameplay/titles.cjs`
+  (572/576/577/578 → 586/587). The achievement half — the shared Catalog(570→580)/Info(571→581) packets
+  plus Claim/Search/Compare/Done — is in `server/src/gameplay/achievements.cjs`; see
+  docs/PROTOCOL-THANH-TUU.md. (An earlier pass treated titles.cjs as covering the whole panel with an
+  empty-achievement stub; that stub is gone now that achievements.cjs owns those packets.)
 
 The remaining welfare tabs (`Box`, `Active`/`ActiveCheck`/`ChestClaim`, `Benefit`, `Pending`,
 `Affiche`) are decoded but out of this task's scope: their requests are answered with a well-formed

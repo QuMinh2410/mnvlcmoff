@@ -63,10 +63,13 @@ module.exports=({send,roles,clients,save})=>{
   }
   refresh();
   return {sync,ready(ws){refresh();heads(ws);},handle(ws,id,b){
-    if(![570,571,572,576,577,578].includes(id))return false;
+    // 570 Catalog (S580) and 571 Info (S581) are the SHARED achievement+title packets of the unified
+    // "Thành tựu và danh hiệu" panel; they are now owned by gameplay/achievements.cjs, which writes the
+    // full catalog (its achievement rows PLUS the title rows from these definitions) and the real
+    // per-player info. This module keeps the pure title opcodes: UseTitle 572, TitleList 576 (S586),
+    // TitleToggle 577, TitleToggleAll 578, HeadTitles (S587).
+    if(![572,576,577,578].includes(id))return false;
     refresh();const s=state(ws.role);
-    if(id===570)send(ws,580,w=>{w.u32(20261123).u8(2).u16(0).u16(definitions.length);for(const d of definitions){w.i32(d.id).str(d.name).i32(0);for(let i=0;i<6;i++)w.i32(0);}});
-    if(id===571||id===572)send(ws,581,w=>w.i32(0).i32(0).i32(0).f64(0).u16(0).u16(0));
     if(id===577){const title=b.readInt32BE(0);if(!owned(ws.role).some(d=>d.id===title)){send(ws,112,w=>w.u8(1).str('Bạn chưa sở hữu danh hiệu này.'));return true;}s.hidden=s.hidden.filter(id=>id!==title);if(!b[4])s.hidden.push(title);save();}
     if(id===578){s.showAll=b[0]===1;save();}
     if(id>=576){list(ws);for(const peer of clients)if(peer.role&&peer.ready&&peer.role.scene===ws.role.scene&&(peer.entity?.place??peer.role.scene)===(ws.entity?.place??ws.role.scene))heads(peer);}

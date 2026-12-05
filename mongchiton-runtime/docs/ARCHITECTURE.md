@@ -351,7 +351,7 @@ Các luật tính thưởng là **công thức local**, chưa phải bảng gố
 - **`meridian.cjs`**: kinh mạch, dùng `data/meridian.json`.
 - **`tasks.cjs`**: nhiệm vụ, dùng `data/tasks.json` và `resolved-data/original-tasks.json`; sự kiện giết quái đi qua `tasks.event`.
 - **`guild.cjs`**: bang hội. Dữ liệu lưu trên role của người lập bang, thành viên tham chiếu theo role id.
-- **`social.cjs`**: tổ đội và bạn bè. **`ranking.cjs`**: bảng xếp hạng. **`titles.cjs`**: thành tựu và danh hiệu.
+- **`social.cjs`**: tổ đội và bạn bè. **`ranking.cjs`**: bảng xếp hạng. **`titles.cjs`**: danh hiệu (phần tiêu đề của bảng "Thành tựu và danh hiệu"). **`achievements.cjs`**: thành tựu — sở hữu hai gói dùng chung Catalog(570/580)/Info(571/581) cùng Claim/Search/Compare/Done; xem docs/PROTOCOL-THANH-TUU.md.
 - **`meditation.cjs`**: ngồi thiền (C355, gửi S116 LOOK_SIT). Không được ngồi khi đang cưỡi, bay, bị khống chế hoặc đứng trên ô có cờ 8.
 - **`movement/jump.cjs`**: khinh công. Gói C819 kích hoạt bay, tiêu PP; gói đất gửi lên trong lúc bay được xếp hàng chờ.
 - **`appearance.cjs`**: dựng phần ngoại hình (S116) gồm cảnh giới, ngồi, cưỡi, nhảy.
