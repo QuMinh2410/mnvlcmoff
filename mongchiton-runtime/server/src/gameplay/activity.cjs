@@ -27,6 +27,8 @@ function bossRows() {
       times: String(s.info.time || '').split(',').map(t => t.trim()).filter(t => /^\d{1,2}:\d{2}$/.test(t)),
       des: `Bản đồ: ${s.name}.` + (s.info.time ? ` Giờ xuất hiện: ${s.info.time}.` : '') });
   }
+  const secretBoss = require('./secret-chamber.cjs').bossRow();
+  if (secretBoss && !rows.some(r => r.id === secretBoss.id)) rows.push(secretBoss);
   return rows;
 }
 
@@ -34,6 +36,7 @@ module.exports = function activity({ send, clients, collision, actors = () => nu
   const rows = bossRows(), killers = new Map(), levels = new Map();
   const online = id => [...clients].some(p => p.readyState === 1 && p.role?.id === id);
   function level(row) {
+    if (row.level) return row.level;
     if (!levels.has(row.id)) {
       const grid = collision?.maps?.get(row.sceneId);
       levels.set(row.id, grid ? require('./monsters.cjs').spawns(row.sceneId, grid).find(m => m.cfgId === row.id)?.level || 0 : 0);

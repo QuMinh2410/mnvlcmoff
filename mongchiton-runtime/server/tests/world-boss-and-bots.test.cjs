@@ -334,3 +334,75 @@ test('Player Bots banter with each other in World Chat and list farmed drops on 
   assert.equal(received[0].id, 9298);
   assert.ok(packets.filter((p) => p.id === 108).length > chatBeforeBuy, 'bot thanked buyer in World Chat');
 });
+
+test('Cổ Mộ Mật Thất (20217) requires NPC Truyền Tống Cổ Mộ in Tương Dương, spawns 48 fast-respawn combo mobs and an 8-hour super World Boss', () => {
+  const path = require('node:path');
+  const { loadScenes } = require('../src/world/scene-layers.cjs');
+  const { CollisionMaps } = require('../src/map/collision.cjs');
+  const secretChamber = require('../src/gameplay/secret-chamber.cjs');
+  const monsters = require('../src/gameplay/monsters.cjs');
+  const createActivity = require('../src/gameplay/activity.cjs');
+
+  const root = path.join(__dirname, '../..');
+  const { scenes } = loadScenes(path.join(root, 'resolved-data/scene'), []);
+  secretChamber.applyScenes(scenes);
+
+  assert.equal(scenes.get(20217).name, 'Cổ Mộ Mật Thất');
+  assert.ok(!scenes.get(20002).trans.some((t) => t.target === 20217), 'no direct portal in Tương Dương');
+  assert.ok(!scenes.get(20014).trans.some((t) => t.target === 20217), 'no direct portal in Cổ Mộ');
+  const npc = scenes.get(20002).npcs.find((n) => n.id === 9217);
+  assert.ok(npc, 'NPC 9217 Truyền Tống Cổ Mộ present in Tương Dương (20002)');
+  assert.equal(npc.x, 63);
+  assert.equal(npc.y, 67);
+
+  // Test C300 Talk & C301 Transfer via NPC 9217
+  const sent = [];
+  let transferredTo = 0;
+  const handler = secretChamber.createHandler({
+    send: (_ws, id, fn) => { const w = new Writer(); fn(w); sent.push({ id, b: w.bytes() }); },
+    scenes,
+    transfer: (_ws, sceneId) => { transferredTo = sceneId; return true; },
+    notice: (_ws, text) => sent.push({ id: 112, text }),
+    save: () => {},
+  });
+  const wsFar = { ready: true, role: { scene: 20001, x: 10, y: 10, combat: { hp: 1000 } } };
+  assert.equal(handler(wsFar, 300, new Writer().i32(9217).bytes()), false, 'cannot talk from another map');
+  handler(wsFar, 301, new Writer().i32(9217).i32(9217).bytes());
+  assert.equal(transferredTo, 0, 'transfer refused when not near NPC 9217 in Tương Dương');
+
+  const wsNear = { ready: true, role: { scene: 20002, x: 63, y: 67, combat: { hp: 1000 } } };
+  assert.equal(handler(wsNear, 300, new Writer().i32(9217).bytes()), true);
+  assert.ok(sent.some((p) => p.id === 320 && p.b.readInt32BE(0) === 9217), 'S320 menu returned for NPC 9217');
+  assert.equal(handler(wsNear, 301, new Writer().i32(9217).i32(9217).bytes()), true);
+  assert.equal(transferredTo, 20217, 'teleported into Cổ Mộ Mật Thất via NPC 9217');
+
+  const col = new CollisionMaps(scenes, path.join(root, 'resolved-data/map'), []);
+  const grid = col.maps.get(20217);
+  const spawned = monsters.spawns(20217, grid);
+  const boss = spawned.find((m) => m.cfgId === 1783);
+  const farmMobs = spawned.filter((m) => m.placement === 'local-secret-chamber' && m.cfgId !== 1783);
+
+  assert.ok(boss, 'center World Boss spawned');
+  assert.equal(boss.name, 'Thi Vương');
+  assert.equal(boss.maxHp, 500000000);
+  assert.equal(boss.x, 80);
+  assert.equal(boss.y, 52);
+  assert.equal(farmMobs.length, 120, '120 farming mobs spawned for continuous PVE combo');
+  assert.ok(farmMobs.every((m) => m.fastRespawnMs === 1500 && !grid.solid(m.x, m.y)), 'every mob is walkable with 1.5s respawn');
+
+  // Verify World Boss respawn timer is 8 hours (28800s)
+  const act = createActivity({ send: () => {}, clients: new Set(), collision: col });
+  const bossRow = act.rows.find((r) => r.id === 1783);
+  assert.ok(bossRow, 'boss registered in activity.cjs BOSS tab');
+  assert.equal(bossRow.respawnSeconds, 28800);
+
+  let clock = 1_700_000_000_000;
+  const wb = createWorldBoss({
+    send: () => {}, clients: new Set(), world: { add() {}, remove() {}, observers: () => [] },
+    activity: act, dummies: new Map([[20217, new Map([[boss.id, { ...boss, hp: 0, respawning: true, entity: { scene: 20217 } }]])]]),
+    now: () => clock,
+  });
+  const res = wb.onKilled({ ...boss, entity: { scene: 20217 } }, 101, 'Hiệp Khách');
+  assert.equal(res.handled, true);
+  assert.equal(res.respawnAt, clock + 28800 * 1000, 'respawns after exactly 8 hours');
+});
