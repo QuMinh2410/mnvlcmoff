@@ -36,10 +36,98 @@ module.exports = function createPlayerBots({
   const fmt = (tpl, vars) =>
     String(tpl || '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ''));
 
+  const itemDefs = require('./inventory.cjs').itemDefinitions;
+  const mountModels = require('../../data/mount-models.json');
+
+  function inferTier(opts) {
+    if (opts.gearTier && config.tierDefaults?.[opts.gearTier]) return opts.gearTier;
+    const lv = Number(opts.level) || 80;
+    if (lv >= 100) return 'top';
+    if (lv >= 80) return 'high';
+    return 'mid';
+  }
+
+  function pickGearForSlot(pos, party, maxLv, tier) {
+    const candidates = itemDefs.filter(
+      (d) =>
+        d.position === pos &&
+        (!d.party || d.party === party) &&
+        (d.limitGrade || 1) <= maxLv &&
+        (tier === 'top' || !String(d.name || '').includes('(VIP)')),
+    );
+    if (!candidates.length) return null;
+    candidates.sort((a, b) => {
+      const aScore = (a.limitGrade || 1) * 100 + (a.attack || 0) + (a.defence || 0) + (a.hp || 0) / 10;
+      const bScore = (b.limitGrade || 1) * 100 + (b.attack || 0) + (b.defence || 0) + (b.hp || 0) / 10;
+      return bScore - aScore;
+    });
+    return candidates[0];
+  }
+
+  function equipBotLoadout(role, opts, tier) {
+    const td = config.tierDefaults?.[tier] || { stars: 8, quality: 3, mounts: [12341], bowRange: [4, 5], realmSkills: 400 };
+    const maxGearLv = tier === 'top' ? 120 : tier === 'high' ? 100 : 80;
+
+    // 1. Equip full 14-slot gear (Vũ khí .. Thần khí) with enhancement stars & high quality
+    role.inventory ||= { slots: [], bagSize: 40 };
+    role.inventory.slots = (role.inventory.slots || []).filter((it) => it.slot >= 100);
+    for (let pos = 1; pos <= 14; pos++) {
+      const def = pickGearForSlot(pos, role.party, maxGearLv, tier);
+      if (!def) continue;
+      role.inventory.slots.push({
+        slot: pos,
+        id: def.id,
+        count: 1,
+        quality: td.quality || 4,
+        stars: td.stars || 8,
+      });
+    }
+
+    // 2. High-tier mount (ridden -> appearance.cjs kind 2)
+    const mountId = opts.mountId && mountModels[opts.mountId] ? opts.mountId : pick(td.mounts || [20069]);
+    role.mounts ||= { list: [], rideId: 0, fightId: 0, rideSkin: 0, fightSkin: 0, slotCount: 4 };
+    role.mounts.list = [{ id: 1, horseId: mountId, grade: tier === 'top' ? 10 : tier === 'high' ? 8 : 6, level: role.level, exp: 0, skills: [] }];
+    role.mounts.rideId = 1;
+    role.mounts.rideSkin = mountId;
+
+    // 3. Visible Binh Khí on back (Cung or Ống Tiêu -> appearance.cjs kind 5)
+    role.weapon ||= {
+      hidden: { id: 0, progress: 0, luck: 0, use: false, attr: false, unsealed: false },
+      bow: { id: 0, use: false, visible: true, lucky: 0, books: [], slots: [] },
+      xiao: { id: 0, progress: 0, luck: 0, use: false, visible: true },
+    };
+    if (opts.xiaoId) {
+      role.weapon.xiao.id = opts.xiaoId;
+      role.weapon.xiao.use = true;
+      role.weapon.xiao.visible = true;
+    } else {
+      const [lo, hi] = td.bowRange || [5, 7];
+      role.weapon.bow.id = opts.bowId || (lo + Math.floor(random() * (hi - lo + 1)));
+      role.weapon.bow.use = true;
+      role.weapon.bow.visible = true;
+    }
+    role.weapon.hidden.id = tier === 'top' ? 24 : tier === 'high' ? 16 : 8;
+    role.weapon.hidden.use = true;
+
+    // 4. Sect skills + high total skill levels for Cảnh Giới aura (appearance.cjs kind 52)
+    const skillIds = config.partySkills?.[String(role.party)] || [51011];
+    const perSkill = Math.max(10, Math.ceil((td.realmSkills || 400) / Math.max(1, skillIds.length)));
+    for (const sid of skillIds) {
+      role.known[sid] = { level: perSkill };
+    }
+
+    // 5. Top-tier bots carry the looping meridian ground halo (eid2882, kind 6)
+    role.look = (role.look || []).filter((e) => e.kind !== 6);
+    if (td.aura) role.look.push({ kind: 6, avatar: 2882 });
+  }
+
   function makeRole(opts) {
     const id = opts.id || nextId++;
     const party = [1, 2, 3, 4].includes(opts.party) ? opts.party : 1 + Math.floor(random() * 4);
-    const level = Math.max(1, Math.min(200, Number(opts.level) || 50));
+    const tier = inferTier(opts);
+    const td = config.tierDefaults?.[tier];
+    const defaultLv = td ? td.minLevel + Math.floor(random() * (td.maxLevel - td.minLevel + 1)) : 80;
+    const level = Math.max(1, Math.min(200, Number(opts.level) || defaultLv));
     const scene = scenes.has(opts.scene) ? opts.scene : 20001;
     const pt = landing(scene) || { x: 40, y: 40 };
     const role = {
@@ -55,14 +143,11 @@ module.exports = function createPlayerBots({
       y: opts.y ?? pt.y,
       account: '__bot__',
       pkMode: opts.personality === 'pk_hunter' ? 3 : 0,
+      gearTier: tier,
       isBot: true,
     };
     gameplay.init(role);
-    // Give the bot its sect attack skills and full HP/MP for its level.
-    const skillIds = config.partySkills?.[String(party)] || [51011];
-    for (const sid of skillIds) {
-      role.known[sid] = { level: Math.max(1, Math.min(20, Math.floor(level / 4))) };
-    }
+    equipBotLoadout(role, opts, tier);
     const st = gameplay.stats(role);
     role.combat.hp = st.hp;
     role.combat.mp = st.mp;
@@ -91,20 +176,127 @@ module.exports = function createPlayerBots({
     return ws;
   }
 
-  function say(bot, channel, text) {
+  const itemDefMap = new Map(itemDefs.map((d) => [d.id, d]));
+
+  function say(bot, channel, text, allowBanter = true) {
     if (!bot || !text) return false;
     const r = bot.ws.role;
     const ch = channel === 1 ? 1 : 0;
+    let heard = 0;
     for (const peer of clients) {
       if (!peer.ready || peer.isBot || !peer.role) continue;
       if (ch === 0 && (peer.role.scene !== r.scene || (peer.entity?.place ?? peer.role.scene) !== (bot.ws.entity?.place ?? r.scene))) {
         continue;
       }
       send(peer, 108, (w) => w.u8(ch).u32(r.id).str(r.name).str(text));
+      heard++;
     }
     bot.lastChatAt = now();
-    bot.nextChatAt = now() + (config.chatMinMs || 28000) + Math.floor(random() * ((config.chatMaxMs || 65000) - (config.chatMinMs || 28000)));
+    const minMs = config.chatMinMs || 7000;
+    const maxMs = Math.max(minMs + 1000, config.chatMaxMs || 18000);
+    bot.nextChatAt = now() + minMs + Math.floor(random() * (maxMs - minMs));
+
+    // Bot-to-bot banter on World channel so the chat board feels lively and fun!
+    if (allowBanter && heard > 0 && ch === 1 && bots.size > 1 && config.chat.banterReplies?.length && random() < (config.banterChance ?? 0.55)) {
+      const others = [...bots.values()].filter((b) => b.id !== bot.id);
+      if (others.length) {
+        const responder = pick(others);
+        const replyLine = fmt(pick(config.chat.banterReplies), { speaker: r.name });
+        const delay = 1800 + Math.floor(random() * 3200);
+        pendingReplies.push({ at: now() + delay, botId: responder.id, channel: 1, text: replyLine, banter: false });
+      }
+    }
     return true;
+  }
+
+  function ensureBotStall(role) {
+    role.stall ||= {
+      name: `Tiệm ${role.name}`.slice(0, 18),
+      open: 10,
+      rows: [],
+      next: 1,
+      log: [],
+    };
+    return role.stall;
+  }
+
+  function priceForItem(def, count, quality) {
+    const base = def?.position > 0
+      ? 25000 + (def.limitGrade || 1) * 800 + (quality || 1) * 15000
+      : 12000 + (quality || 1) * 8000;
+    return Math.max(5000, Math.floor(base * Math.max(1, count)));
+  }
+
+  function listLootOnStall(bot, itemId, count = 1, quality = 3, customPrice = 0, announce = true) {
+    const def = itemDefMap.get(itemId);
+    if (!def) return null;
+    const r = bot.ws.role;
+    const s = ensureBotStall(r);
+    // Rotate out the oldest listing if the 10-slot stall is full.
+    if (s.rows.length >= s.open) s.rows.shift();
+    const used = new Set(s.rows.map((row) => row.slot));
+    let slot = 1;
+    while (used.has(slot)) slot++;
+    const qty = Math.max(1, Math.min(def.stack || 99, count));
+    const copper = customPrice > 0 ? customPrice : priceForItem(def, qty, quality);
+    const item = { id: itemId, count: qty, quality: quality || def.quality || 2 };
+    if (def.position > 0 && quality >= 3) item.stars = 3 + Math.floor(random() * 5);
+    const entry = { lot: s.next++, slot, item, copper, gold: 0, at: now() };
+    s.rows.push(entry);
+
+    if (announce && config.chat.stallSell?.length) {
+      const hasHumans = [...clients].some((p) => p.ready && !p.isBot);
+      if (hasHumans) {
+        say(bot, 1, fmt(pick(config.chat.stallSell), {
+          item: def.name,
+          count: qty,
+          copper: copper.toLocaleString('en-US'),
+        }), true);
+      }
+    }
+    return entry;
+  }
+
+  function seedBotStall(bot) {
+    const pool = config.stallFallbackPool || [];
+    const n = Math.min(config.stallSeedCount || 2, pool.length);
+    for (let i = 0; i < n; i++) {
+      const p = pick(pool);
+      const [lo, hi] = p.count || [1, 1];
+      const qty = lo + Math.floor(random() * (hi - lo + 1));
+      listLootOnStall(bot, p.id, qty, 3, (p.price || 15000) * qty, false);
+    }
+  }
+
+  function harvestMobLoot(bot, target) {
+    const r = bot.ws.role;
+    let picked = null;
+    if (gameplay.drops?.roll) {
+      const rolled = gameplay.drops.roll(target, r).filter((it) => it.itemId > 0 && itemDefMap.has(it.itemId));
+      if (rolled.length) {
+        const drop = pick(rolled);
+        picked = { id: drop.itemId, count: drop.count || 1, quality: drop.quality || 2, price: 0 };
+      }
+    }
+    if (!picked && config.stallFallbackPool?.length && random() < 0.35) {
+      const fb = pick(config.stallFallbackPool);
+      const [lo, hi] = fb.count || [1, 1];
+      const qty = lo + Math.floor(random() * (hi - lo + 1));
+      picked = { id: fb.id, count: qty, quality: 3, price: (fb.price || 15000) * qty };
+    }
+    if (picked) {
+      listLootOnStall(bot, picked.id, picked.count, picked.quality, picked.price, true);
+    }
+  }
+
+  function onBotSold(owner, buyer, entry) {
+    if (!owner?.isBot) return;
+    const bot = bots.get(owner.id);
+    if (!bot || !config.chat.stallSold?.length) return;
+    say(bot, 1, fmt(pick(config.chat.stallSold), {
+      buyer: buyer?.name || 'huynh đệ',
+      item: entry?.item || 'vật phẩm',
+    }), false);
   }
 
   function stepToward(bot, goal) {
@@ -173,6 +365,7 @@ module.exports = function createPlayerBots({
     }
     if (target.hp === 0) {
       gameplay.killMonster(target, r.id);
+      harvestMobLoot(bot, target);
     } else if (gameplay.engageMonster) {
       gameplay.engageMonster(target, ws);
     }
@@ -313,7 +506,7 @@ module.exports = function createPlayerBots({
     const hasHumans = [...clients].some((p) => p.ready && !p.isBot);
     if (hasHumans && ts >= bot.nextChatAt) {
       const pool = bot.inCombat ? config.chat.farming : config.chat.idle;
-      say(bot, random() < 0.25 ? 1 : 0, pick(pool));
+      say(bot, random() < 0.75 ? 1 : 0, pick(pool), true);
     }
 
     // 4. PK behavior (retaliate / pk_hunter / boss_raider)
@@ -380,10 +573,11 @@ module.exports = function createPlayerBots({
       retaliateUntil: 0,
       lastPkTarget: 0,
       lastChatAt: 0,
-      nextChatAt: ts + 8000 + Math.floor(random() * (config.chatMaxMs || 65000)),
+      nextChatAt: ts + 3000 + Math.floor(random() * (config.chatMaxMs || 18000)),
       inCombat: false,
       goal: null,
     };
+    seedBotStall(bot);
     bots.set(bot.id, bot);
     clients.add(ws);
     gameplay.dummy(ws);
@@ -424,7 +618,7 @@ module.exports = function createPlayerBots({
   // Called when a human player sends C4 chat — schedules a natural reply from a nearby/matching bot.
   function onPlayerChat(senderWs, channel, text) {
     if (!enabled || !bots.size || !senderWs || senderWs.isBot || !text) return;
-    if (random() > (config.replyChance ?? 0.7)) return;
+    if (random() > (config.replyChance ?? 0.75)) return;
     const candidates = [...bots.values()].filter((b) =>
       channel === 1 ? true : b.ws.role.scene === senderWs.role?.scene,
     );
@@ -442,7 +636,7 @@ module.exports = function createPlayerBots({
     const delay =
       (config.replyDelayMinMs || 1500) +
       Math.floor(random() * ((config.replyDelayMaxMs || 3500) - (config.replyDelayMinMs || 1500)));
-    pendingReplies.push({ at: now() + delay, botId: bot.id, channel, text: line });
+    pendingReplies.push({ at: now() + delay, botId: bot.id, channel, text: line, banter: false });
   }
 
   // Called when a World Boss spawns — rally boss_raider bots to the boss map & announce in chat.
@@ -454,7 +648,7 @@ module.exports = function createPlayerBots({
     }
     const speaker = raiders[0] || pick([...bots.values()]);
     if (speaker) {
-      say(speaker, 1, fmt(pick(config.chat.bossSpawn), { boss: bossRow.name, map: bossRow.map }));
+      say(speaker, 1, fmt(pick(config.chat.bossSpawn), { boss: bossRow.name, map: bossRow.map }), true);
     }
   }
 
@@ -462,18 +656,18 @@ module.exports = function createPlayerBots({
     if (!enabled || !bots.size || !bossRow) return;
     const speaker = pick([...bots.values()]);
     if (speaker) {
-      say(speaker, 1, fmt(pick(config.chat.bossKill), { boss: bossRow.name, killer: killer?.name || 'Cao Thủ' }));
+      say(speaker, 1, fmt(pick(config.chat.bossKill), { boss: bossRow.name, killer: killer?.name || 'Cao Thủ' }), true);
     }
   }
 
   function tick(ts = now()) {
     if (!enabled) return;
-    // Flush due chat replies
+    // Flush due chat replies & bot-to-bot banter
     for (let i = pendingReplies.length - 1; i >= 0; i--) {
       if (ts >= pendingReplies[i].at) {
         const job = pendingReplies.splice(i, 1)[0];
         const bot = bots.get(job.botId);
-        if (bot) say(bot, job.channel, job.text);
+        if (bot) say(bot, job.channel, job.text, !!job.banter);
       }
     }
     if (ts - lastTickAt < (config.tickMs || 500)) return;
@@ -491,6 +685,8 @@ module.exports = function createPlayerBots({
     return [...bots.values()].map((b) => {
       const r = b.ws.role;
       const st = gameplay.stats(r);
+      const mountId = r.mounts?.rideSkin || r.mounts?.list?.[0]?.horseId || 0;
+      const worn = (r.inventory?.slots || []).filter((it) => it.slot < 100);
       return {
         id: b.id,
         name: r.name,
@@ -504,6 +700,11 @@ module.exports = function createPlayerBots({
         maxHp: st.hp,
         pkMode: r.pkMode,
         personality: b.personality,
+        gearTier: r.gearTier || 'mid',
+        gearCount: worn.length,
+        stars: worn[0]?.stars || 0,
+        mountName: mountModels[mountId]?.[0] || '—',
+        stallCount: r.stall?.rows?.length || 0,
         inCombat: b.inCombat,
       };
     });
@@ -516,7 +717,7 @@ module.exports = function createPlayerBots({
   function triggerChat(id, text, channel = 1) {
     const bot = bots.get(Number(id)) || [...bots.values()][0];
     if (!bot) return false;
-    return say(bot, channel, String(text || pick(config.chat.idle)).slice(0, 200));
+    return say(bot, channel, String(text || pick(config.chat.idle)).slice(0, 200), true);
   }
 
   return {
@@ -528,7 +729,9 @@ module.exports = function createPlayerBots({
     removeBot,
     transferBot,
     triggerChat,
+    listLootOnStall,
     onBotHurt,
+    onBotSold,
     onPlayerChat,
     onBossSpawn,
     onBossKilled,

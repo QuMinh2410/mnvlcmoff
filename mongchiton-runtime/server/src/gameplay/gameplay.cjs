@@ -320,7 +320,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     maxHp:ws=>stats(ws.role).hp,
     grant:(r,id,n)=>inventory.grant(r,id,n)});
   // Giao dịch, Phi Cáp Truyền Thư, bày bán: economy.cjs.
-  const economy = require("./economy.cjs")({send,clients,roles,save,inventory,refresh:ws=>{self(ws);sheet(ws);}});
+  const economy = require("./economy.cjs")({
+    send, clients, roles, save, inventory, refresh: ws => { self(ws); sheet(ws); },
+    extraRoles: () => botHooks.getBotRoles?.() || [],
+    onSold: (owner, buyer, entry) => botHooks.onBotSold?.(owner, buyer, entry),
+  });
   const instances = require("./instances.cjs")({send,clients,save,world,scenes,collision,
     team:ws=>social.team(ws),actors:key=>dummies.get(key),alive:ws=>currentHp(ws.role)>0,
     stop:ws=>{meditation.stop(ws);auto.stop(ws);jump.stop(ws);},
