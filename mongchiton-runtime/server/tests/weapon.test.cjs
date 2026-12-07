@@ -117,27 +117,37 @@ test('empty state packets report "not owned" so the panel can stay closed', () =
   assert.equal(env.last(785).b.readInt32BE(0), 0, 'bow id');
 });
 
-test('hidden weapon training spends Đá Ám Khí and fills the captured mastery', () => {
-  const row = table.hidden.find((r) => r.id === 9);
-  const env = setup({ bag: [{ id: 9105, count: 200 }] });
+test('hidden weapon training spends Đá Ám Khí, auto-advances sub-levels, and stops at grade cap', () => {
+  const row = table.hidden.find((r) => r.id === 9); // Grade 3 (ids 9..12)
+  const env = setup({ bag: [{ id: 9105, count: 500 }] });
   env.weapon.grant(env.role, 'hidden', row.id);
   env.weapon.handle(env.ws, 780, req(3, 4));
+  assert.equal(env.role.weapon.hidden.id, 9);
   assert.equal(env.role.weapon.hidden.progress, 4 * table.props.xiaoStonePoints);
-  assert.equal(bagOf(env.role, 9105), 196);
+  assert.equal(bagOf(env.role, 9105), 496);
+  // S781 must report sub-level id (9) and grade max sub-level (12), not progress/mastery
+  assert.equal(env.last(781).b.readInt32BE(9), 9, 'S781 level');
+  assert.equal(env.last(781).b.readInt32BE(13), 12, 'S781 levelMax');
+  assert.equal(env.last(781).b[29], 0, 'needUpgrade false while training');
   env.tick();
-  // mode 2 is the panel's "dùng hết" button; it may never overshoot the row's mastery
+  // mode 2 is the panel's "dùng hết" button; it advances 9->10->11->12 and stops at grade cap
   env.weapon.handle(env.ws, 780, req(3, 2));
+  assert.equal(env.role.weapon.hidden.id, 12, 'advanced to final sub-level of grade 3');
   assert.equal(env.role.weapon.hidden.progress, row.mastery);
-  assert.equal(bagOf(env.role, 9105), 200 - row.mastery / table.props.xiaoStonePoints);
+  const totalStonesForGrade = (4 * row.mastery) / table.props.xiaoStonePoints;
+  assert.equal(bagOf(env.role, 9105), 500 - totalStonesForGrade);
+  assert.equal(env.last(781).b.readInt32BE(9), 12, 'S781 level === levelMax (< 28 enables Nâng cấp)');
+  assert.equal(env.last(781).b.readInt32BE(13), 12, 'S781 levelMax');
+  assert.equal(env.last(781).b[29], 1, 'needUpgrade');
   env.tick();
   env.reset();
   env.weapon.handle(env.ws, 780, req(3, 1));
-  assert.equal(env.last(782).b[1], 2, 'refused once mastery is full');
+  assert.equal(env.last(782).b[1], 2, 'refused once grade mastery is full');
   assert.equal(env.last(781).b[29], 1, 'needUpgrade');
 });
 
 test('hidden upgrade spends the row costs and keeps luck inside the captured bounds', () => {
-  const row = table.hidden.find((r) => r.id === 9);
+  const row = table.hidden.find((r) => r.id === 12); // Final sub-level of Grade 3 -> upgrades to Grade 4 (id 13)
   const rule = create.luckRules.hidden(row);
   const env = setup({ bag: [{ id: row.upGoodsId, count: 1000 }] });
   env.weapon.grant(env.role, 'hidden', row.id);
@@ -166,14 +176,17 @@ test('hidden upgrade spends the row costs and keeps luck inside the captured bou
   }
   assert.equal(env.role.weapon.hidden.luck, rule.cap, 'luck saturates at upMaxCnt * 5');
 
-  // a success advances exactly one grade and resets progress and luck
+  // a success advances to the next grade's first sub-level (id 13) and resets progress and luck
   env.tick();
   env.setRolls([0]);
   env.weapon.handle(env.ws, 780, req(4, 0));
-  assert.equal(env.role.weapon.hidden.id, row.id + 1);
+  assert.equal(env.role.weapon.hidden.id, 13);
   assert.equal(env.role.weapon.hidden.progress, 0);
   assert.equal(env.role.weapon.hidden.luck, 0);
   assert.equal(env.last(782).b[1], 1);
+  assert.equal(env.last(781).b.readInt32BE(9), 13, 'new grade sub-level');
+  assert.equal(env.last(781).b.readInt32BE(13), 16, 'new grade levelMax');
+  assert.equal(env.last(781).b[29], 0, 'needUpgrade cleared');
 
   // the last grade of the table has upRate 0 and cannot be pushed further
   env.weapon.grant(env.role, 'hidden', 28);
@@ -186,7 +199,7 @@ test('hidden upgrade spends the row costs and keeps luck inside the captured bou
 });
 
 test('an upgrade without the material is all-or-nothing', () => {
-  const row = table.hidden.find((r) => r.id === 9);
+  const row = table.hidden.find((r) => r.id === 12);
   const env = setup({ bag: [{ id: row.upGoodsId, count: row.upGoodsCount - 1 }] });
   env.weapon.grant(env.role, 'hidden', row.id);
   env.role.weapon.hidden.progress = row.mastery;
@@ -413,6 +426,21 @@ test('the hidden weapon proc uses the captured trigger chance, cooldown and targ
   env.tick();
   env.setRolls([0]);
   assert.ok(env.weapon.fire(env.ws, 1000, [11]));
+  assert.equal(env.role.weapon.hidden.progress, 2, 'each proc adds +1 mastery');
+  assert.equal(env.last(781).b.readInt32BE(5), 2, 'S781 progress updated live');
+});
+
+test('init normalizes legacy saved roles with full progress on non-final sub-levels', () => {
+  const role = { id: 9, level: 80, weapon: { hidden: { id: 1, progress: 5000, luck: 0, use: true } } };
+  create.init(role);
+  assert.equal(role.weapon.hidden.id, 2, 'auto-advanced from sub-level 1 to 2');
+  assert.equal(role.weapon.hidden.progress, 0);
+  // Grade cap (id 4, progress 5000) stays ready for upgrade
+  role.weapon.hidden.id = 4;
+  role.weapon.hidden.progress = 5000;
+  create.init(role);
+  assert.equal(role.weapon.hidden.id, 4);
+  assert.equal(role.weapon.hidden.progress, 5000);
 });
 
 test('malformed bodies throw so the socket is closed, and unknown ids are passed on', () => {
