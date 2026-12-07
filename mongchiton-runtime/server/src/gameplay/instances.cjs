@@ -29,7 +29,7 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
   // optional scene layer (e.g. Tàng Kinh Các, build 29ee050459b0) is dropped cleanly when absent.
   const npc = data.npc, defs = data.dungeons.filter(d => d.floors.every(f => scenes.has(f)));
   const byMap = new Map(defs.map(d => [d.floors[0], d]));
-  const floorScenes = new Set(defs.flatMap(d => d.floors));
+  const floorScenes = new Set(defs.filter(d => !d.openMap).flatMap(d => d.floors));
   const runs = new Map(), asks = new Map();
   let nextRun = 1, nextAsk = 1, swept = 0;
   const notice = (ws, text) => send(ws, S.notice, w => w.u8(1).str(text));
@@ -274,6 +274,15 @@ module.exports = function instances({ send, clients, save, world, scenes, collis
     const r = ws.role, def = byMap.get(mapId), npcRow = scenes.get(npc.scene)?.npcs?.find(n => n.id === npc.id);
     if (!def || npcId !== npc.id || r.scene !== npc.scene || !npcRow || !near(r, npcRow.x, npcRow.y, 8)) return fail(ws, 'Hãy đến gặp Truyền Tống ở Tương Dương để vào phó bản.');
     if (mode === MODE_LENH) return fail(ws, 'Phó bản này không thể dùng Phó Bản Lệnh để vào');
+    if (def.openMap) {
+      if (!alive(ws)) return fail(ws, 'Không thể truyền tống khi đã tử vong.');
+      if ((r.level || 1) < (def.levelMin || 1)) return fail(ws, `Cần đạt cấp ${def.levelMin} để vào ${def.name}.`);
+      const dest = def.floors[0];
+      const pt = walkable(dest, { x: 145, y: 20 }, [], 0);
+      warp(ws, dest, pt, null);
+      notice(ws, `Đã truyền tống vào ${def.name}! Quái đông hồi sinh 1.5s luyện liên trảm, Boss Thế Giới Thi Vương ở giữa bản đồ (80, 52).`);
+      return;
+    }
     if ([...asks.values()].some(a => a.members.includes(r.id))) return fail(ws, 'Đang chờ đội xác nhận vào phó bản.');
     const t = team(ws);
     // A teammate already inside: join that copy on the floor the team has reached.

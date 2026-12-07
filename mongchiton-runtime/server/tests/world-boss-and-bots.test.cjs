@@ -335,13 +335,14 @@ test('Player Bots banter with each other in World Chat and list farmed drops on 
   assert.ok(packets.filter((p) => p.id === 108).length > chatBeforeBuy, 'bot thanked buyer in World Chat');
 });
 
-test('Cổ Mộ Mật Thất (20217) requires NPC Truyền Tống Cổ Mộ in Tương Dương, spawns 48 fast-respawn combo mobs and an 8-hour super World Boss', () => {
+test('Cổ Mộ Mật Thất (20217) is entered via visible NPC 1656 Truyền Tống in Tương Dương, spawns 120 fast-respawn combo mobs and an 8-hour super World Boss', () => {
   const path = require('node:path');
   const { loadScenes } = require('../src/world/scene-layers.cjs');
   const { CollisionMaps } = require('../src/map/collision.cjs');
   const secretChamber = require('../src/gameplay/secret-chamber.cjs');
   const monsters = require('../src/gameplay/monsters.cjs');
   const createActivity = require('../src/gameplay/activity.cjs');
+  const createInstances = require('../src/gameplay/instances.cjs');
 
   const root = path.join(__dirname, '../..');
   const { scenes } = loadScenes(path.join(root, 'resolved-data/scene'), []);
@@ -350,33 +351,25 @@ test('Cổ Mộ Mật Thất (20217) requires NPC Truyền Tống Cổ Mộ in T
   assert.equal(scenes.get(20217).name, 'Cổ Mộ Mật Thất');
   assert.ok(!scenes.get(20002).trans.some((t) => t.target === 20217), 'no direct portal in Tương Dương');
   assert.ok(!scenes.get(20014).trans.some((t) => t.target === 20217), 'no direct portal in Cổ Mộ');
-  const npc = scenes.get(20002).npcs.find((n) => n.id === 9217);
-  assert.ok(npc, 'NPC 9217 Truyền Tống Cổ Mộ present in Tương Dương (20002)');
-  assert.equal(npc.x, 63);
-  assert.equal(npc.y, 67);
-
-  // Test C300 Talk & C301 Transfer via NPC 9217
-  const sent = [];
-  let transferredTo = 0;
-  const handler = secretChamber.createHandler({
-    send: (_ws, id, fn) => { const w = new Writer(); fn(w); sent.push({ id, b: w.bytes() }); },
-    scenes,
-    transfer: (_ws, sceneId) => { transferredTo = sceneId; return true; },
-    notice: (_ws, text) => sent.push({ id: 112, text }),
-    save: () => {},
-  });
-  const wsFar = { ready: true, role: { scene: 20001, x: 10, y: 10, combat: { hp: 1000 } } };
-  assert.equal(handler(wsFar, 300, new Writer().i32(9217).bytes()), false, 'cannot talk from another map');
-  handler(wsFar, 301, new Writer().i32(9217).i32(9217).bytes());
-  assert.equal(transferredTo, 0, 'transfer refused when not near NPC 9217 in Tương Dương');
-
-  const wsNear = { ready: true, role: { scene: 20002, x: 63, y: 67, combat: { hp: 1000 } } };
-  assert.equal(handler(wsNear, 300, new Writer().i32(9217).bytes()), true);
-  assert.ok(sent.some((p) => p.id === 320 && p.b.readInt32BE(0) === 9217), 'S320 menu returned for NPC 9217');
-  assert.equal(handler(wsNear, 301, new Writer().i32(9217).i32(9217).bytes()), true);
-  assert.equal(transferredTo, 20217, 'teleported into Cổ Mộ Mật Thất via NPC 9217');
 
   const col = new CollisionMaps(scenes, path.join(root, 'resolved-data/map'), []);
+  const sent = [];
+  const worldMock = { add() {}, remove() {}, observers: () => [] };
+  const inst = createInstances({
+    send: (_ws, id, fn) => { const w = new Writer(); fn(w); sent.push({ id, b: w.bytes() }); },
+    clients: new Set(), save: () => {}, world: worldMock, scenes, collision: col,
+  });
+  assert.ok(!inst.floorScenes.has(20217), 'openMap 20217 is not treated as a timed private copy');
+
+  const wsNear = { ready: true, role: { id: 701, name: 'Hiệp Khách', level: 50, scene: 20002, x: 59, y: 67, combat: { hp: 1000 } } };
+  inst.handle(wsNear, 650, new Writer().i32(1656).bytes());
+  assert.ok(sent.some((p) => p.id === 670 && p.b.toString('utf8').includes('Cổ Mộ Mật Thất')), 'S670 Truyền Tống list includes Cổ Mộ Mật Thất');
+
+  // C651 Enter (npcId=1656, mapId=20217, mode=1, muc=0) -> warps directly to shared live scene 20217
+  inst.handle(wsNear, 651, new Writer().i32(1656).i32(20217).u8(1).u8(0).bytes());
+  assert.equal(wsNear.role.scene, 20217, 'warped into Cổ Mộ Mật Thất via NPC 1656 Truyền Tống');
+  assert.equal(wsNear.place, null, 'shared live scene, not private dungeon copy');
+
   const grid = col.maps.get(20217);
   const spawned = monsters.spawns(20217, grid);
   const boss = spawned.find((m) => m.cfgId === 1783);
