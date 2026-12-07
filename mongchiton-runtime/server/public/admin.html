@@ -103,6 +103,7 @@
   <header>
     <h1>Quản trị nhân vật</h1>
     <span class="spacer"></span>
+    <button id="world-tools" type="button" title="Quản lý Boss Thế Giới & Bot AI">Boss TG &amp; Bot AI</button>
     <button id="reload" type="button" title="Tải lại danh sách">Làm mới</button>
     <button id="logout" type="button">Thoát</button>
   </header>
@@ -772,8 +773,78 @@ async function deleteCharacter(r, confirmName) {
   } catch (e) { toast(e.message, false); }
 }
 
+async function openWorldTools() {
+  try {
+    const [wb, bt] = await Promise.all([api('world-boss'), api('bots')]);
+    const main = $('main');
+    const bossTable = h('table', {},
+      h('thead', {}, h('tr', {},
+        h('th', { text: 'Boss' }), h('th', { text: 'Bản đồ' }), h('th', { text: 'Trạng thái' }),
+        h('th', { text: 'Kết liễu gần nhất' }), h('th', { text: 'Thao tác' }))),
+      h('tbody', {}, ...(wb.bosses || []).map(b => h('tr', {},
+        h('td', { text: `${b.name} (#${b.id})` }),
+        h('td', { text: `${b.map} (${b.x},${b.y})` }),
+        h('td', { text: b.alive ? `Sống (${b.percent}%)${b.enraged ? ' - Cuồng nộ' : ''}` : `Chết (hồi sinh ${b.respawnInSec}s)` }),
+        h('td', { text: b.lastKiller?.name || '—' }),
+        h('td', {}, h('button', { type: 'button', text: 'Triệu hồi', onclick: async () => {
+          try { const r = await api('world-boss/spawn', { bossId: b.id }); toast(r.message); openWorldTools(); } catch (e) { toast(e.message, false); }
+        } }))))));
+
+    const bName = h('input', { type: 'text', placeholder: 'Tên Bot AI (VD: Lệnh Hồ Xung)' });
+    const bParty = h('select', {}, ...[[1,'Thiếu Lâm'],[2,'Toàn Chân'],[3,'Cổ Mộ'],[4,'Đào Hoa']].map(([v,t]) => h('option', { value: v, text: t })));
+    const bLevel = h('input', { type: 'number', min: 1, max: 200, value: 65, style: 'width:80px' });
+    const bScene = h('input', { type: 'number', value: 20001, style: 'width:95px', title: 'Scene ID' });
+    const bPers = h('select', {}, ...[['farmer','Farm quái + Phản kháng PK'],['pk_hunter','Săn PK chủ động'],['boss_raider','Săn Boss Thế Giới']].map(([v,t]) => h('option', { value: v, text: t })));
+
+    const botTable = h('table', {},
+      h('thead', {}, h('tr', {},
+        h('th', { text: 'Bot' }), h('th', { text: 'Cấp' }), h('th', { text: 'Bản đồ' }),
+        h('th', { text: 'Tính cách' }), h('th', { text: 'HP' }), h('th', { text: 'Thao tác' }))),
+      h('tbody', {}, ...(bt.bots || []).map(bot => h('tr', {},
+        h('td', { text: `${bot.name} (#${bot.id})` }),
+        h('td', { text: String(bot.level) }),
+        h('td', { text: `${bot.map} (${bot.x},${bot.y})` }),
+        h('td', { text: bot.personality }),
+        h('td', { text: `${bot.hp}/${bot.maxHp}` }),
+        h('td', {},
+          h('button', { type: 'button', text: 'Chat thử', onclick: async () => {
+            try { const r = await api('bots/chat', { id: bot.id, channel: 1 }); toast(r.message); } catch (e) { toast(e.message, false); }
+          } }), ' ',
+          h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: async () => {
+            try { const r = await api('bots/remove', { id: bot.id }); toast(r.message); openWorldTools(); } catch (e) { toast(e.message, false); }
+          } }))))));
+
+    main.replaceChildren(
+      h('div', { class: 'card' },
+        h('h2', { text: `Boss Thế Giới (${(wb.bosses || []).length})` }),
+        h('div', { class: 'row', style: 'margin-bottom:10px' },
+          h('button', { type: 'button', class: 'primary', text: 'Triệu hồi tất cả Boss', onclick: async () => {
+            try { const r = await api('world-boss/spawn', { all: true }); toast(r.message); openWorldTools(); } catch (e) { toast(e.message, false); }
+          } }),
+          h('button', { type: 'button', text: 'Làm mới', onclick: openWorldTools })),
+        bossTable),
+      h('div', { class: 'card' },
+        h('h2', { text: `Bot AI Người Chơi (${(bt.bots || []).length}) — ${bt.enabled ? 'Đang BẬT' : 'Đang TẮT'}` }),
+        h('div', { class: 'row', style: 'margin-bottom:10px' },
+          h('button', { type: 'button', class: bt.enabled ? 'danger' : 'primary', text: bt.enabled ? 'Tắt toàn bộ Bot AI' : 'Bật Bot AI mặc định', onclick: async () => {
+            try { const r = await api('bots/toggle', { enabled: !bt.enabled }); toast(r.message); openWorldTools(); } catch (e) { toast(e.message, false); }
+          } })),
+        h('div', { class: 'row', style: 'margin-bottom:10px;flex-wrap:wrap' },
+          bName, bParty, bLevel, bScene, bPers,
+          h('button', { type: 'button', class: 'primary', text: 'Thêm Bot AI', onclick: async () => {
+            try {
+              const r = await api('bots/spawn', { name: bName.value.trim(), party: Number(bParty.value), level: Number(bLevel.value), scene: Number(bScene.value), personality: bPers.value });
+              toast(r.message); openWorldTools();
+            } catch (e) { toast(e.message, false); }
+          } })),
+        botTable),
+    );
+  } catch (e) { toast(e.message, false); }
+}
+
 $('login-form').addEventListener('submit', e => { e.preventDefault(); token = $('token').value.trim(); start(); });
 $('logout').addEventListener('click', () => logout());
+$('world-tools').addEventListener('click', () => openWorldTools());
 $('reload').addEventListener('click', () => { loadRoles().catch(e => toast(e.message, false)); if (current) openRole(current.id); });
 $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadRoles().catch(e => toast(e.message, false)), 250); });
 start();

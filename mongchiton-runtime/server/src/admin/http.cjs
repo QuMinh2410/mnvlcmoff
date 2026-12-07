@@ -41,7 +41,8 @@ const itemLook = d => ({ iconUrl: itemAssets.iconUrl(d), color: d?.quality ? ite
 
 module.exports = function createAdmin({
   token, allowRemote = false, local = false, roles, save, flush, init, grant, online, refresh, kick, notice,
-  transfer, landing, scenes, accounts, createRole, removeRole, stats, power, moveSpeed, log = console.log,
+  transfer, landing, scenes, accounts, createRole, removeRole, stats, power, moveSpeed,
+  worldBoss = null, playerBots = () => null, log = console.log,
 }) {
   const open = local === true && !allowRemote;
   const hasToken = typeof token === 'string' && token.length >= MIN_TOKEN;
@@ -289,6 +290,64 @@ module.exports = function createAdmin({
       if (req.method === 'POST' && route === 'role-create') {
         const { message, role } = await create(await body(req), ip);
         return json({ ok: true, message, role });
+      }
+      if (req.method === 'GET' && route === 'world-boss') {
+        return json({ ok: true, bosses: worldBoss ? worldBoss.status() : [] });
+      }
+      if (req.method === 'POST' && route === 'world-boss/spawn') {
+        if (!worldBoss) throw new AdminError('Hệ thống Boss Thế Giới chưa được kích hoạt.');
+        const b = await body(req);
+        if (b.all) {
+          const ids = worldBoss.spawnAll('admin');
+          log(`[admin] ${ip} world-boss spawnAll count=${ids.length}`);
+          return json({ ok: true, message: `Đã triệu hồi ${ids.length} Boss Thế Giới.`, bosses: worldBoss.status() });
+        }
+        const res = worldBoss.spawnBoss(Number(b.bossId), 'admin');
+        if (!res.ok) throw new AdminError(res.error);
+        log(`[admin] ${ip} world-boss spawn id=${res.row.id} (${res.row.name})`);
+        return json({ ok: true, message: `Đã triệu hồi Boss Thế Giới ${res.row.name} tại ${res.row.map}.`, bosses: worldBoss.status() });
+      }
+      if (req.method === 'GET' && route === 'bots') {
+        const pb = typeof playerBots === 'function' ? playerBots() : playerBots;
+        return json({ ok: true, enabled: !!pb?.enabled, bots: pb ? pb.list() : [] });
+      }
+      if (req.method === 'POST' && route === 'bots/toggle') {
+        const pb = typeof playerBots === 'function' ? playerBots() : playerBots;
+        if (!pb) throw new AdminError('Hệ thống Bot AI chưa được kích hoạt.');
+        const b = await body(req);
+        const st = pb.setEnabled(!!b.enabled);
+        log(`[admin] ${ip} bots toggle enabled=${st.enabled} count=${st.count}`);
+        return json({ ok: true, message: st.enabled ? `Đã bật Bot AI (${st.count} bot đang hoạt động).` : 'Đã tắt toàn bộ Bot AI.', enabled: st.enabled, bots: pb.list() });
+      }
+      if (req.method === 'POST' && route === 'bots/spawn') {
+        const pb = typeof playerBots === 'function' ? playerBots() : playerBots;
+        if (!pb) throw new AdminError('Hệ thống Bot AI chưa được kích hoạt.');
+        const b = await body(req);
+        if (!pb.enabled) pb.setEnabled(true);
+        const bot = pb.spawnBot({
+          name: b.name,
+          party: Number(b.party) || 1,
+          level: Number(b.level) || 60,
+          scene: Number(b.scene) || 20001,
+          personality: b.personality || 'farmer',
+        });
+        log(`[admin] ${ip} bots spawn id=${bot.id} name=${bot.ws.role.name}`);
+        return json({ ok: true, message: `Đã tạo Bot AI ${bot.ws.role.name} (ID ${bot.id}).`, enabled: pb.enabled, bots: pb.list() });
+      }
+      if (req.method === 'POST' && route === 'bots/remove') {
+        const pb = typeof playerBots === 'function' ? playerBots() : playerBots;
+        if (!pb) throw new AdminError('Hệ thống Bot AI chưa được kích hoạt.');
+        const b = await body(req);
+        if (!pb.removeBot(Number(b.id))) throw new AdminError('Không tìm thấy Bot AI #' + b.id);
+        log(`[admin] ${ip} bots remove id=${b.id}`);
+        return json({ ok: true, message: `Đã xóa Bot AI #${b.id}.`, enabled: pb.enabled, bots: pb.list() });
+      }
+      if (req.method === 'POST' && route === 'bots/chat') {
+        const pb = typeof playerBots === 'function' ? playerBots() : playerBots;
+        if (!pb) throw new AdminError('Hệ thống Bot AI chưa được kích hoạt.');
+        const b = await body(req);
+        if (!pb.triggerChat(Number(b.id), b.text, Number(b.channel ?? 1))) throw new AdminError('Không có Bot AI nào đang hoạt động.');
+        return json({ ok: true, message: 'Bot đã gửi tin nhắn.', enabled: pb.enabled, bots: pb.list() });
       }
       const m = /^roles\/(\d+)(?:\/([a-z-]+))?$/.exec(route);
       const r = m && roles().find(v => v.id === Number(m[1]));
