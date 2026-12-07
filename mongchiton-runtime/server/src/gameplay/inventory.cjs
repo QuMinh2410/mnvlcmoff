@@ -100,7 +100,7 @@ function writeInstanceTail(w,it){
   const gems=Array.isArray(it.gems)?it.gems:[];w.u8(gems.length);for(const g of gems)w.i32(g.id||0).u8((g.type||0)&0xff).i32(g.val||0);
   w.u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(it.ascend||0);
 }
-module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look, publisherShops }) {
+module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look, publisherShops, onPotion }) {
   const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
   // Ids the local catalog once used and later had to give back to the originals. Each bump remaps
   // what a saved character is carrying, or the item silently becomes whatever now owns that id.
@@ -164,10 +164,15 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     });
   }
   function bonuses(r) {
-    const result={atk:0,def:0,hp:0,weaponAtk:0,armorDef:0};
+    const result={atk:0,def:0,hp:0,mp:0,sp:0,crit:0,dodge:0,attackSpeed:0,moveSpeed:0,weaponAtk:0,armorDef:0};
     for(const it of r.inventory.slots.filter(it=>it.slot<100)) {
       const d=defById.get(it.id);
-      if(d?.position===it.slot) {result.atk+=d.attack||0;result.def+=d.defence||0;result.hp+=d.hp||0;if(d.position===1)result.weaponAtk+=d.attack||0;else result.armorDef+=d.defence||0;}
+      if(d?.position===it.slot) {
+        result.atk+=d.attack||0;result.def+=d.defence||0;result.hp+=d.hp||0;
+        result.mp+=d.mp||0;result.sp+=d.sp||0;result.crit+=d.crit||0;result.dodge+=d.dodge||0;
+        result.attackSpeed+=d.attackSpeed||0;result.moveSpeed+=d.moveSpeed||0;
+        if(d.position===1)result.weaponAtk+=d.attack||0;else result.armorDef+=d.defence||0;
+      }
     }
     return result;
   }
@@ -409,14 +414,19 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
         item.count--;inv.slots=slots.filter(it=>it.count>0);save();snapshot(ws);return true;
       }
       if(originalIds.has(item.id)){notice('Vật phẩm gốc đã có trong túi; hiệu ứng sử dụng này chưa được triển khai trên server local.');return true;}
-      if(!d || ![900001,900002].includes(d.id) || !d.drugType || b.readInt32BE(0)!==item.id || count<1 || count>item.count) return true;
+      const drugVal = d.drugValue ?? d.value ?? 0;
+      if(!d || ![16,17,18].includes(d.drugType) || drugVal <= 0 || b.readInt32BE(0)!==item.id || count<1 || count>item.count) return true;
       if(inv.cooldown>Date.now()) return true;
-      const max=stats(r), key=d.drugType===16?'hp':'mp';
-      const current=key==='mp'?mana(ws):Math.min(max.hp,r.combat.hp??max.hp);
-      if(current>=max[key]) { notice('Sinh lực/nội lực đã đầy.'); return true; }
-      const used=Math.min(count,Math.ceil((max[key]-current)/d.value));
-      r.combat[key]=Math.min(max[key],current+d.value*used);item.count-=used;inv.cooldown=Date.now()+1000;
-      send(ws,245,w=>w.u8(2).i32(900001).i32(1000).i32(900002).i32(1000));
+      const max=stats(r), key=d.drugType===16?'hp':d.drugType===17?'mp':'pp';
+      const current=key==='mp'?mana(ws):Math.min(max[key],r.combat[key]??max[key]);
+      if(current>=max[key]) { notice('Sinh lực/nội lực/thể lực đã đầy.'); return true; }
+      const used=Math.min(count,Math.ceil((max[key]-current)/drugVal));
+      const before = current;
+      r.combat[key]=Math.min(max[key],current+drugVal*used);item.count-=used;inv.cooldown=Date.now()+1000;
+      onPotion?.(ws, key, r.combat[key] - before);
+      const cdIds = [900001, 900002];
+      if (!cdIds.includes(d.id)) cdIds.push(d.id);
+      send(ws,245,w=>{w.u8(cdIds.length);for(const cid of cdIds)w.i32(cid).i32(1000);});
       self(ws);sheet(ws);resources?.(ws);
     }
     inv.slots=inv.slots.filter(it=>it.count>0);

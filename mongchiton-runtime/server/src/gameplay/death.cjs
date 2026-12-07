@@ -12,7 +12,7 @@ const FREE_LEVEL = 30, AUTO_TOWN_SECS = 30, TOWN = 20002; // Tương Dương
 // `stay(ws)`: the player is inside an activity (a live arena match) that must not send them to town,
 // so any choice, and the countdown, revives them in place for free.
 module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice, schedule = setTimeout, cancel = clearTimeout,
-  stay = () => false }) => {
+  stay = () => false, clearEffects = () => {} }) => {
   const timers = new Map();
   const dead = ws => !!ws.role && (ws.role.combat?.hp ?? 1) <= 0;
   const bagRoses = r => (r.inventory?.slots || []).filter(it => it.slot >= 100 && ROSES.includes(it.id));
@@ -43,7 +43,7 @@ module.exports = ({ send, world, stats, save, transfer, landing, refresh, notice
       .u16(Math.min(65535, roses(r))).u8(r.level < FREE_LEVEL ? 1 : 0).u8(mode));
     arm(ws);
   }
-  function died(ws, killer, mode = 0) { ws.role.combat.hp = 0; prompt(ws, killer, mode); }
+  function died(ws, killer, mode = 0) { ws.role.combat.hp = 0; clearEffects(ws); prompt(ws, killer, mode); }
 
   function announce(ws) {
     const r = ws.role;

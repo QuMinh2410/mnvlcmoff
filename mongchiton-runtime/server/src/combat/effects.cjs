@@ -73,9 +73,10 @@ class Effects {
 function acupoint({caster,target,skill,definitions,random=Math.random}) {
   // Owner-approved reconstruction: base 0%; +2 percentage points and +20ms per level.
   if(!skill||skill.party!==caster.party||skill.mode!==1||skill.showOrder!==2)return;
-  const level=caster.known?.[53010]?.level || 0;
+  const {level:skillLevel}=require('./skill-stats.cjs');
+  const level=skillLevel(caster,53010);
   if(!Number.isSafeInteger(level)||level<=0)return;
-  const resistance=target.peer?.role.known?.[53011]?.level || 0;
+  const resistance=skillLevel(target.peer?.role||{},53011);
   const chance=Math.min(1,Math.max(0,(level-resistance)*0.02));
   if(chance<=0||random()>=chance)return;
   const definition=definitions.get(53010);

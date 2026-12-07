@@ -1,4 +1,4 @@
-// Values/durations from resolved-data/original-mall.json. No guessed effects.
+// Values/durations from resolved-data/original-mall.json and LOCAL rules for drugType:0 buffs.
 const rules = Object.freeze({
   2014: { duration:10000, resource:'hp', amount:30000 },
   2015: { duration:10000, resource:'mp', amount:30000 },
@@ -8,6 +8,13 @@ const rules = Object.freeze({
   2020: { duration: 180000 },
   2021: { duration: 180000 },
   1101: { duration: 3600000 },
+  1102: { duration: 3600000 },
+  1103: { duration: 3600000 },
+  1111: { duration: 1800000 },
+  1216: { duration: 3600000 },
+  1217: { duration: 3600000 },
+  80000: { duration: 7 * 86400000 },
+  900003: { duration: 180000 },
 });
 function active(role,id,now=Date.now()) {return (role.combat?.effects?.[id]?.until || 0)>now;}
 function modify(role,s,now=Date.now()) {
@@ -15,9 +22,19 @@ function modify(role,s,now=Date.now()) {
   if(active(role,2019,now)){s.hp=Math.floor(s.hp*1.1);s.mp=Math.floor(s.mp*1.1);s.pp+=50;}
   if(active(role,2020,now))s.def=Math.floor(s.def*1.1);
   if(active(role,2021,now)){s.crit=Math.floor(s.crit*1.1);s.dodge=Math.floor(s.dodge*1.05);}
+  if(active(role,80000,now)){s.atk=Math.floor(s.atk*1.05);s.def=Math.floor(s.def*1.05);}
+  if(active(role,900003,now))s.hp=Math.floor(s.hp*1.1);
   return s;
 }
-function expMultiplier(role,now=Date.now()) {return active(role,1101,now)?2:1;}
+function expMultiplier(role,now=Date.now()) {
+  if(active(role,1217,now))return 10;
+  if(active(role,1216,now))return 5;
+  if(active(role,1101,now))return 2;
+  if(active(role,80000,now))return 1.5;
+  return 1;
+}
+function mountExpMultiplier(role,now=Date.now()) {return active(role,1103,now)?2:1;}
+function zhenqiMultiplier(role,now=Date.now()) {return active(role,1102,now)?2:1;}
 function create({effects,stats,mana,save,now=Date.now}) {
   function use(ws,item,def,desc,count,notice) {
     const rule=rules[item.id];if(!rule)return false;
@@ -51,4 +68,4 @@ function recover(ws,e,elapsed,{stats,mana,now=Date.now}) {
   const current=key==='mp'?mana(ws):Math.min(max[key],r.combat[key]??max[key]);
   r.combat[key]=Math.min(max[key],current+n);return true;
 }
-module.exports={rules,active,modify,expMultiplier,create,recover};
+module.exports={rules,active,modify,expMultiplier,mountExpMultiplier,zhenqiMultiplier,create,recover};

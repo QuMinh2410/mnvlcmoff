@@ -69,7 +69,7 @@ module.exports=function({send,save,onChange,canRide=()=>true,speed,world,invento
     const timer=setTimeout(()=>spawnWild(d.scene),30000);timer.unref();return true;
   }
   const skillDefs=new Map(require('../../data/mount-skills.json').map(d=>[d.id,d]));
-  const supportedSkills=new Set([54001,54002,54003,54004,54005,54006,54007,54008,54009,55001,55002,55003,55004,55005,55006,55007]);
+  const supportedSkills=new Set([...Array.from({length:27},(_,i)=>54001+i),55001,55002,55003,55004,55005,55006,55007]);
   function dan(ws,m,kind){const d=model(m);send(ws,1772,w=>{w.u8(kind).i32(m.id).i32(m.horseId).str(d.name).i32(m.icon||d.avatar).u8(init(ws.role).rideId===m.id?1:init(ws.role).fightId===m.id?2:0).u8(m.quality).u16(m.grade).i32(m.dream).i32(m.dreamSavvy||0).i32(m.dreamSkill||0).i32(m.dreamPot||0).i32(m.dreamPills||0).u8(0);
     if(kind===1){w.u8(m.skills.length);for(const id of m.skills)w.i32(id);}
     else if(kind===2){for(let i=0;i<4;i++)w.i32(m.pots[i]).i32(0).i32(m.potMax[i]).i32(m.extra[i]).i32(5);}

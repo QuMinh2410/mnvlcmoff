@@ -1,0 +1,28 @@
+{
+  "source": "LOCAL balance table for Ám Khí debuffs (5001-5006) and Cung Tiễn procs (57001-57007) — client weapon.json provides IDs/coef/coolMs/counters without exact debuff durations or arrow multipliers.",
+  "hiddenDebuffs": {
+    "5001": { "name": "Ám Khí Trúng Độc", "desc": "Mất 1% sinh lực tối đa mỗi giây", "icon": 5001, "duration": 5000, "status": 0, "tickMs": 1000, "perSecond": 0.01 },
+    "5002": { "name": "Ám Khí Trì Hoãn", "desc": "Giảm tốc độ di chuyển", "icon": 5002, "duration": 4000, "status": 0 },
+    "5003": { "name": "Ám Khí Định Thân", "desc": "Không thể di chuyển trong thời gian ngắn", "icon": 5003, "duration": 2000, "status": 1 },
+    "5004": { "name": "Ám Khí Suy Nhược", "desc": "Giảm sức tấn công tạm thời", "icon": 5004, "duration": 5000, "status": 0 },
+    "5005": { "name": "Ám Khí Phá Giáp", "desc": "Giảm phòng thủ tạm thời", "icon": 5005, "duration": 5000, "status": 0 },
+    "5006": { "name": "Ám Khí Xuất Huyết", "desc": "Chảy máu liên tục mỗi giây", "icon": 5006, "duration": 5000, "status": 0, "tickMs": 1000, "perSecond": 0.015 }
+  },
+  "bow": {
+    "triggerChance": 0.15,
+    "cooldownMs": 3000,
+    "tierMultiplier": {
+      "normal": 1.15,
+      "silver": 1.35,
+      "gold": 1.6
+    },
+    "skillByArrowOffset": {
+      "1": 57001,
+      "2": 57002,
+      "3": 57003,
+      "4": 57004,
+      "5": 57005,
+      "6": 57006
+    }
+  }
+}
