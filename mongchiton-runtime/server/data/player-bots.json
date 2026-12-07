@@ -8,43 +8,86 @@
   "healThresholdPct": 50,
   "respawnMs": 6000,
   "retaliateMs": 20000,
-  "chatMinMs": 28000,
-  "chatMaxMs": 65000,
-  "replyChance": 0.7,
+  "chatMinMs": 7000,
+  "chatMaxMs": 18000,
+  "banterChance": 0.55,
+  "replyChance": 0.75,
   "replyDelayMinMs": 1500,
   "replyDelayMaxMs": 3500,
+  "stallSeedCount": 2,
+  "stallFallbackPool": [
+    { "id": 9105, "count": [3, 10], "price": 15000 },
+    { "id": 9104, "count": [1, 3], "price": 45000 },
+    { "id": 9298, "count": [1, 2], "price": 80000 },
+    { "id": 1201, "count": [1, 3], "price": 20000 },
+    { "id": 9141, "count": [2, 6], "price": 25000 },
+    { "id": 9142, "count": [1, 2], "price": 50000 }
+  ],
   "partySkills": {
     "1": [51011, 51012, 51013],
     "2": [51021, 51022, 51023],
     "3": [51031, 51032, 51033],
     "4": [51041, 51042, 51043]
   },
+  "tierDefaults": {
+    "mid": { "minLevel": 65, "maxLevel": 79, "stars": 7, "quality": 3, "mounts": [12341, 12342, 12422], "bowRange": [3, 4], "realmSkills": 300 },
+    "high": { "minLevel": 80, "maxLevel": 99, "stars": 10, "quality": 4, "mounts": [20067, 20069, 20070, 20071, 20076], "bowRange": [5, 6], "realmSkills": 800 },
+    "top": { "minLevel": 100, "maxLevel": 120, "stars": 12, "quality": 4, "mounts": [30001, 30002, 30003, 30005, 30006], "bowRange": [7, 8], "realmSkills": 1500, "aura": true }
+  },
   "roster": [
-    { "name": "Lệnh Hồ Xung", "party": 2, "sex": 0, "head": 10, "level": 55, "scene": 20001, "personality": "farmer" },
-    { "name": "Tiểu Long Nữ", "party": 3, "sex": 1, "head": 11, "level": 60, "scene": 20001, "personality": "farmer" },
-    { "name": "Quách Tĩnh", "party": 1, "sex": 0, "head": 12, "level": 68, "scene": 20002, "personality": "boss_raider" },
-    { "name": "Hoàng Dung", "party": 4, "sex": 1, "head": 13, "level": 65, "scene": 20002, "personality": "farmer" },
-    { "name": "Dương Quá", "party": 3, "sex": 0, "head": 10, "level": 75, "scene": 20160, "personality": "boss_raider" },
-    { "name": "Đông Phương Bất Bại", "party": 4, "sex": 0, "head": 14, "level": 82, "scene": 20003, "personality": "pk_hunter" },
-    { "name": "Tiêu Phong", "party": 1, "sex": 0, "head": 12, "level": 80, "scene": 20166, "personality": "boss_raider" },
-    { "name": "Mộ Dung Phục", "party": 2, "sex": 0, "head": 10, "level": 72, "scene": 20004, "personality": "pk_hunter" },
-    { "name": "Chu Chỉ Nhược", "party": 3, "sex": 1, "head": 11, "level": 58, "scene": 20009, "personality": "farmer" },
-    { "name": "Trương Vô Kỵ", "party": 2, "sex": 0, "head": 10, "level": 78, "scene": 20164, "personality": "boss_raider" }
+    { "name": "Lệnh Hồ Xung", "party": 2, "sex": 0, "head": 10, "level": 88, "scene": 20001, "personality": "farmer", "gearTier": "high", "mountId": 20069, "bowId": 6 },
+    { "name": "Tiểu Long Nữ", "party": 3, "sex": 1, "head": 11, "level": 92, "scene": 20001, "personality": "farmer", "gearTier": "high", "mountId": 20076, "xiaoId": 5 },
+    { "name": "Quách Tĩnh", "party": 1, "sex": 0, "head": 12, "level": 105, "scene": 20002, "personality": "boss_raider", "gearTier": "top", "mountId": 30001, "bowId": 8 },
+    { "name": "Hoàng Dung", "party": 4, "sex": 1, "head": 13, "level": 85, "scene": 20002, "personality": "farmer", "gearTier": "high", "mountId": 20071, "xiaoId": 6 },
+    { "name": "Dương Quá", "party": 3, "sex": 0, "head": 10, "level": 112, "scene": 20160, "personality": "boss_raider", "gearTier": "top", "mountId": 30006, "bowId": 8 },
+    { "name": "Đông Phương Bất Bại", "party": 4, "sex": 0, "head": 14, "level": 118, "scene": 20003, "personality": "pk_hunter", "gearTier": "top", "mountId": 30002, "bowId": 7 },
+    { "name": "Tiêu Phong", "party": 1, "sex": 0, "head": 12, "level": 115, "scene": 20166, "personality": "boss_raider", "gearTier": "top", "mountId": 30005, "bowId": 8 },
+    { "name": "Mộ Dung Phục", "party": 2, "sex": 0, "head": 10, "level": 90, "scene": 20004, "personality": "pk_hunter", "gearTier": "high", "mountId": 20070, "bowId": 5 },
+    { "name": "Chu Chỉ Nhược", "party": 3, "sex": 1, "head": 11, "level": 72, "scene": 20009, "personality": "farmer", "gearTier": "mid", "mountId": 12341, "bowId": 4 },
+    { "name": "Trương Vô Kỵ", "party": 2, "sex": 0, "head": 10, "level": 108, "scene": 20164, "personality": "boss_raider", "gearTier": "top", "mountId": 30003, "bowId": 7 }
   ],
   "chat": {
     "idle": [
-      "Ai tổ đội train quái cùng không?",
-      "Hôm nay quái rơi đồ ngon phết!",
-      "Mới nâng cấp ám khí xong, bắn đã tay thật.",
+      "Ai tổ đội train quái cùng không? Kéo free nè!",
+      "Hôm nay quái rơi đồ ngon phết, vừa treo chợ xong!",
+      "Mới nâng cấp ám khí xong, bắn đã tay thật sự.",
       "Có ai biết Boss Thế Giới mấy giờ ra không nhỉ?",
-      "Tương Dương đông vui quá!",
-      "Đang cày cấp lên 80 mà lâu quá anh em ơi."
+      "Server hôm nay đông vui quá anh em ơi!!",
+      "Ai dư Đá Ám Khí bán rẻ cho tôi ít với!",
+      "Đập đồ +12 xịt 3 phát cay quá huhu...",
+      "Con Long Lân của tôi chạy nhanh nhất server chưa anh em?",
+      "Có ai dám ra ngoài thành solo 1v1 không? Chấp nửa cây máu!",
+      "Phái Toàn Chân vô đối thiên hạ nhé, ai cãi ra Đại Thắng Quan!",
+      "Cổ Mộ mới là chân ái, vừa đẹp vừa mạnh!",
+      "Thiếu Lâm đứng tank Boss Thế Giới không mất giọt máu nào haha!",
+      "Đào Hoa bắn cung crit nhảy số sướng con mắt!"
     ],
     "farming": [
       "Bãi này quái ra đều, train sướng thật.",
       "Nhường bãi chút nhé các huynh đệ!",
-      "Trúng bạo kích rồi, đã quá!",
-      "Cày thêm ít Đá Ám Khí để lên bậc tiếp."
+      "Trúng bạo kích rồi, nổ đam to chà bá!",
+      "Cày thêm ít Đá Ám Khí để lên bậc Khổng Tước Linh.",
+      "Đánh mãi mới rớt được món ngon, mang lên Gian Hàng bán liền!",
+      "Cung tên bắn 100% sướng tay ghê anh em ơi!"
+    ],
+    "banterReplies": [
+      "Gáy to thế {speaker}, ra Đại Thắng Quan tỷ thí không?",
+      "Haha {speaker} nói chỉ có chuẩn!",
+      "Thôi đi {speaker} ơi, hôm qua bị Boss vả bay màu còn khoe!",
+      "Xin nhẹ 1 slot kéo cấp với {speaker} ơi!",
+      "Đồ ngon thì treo chợ giá hữu nghị cho anh em nhé {speaker}!",
+      "Chém gió vừa thôi {speaker}, đi săn Boss kìa!",
+      "Uy tín luôn {speaker}, tí tôi ghé Gian Hàng ủng hộ!",
+      "Môn phái của {speaker} tuổi gì so với ta haha!"
+    ],
+    "stallSell": [
+      "Vừa farm rơi [{item}] x{count}, đã đăng bán {copper} đồng ở Gian Hàng, ai cần vào xúc lẹ!",
+      "Mở sạp bán [{item}] x{count} giá hữu nghị {copper} đồng nha anh em, vào Bày Bán tìm tên tôi!",
+      "Hàng nóng vừa rớt từ bãi quái: [{item}] x{count} chỉ {copper} đồng ở Gian Hàng!"
+    ],
+    "stallSold": [
+      "Cảm ơn đại gia {buyer} đã xúc [{item}] ở Gian Hàng của tôi nhé!",
+      "Đa tạ {buyer} đã ủng hộ [{item}], lần sau ghé tiếp nha!"
     ],
     "bossSpawn": [
       "Boss Thế Giới [{boss}] ra ở {map} kìa anh em, kéo quân đi săn ngay!",
@@ -86,6 +129,13 @@
           "Mở bảng Hoạt Động -> tab BOSS là thấy vị trí và máu Boss Thế Giới đấy {sender}!",
           "Đi săn Boss nhớ gom sát thương cao để ăn thưởng Top 1 nha {sender}!",
           "Tôi cũng đang canh giờ Boss ra nè, có gì hú nhau nhé!"
+        ]
+      },
+      {
+        "keywords": ["mua", "bán", "chợ", "gian hàng", "đồ"],
+        "lines": [
+          "Mở Bày Bán -> Mua Hàng đi {sender}, tôi vừa đăng mấy món ngon rẻ lắm!",
+          "Hàng farm ra tôi treo hết lên Gian Hàng rồi đó {sender}, vào quẹo lựa đi!"
         ]
       },
       {

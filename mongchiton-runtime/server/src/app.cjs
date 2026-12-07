@@ -429,6 +429,8 @@ gameplay.setBotHooks({
   onBotHurt: (botId, attackerId) => playerBots.onBotHurt(botId, attackerId),
   onBossSpawn: (row) => playerBots.onBossSpawn(row),
   onBossKilled: (row, killer) => playerBots.onBossKilled(row, killer),
+  getBotRoles: () => playerBots.roles(),
+  onBotSold: (owner, buyer, entry) => playerBots.onBotSold(owner, buyer, entry),
 });
 if (config.playerBots) playerBots.start();
 const worldBossTimer = setInterval(() => {

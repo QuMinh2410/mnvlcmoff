@@ -212,7 +212,17 @@ test('Player Bot AI farms monsters, retaliates/hunts in PK, rallies to World Bos
   assert.ok(chatAfter > chatBefore, 'bot replied to human chat over S108');
 
   // 4. Boss rally: boss_raider bot moves to World Boss map on spawn & announces in World chat
-  const raider = bots.spawnBot({ name: 'Test Raider', party: 1, level: 80, scene: 20001, x: 40, y: 40, personality: 'boss_raider' });
+  const raider = bots.spawnBot({ name: 'Test Raider', party: 1, level: 115, scene: 20001, x: 40, y: 40, personality: 'boss_raider', gearTier: 'top' });
+  const worn = raider.ws.role.inventory.slots.filter((s) => s.slot < 100);
+  assert.ok(worn.length >= 12, 'top bot wears full mid-to-high gear set');
+  assert.equal(worn[0].stars, 12, 'top bot gear enhanced to +12');
+  const appearance = require('../src/gameplay/appearance.cjs');
+  const lookKinds = appearance.entries(raider.ws.role).map((e) => e.kind);
+  assert.ok(lookKinds.includes(2), 'bot rides a mount (kind 2)');
+  assert.ok(lookKinds.includes(5), 'bot wears visible bow/flute on back (kind 5)');
+  assert.ok(lookKinds.includes(52), 'bot displays Cảnh Giới aura (kind 52)');
+  assert.ok(lookKinds.includes(6), 'top bot displays meridian ground halo (kind 6)');
+
   bots.onBossSpawn({ id: 1082, name: 'Hoắc Đô', map: 'Xích Doan', sceneId: 20160, x: 48, y: 19 });
   assert.equal(raider.ws.role.scene, 20160, 'boss_raider transferred to boss map');
 
@@ -220,4 +230,107 @@ test('Player Bot AI farms monsters, retaliates/hunts in PK, rallies to World Bos
   bots.setEnabled(false);
   assert.equal(bots.list().length, 0);
   assert.equal([...clients].filter((c) => c.isBot).length, 0);
+});
+
+test('Player Bots banter with each other in World Chat and list farmed drops on real Stall Market', () => {
+  const packets = [];
+  const send = (ws, id, fn) => {
+    const w = new Writer();
+    if (fn) fn(w);
+    packets.push({ to: ws.role?.id || 0, id, b: w.bytes() });
+  };
+  const entities = new Map();
+  const world = {
+    add(e) { entities.set(e.id, e); },
+    remove(e) { entities.delete(e.id); },
+    move(e, x, y) { e.x = x; e.y = y; },
+    observers() { return [...entities.values()].filter((x) => x.peer).map((x) => x.peer); },
+  };
+  const clients = new Set();
+  const scenes = new Map([[20001, { id: 20001, name: 'Chung Nam Sơn 2', permitPvp: true }]]);
+  const collision = { canStep: () => true };
+
+  const human = {
+    ready: true, readyState: 1, isBot: false,
+    role: { id: 601, name: 'Đại Gia', level: 80, scene: 20001, x: 40, y: 40, copper: 500000, wallet: { gold: 0, locked: 0 }, inventory: { slots: [], pages: 2 }, combat: { hp: 5000, mp: 1000 } },
+    entity: { id: 601, scene: 20001, x: 40, y: 40, peer: null },
+  };
+  human.entity.peer = human;
+  clients.add(human);
+  world.add(human.entity);
+
+  const mob = {
+    id: 20001099, cfgId: 1001, name: 'Hắc Hổ', level: 60, x: 41, y: 40, hp: 100, maxHp: 100, respawning: false,
+    entity: { id: 20001099, scene: 20001, x: 41, y: 40 },
+  };
+  world.add(mob.entity);
+  const actors = new Map([[mob.id, mob]]);
+
+  const gameplay = {
+    init(r) { r.known ||= {}; r.combat ||= { hp: 3000, mp: 500 }; },
+    stats: () => ({ hp: 3000, mp: 500, atk: 500 }),
+    dummy: () => {},
+    actorsInScene: () => actors,
+    killMonster: (m) => { m.respawning = true; },
+    engageMonster: () => {},
+    drops: { roll: () => [{ itemId: 9298, count: 2, quality: 4 }] },
+    pvp: { reason: () => 'blocked', hit: () => null },
+  };
+
+  let clock = 1_700_000_000_000;
+  const bots = createPlayerBots({
+    send, clients, world, collision, scenes, gameplay,
+    writeEntity: () => {}, landing: () => ({ x: 40, y: 40 }),
+    worldBoss: { rows: [], isWorldBoss: () => false, recordDamage: () => {} },
+    now: () => clock, random: () => 0.1,
+  });
+  bots.setEnabled(true);
+  for (const b of bots.list()) bots.removeBot(b.id);
+
+  const botA = bots.spawnBot({ name: 'Lệnh Hồ Xung', party: 2, level: 90, scene: 20001, x: 40, y: 40, personality: 'farmer' });
+  const botB = bots.spawnBot({ name: 'Đông Phương', party: 4, level: 110, scene: 20001, x: 43, y: 40, personality: 'farmer' });
+  const initialStallRows = botA.ws.role.stall.rows.length;
+  assert.ok(initialStallRows >= 1, 'bot stall seeded on spawn');
+
+  // 1. Bot A kills mob -> drops 9298 -> lists on stall + advertises in World Chat + triggers Bot B banter
+  clock += 2000;
+  bots.tick();
+  assert.ok(botA.ws.role.stall.rows.some((r) => r.item.id === 9298), 'farmed drop 9298 listed on bot stall');
+  const chatsBeforeBanter = packets.filter((p) => p.id === 108).length;
+  assert.ok(chatsBeforeBanter >= 1, 'bot advertised farmed drop in World Chat');
+
+  // Advance 5s -> Bot B banter reply fires!
+  clock += 5500;
+  bots.tick();
+  const chatsAfterBanter = packets.filter((p) => p.id === 108).length;
+  assert.ok(chatsAfterBanter > chatsBeforeBanter, 'second bot chimed in with World Chat banter');
+
+  // 2. Human opens Stall Market & buys the farmed 9298 directly from Bot A
+  const createStall = require('../src/gameplay/stall.cjs');
+  const received = [];
+  const stall = createStall({
+    send, clients, roles: () => [human.role], extraRoles: () => bots.roles(),
+    onSold: (owner, buyer, entry) => bots.onBotSold(owner, buyer, entry),
+    save: () => {},
+    inventory: {
+      receive: (r, items) => { received.push(...items); return true; },
+      snapshot: () => {}, wallet: () => {},
+    },
+    mail: { deliver: () => {} },
+    now: () => clock,
+  });
+
+  // C2125 Market
+  const wMkt = new Writer().i16(1).u8(10).str('');
+  stall.handle(human, 2125, wMkt.bytes());
+  assert.ok(packets.some((p) => p.id === 2142), 'market lists bot stalls');
+
+  // C2124 Buy the 9298 lot from Bot A
+  const lot = botA.ws.role.stall.rows.find((r) => r.item.id === 9298);
+  const chatBeforeBuy = packets.filter((p) => p.id === 108).length;
+  const wBuy = new Writer().i32(botA.id).i16(lot.slot).u32(lot.lot).i32(lot.item.id).i32(lot.copper).i32(lot.gold).i32(lot.item.count);
+  stall.handle(human, 2124, wBuy.bytes());
+  assert.equal(received.length, 1, 'human received item bought from bot stall');
+  assert.equal(received[0].id, 9298);
+  assert.ok(packets.filter((p) => p.id === 108).length > chatBeforeBuy, 'bot thanked buyer in World Chat');
 });

@@ -327,9 +327,10 @@ module.exports = function createAdmin({
         const bot = pb.spawnBot({
           name: b.name,
           party: Number(b.party) || 1,
-          level: Number(b.level) || 60,
+          level: Number(b.level) || 85,
           scene: Number(b.scene) || 20001,
           personality: b.personality || 'farmer',
+          gearTier: b.gearTier || undefined,
         });
         log(`[admin] ${ip} bots spawn id=${bot.id} name=${bot.ws.role.name}`);
         return json({ ok: true, message: `Đã tạo Bot AI ${bot.ws.role.name} (ID ${bot.id}).`, enabled: pb.enabled, bots: pb.list() });

@@ -23,9 +23,10 @@ const LISTING_MS = 3 * 86400000;   // local rule: unsold stock goes home by mail
 const SWEEP_MS = 30000;
 const ids = new Set(Object.values(C));
 
-module.exports = function stall({ send, clients, roles, save, inventory, mail, refresh = () => {}, now = Date.now }) {
+module.exports = function stall({ send, clients, roles, extraRoles = () => [], onSold = null, save, inventory, mail, refresh = () => {}, now = Date.now }) {
   const notice = (ws, text) => send(ws, 112, w => w.u8(1).str(text));
   const online = r => [...clients].find(p => p.role === r);
+  const allRoles = () => [...roles(), ...extraRoles()];
   function state(r) {
     r.stall ??= { name: '', open: OPEN, rows: [], next: 1, log: [] };
     return r.stall;
@@ -105,7 +106,7 @@ module.exports = function stall({ send, clients, roles, save, inventory, mail, r
     mine(ws);
   }
   function buy(ws, ownerId, want) {
-    const r = ws.role, owner = roles().find(v => v.id === ownerId);
+    const r = ws.role, owner = allRoles().find(v => v.id === ownerId);
     if (!owner) return notice(ws, 'Không tìm thấy gian hàng.');
     if (owner === r) return notice(ws, 'Không thể mua hàng của chính mình.');
     const s = state(owner), row = s.rows.find(v => v.lot === want.lot && v.slot === want.slot);
@@ -131,9 +132,10 @@ module.exports = function stall({ send, clients, roles, save, inventory, mail, r
     view(ws, owner);
     notice(ws, `Đã mua [${entry.item}] x${item.count}.`);
     const seller = online(owner);
-    if (seller) { mine(seller); sold(seller, entry); inventory.wallet(seller); refresh(seller); }
-    else mail.deliver(owner, { from: 'Gian hàng', title: 'Hàng đã bán',
+    if (seller && !seller.isBot) { mine(seller); sold(seller, entry); inventory.wallet(seller); refresh(seller); }
+    else if (!owner.isBot) mail.deliver(owner, { from: 'Gian hàng', title: 'Hàng đã bán',
       body: `${r.name} mua [${entry.item}] x${item.count}, bạn nhận được ${row.copper} đồng và ${row.gold} tpoint.` });
+    if (onSold) onSold(owner, r, entry);
   }
   function market(ws, n, kind, key) {
     const k = fold(key.slice(0, KEY_MAX));
@@ -143,7 +145,7 @@ module.exports = function stall({ send, clients, roles, save, inventory, mail, r
       if (kind === KIND.Item) return r.stall.rows.some(row => fold(itemName(row.item.id)).includes(k));
       return false;                    // KIND.Soul: mounts are not sold on this server
     };
-    const all = roles().filter(r => r.stall?.rows.length && match(r));
+    const all = allRoles().filter(r => r.stall?.rows.length && match(r));
     const pages = Math.max(1, Math.ceil(all.length / PER_PAGE)), at = Math.min(Math.max(1, n), pages);
     const shown = all.slice((at - 1) * PER_PAGE, at * PER_PAGE);
     send(ws, S.Market, w => {
@@ -162,7 +164,7 @@ module.exports = function stall({ send, clients, roles, save, inventory, mail, r
       const name = [...rd.str().trim()].slice(0, NAME_MAX).join(''); rd.end();
       state(ws.role).name = name; save(); mine(ws);
     } else if (id === C.View) {
-      const owner = roles().find(r => r.id === rd.i32()); rd.end();
+      const owner = allRoles().find(r => r.id === rd.i32()); rd.end();
       sweep();
       if (owner) view(ws, owner); else notice(ws, 'Không tìm thấy gian hàng.');
     } else if (id === C.Buy) {

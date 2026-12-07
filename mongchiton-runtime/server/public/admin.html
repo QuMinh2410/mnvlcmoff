@@ -792,17 +792,20 @@ async function openWorldTools() {
 
     const bName = h('input', { type: 'text', placeholder: 'Tên Bot AI (VD: Lệnh Hồ Xung)' });
     const bParty = h('select', {}, ...[[1,'Thiếu Lâm'],[2,'Toàn Chân'],[3,'Cổ Mộ'],[4,'Đào Hoa']].map(([v,t]) => h('option', { value: v, text: t })));
-    const bLevel = h('input', { type: 'number', min: 1, max: 200, value: 65, style: 'width:80px' });
+    const bLevel = h('input', { type: 'number', min: 1, max: 200, value: 90, style: 'width:80px' });
     const bScene = h('input', { type: 'number', value: 20001, style: 'width:95px', title: 'Scene ID' });
     const bPers = h('select', {}, ...[['farmer','Farm quái + Phản kháng PK'],['pk_hunter','Săn PK chủ động'],['boss_raider','Săn Boss Thế Giới']].map(([v,t]) => h('option', { value: v, text: t })));
+    const bTier = h('select', {}, ...[['mid','Đồ Trung (+7)'],['high','Đồ Cao (+10)'],['top','Đồ Đỉnh (+12 + Hào quang)']].map(([v,t]) => h('option', { value: v, text: t })));
+    bTier.value = 'high';
 
     const botTable = h('table', {},
       h('thead', {}, h('tr', {},
-        h('th', { text: 'Bot' }), h('th', { text: 'Cấp' }), h('th', { text: 'Bản đồ' }),
-        h('th', { text: 'Tính cách' }), h('th', { text: 'HP' }), h('th', { text: 'Thao tác' }))),
+        h('th', { text: 'Bot' }), h('th', { text: 'Cấp' }), h('th', { text: 'Trang bị / Thú cưỡi' }),
+        h('th', { text: 'Bản đồ' }), h('th', { text: 'Tính cách' }), h('th', { text: 'HP' }), h('th', { text: 'Thao tác' }))),
       h('tbody', {}, ...(bt.bots || []).map(bot => h('tr', {},
         h('td', { text: `${bot.name} (#${bot.id})` }),
         h('td', { text: String(bot.level) }),
+        h('td', { text: `${(bot.gearTier || 'mid').toUpperCase()} (${bot.gearCount || 0} món +${bot.stars || 0}) · ${bot.mountName || '—'}` }),
         h('td', { text: `${bot.map} (${bot.x},${bot.y})` }),
         h('td', { text: bot.personality }),
         h('td', { text: `${bot.hp}/${bot.maxHp}` }),
@@ -830,10 +833,10 @@ async function openWorldTools() {
             try { const r = await api('bots/toggle', { enabled: !bt.enabled }); toast(r.message); openWorldTools(); } catch (e) { toast(e.message, false); }
           } })),
         h('div', { class: 'row', style: 'margin-bottom:10px;flex-wrap:wrap' },
-          bName, bParty, bLevel, bScene, bPers,
+          bName, bParty, bLevel, bScene, bPers, bTier,
           h('button', { type: 'button', class: 'primary', text: 'Thêm Bot AI', onclick: async () => {
             try {
-              const r = await api('bots/spawn', { name: bName.value.trim(), party: Number(bParty.value), level: Number(bLevel.value), scene: Number(bScene.value), personality: bPers.value });
+              const r = await api('bots/spawn', { name: bName.value.trim(), party: Number(bParty.value), level: Number(bLevel.value), scene: Number(bScene.value), personality: bPers.value, gearTier: bTier.value });
               toast(r.message); openWorldTools();
             } catch (e) { toast(e.message, false); }
           } })),
