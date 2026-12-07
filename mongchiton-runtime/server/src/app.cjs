@@ -99,6 +99,8 @@ const { scenes } = loadScenes(
   path.join(ROOT, "resolved-data/scene"),
   sceneLayerDirs,
 );
+const secretChamber = require("./gameplay/secret-chamber.cjs");
+secretChamber.applyScenes(scenes);
 const resourceFile = path.join(__dirname, "../config/resources.json");
 const resourceConfig = () =>
   fs.existsSync(resourceFile)
@@ -549,6 +551,10 @@ wss.on("connection", (ws) => {
         if (id === 2041) {
           const target = b.readInt32BE(0);
           const notice = text => send(ws, 112, w => w.u8(1).str(text));
+          if (target === secretChamber.sceneId) {
+            notice(`Hãy đến gặp NPC ${secretChamber.config.npc.name} ở Tương Dương (${secretChamber.config.npc.x}, ${secretChamber.config.npc.y}) để vào ${secretChamber.config.name}.`);
+            continue;
+          }
           if (!ws.ready || !ws.entity || target === r.scene || !scenes.has(target)) {
             notice("Không thể dịch chuyển tới bản đồ này.");
             continue;

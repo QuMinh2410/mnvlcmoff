@@ -121,7 +121,7 @@ module.exports = function createWorldBoss({
 
     st.lastKiller = { id: killerId || 0, name: kName };
     st.lastKilledAt = now();
-    st.respawnAt = now() + (rules.respawnSeconds || 1800) * 1000;
+    st.respawnAt = now() + (row.respawnSeconds || rules.respawnSeconds || 1800) * 1000;
 
     // Distribute rewards to online human players in the damage table.
     let changed = false;

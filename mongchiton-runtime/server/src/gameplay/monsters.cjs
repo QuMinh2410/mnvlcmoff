@@ -61,6 +61,8 @@ function allSpawns(sceneId, grid) {
   }
   for(const row of require('./reference-packs.cjs').packs(sceneId,grid,result))
     result.push(rewards({...row,id:10000000+sceneId*1000+result.length}));
+  for(const row of require('./secret-chamber.cjs').spawns(sceneId,grid))
+    result.push({...row,id:10000000+sceneId*1000+result.length});
   return result;
 }
 function spawns(sceneId,grid){return allSpawns(sceneId,grid).filter(row=>!require('./wild-horses.cjs').horseId(sceneId,row.cfgId));}
