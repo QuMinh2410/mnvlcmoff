@@ -66,6 +66,13 @@ const PATCHES = Object.freeze([
     find: "al3[b(0x22f5)]||al3[b(0x261b)](ado,al2,!0x0),al1[b(0x25f)]=al2+Og(al3);",
     replace: "(()=>{let _og=Og(al3),_d=al1._hitMs>0?Math.min(_og,al1._hitMs):_og;if(!al3._lastAtkAt||al2-al3._lastAtkAt>=Math.max(120,_d)){al3._lastAtkAt=al2;al3[b(0x22f5)]||al3[b(0x261b)](ado,al2,!0x0);}al1[b(0x25f)]=al2+_d;})();",
   },
+  {
+    id: 'portal-same-tab',
+    file: BUILD + 'portal-main.js',
+    // Keep server selection in the same browser tab instead of calling window.open('', '_blank') on desktop.
+    find: "let ai=null,aj=a9(),ak=!aj&&a1(window);",
+    replace: "let ai=null,aj=a9(),ak=!aj;",
+  },
 ]);
 
 function count(text, find) {
