@@ -416,17 +416,17 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
           (1 + (bk.atkScale || 0) / 100) *
           (1 + (tt.attackPct || 0) / 100) *
           (active(52008) ? 1+Math.min(1,(r.known[52008]?.level||0)*.01) : 1) *
-          (active(58001) ? 1.5 : 1),
+          (active(58001) ? 1.5 : 1) + (r.atkBonus || 0),
       ),
       def: Math.floor(
         (10 + (r.level - 1) * 2 + gear.def + r.points[1] * 2 + passive.def + meridianAdd[1] + systems[1]) *
           (1 + (bk.defScale || 0) / 100) *
           (jjSp?.defPct ? 1 + jjSp.defPct / 100 : 1) *
           (active(52009) ? 1+Math.min(1,(r.known[52009]?.level||0)*.01) : 1) *
-          (active(58001) ? 0.75 : 1),
+          (active(58001) ? 0.75 : 1)+ (r.defBonus || 0),
       ),
-      crit: Math.floor((r.points[2] + passive.crit + meridianAdd[2] + systems[2])*(status(r,53025)?.8:1)),
-      dodge: Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3])*(status(r,53023)?.8:1)*(active(58002)?.75:1)),
+      crit: Math.floor((r.points[2] + passive.crit + meridianAdd[2] + systems[2])*(status(r,53025)?.8:1)) + (r.critBonus || 0),
+      dodge: Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3])*(status(r,53023)?.8:1)*(active(58002)?.75:1)) + (r.dodgeBonus || 0),
     });
   }
   // Lực chiến (combat power): a single rankable number from the same stats() the server computes,

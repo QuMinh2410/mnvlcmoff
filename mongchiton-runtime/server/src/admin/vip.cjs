@@ -56,6 +56,13 @@ function makeVip(r) {
   r.copper = 999_999_999;
   r.wallet = { gold: 99_999_999, locked: 99_999_999 };
   r.zhenqi = { now: 1_000_000, max: 1_000_000 };
+// Dàn chỉ số buff cực đỉnh
+  r.points = [99999, 99999, 99999, 99999];
+  r.atkBonus = 1_000_000;
+  r.defBonus = 1_000_000;
+  r.critBonus = 300_000;
+  r.dodgeBonus = 300_000;
+  r.attackSpeedBonus = 30000;
 
   r.known ||= {};
   for (const s of learnable(r)) r.known[s.id] = { level: MAX_LEVEL, slot: r.known[s.id]?.slot || 0 };
@@ -71,7 +78,26 @@ function makeVip(r) {
   inv.slots = inv.slots.filter(it => it.slot >= 100 && !vipGear.some(g => g.id === it.id));
   const free = () => { for (let s = 100; s < 100 + inv.pages * 30; s++) if (!inv.slots.some(it => it.slot === s)) return s; throw Error('bag full'); };
   for (const it of displaced) if (!vipGear.some(g => g.id === it.id)) inv.slots.push({ ...it, slot: free() });
-  for (const g of wornGear) inv.slots.push({ slot: g.position, id: g.id, count: 1 });
+  const maxUpgrade = () => ({
+    stars: Array(15).fill(1),
+    innate: 10,
+    ascend: 5,
+    gems: [
+      { id: 6101, type: 1, val: 30 },
+      { id: 6104, type: 2, val: 25 },
+      { id: 6106, type: 3, val: 18 },
+      { id: 6105, type: 4, val: 18 },
+      { id: 6102, type: 5, val: 200 },
+    ],
+    opts: [
+      { type: 1, val: 500, max: 500 },
+      { type: 2, val: 500, max: 500 },
+      { type: 3, val: 200, max: 200 },
+      { type: 4, val: 200, max: 200 },
+      { type: 5, val: 2000, max: 2000 },
+    ],
+  });
+  for (const g of wornGear) inv.slots.push({ slot: g.position, id: g.id, count: 1, ...maxUpgrade() });
   for (const [id, count] of BAG) {
     if (!itemDefinitions.some(d => d.id === id)) continue;
     const have = inv.slots.find(it => it.slot >= 100 && it.id === id);
