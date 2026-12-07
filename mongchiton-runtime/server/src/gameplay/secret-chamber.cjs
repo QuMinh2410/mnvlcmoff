@@ -72,7 +72,7 @@ function createHandler({ send, scenes, transfer, notice, save }) {
         return true;
       }
       if (transfer?.(ws, CFG.sceneId)) {
-        notice(ws, `Đã truyền tống vào ${CFG.name}! Quái hồi sinh 3s luyện liên trảm, Boss Thế Giới ${CFG.boss.name} ở giữa bản đồ (${CFG.boss.x}, ${CFG.boss.y}).`);
+        notice(ws, `Đã truyền tống vào ${CFG.name}! Quái đông hồi sinh ${(CFG.mobRespawnMs || 1500) / 1000}s luyện liên trảm, Boss Thế Giới ${CFG.boss.name} ở giữa bản đồ (${CFG.boss.x}, ${CFG.boss.y}).`);
         save?.();
       } else {
         notice(ws, `Hiện không thể truyền tống vào ${CFG.name}.`);

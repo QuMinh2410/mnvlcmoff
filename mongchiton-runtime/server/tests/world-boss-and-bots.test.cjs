@@ -387,8 +387,8 @@ test('Cổ Mộ Mật Thất (20217) requires NPC Truyền Tống Cổ Mộ in T
   assert.equal(boss.maxHp, 500000000);
   assert.equal(boss.x, 80);
   assert.equal(boss.y, 52);
-  assert.equal(farmMobs.length, 48, '48 farming mobs spawned for continuous PVE combo');
-  assert.ok(farmMobs.every((m) => m.fastRespawnMs === 3000 && !grid.solid(m.x, m.y)), 'every mob is walkable with 3s respawn');
+  assert.equal(farmMobs.length, 120, '120 farming mobs spawned for continuous PVE combo');
+  assert.ok(farmMobs.every((m) => m.fastRespawnMs === 1500 && !grid.solid(m.x, m.y)), 'every mob is walkable with 1.5s respawn');
 
   // Verify World Boss respawn timer is 8 hours (28800s)
   const act = createActivity({ send: () => {}, clients: new Set(), collision: col });
