@@ -21,8 +21,10 @@ const growth = require('../gameplay/mount-growth.cjs');
 const { definitions: titleDefinitions, holders: titleHolders } = require('../gameplay/titles.cjs');
 const meridianCfg = require('../../data/meridian.json');
 const itemBuffRules = require('../gameplay/item-buffs.cjs');
-const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, kungfuSummary, POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets } = require('./actions.cjs');
+const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, kungfuSummary, amuletSummary, dantianSummary, jingjieSummary, weaponSummary, POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets } = require('./actions.cjs');
 const { grantable, SKILL_GROUPS } = require('./vip.cjs');
+const timing = require('../combat/timing.cjs');
+const prestigeState = require('../gameplay/prestige.cjs');
 
 const PAGE = path.join(__dirname, '../../public/admin.html');
 const MIN_TOKEN = 16;
@@ -39,7 +41,7 @@ const itemLook = d => ({ iconUrl: itemAssets.iconUrl(d), color: d?.quality ? ite
 
 module.exports = function createAdmin({
   token, allowRemote = false, local = false, roles, save, flush, init, grant, online, refresh, kick, notice,
-  transfer, landing, scenes, accounts, createRole, removeRole, log = console.log,
+  transfer, landing, scenes, accounts, createRole, removeRole, stats, power, moveSpeed, log = console.log,
 }) {
   const open = local === true && !allowRemote;
   const hasToken = typeof token === 'string' && token.length >= MIN_TOKEN;
@@ -92,6 +94,8 @@ module.exports = function createAdmin({
   function detail(r) {
     init(r);
     const inv = r.inventory;
+    const computed = typeof stats === 'function' ? stats(r) : null;
+    const pr = r.prestige || { siege: 0, arena: 0 };
     return {
       ...summary(r),
       head: r.head, sex: r.sex,
@@ -99,6 +103,21 @@ module.exports = function createAdmin({
       copper: r.copper, gold: r.wallet.gold, locked: r.wallet.locked || 0,
       zhenqi: r.zhenqi, sceneName: scenes.get(r.scene)?.name || '', x: r.x, y: r.y,
       pages: inv.pages,
+      computedStats: computed ? {
+        ...computed,
+        attackSpeed: timing.attackSpeed(r),
+        moveSpeed: typeof moveSpeed === 'function' ? moveSpeed(r) : 150,
+        power: typeof power === 'function' ? power(r) : 0,
+      } : null,
+      adminStats: { hp: 0, mp: 0, pp: 0, atk: 0, def: 0, crit: 0, dodge: 0, moveSpeed: 0, ...(r.adminStats || {}) },
+      attackSpeedBonus: r.attackSpeedBonus || 0,
+      pkMode: r.pkMode || 0,
+      pveBestCombo: r.pveBestCombo || 0,
+      prestige: { siege: pr.siege || 0, arena: pr.arena || 0 },
+      amulet: amuletSummary(r),
+      dantian: dantianSummary(r),
+      jingjie: jingjieSummary(r),
+      weapon: weaponSummary(r),
       worn: inv.slots.filter(it => it.slot < 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       bag: inv.slots.filter(it => it.slot >= 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       skills: Object.entries(r.known).map(([id, k]) => ({ id: Number(id), level: k.level, name: skillById.get(Number(id))?.name || `#${id}` })).sort((a, b) => a.id - b.id),

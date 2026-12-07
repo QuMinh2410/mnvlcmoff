@@ -31,6 +31,22 @@ const BAG_IDS = [
   ]),
 ].filter((id) => id > 0);
 
+const GRADE_MAX_ID = new Map();
+for (const row of table.hidden) {
+  GRADE_MAX_ID.set(row.grade, Math.max(GRADE_MAX_ID.get(row.grade) || 0, row.id));
+}
+const hiddenLevelMax = (row) => (row ? GRADE_MAX_ID.get(row.grade) || row.id : 0);
+
+function normalizeHidden(s) {
+  let row = HIDDEN.get(s.hidden.id);
+  while (row && s.hidden.progress >= row.mastery && row.id < hiddenLevelMax(row) && HIDDEN.has(row.id + 1)) {
+    s.hidden.id = row.id + 1;
+    s.hidden.progress -= row.mastery;
+    row = HIDDEN.get(s.hidden.id);
+  }
+  if (row && s.hidden.progress > row.mastery) s.hidden.progress = row.mastery;
+}
+
 function init(r) {
   r.weapon ||= {};
   const s = r.weapon;
@@ -54,6 +70,7 @@ function init(r) {
   if (!HIDDEN.has(s.hidden.id)) s.hidden.id = 0;
   if (!BOW.has(s.bow.id)) s.bow.id = 0;
   if (!XIAO.has(s.xiao.id)) s.xiao.id = 0;
+  normalizeHidden(s);
   return s;
 }
 
@@ -120,12 +137,46 @@ const bowRow = (s) => BOW.get(s.bow.id) || null;
 const xiaoRow = (s) => XIAO.get(s.xiao.id) || null;
 const hiddenFull = (s) => {
   const row = hiddenRow(s);
-  return !!row && s.hidden.progress >= row.mastery;
+  return !!row && row.id === hiddenLevelMax(row) && s.hidden.progress >= row.mastery;
 };
 const hiddenNext = (s) => {
   const row = hiddenRow(s);
-  return row && row.upRate > 0 ? HIDDEN.get(row.id + 1) || null : null;
+  if (!row || row.upRate <= 0) return null;
+  const nextId = hiddenLevelMax(row) + 1;
+  return HIDDEN.get(nextId) || null;
 };
+function hiddenPointsToGradeCap(s) {
+  const row = hiddenRow(s);
+  if (!row) return 0;
+  const maxId = hiddenLevelMax(row);
+  let total = Math.max(0, row.mastery - s.hidden.progress);
+  for (let id = row.id + 1; id <= maxId; id++) {
+    total += HIDDEN.get(id)?.mastery || 0;
+  }
+  return total;
+}
+function advanceHiddenProgress(s, points) {
+  let left = points;
+  while (left > 0) {
+    const row = hiddenRow(s);
+    if (!row) break;
+    const maxId = hiddenLevelMax(row);
+    const space = Math.max(0, row.mastery - s.hidden.progress);
+    if (left < space) {
+      s.hidden.progress += left;
+      left = 0;
+    } else {
+      left -= space;
+      if (row.id < maxId && HIDDEN.has(row.id + 1)) {
+        s.hidden.id = row.id + 1;
+        s.hidden.progress = 0;
+      } else {
+        s.hidden.progress = row.mastery;
+        left = 0;
+      }
+    }
+  }
+}
 const xiaoFull = (s) => {
   const row = xiaoRow(s);
   return !!row && s.xiao.progress >= row.mastery;
@@ -211,10 +262,11 @@ module.exports = function createWeapon({
         .u8(row ? 1 : 0)
         .i32(s.hidden.id)
         .i32(s.hidden.progress)
-        // The train window shows level/levelMax, the upgrade window progress/mastery; the local
-        // server keeps one counter, so both read the same pair.
-        .i32(s.hidden.progress)
-        .i32(row ? row.mastery : 0)
+        // level is the current sub-level id (1..28) and levelMax is the grade cap (4, 8, ..., 28);
+        // the client enables the "Nâng cấp" button only when level === levelMax, progress === mastery
+        // and level < hidden.length (28).
+        .i32(row ? row.id : 0)
+        .i32(hiddenLevelMax(row))
         .i32(s.hidden.luck)
         .u8(s.hidden.use ? 1 : 0)
         .u8(s.hidden.attr ? 1 : 0)
@@ -269,8 +321,8 @@ module.exports = function createWeapon({
         .str(role.name || '')
         .i32(s.hidden.id)
         .i32(s.hidden.progress)
-        .i32(s.hidden.progress)
-        .i32(row ? row.mastery : 0)
+        .i32(row ? row.id : 0)
+        .i32(hiddenLevelMax(row))
         .u8(s.hidden.use ? 1 : 0)
         .u8(s.hidden.attr ? 1 : 0)
         .u8(s.hidden.unsealed ? 1 : 0)
@@ -377,21 +429,19 @@ module.exports = function createWeapon({
       if (b.length !== 2) throw Error('weapon hidden train length');
       const row = hiddenRow(s);
       if (!row) return refuse('Chưa có ám khí để tu luyện.');
-      if (s.hidden.progress >= row.mastery) return refuse('Độ luyện ám khí đã đầy.');
+      const pointsLeft = hiddenPointsToGradeCap(s);
+      if (pointsLeft <= 0) return refuse('Độ luyện ám khí đã đầy.');
       if (throttled(s.hidden)) return true;
       // The panel's "tu luyện" button sends 1 and its "dùng hết" button sends 2, so the byte is a
       // mode rather than a plain count; anything above 2 is still treated as a literal count.
       const stock = bagCount(ws.role, ITEM.hiddenStone);
       const want = b[1] === 2 ? stock : Math.max(1, b[1]);
-      const need = Math.ceil((row.mastery - s.hidden.progress) / props.xiaoStonePoints);
+      const need = Math.ceil(pointsLeft / props.xiaoStonePoints);
       const count = Math.min(want, need);
       if (count < 1) return refuse('Không đủ ' + itemName(ITEM.hiddenStone) + '.');
       const err = pay(ws.role, 0, 0, [[[ITEM.hiddenStone], count]]);
       if (err) return refuse(err);
-      s.hidden.progress = Math.min(
-        row.mastery,
-        s.hidden.progress + count * props.xiaoStonePoints,
-      );
+      advanceHiddenProgress(s, count * props.xiaoStonePoints);
       hiddenResult(ws, op, 1, 0, s.hidden.progress);
       hiddenState(ws);
       changed(ws);
@@ -671,6 +721,10 @@ module.exports = function createWeapon({
     };
     send(ws, 792, packet);
     for (const peer of observers(ws)) send(peer, 792, packet);
+    if (hiddenPointsToGradeCap(s) > 0) {
+      advanceHiddenProgress(s, 1);
+      hiddenState(ws);
+    }
     return { level: row.id, damage, targets, range: row.attackDis, buffs: row.buffs };
   }
   // S793: kind 3 targets an entity, anything else a ground point.

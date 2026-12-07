@@ -193,8 +193,11 @@ code the same way the EXP and respawn formulas are:
    the cooldown. `props.hiddenAttack` (8888) is the original table's reference attack; the local
    curve does not use it except as the divisor for the inspect packet's display `atk`
    (`floor(hiddenAttack * coef / 10000)`).
-3. **S781 `level` / `levelMax`**: the train window shows `level/levelMax` while the upgrade window
-   shows `progress/mastery`. The module keeps one counter and reports it in both pairs.
+3. **S781 `level` / `levelMax`**: `hidden` has 7 grades × 4 sub-levels (`id` 1..28). `level` is the
+   current sub-level `id` (1..28) and `levelMax` is the grade's final sub-level `id` (4, 8, …, 28).
+   Training (`C780 op 3`) and combat procs (`weapon.fire`, +1 per proc) auto-advance sub-levels
+   within the current grade until `level === levelMax` and `progress === mastery`, at which point
+   `needUpgrade = 1` and the client enables the "Nâng cấp" button (`level < 28`).
 4. **Cung "dùng Thần"**: 1 × Long Thú Cân (Thần) (9393) plus the row's copper for a guaranteed step.
    The table carries no cost for that button.
 5. **Ám khí unseal**: 1 × Đá Mở Khóa Ám Khí (9654). The item exists in `weapon.json`'s `items`, the
