@@ -49,7 +49,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   function movementSpeed(ws) {
     const api=require('./mounts.cjs');
     const gearMove = ws.role?.inventory ? (inventory.bonuses(ws.role).moveSpeed || 0) : 0;
-    return Math.floor((150+api.bonuses(ws.role)[8]+gearMove)*(status(ws.role,53021)?.7:1));
+    const admMove = Number.isSafeInteger(ws.role?.adminStats?.moveSpeed) ? ws.role.adminStats.moveSpeed : 0;
+    return Math.max(1, Math.min(65535, Math.floor((150+api.bonuses(ws.role)[8]+gearMove+admMove)*(status(ws.role,53021)?.7:1))));
   }
   function findSpouseWs(ws) {
     const spouseId = ws.role?.wedding?.spouse;
@@ -241,7 +242,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       if (key === 'hp' && sp.entity) for (const peer of world.observers(sp.entity)) send(peer, 110, w => w.u32(sp.role.id).i32(sp.role.combat.hp).i32(spMax.hp));
     },
   });
-  const consumables = require("./consumables.cjs")({send,save,inventory,reward,self,sheet,state,onZhenqi:ws=>meridian.qi(ws)});
+  const consumables = require("./consumables.cjs")({
+    send, save, inventory, reward, self, sheet, state, clients, roles, stats, effects, resources,
+    mounts: { gain: (ws, exp) => mounts.gain(ws, exp) },
+    onZhenqi: ws => meridian.qi(ws),
+  });
   const meridian = require("./meridian.cjs")({
     send,
     save,
@@ -403,30 +408,31 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const active = (id) => (r.combat.buffs[id]?.until || 0) > Date.now();
     const jjSp = r.jingjie?.weilie ? jingjie.special(r) : null;
     const tt = tuteng.bonuses(r);
+    const adm = r.adminStats || {};
     return itemBuffRules.modify(r, {
-      hp: Math.floor(
-        (1000 + (r.level - 1) * 40 + gear.hp + r.points[3] * 8 + passive.hp + meridianAdd[4] + systems[4]) *
+      hp: Math.max(1, Math.floor(
+        (1000 + (r.level - 1) * 40 + gear.hp + r.points[3] * 8 + passive.hp + meridianAdd[4] + systems[4] + (adm.hp || 0)) *
           (active(58002) ? 1.25 : 1) *
           (jjSp?.hpPct ? 1 + jjSp.hpPct / 100 : 1),
-      ),
-      mp: 500 + (r.level - 1) * 10 + r.points[3] * 4 + passive.mp + meridianAdd[5] + systems[5],
-      pp: 100 + r.points[3] + passive.pp + meridianAdd[6] + systems[6],
-      atk: Math.floor(
-        (50 + (r.level - 1) * 5 + gear.atk + r.points[0] * 2 + passive.atk + meridianAdd[0] + systems[0]) *
+      )),
+      mp: Math.max(1, 500 + (r.level - 1) * 10 + r.points[3] * 4 + passive.mp + meridianAdd[5] + systems[5] + (adm.mp || 0)),
+      pp: Math.max(1, 100 + r.points[3] + passive.pp + meridianAdd[6] + systems[6] + (adm.pp || 0)),
+      atk: Math.max(1, Math.floor(
+        (50 + (r.level - 1) * 5 + gear.atk + r.points[0] * 2 + passive.atk + meridianAdd[0] + systems[0] + (adm.atk || 0)) *
           (1 + (bk.atkScale || 0) / 100) *
           (1 + (tt.attackPct || 0) / 100) *
           (active(52008) ? 1+Math.min(1,(r.known[52008]?.level||0)*.01) : 1) *
           (active(58001) ? 1.5 : 1),
-      ),
-      def: Math.floor(
-        (10 + (r.level - 1) * 2 + gear.def + r.points[1] * 2 + passive.def + meridianAdd[1] + systems[1]) *
+      )),
+      def: Math.max(0, Math.floor(
+        (10 + (r.level - 1) * 2 + gear.def + r.points[1] * 2 + passive.def + meridianAdd[1] + systems[1] + (adm.def || 0)) *
           (1 + (bk.defScale || 0) / 100) *
           (jjSp?.defPct ? 1 + jjSp.defPct / 100 : 1) *
           (active(52009) ? 1+Math.min(1,(r.known[52009]?.level||0)*.01) : 1) *
           (active(58001) ? 0.75 : 1),
-      ),
-      crit: Math.floor((r.points[2] + passive.crit + meridianAdd[2] + systems[2])*(status(r,53025)?.8:1)),
-      dodge: Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3])*(status(r,53023)?.8:1)*(active(58002)?.75:1)),
+      )),
+      crit: Math.max(0, Math.floor((r.points[2] + passive.crit + meridianAdd[2] + systems[2] + (adm.crit || 0))*(status(r,53025)?.8:1))),
+      dodge: Math.max(0, Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3] + (adm.dodge || 0))*(status(r,53023)?.8:1)*(active(58002)?.75:1))),
     });
   }
   // Lực chiến (combat power): a single rankable number from the same stats() the server computes,
@@ -1113,6 +1119,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     instances, activity, flying,
     doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao,
     resources,
+    stats,
     power,
     runtime, movementSpeed, jump,
     drops,

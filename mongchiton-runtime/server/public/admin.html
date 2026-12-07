@@ -237,7 +237,14 @@ function render() {
     h('div', { class: 'stats' },
       stat('Cấp', `${r.level} / ${catalog.maxLevel}`), stat('EXP', `${fmt(r.exp)} / ${fmt(r.expNext)}`),
       stat('Đồng', fmt(r.copper)), stat('TPoint', fmt(r.gold)), stat('TPoint khóa', fmt(r.locked)),
-      stat('Điểm tiềm năng', fmt(r.free)), stat('Bản đồ', r.scene ? `${r.sceneName || r.scene} (${r.x}, ${r.y})` : 'Chưa vào game')),
+      stat('Điểm tiềm năng', fmt(r.free)), stat('Bản đồ', r.scene ? `${r.sceneName || r.scene} (${r.x}, ${r.y})` : 'Chưa vào game'),
+      ...(r.computedStats ? [
+        stat('Lực chiến', fmt(r.computedStats.power)),
+        stat('Sinh lực / Nội lực / Thể lực', `${fmt(r.computedStats.hp)} / ${fmt(r.computedStats.mp)} / ${fmt(r.computedStats.pp)}`),
+        stat('Công / Thủ', `${fmt(r.computedStats.atk)} / ${fmt(r.computedStats.def)}`),
+        stat('Bạo kích / Né tránh', `${fmt(r.computedStats.crit)} / ${fmt(r.computedStats.dodge)}`),
+        stat('Tốc đánh / Tốc chạy', `${fmt(r.computedStats.attackSpeed)} / ${fmt(r.computedStats.moveSpeed)}`),
+      ] : [])),
     r.online ? h('div', { class: 'note', text: 'Nhân vật đang online. Mọi thay đổi ở đây cập nhật thẳng vào game, không phải đăng nhập lại. Riêng đổi tên vẫn đưa người chơi ra, vì client lưu sẵn tên nhân vật trong bộ nhớ.' }) : null,
     h('nav', { class: 'tabs' }, tabs.map(([id, label]) => h('button', { type: 'button', class: tab === id ? 'active' : '', text: label, onclick: () => { tab = id; render(); } }))),
     ({ info: infoTab, items: itemsTab, skills: skillsTab, mounts: mountsTab, extra: extraTab, social: socialTab, account: accountTab })[tab](r),
@@ -265,6 +272,45 @@ function infoTab(r) {
     h('div', { class: 'row' }, h('button', { class: 'primary', type: 'submit', text: 'Lưu thay đổi' }),
       h('span', { class: 'muted', text: 'Đổi cấp sẽ tính lại điểm tiềm năng: 10 điểm ở cấp 1, thêm 5 điểm mỗi cấp.' })));
 
+  // All editable combat stat bonuses & advanced character attributes.
+  const adm = r.adminStats || {};
+  const statFields = [
+    ['hp', 'Sinh lực (+)', adm.hp || 0], ['mp', 'Nội lực (+)', adm.mp || 0], ['pp', 'Thể lực (+)', adm.pp || 0],
+    ['atk', 'Tấn công (+)', adm.atk || 0], ['def', 'Phòng thủ (+)', adm.def || 0],
+    ['crit', 'Bạo kích (+)', adm.crit || 0], ['dodge', 'Né tránh (+)', adm.dodge || 0],
+    ['attackSpeedBonus', 'Tốc độ đánh (+)', r.attackSpeedBonus || 0], ['moveSpeed', 'Tốc chạy (+)', adm.moveSpeed || 0],
+    ['zhenqiMax', 'Chân khí tối đa', r.zhenqi?.max || 1000000], ['pveBestCombo', 'Kỷ lục liên trảm', r.pveBestCombo || 0],
+    ['siege', 'Danh vọng Thành Chiến', r.prestige?.siege || 0], ['arena', 'Danh vọng Luận Kiếm', r.prestige?.arena || 0],
+  ];
+  const statInputs = {};
+  const pkSelect = h('select', {}, [[0, '0 · Hòa bình'], [1, '1 · Tổ đội'], [2, '2 · Bang hội'], [3, '3 · Toàn thể'], [4, '4 · Thiện ác']].map(([v, t]) =>
+    h('option', { value: String(v), text: t, selected: v === (r.pkMode || 0) })));
+  const sectSelect = h('select', {}, [[1, '1 · Thiếu Lâm'], [2, '2 · Toàn Chân'], [3, '3 · Cổ Mộ'], [4, '4 · Đào Hoa']].map(([v, t]) =>
+    h('option', { value: String(v), text: t, selected: v === (r.party || 1) })));
+  const statsForm = h('form', { onsubmit: e => {
+    e.preventDefault();
+    const body = {};
+    for (const [key, , orig] of statFields) {
+      const n = Number(statInputs[key].value);
+      if (n !== Number(orig)) body[key] = n;
+    }
+    if (Number(pkSelect.value) !== (r.pkMode || 0)) body.pkMode = Number(pkSelect.value);
+    if (!Object.keys(body).length) return toast('Không có thay đổi chỉ số nào.', false);
+    act('stats', body);
+  } },
+    h('div', { class: 'grid-form' }, [
+      ...statFields.map(([key, label, value]) =>
+        h('label', {}, label, statInputs[key] = h('input', { type: 'number', value: String(value), required: true }))),
+      h('label', {}, 'Chế độ PK', pkSelect),
+    ]),
+    h('div', { class: 'row' },
+      h('button', { class: 'primary', type: 'submit', text: 'Lưu chỉ số' }),
+      h('button', { type: 'button', text: 'Hồi đầy HP/MP/PP', onclick: () => act('stats', { restore: true }) }),
+      h('button', { type: 'button', class: 'danger', text: 'Đặt lại chỉ số (+) về 0', onclick: () => act('stats', { reset: true }, 'Đặt lại toàn bộ chỉ số cộng thêm về 0?') })),
+    h('div', { class: 'row' },
+      h('span', { text: 'Đổi môn phái' }), sectSelect,
+      h('button', { type: 'button', text: 'Đổi phái', onclick: () => act('sect', { party: Number(sectSelect.value) }) })));
+
   // Potential points: four inputs plus a live total against the level's allowance.
   const allowance = r.free + r.points.reduce((a, n) => a + n, 0);
   const pointInputs = catalog.pointNames.map((name, i) =>
@@ -283,6 +329,7 @@ function infoTab(r) {
   const sex = h('select', {}, [[0, 'Nam'], [1, 'Nữ']].map(([v, t]) => h('option', { value: String(v), text: t, selected: v === (r.sex || 0) })));
   return h('div', {},
     h('div', { class: 'card' }, h('h2', { text: 'Chỉ số và tiền' }), form),
+    h('div', { class: 'card' }, h('h2', { text: 'Chỉ số chiến đấu & thuộc tính nâng cao' }), statsForm),
     h('div', { class: 'card' }, h('h2', { text: 'Điểm tiềm năng' }),
       h('div', { class: 'grid-form' }, catalog.pointNames.map((name, i) =>
         h('label', {}, name[0].toUpperCase() + name.slice(1), pointInputs[i]))),
@@ -562,10 +609,35 @@ function extraTab(r) {
         h('button', { type: 'button', text: 'Gia hạn 30 ngày', onclick: () => act('seals', { days: 30 }) }),
         h('button', { type: 'button', class: 'danger', text: 'Gỡ cả hai', onclick: () => act('seals', { days: 0 }) })),
       !r.seals.learned ? h('p', { class: 'muted', text: 'Hiệu ứng Lăng Ba chỉ hiện khi nhân vật đã học kỹ năng Lăng Ba Vi Bộ (nhóm Khác).' }) : null),
-    h('div', { class: 'card' }, h('h2', { text: 'Binh khí và Chiến hồn' }),
-      h('p', { class: 'muted', text: 'Hai hệ thống này server local chưa chạy, nên chưa có thao tác quản trị: sửa gì ở đây cũng không hiện trong game.' }),
-      h('p', { class: 'muted', text: 'Binh khí (Ám khí, Cung và tên, Ống Tiêu) đã có sẵn dữ liệu gốc trong resolved-data/client-data/weapon.json: 28 bậc ám khí, 8 bậc cung, 18 loại tên, 28 bậc ống tiêu kèm kỹ năng và nguyên liệu. Chỉ còn thiếu module server (trạng thái trên nhân vật và các gói tin) là làm được.' }),
-      h('p', { class: 'muted', text: 'Chiến hồn thì client có hẳn module m-chien-hon và bộ giao diện riêng, nhưng resolved-data chưa có bảng dữ liệu chiến hồn nào, nên cần bắt dữ liệu từ server gốc trước.' })),
+    (() => {
+      const w = r.weapon || { hidden: { id: 0, max: 28, use: false }, bow: { id: 0, max: 8, use: false }, xiao: { id: 0, max: 28, use: false } };
+      const dt = r.dantian || { level: 0, max: 8 };
+      const jj = r.jingjie || { level: 0, max: 10, weilie: false };
+      const am = r.amulet || { grade: 0, max: 8, legend: false, relics: 0 };
+      const num = (v, max) => h('input', { type: 'number', class: 'small', value: String(v), min: '0', max: String(max) });
+      const hiddenId = num(w.hidden.id, w.hidden.max), hiddenUse = h('input', { type: 'checkbox', checked: w.hidden.use });
+      const bowId = num(w.bow.id, w.bow.max), bowUse = h('input', { type: 'checkbox', checked: w.bow.use });
+      const xiaoId = num(w.xiao.id, w.xiao.max), xiaoUse = h('input', { type: 'checkbox', checked: w.xiao.use });
+      const dtLv = num(dt.level, dt.max), jjLv = num(jj.level, jj.max), weilie = h('input', { type: 'checkbox', checked: jj.weilie });
+      const amGrade = num(am.grade, am.max), amLegend = h('input', { type: 'checkbox', checked: am.legend }), amRelics = num(am.relics, 5);
+      return [
+        h('div', { class: 'card' }, h('h2', { text: 'Binh khí (Ám Khí, Cung, Ống Tiêu)' }),
+          h('div', { class: 'row' }, h('b', { text: 'Ám Khí' }), h('span', { text: `Bậc (0–${w.hidden.max})` }), hiddenId, h('label', {}, hiddenUse, ' Trang bị'),
+            h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('progression', { hiddenId: Number(hiddenId.value), hiddenUse: hiddenUse.checked }) })),
+          h('div', { class: 'row' }, h('b', { text: 'Cung Tiễn' }), h('span', { text: `Bậc (0–${w.bow.max})` }), bowId, h('label', {}, bowUse, ' Trang bị'),
+            h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('progression', { bowId: Number(bowId.value), bowUse: bowUse.checked }) })),
+          h('div', { class: 'row' }, h('b', { text: 'Ống Tiêu' }), h('span', { text: `Bậc (0–${w.xiao.max})` }), xiaoId, h('label', {}, xiaoUse, ' Trang bị'),
+            h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('progression', { xiaoId: Number(xiaoId.value), xiaoUse: xiaoUse.checked }) }))),
+        h('div', { class: 'card' }, h('h2', { text: 'Đan Điền, Cảnh Giới & Hộ Thân Phù' }),
+          h('div', { class: 'row' }, h('b', { text: 'Đan Điền' }), h('span', { text: `Cấp (0–${dt.max})` }), dtLv,
+            h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('progression', { dantianLevel: Number(dtLv.value) }) })),
+          h('div', { class: 'row' }, h('b', { text: 'Cảnh Giới' }), h('span', { text: `Cấp (0–${jj.max})` }), jjLv, h('label', {}, weilie, ' Vị Liệt Tiên Ban'),
+            h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('progression', { jingjieLevel: Number(jjLv.value), weilie: weilie.checked }) })),
+          h('div', { class: 'row' }, h('b', { text: 'Hộ Thân Phù' }), h('span', { text: `Cấp (0–${am.max})` }), amGrade,
+            h('label', {}, amLegend, ' Truyền thuyết'), h('span', { text: 'Xá Lợi (0–5)' }), amRelics,
+            h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('amulet', { grade: Number(amGrade.value), legend: amLegend.checked, relics: Number(amRelics.value) }) }))),
+      ];
+    })(),
     h('div', { class: 'card' }, h('h2', { text: 'Gói VIP' }),
       h('p', { class: 'muted', text: 'Cấp tối đa, toàn bộ kỹ năng phái/Giang Hồ/khác ở cấp tối đa, kinh mạch đầy đủ, bộ trang bị VIP (trang bị đang mặc chuyển vào túi), túi 10 trang, 5 thú cưỡi tối đa kèm trang bị thú, danh hiệu Võ Lâm Chí Tôn, tiền và vật phẩm tiêu hao.' }),
       h('button', { type: 'button', class: 'primary', text: 'Trao gói VIP', onclick: () => act('vip', {}, `Trao gói VIP cho ${r.name}? Thao tác này ghi đè cấp, tiền, kinh mạch và trang bị đang mặc.`) })));

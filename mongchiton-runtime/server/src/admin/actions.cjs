@@ -93,12 +93,12 @@ const upgradeItems = [...new Set([
   // Thú cưỡi (mounts.cjs): practice materials, advance charm, luck stones, pills and feed.
   ...Object.values(growth.rules.materials), growth.rules.advanceCharm, growth.rules.luckyItem,
   growth.rules.spiritCraftItem, 1218, 1224, 9120, 1227, 900020, 900025,
-  // Túi, độ bền, hồi thành (inventory.cjs).
-  1013, 9249, 1018, 1019,
+  // Túi, độ bền, hồi thành, tẩy tủy, rèn trang bị và binh khí.
+  1013, 9249, 1018, 1019, 1017, 1021, 9101, 9104, 9105, 9106, 9108, 9109,
   // Bang hội (guild.cjs): Bang Chủ Lệnh plus the four contribution tokens.
   1209, 2031, 2032, 2033, 2034,
-  // Ấn Lăng Ba (jump-appearance.cjs) and the recovery drugs used by auto-supply.
-  990403, 990404, 900001, 900002, 2014, 2015, 2016,
+  // Ấn Lăng Ba (jump-appearance.cjs), thuốc hồi phục, buff và bảo rương.
+  990403, 990404, 900001, 900002, 2014, 2015, 2016, 1101, 1102, 1103, 1216, 1217, 3001, 3002, 3100, 3200, 3300,
 ])].map(id => itemById.get(id)).filter(Boolean);
 
 class AdminError extends Error {}
@@ -874,8 +874,113 @@ function voice(r, b) {
   return `Chặn thoại: ${v.muted.length} người. Dùng { clearMutes: true } để xóa.`;
 }
 
+const dantianState = require('../gameplay/dantian.cjs');
+const jingjieState = require('../gameplay/jingjie.cjs');
+const weaponState = require('../gameplay/weapon.cjs');
+const prestigeState = require('../gameplay/prestige.cjs');
+
+const STAT_KEYS = [
+  ['hp', 'Sinh lực cộng thêm', -1e8, 1e8],
+  ['mp', 'Nội lực cộng thêm', -1e8, 1e8],
+  ['pp', 'Thể lực cộng thêm', -1e6, 1e6],
+  ['atk', 'Tấn công cộng thêm', -1e7, 1e7],
+  ['def', 'Phòng thủ cộng thêm', -1e7, 1e7],
+  ['crit', 'Bạo kích cộng thêm', -1e6, 1e6],
+  ['dodge', 'Né tránh cộng thêm', -1e6, 1e6],
+  ['moveSpeed', 'Tốc chạy cộng thêm', -100, 1000],
+];
+
+// Direct combat stat bonuses, resource restoration, PK mode, max zhenqi, PVE combo record, and prestige.
+function stats(r, b) {
+  const done = [];
+  if (b.reset === true) {
+    delete r.adminStats;
+    r.attackSpeedBonus = 0;
+    done.push('đặt lại toàn bộ chỉ số cộng thêm về 0');
+  } else {
+    for (const [key, label, min, max] of STAT_KEYS) {
+      if (b[key] === undefined) continue;
+      const v = int(b[key], min, max, label);
+      r.adminStats ||= {};
+      r.adminStats[key] = v;
+      done.push(`${label} → ${v}`);
+    }
+    if (b.attackSpeedBonus !== undefined) {
+      r.attackSpeedBonus = int(b.attackSpeedBonus, 0, 50000, 'Tốc độ đánh cộng thêm');
+      done.push(`tốc độ đánh cộng thêm → ${r.attackSpeedBonus}`);
+    }
+  }
+  if (b.zhenqiMax !== undefined) {
+    r.zhenqi ||= { now: 0, max: 1000000 };
+    r.zhenqi.max = int(b.zhenqiMax, 1000, 1e9, 'Chân khí tối đa');
+    r.zhenqi.now = Math.min(r.zhenqi.now, r.zhenqi.max);
+    done.push(`chân khí tối đa → ${r.zhenqi.max}`);
+  }
+  if (b.pkMode !== undefined) {
+    r.pkMode = int(b.pkMode, 0, 4, 'Chế độ PK');
+    done.push(`chế độ PK → ${r.pkMode}`);
+  }
+  if (b.pveBestCombo !== undefined) {
+    r.pveBestCombo = int(b.pveBestCombo, 0, 1e7, 'Kỷ lục liên trảm');
+    done.push(`kỷ lục liên trảm → ${r.pveBestCombo}`);
+  }
+  if (b.siege !== undefined || b.arena !== undefined) {
+    const p = (r.prestige ||= { siege: 0, arena: 0, week: prestigeState.weekKey(Date.now()) });
+    if (b.siege !== undefined) { p.siege = int(b.siege, 0, MONEY_MAX, 'Danh vọng Thành Chiến'); done.push(`danh vọng Thành Chiến → ${p.siege}`); }
+    if (b.arena !== undefined) { p.arena = int(b.arena, 0, MONEY_MAX, 'Danh vọng Luận Kiếm'); done.push(`danh vọng Luận Kiếm → ${p.arena}`); }
+  }
+  if (b.restore === true) {
+    r.combat ||= { cooldowns: {}, castUntil: 0 };
+    delete r.combat.hp;
+    delete r.combat.mp;
+    delete r.combat.pp;
+    done.push('đã hồi đầy HP/MP/PP');
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi chỉ số nào.');
+  return 'Đã cập nhật: ' + done.join(', ') + '.';
+}
+
+// Đan Điền, Cảnh Giới (Vị Liệt Tiên Ban), và Binh Khí (Ám Khí / Cung / Ống Tiêu).
+function progression(r, b) {
+  const done = [];
+  if (b.dantianLevel !== undefined) {
+    const d = dantianState.init(r);
+    d.level = int(b.dantianLevel, 0, 8, 'Cấp Đan Điền');
+    done.push(`Đan Điền → cấp ${d.level}`);
+  }
+  if (b.jingjieLevel !== undefined || b.weilie !== undefined) {
+    const j = jingjieState.init(r);
+    if (b.jingjieLevel !== undefined) { j.level = int(b.jingjieLevel, 0, 10, 'Cấp Cảnh Giới'); done.push(`Cảnh Giới → cấp ${j.level}`); }
+    if (b.weilie !== undefined) { j.weilie = b.weilie === true; done.push(`Vị Liệt Tiên Ban → ${j.weilie ? 'bật' : 'tắt'}`); }
+  }
+  if (b.hiddenId !== undefined || b.hiddenUse !== undefined || b.bowId !== undefined || b.bowUse !== undefined || b.xiaoId !== undefined || b.xiaoUse !== undefined) {
+    const w = weaponState.init(r);
+    if (b.hiddenId !== undefined) { w.hidden.id = int(b.hiddenId, 0, 28, 'Bậc Ám Khí'); done.push(`Ám Khí → bậc ${w.hidden.id}`); }
+    if (b.hiddenUse !== undefined) { w.hidden.use = b.hiddenUse === true && w.hidden.id > 0; done.push(`trang bị Ám Khí → ${w.hidden.use ? 'bật' : 'tắt'}`); }
+    if (b.bowId !== undefined) { w.bow.id = int(b.bowId, 0, 8, 'Bậc Cung'); done.push(`Cung → bậc ${w.bow.id}`); }
+    if (b.bowUse !== undefined) { w.bow.use = b.bowUse === true && w.bow.id > 0; done.push(`trang bị Cung → ${w.bow.use ? 'bật' : 'tắt'}`); }
+    if (b.xiaoId !== undefined) { w.xiao.id = int(b.xiaoId, 0, 28, 'Bậc Ống Tiêu'); done.push(`Ống Tiêu → bậc ${w.xiao.id}`); }
+    if (b.xiaoUse !== undefined) { w.xiao.use = b.xiaoUse === true && w.xiao.id > 0; done.push(`trang bị Ống Tiêu → ${w.xiao.use ? 'bật' : 'tắt'}`); }
+  }
+  if (!done.length) throw new AdminError('Không có thay đổi nào.');
+  return 'Đã cập nhật: ' + done.join(', ') + '.';
+}
+
+function dantianSummary(r) { const d = dantianState.init(r); return { level: d.level || 0, max: 8 }; }
+function jingjieSummary(r) { const j = jingjieState.init(r); return { level: j.level || 0, max: 10, weilie: j.weilie === true }; }
+function weaponSummary(r) {
+  const w = weaponState.init(r);
+  return {
+    hidden: { id: w.hidden.id || 0, max: 28, use: w.hidden.use === true },
+    bow: { id: w.bow.id || 0, max: 8, use: w.bow.use === true },
+    xiao: { id: w.xiao.id || 0, max: 28, use: w.xiao.use === true },
+  };
+}
+
 const ACTIONS = {
   basic: { run: basic, live: true },
+  stats: { run: stats, live: true },
+  progression: { run: progression, live: true },
   biguan: { run: biguan, live: true },
   voice: { run: voice, live: true },
   sect: { run: sect, live: true },
@@ -918,5 +1023,6 @@ const ACTIONS = {
 
 module.exports = {
   ACTIONS, AdminError, int, MONEY_MAX, MAX_COUNT, TRAINING_STANCES, upgradeItems, kungfuSummary, amuletSummary,
+  dantianSummary, jingjieSummary, weaponSummary,
   POINT_NAMES, HEAD_MIN, HEAD_MAX, GUILD_RANKS, taskDefinitions, gearSets,
 };
