@@ -9,8 +9,8 @@
     "5006": { "name": "Ám Khí Xuất Huyết", "desc": "Chảy máu liên tục mỗi giây", "icon": 5006, "duration": 5000, "status": 0, "tickMs": 1000, "perSecond": 0.015 }
   },
   "bow": {
-    "triggerChance": 0.15,
-    "cooldownMs": 3000,
+    "triggerChance": 1.0,
+    "cooldownMs": 0,
     "tierMultiplier": {
       "normal": 1.15,
       "silver": 1.35,
@@ -23,6 +23,14 @@
       "4": 57004,
       "5": 57005,
       "6": 57006
+    },
+    "skills": {
+      "57001": { "name": "Liên Châu Tiễn", "hits": 3, "hitScale": 0.45, "maxTargets": 1 },
+      "57002": { "name": "Xuyên Thích Tiễn", "maxTargets": 3, "radius": 5, "ignoreDef": true, "debuffMs": 4000 },
+      "57003": { "name": "Dụ Đạo Tiễn", "maxTargets": 1, "unavoidable": true, "damageScale": 1.2 },
+      "57004": { "name": "Âm Phong Tiễn", "maxTargets": 1, "confuseMs": 2000 },
+      "57005": { "name": "Liệt Hỏa Tiễn", "maxTargets": 5, "radius": 3, "burnMs": 4000, "burnPerSecond": 0.02 },
+      "57006": { "name": "Trầm Thụy Tiễn", "maxTargets": 1, "sleepMs": 10000, "pvpSleepMs": 60000 }
     }
   }
 }
