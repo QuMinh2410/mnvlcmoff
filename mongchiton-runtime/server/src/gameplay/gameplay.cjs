@@ -937,6 +937,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       const mix=gl18.mix(r,skill),drains=skill===52001||mix.includes(52001);
       const procDef=mix.includes(53010)?{...def,party:r.party,showOrder:2}:def;
       for(const d of victims){
+      if (d.entity && effects.has(d.entity, 57006)) {
+        // Trầm Thụy Tiễn: waking a sleeping target cancels sleep without dealing wake-up damage.
+        effects.remove(d.entity, 57006);
+        continue;
+      }
       const utility = runtime.direct(r,d.entity,skill);
       if(utility && ![53019,53021,53023,53025].includes(skill))continue;
       let damage = Math.floor((stats(r).atk + skillLevel(r,skill) * 10)*runtime.beforeHit(r,d.entity,def)*runtime.mix(r,d.entity,mix));
@@ -982,58 +987,120 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       }
       // Binh Khí procs: Ám Khí (S792 + debuffs 5001-5006) & Cung Tiễn (S793 + Động Tiêu counter 7001-7007).
       const aliveVictims = victims.filter(v => (v.player ? currentHp(v.player.role) > 0 : v.hp > 0));
-      if (aliveVictims.length && r.weapon) {
+      if (victims.length && r.weapon) {
         const wRules = require("../../data/weapon-combat-rules.json");
         const wTable = require("../../../resolved-data/client-data/weapon.json");
-        const hProc = weapon.fire(ws, stats(r).atk, aliveVictims.map(v => v.id));
-        if (hProc) {
-          for (const tid of hProc.targets) {
-            const v = aliveVictims.find(x => x.id === tid);
-            if (!v) continue;
-            if (v.player) pvp.hit(ws, v.player, hProc.damage, hProc.level);
-            else {
-              const dmg = Math.min(v.hp, hProc.damage);
-              v.hp = Math.max(0, v.hp - dmg);
-              broadcast(v, 109, w => w.u32(r.id).u32(v.id).i32(v.hp).i32(dmg).u8(0).i32(hProc.level));
-              broadcast(v, 110, w => w.u32(v.id).i32(v.hp).i32(v.maxHp));
-              if (v.hp === 0) killed(v, r.id);
-            }
-            const targetAlive = v.player ? currentHp(v.player.role) > 0 : v.hp > 0;
-            if (targetAlive && Array.isArray(hProc.buffs)) {
-              for (const bid of hProc.buffs) {
-                const db = wRules.hiddenDebuffs[bid];
-                if (db && v.entity) effects.apply(v.entity, { id: bid, ...db, sourceId: r.id });
+        if (aliveVictims.length) {
+          const hProc = weapon.fire(ws, stats(r).atk, aliveVictims.map(v => v.id));
+          if (hProc) {
+            for (const tid of hProc.targets) {
+              const v = aliveVictims.find(x => x.id === tid);
+              if (!v) continue;
+              if (v.player) pvp.hit(ws, v.player, hProc.damage, hProc.level);
+              else {
+                const dmg = Math.min(v.hp, hProc.damage);
+                v.hp = Math.max(0, v.hp - dmg);
+                broadcast(v, 109, w => w.u32(r.id).u32(v.id).i32(v.hp).i32(dmg).u8(0).i32(hProc.level));
+                broadcast(v, 110, w => w.u32(v.id).i32(v.hp).i32(v.maxHp));
+                if (v.hp === 0) killed(v, r.id);
+              }
+              const targetAlive = v.player ? currentHp(v.player.role) > 0 : v.hp > 0;
+              if (targetAlive && Array.isArray(hProc.buffs)) {
+                for (const bid of hProc.buffs) {
+                  const db = wRules.hiddenDebuffs[bid];
+                  if (db && v.entity) effects.apply(v.entity, { id: bid, ...db, sourceId: r.id });
+                }
               }
             }
           }
         }
         const bow = r.weapon.bow;
         if (bow?.use && bow.id > 0 && now >= (bow.nextFireAt || 0) && Math.random() < wRules.bow.triggerChance) {
-          const quiver = (bow.slots || []).find(s => s && s.id >= 31101 && s.id <= 31306 && s.count > 0);
+          const quiver = (bow.slots || []).find(s => s && (s.item || s.id) >= 31101 && (s.item || s.id) <= 31306 && s.count > 0);
           if (quiver) {
-            const offset = quiver.id % 100;
+            const arrowId = quiver.item || quiver.id;
+            const offset = arrowId % 100;
             const bowSkill = wRules.bow.skillByArrowOffset[offset] || 57001;
-            const tier = quiver.id >= 31300 ? "gold" : quiver.id >= 31200 ? "silver" : "normal";
-            const targetV = aliveVictims[0];
+            const bSpec = wRules.bow.skills?.[bowSkill] || {};
+            const bowSkillDef = wTable.bowSkills?.find(s => s.id === bowSkill);
+            const tier = arrowId >= 31300 ? "gold" : arrowId >= 31200 ? "silver" : "normal";
+            const targetV = aliveVictims[0] || victims[0];
             let countered = false;
-            if (targetV.player?.role?.weapon?.xiao?.use && targetV.player.role.weapon.xiao.id > 0) {
-              const xRow = wTable.dongxiao?.find(x => x.id === targetV.player.role.weapon.xiao.id);
-              if (xRow && Array.isArray(xRow.counters) && xRow.counters.includes(bowSkill) && Math.random() * 100 < (xRow.percentCounter || 0)) {
+            if (targetV.player) {
+              if (targetV.player.role?.weapon?.xiao?.use && targetV.player.role.weapon.xiao.id > 0) {
+                const xRow = wTable.dongxiao?.find(x => x.id === targetV.player.role.weapon.xiao.id);
+                if (xRow && Array.isArray(xRow.counters) && xRow.counters.includes(bowSkill) && Math.random() * 100 < (xRow.percentCounter || 0)) {
+                  countered = true;
+                }
+              }
+              if (!countered && (targetV.player.role?.weapon?.bow?.books || []).includes(57007) && Math.random() < 0.18) {
                 countered = true;
               }
             }
-            bow.nextFireAt = now + wRules.bow.cooldownMs;
+            if (wRules.bow.cooldownMs > 0) bow.nextFireAt = now + wRules.bow.cooldownMs;
             quiver.count--;
-            if (quiver.count <= 0) { quiver.id = 0; quiver.count = 0; }
+            if (quiver.count <= 0) { quiver.item = 0; quiver.count = 0; }
+            weapon.state(ws);
             if (!countered && weapon.bowFire(ws, { kind: 3, skill: bowSkill, target: targetV.id })) {
-              const bDmg = Math.max(1, Math.floor(stats(r).atk * (wRules.bow.tierMultiplier[tier] || 1.15)));
-              if (targetV.player) pvp.hit(ws, targetV.player, bDmg, bowSkill);
-              else {
-                const dmg = Math.min(targetV.hp, bDmg);
-                targetV.hp = Math.max(0, targetV.hp - dmg);
-                broadcast(targetV, 109, w => w.u32(r.id).u32(targetV.id).i32(targetV.hp).i32(dmg).u8(0).i32(bowSkill));
-                broadcast(targetV, 110, w => w.u32(targetV.id).i32(targetV.hp).i32(targetV.maxHp));
-                if (targetV.hp === 0) killed(targetV, r.id);
+              const baseBowDmg = Math.max(1, Math.floor(stats(r).atk * (wRules.bow.tierMultiplier[tier] || 1.15) * (bSpec.damageScale || 1)));
+              const applyBowHit = (v, dmg) => {
+                if (v.player) {
+                  if (currentHp(v.player.role) <= 0) return false;
+                  pvp.hit(ws, v.player, dmg, bowSkill);
+                  return currentHp(v.player.role) > 0;
+                }
+                if (v.hp <= 0 || v.respawning) return false;
+                const hit = Math.min(v.hp, dmg);
+                v.hp = Math.max(0, v.hp - hit);
+                broadcast(v, 109, w => w.u32(r.id).u32(v.id).i32(v.hp).i32(hit).u8(0).i32(bowSkill));
+                broadcast(v, 110, w => w.u32(v.id).i32(v.hp).i32(v.maxHp));
+                if (v.hp === 0) killed(v, r.id);
+                return v.hp > 0;
+              };
+              const nearbyPool = (radius, maxT) => {
+                const all = [...(dummies.get(where(ws))?.values() || []), ...pvp.candidates(ws)]
+                  .filter(v => (v.player ? currentHp(v.player.role) > 0 : (v.hp > 0 && !v.respawning)) && v.id !== r.id && v.id !== targetV.id && Math.max(Math.abs(v.x - targetV.x), Math.abs(v.y - targetV.y)) <= radius)
+                  .sort((a, b) => Math.hypot(a.x - targetV.x, a.y - targetV.y) - Math.hypot(b.x - targetV.x, b.y - targetV.y));
+                return [targetV, ...all].slice(0, maxT);
+              };
+              if (bowSkill === 57001) {
+                // Liên Châu Tiễn: multi-arrow burst on primary target.
+                const perHit = Math.max(1, Math.floor(baseBowDmg * (bSpec.hitScale || 0.45)));
+                for (let h = 0; h < (bSpec.hits || 3); h++) {
+                  if (!applyBowHit(targetV, perHit)) break;
+                }
+              } else if (bowSkill === 57002) {
+                // Xuyên Thích Tiễn: pierces up to 3 targets + armor break debuff.
+                for (const v of nearbyPool(bSpec.radius || 5, bSpec.maxTargets || 3)) {
+                  const stillAlive = applyBowHit(v, baseBowDmg);
+                  if (stillAlive && v.entity) {
+                    effects.apply(v.entity, { id: 57002, icon: bowSkillDef?.icon || 4595, name: bowSkillDef?.name || "Xuyên Thích Tiễn", desc: "Không thể phòng thủ", duration: bSpec.debuffMs || 4000, status: 0, sourceId: r.id });
+                  }
+                }
+              } else if (bowSkill === 57004) {
+                // Âm Phong Tiễn: damage + 2s control loss.
+                const stillAlive = applyBowHit(targetV, baseBowDmg);
+                if (stillAlive && targetV.entity) {
+                  effects.apply(targetV.entity, { id: 57004, icon: bowSkillDef?.icon || 4598, name: bowSkillDef?.name || "Âm Phong Tiễn", desc: "Không thể khống chế phương hướng", duration: bSpec.confuseMs || 2000, status: 1, sourceId: r.id });
+                }
+              } else if (bowSkill === 57005) {
+                // Liệt Hỏa Tiễn: AoE flame damage + burn DoT.
+                for (const v of nearbyPool(bSpec.radius || 3, bSpec.maxTargets || 5)) {
+                  const stillAlive = applyBowHit(v, baseBowDmg);
+                  if (stillAlive && v.entity) {
+                    effects.apply(v.entity, { id: 57005, icon: bowSkillDef?.icon || 4594, name: bowSkillDef?.name || "Liệt Hỏa Tiễn", desc: "Thiêu đốt sinh lực mỗi giây", duration: bSpec.burnMs || 4000, status: 0, tickMs: 1000, perSecond: bSpec.burnPerSecond || 0.02, sourceId: r.id });
+                  }
+                }
+              } else if (bowSkill === 57006) {
+                // Trầm Thụy Tiễn: damage + sleep (wakes without damage on next hit).
+                const stillAlive = applyBowHit(targetV, baseBowDmg);
+                if (stillAlive && targetV.entity) {
+                  const dur = targetV.player ? (bSpec.pvpSleepMs || 60000) : (bSpec.sleepMs || 10000);
+                  effects.apply(targetV.entity, { id: 57006, icon: bowSkillDef?.icon || 4593, name: bowSkillDef?.name || "Trầm Thụy Tiễn", desc: "Đang ngủ say, bị đánh sẽ tỉnh", duration: dur, status: 1, sourceId: r.id });
+                }
+              } else {
+                // 57003 Dụ Đạo Tiễn (tất trúng) & default.
+                applyBowHit(targetV, baseBowDmg);
               }
             }
           }
