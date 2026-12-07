@@ -17,4 +17,6 @@ module.exports = {
   adminRemote: process.env.ADMIN_REMOTE === '1',
   // No token at all, for run.sh / run.bat on a developer machine. Ignored with ADMIN_REMOTE=1.
   adminLocal: process.env.ADMIN_LOCAL === '1',
+  // Player Bot AI: on by default for normal server runs, off during isolated STATE_FILE tests unless PLAYER_BOTS=1.
+  playerBots: process.env.PLAYER_BOTS !== undefined ? process.env.PLAYER_BOTS === '1' : !process.env.STATE_FILE,
 };

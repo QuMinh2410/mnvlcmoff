@@ -1,7 +1,7 @@
 // Server owns movement; S105 drives the original walk animation on each client.
 const directions=[[-1,0],[0,-1],[1,0],[0,1],[-1,-1],[1,-1],[1,1],[-1,1]];
 const distance=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
-module.exports=({world,collision,effects,send,alive,hurt,random=Math.random})=>{
+module.exports=({world,collision,effects,send,alive,hurt,onBossAI=null,random=Math.random})=>{
  const last=new Map();
  function step(d,goal){
   const options=directions.map(([dx,dy])=>({x:d.x+dx,y:d.y+dy})).filter(p=>collision.canStep(d.entity.scene,d.x,d.y,p.x,p.y));
@@ -30,11 +30,13 @@ module.exports=({world,collision,effects,send,alive,hurt,random=Math.random})=>{
    if(target&&(distance(target,home)>12||distance(target,d)>12))target=null;
    if(!target){ai.target=0;if(distance(d,home)>5){step(d,home);continue;}}
    if(target){
+    if(onBossAI && onBossAI(d, players, now)) continue;
     if(distance(d,target)>1){step(d,target);continue;}
     if(!collision.canStep(d.entity.scene,d.x,d.y,target.x,target.y)||now<ai.attack)continue;
-    ai.attack=now+(effects.has(d.entity,53019)?2080:1600);
+    const enraged = d.bossState?.enraged;
+    ai.attack=now+Math.floor((effects.has(d.entity,53019)?2080:1600)*(enraged?0.75:1));
     for(const ws of world.observers(d.entity))send(ws,214,w=>w.u32(d.id).i32(50000).u8(1).u32(target.id).u16(200));
-    hurt(target.peer,d);continue;
+    hurt(target.peer,d,enraged?1.35:1);continue;
    }
    if(!ai.goal||distance(d,ai.goal)===0){
     ai.goal={x:home.x+Math.floor(random()*9)-4,y:home.y+Math.floor(random()*9)-4};

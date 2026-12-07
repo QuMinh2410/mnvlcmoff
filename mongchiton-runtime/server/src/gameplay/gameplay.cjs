@@ -101,31 +101,37 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     self(ws); resources(ws); save();
     return true;
   }
-  const monsterAI=require('./monster-ai.cjs')({world,collision,effects,send,
-    alive:ws=>currentHp(ws.role)>0,
-    hurt:(ws,d)=>{
-      if(jump.flying(ws))return;
-      if((ws.role.combat?.guardInvulnUntil||0)>Date.now())return;
-      let damage=Math.max(1,Math.floor(12+(d.level||1)*3-stats(ws.role).def*.2));
-      if(effects.has(d.entity,5004))damage=Math.max(1,Math.floor(damage*0.85));
-      if(tryRedirect(ws,d.id,damage))return;
-      const hp=Math.max(0,currentHp(ws.role)-damage);
-      if(hp===0 && trySpouseGuard(ws))return;
-      ws.role.combat.hp=hp;ws.role.combat.inCombatUntil=Date.now()+10000;
-      for(const peer of world.observers(ws.entity)){
-        send(peer,109,w=>w.u32(d.id).u32(ws.role.id).i32(hp).i32(damage).u8(0).i32(50000));
-        send(peer,110,w=>w.u32(ws.role.id).i32(hp).i32(stats(ws.role).hp));
-        if(hp===0)send(peer,111,w=>w.u32(ws.role.id).u32(d.id));
-      }
-      if(hp===0){auto.stop(ws);meditation.stop(ws);death.died(ws,{id:d.id,name:d.name});}
-      self(ws);resources(ws);save();
-    },
+  const botHooks = { onBotHurt: null, onBossSpawn: null, onBossKilled: null };
+  let worldBoss = null;
+  function monsterHurt(ws, d, mult = 1) {
+    if (jump.flying(ws)) return;
+    if ((ws.role.combat?.guardInvulnUntil || 0) > Date.now()) return;
+    let damage = Math.max(1, Math.floor((12 + (d.level || 1) * 3 - stats(ws.role).def * 0.2) * mult));
+    if (effects.has(d.entity, 5004)) damage = Math.max(1, Math.floor(damage * 0.85));
+    if (tryRedirect(ws, d.id, damage)) return;
+    const hp = Math.max(0, currentHp(ws.role) - damage);
+    if (hp === 0 && !ws.isBot && trySpouseGuard(ws)) return;
+    ws.role.combat.hp = hp;
+    ws.role.combat.inCombatUntil = Date.now() + 10000;
+    for (const peer of world.observers(ws.entity)) {
+      send(peer, 109, w => w.u32(d.id).u32(ws.role.id).i32(hp).i32(damage).u8(0).i32(50000));
+      send(peer, 110, w => w.u32(ws.role.id).i32(hp).i32(stats(ws.role).hp));
+      if (hp === 0) send(peer, 111, w => w.u32(ws.role.id).u32(d.id));
+    }
+    if (hp === 0) { auto.stop(ws); meditation.stop(ws); if (!ws.isBot) death.died(ws, { id: d.id, name: d.name }); }
+    if (!ws.isBot) { self(ws); resources(ws); save(); }
+  }
+  const monsterAI = require('./monster-ai.cjs')({
+    world, collision, effects, send,
+    alive: ws => currentHp(ws.role) > 0,
+    hurt: monsterHurt,
+    onBossAI: (d, players, ts) => worldBoss?.tickBossAI(d, players, ts),
   });
   function killed(d,killer) {
     if(d.respawning)return;d.respawning=true;effects.clear(d.entity);
     broadcast(d,111,w=>w.u32(d.id).u32(killer));
     if (d.exp) {
-      const ws = [...clients].find(peer => peer.ready && peer.role?.id === killer && peer.role.scene === d.entity.scene);
+      const ws = [...clients].find(peer => peer.ready && !peer.isBot && peer.role?.id === killer && peer.role.scene === d.entity.scene);
       if (ws) {
         combo.kill(ws,d.id);
         tasks.event(ws,1,d.cfgId||d.id,d.entity.scene);
@@ -145,6 +151,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       }
     }
     activity.killed(d,killer);
+    if(worldBoss?.onKilled(d,killer)?.handled)return;
     if(d.arenaBot){arena.botDown(d,killer);return;}
     if(d.dungeon!==undefined){instances.killed(d);return;}
     const timer=setTimeout(()=>{
@@ -320,6 +327,17 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     reward:(r,exp,copper)=>reward(r,exp,copper),
     drop:key=>{for(const d of dummies.get(key)?.values()||[]){effects.clear(d.entity);world.remove(d.entity);}dummies.delete(key);monsterAI.forget(key);}});
   const activity = require("./activity.cjs")({send,clients,collision,actors:key=>dummies.get(key)});
+  worldBoss = require("./world-boss.cjs")({
+    send, clients, world, effects, activity, dummies,
+    ensureScene: sceneId => dummy({ role: { scene: sceneId } }),
+    grant: (r, id, n) => inventory.grant(r, id, n),
+    reward, stats,
+    refresh: ws => { sheet(ws); self(ws); resources(ws); inventory.snapshot(ws); meridian.qi(ws); },
+    hurt: monsterHurt,
+    save,
+    onSpawn: (row, actor) => botHooks.onBossSpawn?.(row, actor),
+    onKilledNotify: (row, killer, ranked) => botHooks.onBossKilled?.(row, killer, ranked),
+  });
   // Hiệu ứng bay (newer build 29ee050459b0, fresh pair C 0xc9e / S 0xc9f). Dormant for the mirrored
   // build 7c1bebf98598, which has no such panel. See docs/BUILD-29ee050459b0.md.
   const flying = require("./flying-effects.cjs")({send,save});
@@ -949,6 +967,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         if((d.player.role.combat?.guardInvulnUntil||0)>Date.now())continue;
         if(tryRedirect(d.player,r.id,damage))continue;
         const removed=pvp.hit(ws,d.player,damage,skill);
+        if(removed && d.player.isBot) botHooks.onBotHurt?.(d.player.role.id, r.id);
         if(drains){r.combat.hp=Math.min(stats(r).hp,currentHp(r)+drainAmount(r,d.player.role,removed));self(ws);}
         if(currentHp(d.player.role)>0&&removed){if(runtime.onHit(r,d.entity,def))pvp.hit(ws,d.player,damage,skill);
           const proc=acupoint({caster:r,target:d.entity,skill:procDef,definitions:byId});
@@ -958,6 +977,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       monsterAI.engage(d,ws);
       const removedHp = Math.min(d.hp, damage);
       d.hp = Math.max(0, d.hp - damage);
+      if (removedHp > 0) worldBoss.recordDamage(d, r.id, r.name, removedHp, !!ws.isBot);
       if (drains) {
         r.combat.hp = Math.min(
           stats(r).hp,
@@ -971,7 +991,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       broadcast(d, 110, (w) => w.u32(d.id).i32(d.hp).i32(d.maxHp));
       if (d.hp > 0) {
         const double=runtime.onHit(r,d.entity,def);
-        if(double){const extra=Math.min(d.hp,damage);d.hp-=extra;broadcast(d,109,w=>w.u32(r.id).u32(d.id).i32(d.hp).i32(extra).u8(0).i32(skill));broadcast(d,110,w=>w.u32(d.id).i32(d.hp).i32(d.maxHp));}
+        if(double){const extra=Math.min(d.hp,damage);d.hp-=extra;if(extra>0)worldBoss.recordDamage(d,r.id,r.name,extra,!!ws.isBot);broadcast(d,109,w=>w.u32(r.id).u32(d.id).i32(d.hp).i32(extra).u8(0).i32(skill));broadcast(d,110,w=>w.u32(d.id).i32(d.hp).i32(d.maxHp));}
         const proc = acupoint({
           caster: r,
           target: d.entity,
@@ -1000,6 +1020,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
               else {
                 const dmg = Math.min(v.hp, hProc.damage);
                 v.hp = Math.max(0, v.hp - dmg);
+                if (dmg > 0) worldBoss.recordDamage(v, r.id, r.name, dmg, !!ws.isBot);
                 broadcast(v, 109, w => w.u32(r.id).u32(v.id).i32(v.hp).i32(dmg).u8(0).i32(hProc.level));
                 broadcast(v, 110, w => w.u32(v.id).i32(v.hp).i32(v.maxHp));
                 if (v.hp === 0) killed(v, r.id);
@@ -1196,5 +1217,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     welfare,
     achievements,
     questSpawns,
+    worldBoss,
+    killMonster: killed,
+    engageMonster: (d, ws) => monsterAI.engage(d, ws),
+    actorsInScene: (sceneId) => dummies.get(sceneId),
+    setBotHooks: (hooks) => Object.assign(botHooks, hooks),
   };
 };

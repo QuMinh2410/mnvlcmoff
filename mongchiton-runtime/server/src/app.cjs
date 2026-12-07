@@ -399,6 +399,8 @@ const admin = require("./admin/http.cjs")({
   kick: ws => ws.close(4000, "Admin update"),
   transfer: transferScene, landing: landingPoint, accounts: () => accounts,
   createRole, removeRole,
+  worldBoss: gameplay.worldBoss,
+  playerBots: () => playerBots,
 });
 if (config.adminToken && !admin.enabled) console.warn("ADMIN_TOKEN ngắn hơn 16 ký tự: trang quản trị bị tắt");
 if (config.adminLocal && config.adminRemote) console.warn("ADMIN_LOCAL=1 bị bỏ qua khi có ADMIN_REMOTE=1: trang quản trị cần ADMIN_TOKEN");
@@ -419,15 +421,30 @@ function writeEntity(w, r) {
     .u8(hp <= 0 ? 1 : 0); // dead flag: a fallen player enters AOI as a corpse
   appearance.write(w,r).u16(0);
 }
-const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},25);
+const playerBots = require("./gameplay/player-bots.cjs")({
+  send, clients, world, collision, scenes, gameplay, writeEntity,
+  landing: landingPoint, worldBoss: gameplay.worldBoss,
+});
+gameplay.setBotHooks({
+  onBotHurt: (botId, attackerId) => playerBots.onBotHurt(botId, attackerId),
+  onBossSpawn: (row) => playerBots.onBossSpawn(row),
+  onBossKilled: (row, killer) => playerBots.onBossKilled(row, killer),
+});
+if (config.playerBots) playerBots.start();
+const worldBossTimer = setInterval(() => {
+  try { gameplay.worldBoss.tick(); } catch (e) { console.error("world boss tick", e.message); }
+  try { playerBots.tick(); } catch (e) { console.error("player bots tick", e.message); }
+}, 500);
+worldBossTimer.unref();
+const autoTimer=setInterval(()=>{for(const ws of clients){if(ws.isBot)continue;try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},25);
 autoTimer.unref();
 // Monster speech bubbles (S825 MonsterSay) for what each player can see; rate and caps in the module.
 const mobSpeech = require("./gameplay/mob-speech.cjs")({ send, world, table: mobtalk.table });
-const mobSpeechTimer = setInterval(() => { for (const ws of clients) { try { mobSpeech.tick(ws); } catch (e) { console.error("mob speech", e.message); } } }, 500);
+const mobSpeechTimer = setInterval(() => { for (const ws of clients) { if (ws.isBot) continue; try { mobSpeech.tick(ws); } catch (e) { console.error("mob speech", e.message); } } }, 500);
 mobSpeechTimer.unref();
 const pingTimer = setInterval(() => {
   for (const peer of clients)
-    if (peer.role) send(peer, 10002, (w) => w.f64(Date.now()).u16(0));
+    if (peer.role && !peer.isBot) send(peer, 10002, (w) => w.f64(Date.now()).u16(0));
 }, 5000);
 pingTimer.unref();
 const wss = new WebSocketServer({ server, path: "/ws", maxPayload: 65536 });
@@ -586,12 +603,15 @@ wss.on("connection", (ws) => {
         if (id === 4) {
           let channel = b[p++],
             text = str().slice(0, 300);
-          for (const peer of clients)
-            // Same world key, so a private dungeon copy does not hear the shared scene or other copies.
-            if (peer.role?.scene === r.scene && (peer.entity?.place ?? peer.role.scene) === (ws.entity?.place ?? r.scene))
+          for (const peer of clients) {
+            if (peer.isBot || !peer.role) continue;
+            // Channel 1 (Thế Giới) broadcasts to all online players; other channels stay in the same scene/copy.
+            if (channel === 1 || (peer.role.scene === r.scene && (peer.entity?.place ?? peer.role.scene) === (ws.entity?.place ?? r.scene)))
               send(peer, 108, (w) =>
                 w.u8(channel).u32(r.id).str(r.name).str(text),
               );
+          }
+          playerBots.onPlayerChat(ws, channel, text);
           continue;
         }
         if (id === 3) {
@@ -697,6 +717,7 @@ async function bootstrap() {
 bootstrap().catch(async () => {
   console.error("Khởi động thất bại: kiểm tra kết nối lưu trữ và các migration");
   clearInterval(pingTimer);
+  clearInterval(worldBossTimer); playerBots.stop();
   clearInterval(autoTimer); clearInterval(mobSpeechTimer); clearInterval(checkpoint.timer);
   await sqlStore?.close(); await sessions.close?.(); process.exitCode = 1;
 });
@@ -705,6 +726,8 @@ function shutdown() {
   if (draining) return;
   draining = true;
   clearInterval(pingTimer);
+  clearInterval(worldBossTimer);
+  playerBots.stop();
   clearInterval(autoTimer);
   clearInterval(mobSpeechTimer);
   gameplay.effects.close();

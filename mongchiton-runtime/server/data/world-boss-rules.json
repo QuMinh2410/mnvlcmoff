@@ -1,0 +1,60 @@
+{
+  "source": "LOCAL — World Boss lifecycle, enrage/AOE AI, and damage-ranking reward rules for the local server (boss roster/lairs/schedules come from resolved-data/world.json & volamcm/).",
+  "respawnSeconds": 1800,
+  "enrageHpPct": 30,
+  "enrageDamageMult": 1.35,
+  "enrageCooldownMult": 0.75,
+  "aoeSkill": {
+    "cooldownMs": 8000,
+    "range": 5,
+    "damageMult": 1.25,
+    "skillId": 50000,
+    "debuffId": 5002,
+    "debuffMs": 3000
+  },
+  "announceChannel": 1,
+  "rewards": {
+    "top1": {
+      "exp": 50000,
+      "copper": 200000,
+      "zhenqi": 2000,
+      "items": [
+        { "id": 9298, "count": 5 },
+        { "id": 9105, "count": 20 },
+        { "id": 9104, "count": 5 }
+      ]
+    },
+    "top2_3": {
+      "exp": 30000,
+      "copper": 120000,
+      "zhenqi": 1200,
+      "items": [
+        { "id": 9298, "count": 3 },
+        { "id": 9105, "count": 12 }
+      ]
+    },
+    "top4_10": {
+      "exp": 15000,
+      "copper": 60000,
+      "zhenqi": 600,
+      "items": [
+        { "id": 9298, "count": 1 },
+        { "id": 9105, "count": 6 }
+      ]
+    },
+    "participant": {
+      "exp": 8000,
+      "copper": 30000,
+      "zhenqi": 300,
+      "items": [
+        { "id": 9105, "count": 3 }
+      ]
+    },
+    "lastHitBonus": {
+      "copper": 100000,
+      "items": [
+        { "id": 9298, "count": 2 }
+      ]
+    }
+  }
+}
