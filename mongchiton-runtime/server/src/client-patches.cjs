@@ -52,6 +52,20 @@ const PATCHES = Object.freeze([
     find: "'text':()=>b(0x2c83)",
     replace: "'text':()=>\"Đan điền: mở khi đạt cấp 65;\\nnâng cấp tầng để tăng thuộc tính.\"",
   },
+  {
+    id: 'combat-cast-sync',
+    file: BUILD + 'main.js',
+    // Record server-provided S214 hitMs on the cast entry so high attack speeds do not lag VFX behind damage.
+    find: "al9=Math[b(0x1eb0)](al9,al2+alc));}akC[b(0x1f35)](b(0x9ac),{'attackerId':al4,'targetId':al7['n']===0x1?al7[b(0x250e)][0x0]:0x0,'skill':al5,'landAt':al9}),this[b(0x218d)](al7,al2);}",
+    replace: "al9=Math[b(0x1eb0)](al9,al2+alc));}al7._hitMs=al9-al2;akC[b(0x1f35)](b(0x9ac),{'attackerId':al4,'targetId':al7['n']===0x1?al7[b(0x250e)][0x0]:0x0,'skill':al5,'landAt':al9}),this[b(0x218d)](al7,al2);}",
+  },
+  {
+    id: 'combat-anim-smooth',
+    file: BUILD + 'main.js',
+    // Cap VFX launch delay by server hitMs and avoid resetting the swing sprite mid-frame at high attack speed.
+    find: "al3[b(0x22f5)]||al3[b(0x261b)](ado,al2,!0x0),al1[b(0x25f)]=al2+Og(al3);",
+    replace: "let _og=Og(al3),_d=al1._hitMs>0?Math.min(_og,al1._hitMs):_og;if(!al3._lastAtkAt||al2-al3._lastAtkAt>=Math.max(120,_d)){al3._lastAtkAt=al2;al3[b(0x22f5)]||al3[b(0x261b)](ado,al2,!0x0);}al1[b(0x25f)]=al2+_d;",
+  },
 ]);
 
 function count(text, find) {

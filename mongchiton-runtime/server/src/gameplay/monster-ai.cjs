@@ -23,7 +23,8 @@ module.exports=({world,collision,effects,send,alive,hurt,random=Math.random})=>{
    if(!d.cfgId||[2456,2457].includes(d.cfgId)||d.hp<=0||d.respawning||effects.blocked(d.entity))continue;
    const ai=d.ai ||= {next:now+random()*1500,attack:0,target:0,goal:null};
    if(now<ai.next)continue;
-   ai.next=now+400;
+   const slowed = effects.has(d.entity, 53021) || effects.has(d.entity, 5002);
+   ai.next=now+(slowed?600:400);
    const home={x:d.spawnX,y:d.spawnY};
    let target=players.find(p=>p.id===ai.target);
    if(target&&(distance(target,home)>12||distance(target,d)>12))target=null;
@@ -31,7 +32,7 @@ module.exports=({world,collision,effects,send,alive,hurt,random=Math.random})=>{
    if(target){
     if(distance(d,target)>1){step(d,target);continue;}
     if(!collision.canStep(d.entity.scene,d.x,d.y,target.x,target.y)||now<ai.attack)continue;
-    ai.attack=now+1600;
+    ai.attack=now+(effects.has(d.entity,53019)?2080:1600);
     for(const ws of world.observers(d.entity))send(ws,214,w=>w.u32(d.id).i32(50000).u8(1).u32(target.id).u16(200));
     hurt(target.peer,d);continue;
    }

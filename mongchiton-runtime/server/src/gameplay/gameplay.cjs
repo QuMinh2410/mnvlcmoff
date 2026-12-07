@@ -46,13 +46,70 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   } });
   const jump = new (require("../movement/jump.cjs").Jump)({send,world,collision,stats,effects,save,speed:movementSpeed});
   const status = (r,id) => (r.combat?.effects?.[id]?.until||0)>Date.now();
-  function movementSpeed(ws) {const api=require('./mounts.cjs');return Math.floor((150+api.bonuses(ws.role)[8])*(status(ws.role,53021)?.7:1));}
+  function movementSpeed(ws) {
+    const api=require('./mounts.cjs');
+    const gearMove = ws.role?.inventory ? (inventory.bonuses(ws.role).moveSpeed || 0) : 0;
+    return Math.floor((150+api.bonuses(ws.role)[8]+gearMove)*(status(ws.role,53021)?.7:1));
+  }
+  function findSpouseWs(ws) {
+    const spouseId = ws.role?.wedding?.spouse;
+    if (!spouseId) return null;
+    return [...clients].find(p => p.ready && p.role?.id === spouseId && where(p) === where(ws)) || null;
+  }
+  function tryRedirect(victimWs, attackerId, damage) {
+    if (!victimWs?.entity || damage <= 0) return false;
+    const r = victimWs.role;
+    const candidates = [];
+    for (const m of dummies.get(where(victimWs))?.values() || []) {
+      if (m.hp > 0 && !m.respawning) {
+        candidates.push({ validEnemy: true, alive: true, distance: Math.max(Math.abs(m.x - r.x), Math.abs(m.y - r.y)), monster: m });
+      }
+    }
+    for (const c of pvp.candidates(victimWs)) {
+      if (c.hp > 0 && c.player && c.id !== r.id) {
+        candidates.push({ validEnemy: true, alive: true, distance: Math.max(Math.abs(c.x - r.x), Math.abs(c.y - r.y)), role: c.player.role, player: c.player });
+      }
+    }
+    const redir = runtime.redirect(r, candidates, damage);
+    if (!redir) return false;
+    const t = redir.target;
+    for (const peer of world.observers(victimWs.entity)) send(peer, 216, w => w.u32(r.id).i32(58005));
+    if (t.monster) {
+      const m = t.monster;
+      const dmg = Math.min(m.hp, redir.damage);
+      m.hp = Math.max(0, m.hp - dmg);
+      broadcast(m, 109, w => w.u32(r.id).u32(m.id).i32(m.hp).i32(dmg).u8(0).i32(58005));
+      broadcast(m, 110, w => w.u32(m.id).i32(m.hp).i32(m.maxHp));
+      if (m.hp === 0) killed(m, r.id);
+    } else if (t.player) {
+      pvp.hit(victimWs, t.player, redir.damage, 58005);
+    }
+    return true;
+  }
+  function trySpouseGuard(ws) {
+    if (!ws?.entity || !effects.has(ws.entity, 6003)) return false;
+    effects.remove(ws.entity, 6003);
+    const max = stats(ws.role);
+    ws.role.combat.hp = Math.max(1, Math.floor(max.hp * 0.5));
+    ws.role.combat.guardInvulnUntil = Date.now() + (runtime.rule(6003)?.parameters?.invulnerable_after_revive_ms || 3000);
+    for (const peer of world.observers(ws.entity)) {
+      send(peer, 110, w => w.u32(ws.role.id).i32(ws.role.combat.hp).i32(max.hp));
+      send(peer, 216, w => w.u32(ws.role.id).i32(6003));
+    }
+    notice(ws, "Thủ Hộ kích hoạt: hồi sinh tại chỗ và miễn nhiễm sát thương 3 giây!");
+    self(ws); resources(ws); save();
+    return true;
+  }
   const monsterAI=require('./monster-ai.cjs')({world,collision,effects,send,
     alive:ws=>currentHp(ws.role)>0,
     hurt:(ws,d)=>{
       if(jump.flying(ws))return;
-      const damage=Math.max(1,Math.floor(12+(d.level||1)*3-stats(ws.role).def*.2));
+      if((ws.role.combat?.guardInvulnUntil||0)>Date.now())return;
+      let damage=Math.max(1,Math.floor(12+(d.level||1)*3-stats(ws.role).def*.2));
+      if(effects.has(d.entity,5004))damage=Math.max(1,Math.floor(damage*0.85));
+      if(tryRedirect(ws,d.id,damage))return;
       const hp=Math.max(0,currentHp(ws.role)-damage);
+      if(hp===0 && trySpouseGuard(ws))return;
       ws.role.combat.hp=hp;ws.role.combat.inCombatUntil=Date.now()+10000;
       for(const peer of world.observers(ws.entity)){
         send(peer,109,w=>w.u32(d.id).u32(ws.role.id).i32(hp).i32(damage).u8(0).i32(50000));
@@ -71,8 +128,13 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       if (ws) {
         combo.kill(ws,d.id);
         tasks.event(ws,1,d.cfgId||d.id,d.entity.scene);
-        mounts.gain(ws,require("../../data/mount-rules.json").killExp);
-        const gainedExp = d.exp * itemBuffRules.expMultiplier(ws.role);
+        mounts.gain(ws,require("../../data/mount-rules.json").killExp * itemBuffRules.mountExpMultiplier(ws.role));
+        let spouseMult = 1;
+        if (skillLevel(ws.role, 6001) > 0) {
+          const sp = findSpouseWs(ws);
+          if (sp && social.members(ws).includes(sp.role.id)) spouseMult = runtime.rule(6001)?.parameters?.exp_multiplier || 1.3;
+        }
+        const gainedExp = Math.floor(d.exp * itemBuffRules.expMultiplier(ws.role) * spouseMult);
         const levels = reward(ws.role, gainedExp, d.copper);
         if (levels) { ws.role.combat.hp = stats(ws.role).hp; ws.role.combat.mp = stats(ws.role).mp; state(ws); }
         sheet(ws); self(ws);
@@ -109,6 +171,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   });
   const death = require("./death.cjs")({send,world,stats,save,landing,notice,
     transfer:(ws,scene)=>transfer?.(ws,scene),stay:ws=>arena.inArena(ws)||duel.inDuel(ws),
+    clearEffects:ws=>{if(ws.entity)effects.clear(ws.entity);if(ws.role?.combat)ws.role.combat.buffs={};},
     refresh:(ws,bag)=>{self(ws);sheet(ws);resources(ws);if(bag)inventory.snapshot(ws);}});
   const guild = require("./guild.cjs")({send,clients,roles,save,changed:ws=>{self(ws);inventory.snapshot(ws);}});
   // Solo play: offline consent, stand-ins and arena bots. Every rule is in data/solo-rules.json (LOCAL).
@@ -131,6 +194,21 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       && !((collision?.maps?.get(ws.role.scene)?.cells[ws.role.y*collision.maps.get(ws.role.scene).w+ws.role.x]||0)&8),
   });
   const itemBuffs = itemBuffRules.create({effects,stats,mana,save});
+  const skillByBook = new Map(definitions.filter(d => d.book).map(d => [d.book, d]));
+  function learnBook(ws, item) {
+    const def = skillByBook.get(item.id);
+    if (!def) return false;
+    const r = ws.role;
+    if (def.party && def.party !== r.party) { notice(ws, "Bí kíp này không thuộc môn phái của bạn."); return true; }
+    if ((r.level || 1) < (def.needLevel || 1)) { notice(ws, `Cần đạt cấp ${def.needLevel} để học ${def.name}.`); return true; }
+    if (r.known?.[def.id]?.level > 0) { notice(ws, `Bạn đã học võ công ${def.name}.`); return true; }
+    r.known ||= {};
+    r.known[def.id] = { level: 1, slot: 0 };
+    item.count--;
+    state(ws); self(ws); sheet(ws); save();
+    notice(ws, `Đã lĩnh ngộ võ công ${def.name}!`);
+    return true;
+  }
   const inventory = require("./inventory.cjs")({
     send,
     save,
@@ -139,7 +217,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     self,
     sheet,
     // Items that open a panel or grant a weapon, tried before the generic buff rules.
-    useMount:(ws,item)=>mounts.use(ws,item)||tuteng.use(ws,item)||weapon.use(ws,item)||dck.use(ws,item)||luckycard.use(ws,item),
+    useMount:(ws,item)=>mounts.use(ws,item)||tuteng.use(ws,item)||weapon.use(ws,item)||dck.use(ws,item)||luckycard.use(ws,item)||amulet.use(ws,item)||learnBook(ws,item)||consumables.use(ws,item),
     useBuff: (ws,item,def,desc,count,notice) => require('../movement/jump-appearance.cjs').use(ws,item,count,{notify:notice,save,changed:syncJumpAppearance}) || itemBuffs.use(ws,item,def,desc,count,notice),
     transfer,
     resources,
@@ -147,7 +225,23 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     look: ws => { const look = w => { w.u32(ws.role.id); require('./appearance.cjs').write(w, ws.role); }; if (ws.entity) for (const peer of world.observers(ws.entity)) send(peer, 116, look); else send(ws, 116, look); },
     // Publisher-authoritative per-scene shop lists when the optional layer is present (docs/PUBLISHER-DATA.md).
     publisherShops: require("../data/publisher.cjs").shops,
+    onPotion: (ws, key, restored) => {
+      if (restored <= 0) return;
+      const sp = findSpouseWs(ws);
+      if (!sp || !sp.role || currentHp(sp.role) <= 0) return;
+      const owned = wedding?.coupleSkills ? wedding.coupleSkills(ws.role) : [];
+      const tiers = owned.filter(id => id >= 6201 && id <= 6207).map(id => id - 6200);
+      if (!tiers.length) return;
+      const share = Math.max(1, Math.floor(restored * Math.max(...tiers) * 0.1));
+      const spMax = stats(sp.role);
+      const spCur = key === 'mp' ? mana(sp) : Math.min(spMax[key], sp.role.combat[key] ?? spMax[key]);
+      if (spCur >= spMax[key]) return;
+      sp.role.combat[key] = Math.min(spMax[key], spCur + share);
+      self(sp); resources(sp);
+      if (key === 'hp' && sp.entity) for (const peer of world.observers(sp.entity)) send(peer, 110, w => w.u32(sp.role.id).i32(sp.role.combat.hp).i32(spMax.hp));
+    },
   });
+  const consumables = require("./consumables.cjs")({send,save,inventory,reward,self,sheet,state,onZhenqi:ws=>meridian.qi(ws)});
   const meridian = require("./meridian.cjs")({
     send,
     save,
@@ -292,7 +386,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const pet=mounts.bonuses(r);
     gear.hp+=pet[0];gear.atk+=pet[3];gear.def+=pet[4];
     const passive = passiveStats(r);
-    passive.mp+=pet[1];passive.pp+=pet[2];passive.crit+=pet[5];passive.dodge+=pet[6];
+    passive.mp+=pet[1]+(gear.mp||0);passive.pp+=pet[2]+(gear.sp||0);passive.crit+=pet[5]+(gear.crit||0);passive.dodge+=pet[6]+(gear.dodge||0);
     const meridianAdd = status(r,58004) ? Array(7).fill(0) : meridian.add(r);
     // Công pháp (Dịch Cân Kinh, Độc Cô, Giáng Long), Đan Điền and Cảnh giới use the same
     // [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add; Binh khí reports the equipped bow/flute
@@ -307,20 +401,27 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     gear.atk += equipUp.atk; gear.def += equipUp.def; gear.hp += equipUp.hp;
     passive.crit += equipUp.crit; passive.dodge += equipUp.dodge; passive.mp += equipUp.mp; passive.pp += equipUp.pp;
     const active = (id) => (r.combat.buffs[id]?.until || 0) > Date.now();
+    const jjSp = r.jingjie?.weilie ? jingjie.special(r) : null;
+    const tt = tuteng.bonuses(r);
     return itemBuffRules.modify(r, {
       hp: Math.floor(
         (1000 + (r.level - 1) * 40 + gear.hp + r.points[3] * 8 + passive.hp + meridianAdd[4] + systems[4]) *
-          (active(58002) ? 1.25 : 1),
+          (active(58002) ? 1.25 : 1) *
+          (jjSp?.hpPct ? 1 + jjSp.hpPct / 100 : 1),
       ),
       mp: 500 + (r.level - 1) * 10 + r.points[3] * 4 + passive.mp + meridianAdd[5] + systems[5],
       pp: 100 + r.points[3] + passive.pp + meridianAdd[6] + systems[6],
       atk: Math.floor(
         (50 + (r.level - 1) * 5 + gear.atk + r.points[0] * 2 + passive.atk + meridianAdd[0] + systems[0]) *
+          (1 + (bk.atkScale || 0) / 100) *
+          (1 + (tt.attackPct || 0) / 100) *
           (active(52008) ? 1+Math.min(1,(r.known[52008]?.level||0)*.01) : 1) *
           (active(58001) ? 1.5 : 1),
       ),
       def: Math.floor(
         (10 + (r.level - 1) * 2 + gear.def + r.points[1] * 2 + passive.def + meridianAdd[1] + systems[1]) *
+          (1 + (bk.defScale || 0) / 100) *
+          (jjSp?.defPct ? 1 + jjSp.defPct / 100 : 1) *
           (active(52009) ? 1+Math.min(1,(r.known[52009]?.level||0)*.01) : 1) *
           (active(58001) ? 0.75 : 1),
       ),
@@ -339,9 +440,9 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   function supply(ws,c) {
     const r=ws.role,max=stats(r);
     if(currentHp(r)<=0 || effects.blocked(ws.entity))return;
-    const plans=[['hp','isSupplyHP','hpCount','hpType',[[900001,300],[2014,30000]]],
-      ['mp','isSupplyMP','mpCount','mpType',[[900002,150],[2015,30000]]],
-      ['pp','isSupplySP','spCount','spType',[[2016,1000]]]];
+    const plans=[['hp','isSupplyHP','hpCount','hpType',[[30101,250],[900001,300],[900025,300],[2014,30000]]],
+      ['mp','isSupplyMP','mpCount','mpType',[[30201,100],[900002,150],[2015,30000]]],
+      ['pp','isSupplySP','spCount','spType',[[30301,50],[2016,1000]]]];
     for(const [key,flag,threshold,order,choices] of plans){
       const current=key==='hp'?currentHp(r):key==='mp'?mana(ws):jump.pp(ws);
       if(!c[flag] || !c[threshold] || current*100>=max[key]*c[threshold])continue;
@@ -361,8 +462,31 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       d = byId.get(skill),
       rule = support[skill],
       now = Date.now();
-    if (!learned(r, d) || (target !== r.id && target !== 0)) return;
-    if(skill===6003){notice(ws,"Thủ Hộ cần phối ngẫu và hệ thống hồi sinh phối ngẫu; chưa thể kích hoạt.");return;}
+    if (!learned(r, d)) return;
+    const allyGroup = [52006, 52007, 52008, 52009].includes(skill);
+    let allies = [ws];
+    if (allyGroup) {
+      const partyIds = new Set(social.members(ws));
+      partyIds.add(r.id);
+      const near = [...clients].filter(p => p.ready && p.role && partyIds.has(p.role.id) && where(p) === where(ws) && currentHp(p.role) > 0 && Math.max(Math.abs(p.role.x - r.x), Math.abs(p.role.y - r.y)) <= (d.range || 8));
+      if (skill === 52006) {
+        const picked = target && target !== r.id ? near.find(p => p.role.id === target) : ws;
+        if (!picked) return;
+        allies = [picked];
+      } else {
+        allies = near.slice(0, d.maxTargets || 5);
+        if (!allies.includes(ws)) allies.unshift(ws);
+      }
+    } else if (target !== r.id && target !== 0) return;
+    let spouseWs = null;
+    if (skill === 6003) {
+      spouseWs = findSpouseWs(ws);
+      const maxRange = runtime.rule(6003)?.parameters?.range_tiles || 10;
+      if (!spouseWs || !spouseWs.entity || Math.max(Math.abs(spouseWs.role.x - r.x), Math.abs(spouseWs.role.y - r.y)) > maxRange) {
+        notice(ws, "Cần phối ngẫu đang ở cùng bản đồ trong phạm vi 10 ô để kích hoạt Thủ Hộ.");
+        return;
+      }
+    }
     const cost=skill===58001?1000:10;
     const p=runtime.rule(skill)?.parameters || {};
     if (
@@ -371,29 +495,37 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     )
       return;
     if(mana(ws)<cost){notice(ws,"Không đủ nội lực: kỹ năng cần "+cost+" NL.");return;}
-    if (rule.kind === "heal" && currentHp(r) >= stats(r).hp) return;
+    if (rule.kind === "heal" && allies.every(a => currentHp(a.role) >= stats(a.role).hp)) return;
     r.combat.mp -= cost;
     r.combat.castUntil = now + timing.actionDelay(r);
     const cd = timing.cooldown(r,d);
     r.combat.cooldowns[skill] = now + cd;
-    if (rule.kind === "heal")
-      r.combat.hp = Math.min(
-        stats(r).hp,
-        currentHp(r) + Math.max(1, Math.floor(stats(r).hp * Math.min(1,skillLevel(r,skill)*(p.max_hp_ratio_per_level||0)))),
-      );
-    else {
+    if (rule.kind === "heal") {
+      const ratio = Math.min(1, skillLevel(r, skill) * (p.max_hp_ratio_per_level || 0));
+      for (const a of allies) {
+        const aMax = stats(a.role).hp;
+        a.role.combat.hp = Math.min(aMax, currentHp(a.role) + Math.max(1, Math.floor(aMax * ratio)));
+        if (a !== ws) { self(a); sheet(a); if (a.entity) for (const peer of world.observers(a.entity)) send(peer, 110, w => w.u32(a.role.id).i32(a.role.combat.hp).i32(aMax)); }
+      }
+    } else {
       if(skill===58002)r.combat.hp=currentHp(r);
       const duration=p.duration_ms || Math.min(p.max_duration_ms||120000,(p.duration_per_level_ms||1000)*(skillLevel(r,skill)||1));
-      r.combat.buffs[skill] = { until: now + duration };
-      if (ws.entity)
-        effects.apply(ws.entity, {
-          id: skill,
-          icon: d.icon,
-          name: d.name,
-          desc: d.desc,
-          duration,
-          status: 0,
-        });
+      const targets = skill === 6003 && spouseWs ? [spouseWs] : allies;
+      for (const a of targets) {
+        a.role.combat.buffs ||= {};
+        a.role.combat.buffs[skill] = { until: now + duration };
+        if (a.entity)
+          effects.apply(a.entity, {
+            id: skill,
+            icon: d.icon,
+            name: d.name,
+            desc: d.desc,
+            duration,
+            status: 0,
+          });
+        if (a !== ws) { sheet(a); self(a); }
+      }
+      if (skill === 6003 && spouseWs) notice(spouseWs, r.name + " đã kích hoạt Thủ Hộ bảo vệ bạn!");
     }
     for (const peer of world.observers(ws.entity))
       send(peer, 214, (w) => w.u32(r.id).i32(skill).u8(1).u32(r.id).u16(0));
@@ -537,6 +669,14 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
           .i32(0)
           .u8(k.level >= r.level ? 1 : 0);
     });
+    const { bonus: skillBonus } = require("../combat/skill-stats.cjs");
+    const appends = known.map(([id]) => [+id, skillBonus(r, +id)]).filter(([, add]) => add > 0);
+    if (appends.length) {
+      send(ws, 1406, (w) => {
+        w.u8(Math.min(255, appends.length));
+        for (const [id, add] of appends.slice(0, 255)) w.i32(id).u16(Math.min(65535, add));
+      });
+    }
     if(ws.entity)for(const peer of world.observers(ws.entity))send(peer,116,w=>{w.u32(r.id);require('./appearance.cjs').write(w,r)});
 
   }
@@ -696,7 +836,48 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         if(Date.now()<r.combat.castUntil||Date.now()<(r.combat.cooldowns[skill]||0)||mana(ws)<10)return true;
         effects.remove(ws.entity,52003);runtime.emit(r,ws.entity,90001,{duration});r.combat.mp-=10;r.combat.cooldowns[skill]=Date.now()+timing.cooldown(r,def);r.combat.castUntil=Date.now()+timing.actionDelay(r);state(ws);save();return true;
       }
-      if ([6004].includes(skill) && learned(r,def)){notice(ws,"Kỹ năng cần dữ liệu phối ngẫu đã xác minh.");return true;}
+      if (skill === 6004 && learned(r, def)) {
+        const sp = findSpouseWs(ws);
+        if (!sp || !sp.entity) { notice(ws, "Cần phối ngẫu đang ở cùng bản đồ để thi triển Hợp Bích."); return true; }
+        const now = Date.now();
+        if (now < (r.combat.castUntil || 0) || now < (r.combat.cooldowns?.[skill] || 0)) return true;
+        if (mana(ws) < 10) { notice(ws, "Không đủ nội lực."); return true; }
+        const p = runtime.rule(6004)?.parameters || {};
+        const radius = p.radius_tiles || 3, maxT = p.max_targets || 8, mult = p.damage_multiplier || 1.5;
+        let bx = sp.role.x, by = sp.role.y;
+        const grid = collision?.maps?.get(r.scene);
+        if (grid) {
+          for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1],[0,0]]) {
+            const nx = sp.role.x + dx, ny = sp.role.y + dy;
+            if (nx >= 0 && ny >= 0 && nx < grid.w && ny < grid.h && !(grid.cells[ny * grid.w + nx] & 1)) { bx = nx; by = ny; break; }
+          }
+        }
+        r.x = bx; r.y = by;
+        if (ws.entity) { world.move(ws.entity, bx, by); for (const peer of world.observers(ws.entity)) send(peer, 106, w => w.u32(r.id).i16(bx).i16(by).u8(0)); }
+        r.combat.mp -= 10;
+        r.combat.cooldowns ||= {};
+        const cd = timing.cooldown(r, def);
+        r.combat.cooldowns[skill] = now + cd;
+        r.combat.castUntil = now + timing.actionDelay(r);
+        r.combat.inCombatUntil = now + 10000;
+        send(ws, 212, w => w.i32(r.combat.mp).i32(stats(r).mp));
+        send(ws, 213, w => w.u8(1).i32(skill).u32(cd).u32(cd));
+        const pool = [...(dummies.get(where(ws))?.values() || []), ...pvp.candidates(ws)]
+          .filter(v => v.hp > 0 && !v.respawning && v.id !== r.id && v.id !== sp.role.id && Math.max(Math.abs(v.x - sp.role.x), Math.abs(v.y - sp.role.y)) <= radius)
+          .slice(0, maxT);
+        for (const peer of world.observers(ws.entity)) send(peer, 214, w => { w.u32(r.id).i32(skill).u8(pool.length); for (const v of pool) w.u32(v.id).u16(timing.hitDelay(r)); });
+        const dmg = Math.floor((stats(r).atk + skillLevel(r, skill) * 10) * mult);
+        for (const v of pool) {
+          if (v.player) { pvp.hit(ws, v.player, dmg, skill); continue; }
+          const hit = combo.damage(ws, v, dmg);
+          monsterAI.engage(v, ws);
+          v.hp = Math.max(0, v.hp - hit);
+          broadcast(v, 109, w => w.u32(r.id).u32(v.id).i32(v.hp).i32(hit).u8(0).i32(skill));
+          broadcast(v, 110, w => w.u32(v.id).i32(v.hp).i32(v.maxHp));
+          if (v.hp === 0) killed(v, r.id);
+        }
+        info(ws); self(ws); save(); return true;
+      }
       if (support[skill]) {
         supportCast(ws, skill, target);
         return true;
@@ -720,11 +901,14 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       const victims=selectTargets(r,d,def,[...(dummies.get(where(ws))?.values()||[]),...pvp.candidates(ws)]);
       if(!victims.length){notice(ws,"Không có mục tiêu trong phạm vi chiêu.");return true}
       const now = Date.now();
-      if (
-        now < (ws.role.combat.castUntil || 0) ||
-        now < (ws.role.combat.cooldowns?.[skill] || 0)
-      )
+      const waitUntil = Math.max(ws.role.combat.castUntil || 0, ws.role.combat.cooldowns?.[skill] || 0);
+      if (now < waitUntil) {
+        if (waitUntil - now <= timing.CAST_BUFFER_MS) {
+          ws.pendingCast = { id, body: Buffer.from(b), until: waitUntil, expireAt: waitUntil + timing.CAST_BUFFER_MS };
+        }
         return true;
+      }
+      ws.pendingCast = null;
       const cost = skill === 50000 ? 0 : 10;
       if (mana(ws) < cost) {
         notice(ws, "Không đủ nội lực.");
@@ -741,7 +925,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       send(ws, 213, (w) => w.u8(1).i32(skill).u32(cooldown).u32(cooldown));
       const viewers=new Set([ws]);
       for(const victim of victims)for(const peer of world.observers(victim.entity))viewers.add(peer);
-      for(const peer of viewers)send(peer,214,w=>{w.u32(r.id).i32(skill).u8(victims.length);for(const victim of victims)w.u32(victim.id).u16(200)});
+      const hitMs = timing.hitDelay(r);
+      for(const peer of viewers)send(peer,214,w=>{w.u32(r.id).i32(skill).u8(victims.length);for(const victim of victims)w.u32(victim.id).u16(hitMs)});
       // Giáng Long tổ hợp: the skills in its open slots ride a cast of the learned chưởng.
       const mix=gl18.mix(r,skill),drains=skill===52001||mix.includes(52001);
       const procDef=mix.includes(53010)?{...def,party:r.party,showOrder:2}:def;
@@ -749,7 +934,10 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       const utility = runtime.direct(r,d.entity,skill);
       if(utility && ![53019,53021,53023,53025].includes(skill))continue;
       let damage = Math.floor((stats(r).atk + skillLevel(r,skill) * 10)*runtime.beforeHit(r,d.entity,def)*runtime.mix(r,d.entity,mix));
-      if(d.player){const removed=pvp.hit(ws,d.player,damage,skill);
+      if(d.player){
+        if((d.player.role.combat?.guardInvulnUntil||0)>Date.now())continue;
+        if(tryRedirect(d.player,r.id,damage))continue;
+        const removed=pvp.hit(ws,d.player,damage,skill);
         if(drains){r.combat.hp=Math.min(stats(r).hp,currentHp(r)+drainAmount(r,d.player.role,removed));self(ws);}
         if(currentHp(d.player.role)>0&&removed){if(runtime.onHit(r,d.entity,def))pvp.hit(ws,d.player,damage,skill);
           const proc=acupoint({caster:r,target:d.entity,skill:procDef,definitions:byId});
@@ -786,6 +974,65 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       }
       if (d.hp === 0) killed(d,r.id);
       }
+      // Binh Khí procs: Ám Khí (S792 + debuffs 5001-5006) & Cung Tiễn (S793 + Động Tiêu counter 7001-7007).
+      const aliveVictims = victims.filter(v => (v.player ? currentHp(v.player.role) > 0 : v.hp > 0));
+      if (aliveVictims.length && r.weapon) {
+        const wRules = require("../../data/weapon-combat-rules.json");
+        const wTable = require("../../../resolved-data/client-data/weapon.json");
+        const hProc = weapon.fire(ws, stats(r).atk, aliveVictims.map(v => v.id));
+        if (hProc) {
+          for (const tid of hProc.targets) {
+            const v = aliveVictims.find(x => x.id === tid);
+            if (!v) continue;
+            if (v.player) pvp.hit(ws, v.player, hProc.damage, hProc.level);
+            else {
+              const dmg = Math.min(v.hp, hProc.damage);
+              v.hp = Math.max(0, v.hp - dmg);
+              broadcast(v, 109, w => w.u32(r.id).u32(v.id).i32(v.hp).i32(dmg).u8(0).i32(hProc.level));
+              broadcast(v, 110, w => w.u32(v.id).i32(v.hp).i32(v.maxHp));
+              if (v.hp === 0) killed(v, r.id);
+            }
+            const targetAlive = v.player ? currentHp(v.player.role) > 0 : v.hp > 0;
+            if (targetAlive && Array.isArray(hProc.buffs)) {
+              for (const bid of hProc.buffs) {
+                const db = wRules.hiddenDebuffs[bid];
+                if (db && v.entity) effects.apply(v.entity, { id: bid, ...db, sourceId: r.id });
+              }
+            }
+          }
+        }
+        const bow = r.weapon.bow;
+        if (bow?.use && bow.id > 0 && now >= (bow.nextFireAt || 0) && Math.random() < wRules.bow.triggerChance) {
+          const quiver = (bow.slots || []).find(s => s && s.id >= 31101 && s.id <= 31306 && s.count > 0);
+          if (quiver) {
+            const offset = quiver.id % 100;
+            const bowSkill = wRules.bow.skillByArrowOffset[offset] || 57001;
+            const tier = quiver.id >= 31300 ? "gold" : quiver.id >= 31200 ? "silver" : "normal";
+            const targetV = aliveVictims[0];
+            let countered = false;
+            if (targetV.player?.role?.weapon?.xiao?.use && targetV.player.role.weapon.xiao.id > 0) {
+              const xRow = wTable.dongxiao?.find(x => x.id === targetV.player.role.weapon.xiao.id);
+              if (xRow && Array.isArray(xRow.counters) && xRow.counters.includes(bowSkill) && Math.random() * 100 < (xRow.percentCounter || 0)) {
+                countered = true;
+              }
+            }
+            bow.nextFireAt = now + wRules.bow.cooldownMs;
+            quiver.count--;
+            if (quiver.count <= 0) { quiver.id = 0; quiver.count = 0; }
+            if (!countered && weapon.bowFire(ws, { kind: 3, skill: bowSkill, target: targetV.id })) {
+              const bDmg = Math.max(1, Math.floor(stats(r).atk * (wRules.bow.tierMultiplier[tier] || 1.15)));
+              if (targetV.player) pvp.hit(ws, targetV.player, bDmg, bowSkill);
+              else {
+                const dmg = Math.min(targetV.hp, bDmg);
+                targetV.hp = Math.max(0, targetV.hp - dmg);
+                broadcast(targetV, 109, w => w.u32(r.id).u32(targetV.id).i32(targetV.hp).i32(dmg).u8(0).i32(bowSkill));
+                broadcast(targetV, 110, w => w.u32(targetV.id).i32(targetV.hp).i32(targetV.maxHp));
+                if (targetV.hp === 0) killed(targetV, r.id);
+              }
+            }
+          }
+        }
+      }
       save();
       return true;
     }
@@ -799,6 +1046,20 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     instances.tick(ws);
     vanBao.tick(ws);                              // Vạn Bảo Các giám-bảo round reveal (newer build)
     if (!ws.role || !ws.ready) return;
+    if (ws.pendingCast) {
+      const p = ws.pendingCast, now = Date.now();
+      if (now > p.expireAt || currentHp(ws.role) <= 0 || jump.flying(ws) || !effects.permits(ws.entity, "cast")) {
+        ws.pendingCast = null;
+      } else if (now >= p.until) {
+        ws.pendingCast = null;
+        handle(ws, p.id, p.body);
+      }
+    }
+    if (ws.role.meditating) {
+      const sp = findSpouseWs(ws);
+      const songTu = sp?.role?.meditating && skillLevel(ws.role, 6002) > 0 ? (runtime.rule(6002)?.parameters?.zhenqi_multiplier || 1.2) : 1;
+      meditation.tick(ws, { stats, mana, zhenqiMult: itemBuffRules.zhenqiMultiplier(ws.role), spouseBonus: songTu, onChange: p => { self(p); resources(p); }, onZhenqi: p => meridian.qi(p), save });
+    }
     drops.tick();
     const actors=dummies.get(where(ws));
     if(actors)monsterAI.tick(where(ws),actors);

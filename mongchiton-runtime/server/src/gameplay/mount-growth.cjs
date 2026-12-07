@@ -26,6 +26,12 @@ function baseValues(m){prepare(m);const base=m.statBase,p=m.pots.map((v,i)=>Math
  return base.adds.map((v,i)=>i===8?(models[m.horseId]?.[2]??v):Math.floor((v+delta[i])*factor));
 }
 function dreamValues(m){const vals=baseValues(m),b=m.statBase;return vals.map((v,i)=>Math.max(0,b.dreams[i]+Math.floor((v-b.adds[i])*m.dream/100)+Math.floor(b.adds[i]*(m.dream-b.dream)/100)));}
-function values(m){const base=baseValues(m),dream=dreamValues(m);return base.map((v,i)=>v+dream[i]);}
+const passiveRules=require('../../data/mount-skill-rules.json').passives;
+function skillBonuses(m){
+  const out=Array(9).fill(0);
+  for(const id of m.skills||[]){const add=passiveRules[id];if(add)for(let i=0;i<9;i++)out[i]+=add[i]||0;}
+  return out;
+}
+function values(m){const base=baseValues(m),dream=dreamValues(m),sk=skillBonuses(m);return base.map((v,i)=>v+dream[i]+sk[i]);}
 function pay(r,coins,items){const needs=new Map();for(const [id,n]of items)if(n>0)needs.set(id,(needs.get(id)||0)+n);if((r.copper||0)<coins)return 'Không đủ đồng.';const bag=r.inventory?.slots||[];for(const [id,n]of needs)if(bag.filter(i=>i.slot>=100&&i.id===id).reduce((s,i)=>s+i.count,0)<n)return 'Không đủ '+(require('./inventory.cjs').itemDefinitions.find(d=>d.id===id)?.name||'nguyên liệu')+'.';r.copper-=coins;for(const [id,n]of needs){let left=n;for(const it of bag)if(it.slot>=100&&it.id===id){const used=Math.min(left,it.count);it.count-=used;left-=used;}}if(r.inventory)r.inventory.slots=bag.filter(i=>i.count>0);return null;}
-module.exports={prepare,baseValues,dreamValues,values,gain,expMax,pay,rules};
+module.exports={prepare,baseValues,dreamValues,skillBonuses,values,gain,expMax,pay,rules};

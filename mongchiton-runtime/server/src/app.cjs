@@ -417,7 +417,7 @@ function writeEntity(w, r) {
     .u8(hp <= 0 ? 1 : 0); // dead flag: a fallen player enters AOI as a corpse
   appearance.write(w,r).u16(0);
 }
-const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},50);
+const autoTimer=setInterval(()=>{for(const ws of clients){try{gameplay.tick(ws);gameplay.auto.tick(ws)}catch(e){console.error('auto tick',e.message);ws.auto=null}}},25);
 autoTimer.unref();
 // Monster speech bubbles (S825 MonsterSay) for what each player can see; rate and caps in the module.
 const mobSpeech = require("./gameplay/mob-speech.cjs")({ send, world, table: mobtalk.table });

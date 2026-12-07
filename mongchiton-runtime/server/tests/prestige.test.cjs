@@ -25,6 +25,8 @@ function readList(b) {
   return out;
 }
 
+const TEST_NOW = Date.parse("2026-12-04T05:00:00Z");
+
 function harness(opts = {}) {
   const packets = [],
     granted = [];
@@ -44,7 +46,7 @@ function harness(opts = {}) {
       grant: (r, id, count) => (granted.push([id, count]), true),
       snapshot: () => {},
     },
-    now: () => Date.parse("2026-12-04T05:00:00Z"),
+    now: () => TEST_NOW,
     ...opts,
   });
   return {
@@ -81,7 +83,7 @@ test("captured shop table drives both shops and all three tabs", () => {
 
 test("S2180 list, hash caching and the empty-tab case", () => {
   const h = harness();
-  h.role.prestige = { siege: 500, arena: 0, week: create.weekKey(Date.now()) };
+  h.role.prestige = { siege: 500, arena: 0, week: create.weekKey(TEST_NOW) };
   h.m.handle(h.ws, 2160, listBody(1, 1, 0));
   const first = readList(h.last(2180).b);
   assert.equal(first.sale, 1);
@@ -135,7 +137,7 @@ test("C2161 buy spends the right prestige pool and answers S2181", () => {
 
 test("buy validation: unknown row, count bounds, balance and bag", () => {
   const h = harness();
-  h.role.prestige = { siege: 100, arena: 100, week: create.weekKey(Date.now()) };
+  h.role.prestige = { siege: 100, arena: 100, week: create.weekKey(TEST_NOW) };
   const refused = () => {
     const n = h.packets.filter((p) => p.id === 112).length;
     return n;
@@ -155,7 +157,7 @@ test("buy validation: unknown row, count bounds, balance and bag", () => {
   const g = harness({
     inventory: { grant: () => false, snapshot: () => {} },
   });
-  g.role.prestige = { siege: 0, arena: 500, week: create.weekKey(Date.now()) };
+  g.role.prestige = { siege: 0, arena: 500, week: create.weekKey(TEST_NOW) };
   assert.match(g.m.buy(g.ws, 21, 1), /túi|danh mục/i);
   assert.equal(g.role.prestige.arena, 500);
   assert.equal(create.constants.MAX_COUNT, 999);
