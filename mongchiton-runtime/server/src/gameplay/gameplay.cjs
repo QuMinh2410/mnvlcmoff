@@ -331,9 +331,6 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     reward:(r,exp,copper)=>reward(r,exp,copper),
     drop:key=>{for(const d of dummies.get(key)?.values()||[]){effects.clear(d.entity);world.remove(d.entity);}dummies.delete(key);monsterAI.forget(key);}});
   const activity = require("./activity.cjs")({send,clients,collision,actors:key=>dummies.get(key)});
-  const secretChamberHandle = require("./secret-chamber.cjs").createHandler({
-    send, scenes, transfer: (ws, scene) => transfer?.(ws, scene), notice, save,
-  });
   worldBoss = require("./world-boss.cjs")({
     send, clients, world, effects, activity, dummies,
     ensureScene: sceneId => dummy({ role: { scene: sceneId } }),
@@ -753,7 +750,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     if(id===819){jump.handle(ws,b);return true;}
     if ((id === 200 || id === 6) && jump.flying(ws))return true;
     if ((id === 200 || id === 6) && (effects.blocked(ws.entity) || (id===200 && b.readInt32BE()!==50000 && status(r,52002)))) return true;
-    if (secretChamberHandle(ws, id, b) || instances.handle(ws, id, b) || activity.handle(ws, id, b)) return true;
+    if (instances.handle(ws, id, b) || activity.handle(ws, id, b)) return true;
     if (tasks.handle(ws, id, b)) return true;
     if (mounts.handle(ws, id, b)) return true;
     if (meridian.handle(ws, id, b)) return true;

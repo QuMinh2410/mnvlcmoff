@@ -72,6 +72,9 @@
         "20239": { "source": "local-borrowed", "from": 20238, "rule": "earlier-floor" },
         "20240": { "source": "local-borrowed", "from": 20239, "rule": "earlier-floor" }
       },
-      "des": "Vượt 10 tầng Tàng Kinh Các. Hạ hết quái trên mỗi tầng để mở cổng sang tầng sau." }
+      "des": "Vượt 10 tầng Tàng Kinh Các. Hạ hết quái trên mỗi tầng để mở cổng sang tầng sau." },
+    { "id": 999, "name": "Cổ Mộ Mật Thất", "floors": [20217], "openMap": true, "levelMin": 1, "daily": 99, "lifeMinutes": 0,
+      "openTime": "Cả ngày",
+      "des": "Khu vực riêng farm 120 quái hồi sinh 1.5s luyện liên trảm. Boss Thế Giới Thi Vương (500 triệu HP) ở giữa bản đồ (80, 52), làm mới mỗi 8 tiếng." }
   ]
 }

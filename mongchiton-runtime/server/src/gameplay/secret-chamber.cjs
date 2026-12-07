@@ -10,77 +10,6 @@ function applyScenes(scenes) {
     chamber.name = CFG.name;
     chamber.permitPvp = true;
   }
-  const n = CFG.npc;
-  if (n) {
-    const src = scenes.get(n.sceneId);
-    if (src) {
-      src.npcs ||= [];
-      if (!src.npcs.some((x) => x.id === n.id)) {
-        src.npcs.push({
-          id: n.id,
-          name: n.name,
-          nickname: n.nickname || '',
-          sceneId: n.sceneId,
-          x: n.x,
-          y: n.y,
-          model: n.model,
-          type: n.type ?? 2,
-          direction: n.direction ?? 0,
-          talk: n.talk || '',
-          icon: n.icon || 0,
-        });
-      }
-    }
-  }
-}
-
-function createHandler({ send, scenes, transfer, notice, save }) {
-  const n = CFG.npc;
-  const near = (r, x, y, max = 8) => Math.max(Math.abs(r.x - x), Math.abs(r.y - y)) <= max;
-  return function handle(ws, id, b) {
-    if (!n || !ws.ready) return false;
-    const r = ws.role;
-    if (id === 300) {
-      if (b.length !== 4 || b.readInt32BE(0) !== n.id || r.scene !== n.sceneId) return false;
-      const row = scenes.get(n.sceneId)?.npcs?.find((x) => x.id === n.id);
-      if (!row || !near(r, row.x, row.y, 8)) return false;
-      send(ws, 320, (w) =>
-        w
-          .i32(n.id)
-          .i32(row.icon || 0)
-          .i32(0)
-          .u8(1)
-          .i32(n.func)
-          .str(n.funcName)
-          .u8(0)
-          .u8(0)
-          .u8(0)
-          .u8(1)
-          .u8(0),
-      );
-      return true;
-    }
-    if (id === 301) {
-      if (b.length !== 8 || b.readInt32BE(0) !== n.id || b.readInt32BE(4) !== n.func) return false;
-      const row = scenes.get(n.sceneId)?.npcs?.find((x) => x.id === n.id);
-      if (r.scene !== n.sceneId || !row || !near(r, row.x, row.y, 8)) {
-        notice(ws, `Hãy đến gặp NPC ${n.name} ở Tương Dương (${n.x}, ${n.y}) để vào ${CFG.name}.`);
-        return true;
-      }
-      if ((r.combat?.hp ?? 1) <= 0) {
-        notice(ws, `Không thể vào ${CFG.name} khi đã tử vong.`);
-        return true;
-      }
-      if (transfer?.(ws, CFG.sceneId)) {
-        notice(ws, `Đã truyền tống vào ${CFG.name}! Quái đông hồi sinh ${(CFG.mobRespawnMs || 1500) / 1000}s luyện liên trảm, Boss Thế Giới ${CFG.boss.name} ở giữa bản đồ (${CFG.boss.x}, ${CFG.boss.y}).`);
-        save?.();
-      } else {
-        notice(ws, `Hiện không thể truyền tống vào ${CFG.name}.`);
-      }
-      return true;
-    }
-    return false;
-  };
 }
 
 function bossRow() {
@@ -182,7 +111,6 @@ module.exports = {
   config: CFG,
   sceneId: CFG.sceneId,
   applyScenes,
-  createHandler,
   bossRow,
   spawns,
 };
