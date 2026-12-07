@@ -368,6 +368,7 @@ const admin = require("./admin/http.cjs")({
   token: config.adminToken, allowRemote: config.adminRemote, local: config.adminLocal,
   roles: () => db.roles, save, flush: () => checkpoint.flush(), scenes,
   init: r => gameplay.init(r), grant: (r, id, count) => gameplay.inventory.grant(r, id, count),
+  stats: r => gameplay.stats(r), power: r => gameplay.power(r), moveSpeed: r => gameplay.movementSpeed({ role: r }),
   online: r => { const ws = owners.get(r.id); return ws?.readyState === 1 ? ws : null; },
   // Same packets the game sends after a purchase or an equipment change.
   // Re-push every piece of state the client holds, so an admin edit lands in a running game instead
@@ -376,6 +377,7 @@ const admin = require("./admin/http.cjs")({
   refresh: ws => {
     const r = ws.role;
     gameplay.self(ws); gameplay.sheet(ws); gameplay.resources(ws);
+    send(ws, 614, w => w.u16(gameplay.movementSpeed(ws)));
     gameplay.inventory.snapshot(ws); gameplay.inventory.body(ws); gameplay.inventory.wallet(ws);
     gameplay.state(ws);                                  // 211/1212: known skills and their levels
     send(ws, 1211, w => w.u8(r.head));                   // head avatar, as packet 1200 answers in game

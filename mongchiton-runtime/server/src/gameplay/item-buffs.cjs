@@ -13,6 +13,7 @@ const rules = Object.freeze({
   1111: { duration: 1800000 },
   1216: { duration: 3600000 },
   1217: { duration: 3600000 },
+  1015: { duration: 12 * 3600000 },
   80000: { duration: 7 * 86400000 },
   900003: { duration: 180000 },
 });
@@ -35,6 +36,7 @@ function expMultiplier(role,now=Date.now()) {
 }
 function mountExpMultiplier(role,now=Date.now()) {return active(role,1103,now)?2:1;}
 function zhenqiMultiplier(role,now=Date.now()) {return active(role,1102,now)?2:1;}
+function biguanMultiplier(role,now=Date.now()) {return active(role,1015,now)?2:1;}
 function create({effects,stats,mana,save,now=Date.now}) {
   function use(ws,item,def,desc,count,notice) {
     const rule=rules[item.id];if(!rule)return false;
@@ -68,4 +70,4 @@ function recover(ws,e,elapsed,{stats,mana,now=Date.now}) {
   const current=key==='mp'?mana(ws):Math.min(max[key],r.combat[key]??max[key]);
   r.combat[key]=Math.min(max[key],current+n);return true;
 }
-module.exports={rules,active,modify,expMultiplier,mountExpMultiplier,zhenqiMultiplier,create,recover};
+module.exports={rules,active,modify,expMultiplier,mountExpMultiplier,zhenqiMultiplier,biguanMultiplier,create,recover};
