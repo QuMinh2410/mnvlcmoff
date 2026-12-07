@@ -1,0 +1,113 @@
+{
+  "source": "LOCAL — Player Bot AI roster, behavior timings, and Vietnamese contextual chat lines.",
+  "idStart": 900001,
+  "tickMs": 500,
+  "moveStepMs": 450,
+  "attackCdMs": 1200,
+  "healCdMs": 8000,
+  "healThresholdPct": 50,
+  "respawnMs": 6000,
+  "retaliateMs": 20000,
+  "chatMinMs": 28000,
+  "chatMaxMs": 65000,
+  "replyChance": 0.7,
+  "replyDelayMinMs": 1500,
+  "replyDelayMaxMs": 3500,
+  "partySkills": {
+    "1": [51011, 51012, 51013],
+    "2": [51021, 51022, 51023],
+    "3": [51031, 51032, 51033],
+    "4": [51041, 51042, 51043]
+  },
+  "roster": [
+    { "name": "Lệnh Hồ Xung", "party": 2, "sex": 0, "head": 10, "level": 55, "scene": 20001, "personality": "farmer" },
+    { "name": "Tiểu Long Nữ", "party": 3, "sex": 1, "head": 11, "level": 60, "scene": 20001, "personality": "farmer" },
+    { "name": "Quách Tĩnh", "party": 1, "sex": 0, "head": 12, "level": 68, "scene": 20002, "personality": "boss_raider" },
+    { "name": "Hoàng Dung", "party": 4, "sex": 1, "head": 13, "level": 65, "scene": 20002, "personality": "farmer" },
+    { "name": "Dương Quá", "party": 3, "sex": 0, "head": 10, "level": 75, "scene": 20160, "personality": "boss_raider" },
+    { "name": "Đông Phương Bất Bại", "party": 4, "sex": 0, "head": 14, "level": 82, "scene": 20003, "personality": "pk_hunter" },
+    { "name": "Tiêu Phong", "party": 1, "sex": 0, "head": 12, "level": 80, "scene": 20166, "personality": "boss_raider" },
+    { "name": "Mộ Dung Phục", "party": 2, "sex": 0, "head": 10, "level": 72, "scene": 20004, "personality": "pk_hunter" },
+    { "name": "Chu Chỉ Nhược", "party": 3, "sex": 1, "head": 11, "level": 58, "scene": 20009, "personality": "farmer" },
+    { "name": "Trương Vô Kỵ", "party": 2, "sex": 0, "head": 10, "level": 78, "scene": 20164, "personality": "boss_raider" }
+  ],
+  "chat": {
+    "idle": [
+      "Ai tổ đội train quái cùng không?",
+      "Hôm nay quái rơi đồ ngon phết!",
+      "Mới nâng cấp ám khí xong, bắn đã tay thật.",
+      "Có ai biết Boss Thế Giới mấy giờ ra không nhỉ?",
+      "Tương Dương đông vui quá!",
+      "Đang cày cấp lên 80 mà lâu quá anh em ơi."
+    ],
+    "farming": [
+      "Bãi này quái ra đều, train sướng thật.",
+      "Nhường bãi chút nhé các huynh đệ!",
+      "Trúng bạo kích rồi, đã quá!",
+      "Cày thêm ít Đá Ám Khí để lên bậc tiếp."
+    ],
+    "bossSpawn": [
+      "Boss Thế Giới [{boss}] ra ở {map} kìa anh em, kéo quân đi săn ngay!",
+      "Anh em tập trung {map} đánh [{boss}] lấy thưởng Top sát thương nào!",
+      "Ai đi săn [{boss}] ở {map} chung không, tôi đang chạy qua!"
+    ],
+    "bossKill": [
+      "Chúc mừng [{killer}] đã kết liễu [{boss}]!",
+      "Trận đánh [{boss}] căng thật, may mà vẫn kịp ăn thưởng!",
+      "Lần sau nhất định tranh Top 1 sát thương [{boss}]!"
+    ],
+    "pkAttack": [
+      "Đứng lại tỷ thí một trận xem ai mạnh hơn!",
+      "Bản đồ này ta bao sân, mời các hạ tiếp chiêu!",
+      "Lâu rồi chưa động thủ, cho ta thử chiêu mới!"
+    ],
+    "pkHurt": [
+      "Á à dám đánh lén à? Đừng chạy!",
+      "Muốn PK thì chiều tới cùng!",
+      "Ngươi khá lắm, xem ta phản công đây!"
+    ],
+    "pkKill": [
+      "Đa tạ đã chỉ giáo!",
+      "Thắng bại là chuyện thường tình, hẹn tái đấu!",
+      "Võ công của ta lại tiến bộ thêm một bậc rồi."
+    ],
+    "replies": [
+      {
+        "keywords": ["chào", "hi", "hello", "alo", "xin chào"],
+        "lines": [
+          "Chào {sender}! Chúc huynh đệ hành tẩu giang hồ vui vẻ!",
+          "Chào {sender} nhé, đang train ở đâu thế?",
+          "Hello {sender}, rảnh đi săn Boss chung không?"
+        ]
+      },
+      {
+        "keywords": ["boss", "thế giới", "săn"],
+        "lines": [
+          "Mở bảng Hoạt Động -> tab BOSS là thấy vị trí và máu Boss Thế Giới đấy {sender}!",
+          "Đi săn Boss nhớ gom sát thương cao để ăn thưởng Top 1 nha {sender}!",
+          "Tôi cũng đang canh giờ Boss ra nè, có gì hú nhau nhé!"
+        ]
+      },
+      {
+        "keywords": ["pt", "tổ đội", "party", "nhóm", "kéo"],
+        "lines": [
+          "Đang bận dọn bãi này chút, xong tôi qua PT cùng {sender} nhé!",
+          "Ok {sender}, cứ đứng gần tôi đánh chung cho nhanh!"
+        ]
+      },
+      {
+        "keywords": ["pk", "solo", "đánh", "tỷ thí", "gà"],
+        "lines": [
+          "Hảo hán! Bật chế độ Toàn Thể lên rồi ra bãi ngoài tỷ thí đi {sender}!",
+          "Đừng tưởng ta dễ bắt nạt nhé {sender}!"
+        ]
+      }
+    ],
+    "fallbackReplies": [
+      "Chuẩn luôn {sender} ơi!",
+      "Haha nghe hợp lý đấy {sender}.",
+      "Đang mải đánh quái, nói gì thế {sender}?",
+      "Cố lên nhé {sender}, giang hồ rộng lớn lắm!"
+    ]
+  }
+}
