@@ -25,6 +25,7 @@ const { ACTIONS, AdminError, int, TRAINING_STANCES, upgradeItems, kungfuSummary,
 const { grantable, SKILL_GROUPS } = require('./vip.cjs');
 const timing = require('../combat/timing.cjs');
 const prestigeState = require('../gameplay/prestige.cjs');
+const specialGear = require('../gameplay/special-gear.cjs');
 
 const PAGE = path.join(__dirname, '../../public/admin.html');
 const MIN_TOKEN = 16;
@@ -57,6 +58,9 @@ module.exports = function createAdmin({
     skillGroups: SKILL_GROUPS.map(g => ({ key: g.key, name: g.name, tabs: g.tabs })),
     upgradeItems: upgradeItems.map(d => d.id),
     gearSets: [...gearSets.values()].map(s => ({ key: s.key, name: s.name, slots: s.rows.length })),
+    specialSlots: specialGear.SPECIAL_SLOTS,
+    specialSlotNames: specialGear.SLOT_NAMES,
+    specialSetBonuses: specialGear.rules.setBonuses || [],
     titles: titleDefinitions.map(d => ({ id: d.id, name: d.name, kind: d.value ? 'ranked' : d.earned ? 'earned' : 'granted' })),
     pointNames: POINT_NAMES,
     head: { min: HEAD_MIN, max: HEAD_MAX },
@@ -119,6 +123,7 @@ module.exports = function createAdmin({
       dantian: dantianSummary(r),
       jingjie: jingjieSummary(r),
       weapon: weaponSummary(r),
+      specialGear: specialGear.breakdown(r),
       worn: inv.slots.filter(it => it.slot < 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       bag: inv.slots.filter(it => it.slot >= 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       skills: Object.entries(r.known).map(([id, k]) => ({ id: Number(id), level: k.level, name: skillById.get(Number(id))?.name || `#${id}` })).sort((a, b) => a.id - b.id),

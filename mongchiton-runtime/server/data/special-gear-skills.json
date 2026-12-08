@@ -1,0 +1,46 @@
+{
+  "source": "LOCAL — Special high-tier equipment slots (12-19) separated from standard worn gear (1-11), granting massive skill-tier bonuses (S1406 + combat skill-stats.cjs).",
+  "specialSlots": [12, 13, 14, 15, 16, 17, 18, 19],
+  "slotNames": {
+    "12": "Phi phong",
+    "13": "Bảo phù",
+    "14": "Thần khí",
+    "15": "Đối bội",
+    "16": "Tả/Hữu bội",
+    "17": "Bảo đao (Du Long)",
+    "18": "Thần kiếm (Hiên Viên)",
+    "19": "Binh khí đặc biệt"
+  },
+  "starBonusPerLevel": 5,
+  "setBonuses": [
+    { "count": 3, "school": 50, "gangster": 50, "other": 30, "label": "Bộ 3 món Đặc Biệt" },
+    { "count": 5, "school": 120, "gangster": 120, "other": 80, "label": "Bộ 5 món Đặc Biệt" },
+    { "count": 7, "school": 250, "gangster": 250, "other": 180, "label": "Bộ 7 món Chí Tôn Đặc Biệt" }
+  ],
+  "slotDefaults": {
+    "12": { "school": 25, "gangster": 25, "other": 20 },
+    "13": { "school": 35, "gangster": 25, "other": 25 },
+    "14": { "school": 60, "gangster": 60, "other": 50 },
+    "15": { "school": 30, "gangster": 45, "other": 45 },
+    "16": { "school": 30, "gangster": 45, "other": 45 },
+    "17": { "school": 140, "gangster": 100, "other": 80 },
+    "18": { "school": 100, "gangster": 100, "other": 80 },
+    "19": { "school": 70, "gangster": 70, "other": 50 }
+  },
+  "itemOverrides": {
+    "112999": { "school": 60, "gangster": 60, "other": 50 },
+    "113501": { "school": 50, "gangster": 40, "other": 35 },
+    "113999": { "school": 80, "gangster": 70, "other": 60 },
+    "119201": { "school": 60, "gangster": 60, "other": 50 },
+    "119401": { "school": 90, "gangster": 90, "other": 75 },
+    "119501": { "school": 120, "gangster": 120, "other": 100 },
+    "372236": { "school": 150, "gangster": 150, "other": 120 },
+    "114999": { "school": 180, "gangster": 180, "other": 150 },
+    "115101": { "school": 140, "gangster": 100, "other": 80 },
+    "116101": { "school": 100, "gangster": 100, "other": 80 },
+    "116201": { "school": 140, "gangster": 140, "other": 110 },
+    "116301": { "school": 180, "gangster": 180, "other": 150 },
+    "116401": { "school": 250, "gangster": 250, "other": 200 },
+    "114801": { "school": 120, "gangster": 120, "other": 90 }
+  }
+}

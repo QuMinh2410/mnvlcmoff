@@ -100,7 +100,7 @@ function writeInstanceTail(w,it){
   const gems=Array.isArray(it.gems)?it.gems:[];w.u8(gems.length);for(const g of gems)w.i32(g.id||0).u8((g.type||0)&0xff).i32(g.val||0);
   w.u8((it.cvType||0)&0x3f).u8(it.cvVal||0).u8(it.ascend||0);
 }
-module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look, publisherShops, onPotion }) {
+module.exports = function inventory({ send, save, stats, mana, self, sheet, useBuff, useMount, transfer, resources, look, publisherShops, onPotion, onEquip }) {
   const valid = (r, slot) => Number.isInteger(slot) && slot >= 100 && slot < 100 + r.inventory.pages * 30;
   // Ids the local catalog once used and later had to give back to the originals. Each bump remaps
   // what a saved character is carrying, or the item silently becomes whatever now owns that id.
@@ -360,12 +360,12 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
       if(b[2]===1 && valid(r,slot) && d?.kind===2 && d.position<21 && (r.level||1)>=1) {
         const old=slots.find(it=>it.slot===d.position);
         if(old)old.slot=slot;item.slot=d.position;
-        save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d.look||defById.get(old?.id)?.look)look?.(ws);return true;
+        save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d.look||defById.get(old?.id)?.look)look?.(ws);onEquip?.(ws,d,false);return true;
       }
       if(slot<100 && b[2]===2) {
         let target=b.readInt16BE(3);if(target===0)target=empty();
         if(valid(r,target)&&!slots.some(it=>it.slot===target)){
-          item.slot=target;save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d?.look)look?.(ws);
+          item.slot=target;save();snapshot(ws);body(ws);self(ws);sheet(ws);if(d?.look)look?.(ws);onEquip?.(ws,d,true);
         }
         return true;
       }

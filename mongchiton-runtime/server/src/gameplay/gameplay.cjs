@@ -248,6 +248,16 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       self(sp); resources(sp);
       if (key === 'hp' && sp.entity) for (const peer of world.observers(sp.entity)) send(peer, 110, w => w.u32(sp.role.id).i32(sp.role.combat.hp).i32(spMax.hp));
     },
+    onEquip: (ws, def, unequipped) => {
+      state(ws);
+      const sg = require("./special-gear.cjs");
+      if (def && sg.isSpecialSlot(def.position)) {
+        const bd = sg.breakdown(ws.role);
+        const setTxt = bd.setBonus ? ` · ${bd.setBonus.label}` : "";
+        const verb = unequipped ? "Tháo" : "Trang bị";
+        notice(ws, `${verb} ${def.name} (Đặc biệt): Tổng cộng tầng võ công hiện tại +${bd.totals.school} Môn phái / +${bd.totals.gangster} Giang hồ / +${bd.totals.other} Khác${setTxt}.`);
+      }
+    },
   });
   const consumables = require("./consumables.cjs")({
     send, save, inventory, reward, self, sheet, state, clients, roles, stats, effects, resources,
