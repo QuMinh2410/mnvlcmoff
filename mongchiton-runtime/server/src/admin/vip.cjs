@@ -17,7 +17,7 @@ const BAG = [[1201, 999], [900001, 99], [900002, 99], [1010, 999], [1011, 999], 
 const SKILL_GROUPS = [
   { key: 'party', name: 'phái', tabs: [1] },
   { key: 'jianghu', name: 'Giang Hồ', tabs: [2] },
-  { key: 'other', name: 'khác', tabs: [3, 4, 9, 13, 14] },
+  { key: 'other', name: 'khác', tabs: [3, 4, 9, 13, 14, 15] },
   { key: 'couple', name: 'phu thê', tabs: [5] },
 ];
 

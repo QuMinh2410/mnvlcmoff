@@ -81,6 +81,56 @@ function consumeBagItem(role, itemId, need) {
   return true;
 }
 
+const PLAYABLE_SKILLS = {
+  long: [59101, 59102, 59103, 59104, 59105, 59106],
+  dieu: [59201, 59202, 59203, 59204, 59205, 59206],
+};
+const ITEM_ICONS = {
+  723929: 17316, 723940: 17326, 723951: 17169, 723962: 17176, 723973: 16982, 723984: 17444,
+  724542: 52407, 724553: 52432, 724564: 52431, 724575: 52430, 724586: 52450, 724597: 52413,
+};
+
+function syncKnownSkills(role) {
+  if (!role) return;
+  const l = init(role);
+  role.known ||= {};
+  for (const kind of KINDS) {
+    for (let i = 0; i < 6; i++) {
+      const sid = PLAYABLE_SKILLS[kind][i];
+      const star = l.stars[kind][i];
+      if (star >= 0) {
+        const prev = role.known[sid];
+        role.known[sid] = { level: star + 1, slot: prev?.slot || 0 };
+      } else if (role.known[sid]) {
+        delete role.known[sid];
+      }
+    }
+  }
+}
+
+function bindSlot(role, kind, index, slot) {
+  if (!KINDS.includes(kind)) return { ok: false, error: 'Loại Lục Long không hợp lệ.' };
+  if (!Number.isInteger(index) || index < 0 || index > 5) return { ok: false, error: 'Thức không hợp lệ.' };
+  if (!Number.isInteger(slot) || slot < 0 || slot > 10) return { ok: false, error: 'Ô phím tắt phải từ 1 đến 10 (hoặc 0 để gỡ).' };
+  const l = init(role);
+  if (l.stars[kind][index] < 0) return { ok: false, error: 'Chưa kích hoạt thức này để đưa vào thanh kỹ năng.' };
+  syncKnownSkills(role);
+  const sid = PLAYABLE_SKILLS[kind][index];
+  if (slot > 0) {
+    for (const k of Object.values(role.known)) {
+      if (k.slot === slot) k.slot = 0;
+    }
+  }
+  role.known[sid].slot = slot;
+  const form = rules.kinds[kind].forms[index];
+  return {
+    ok: true,
+    skillId: sid,
+    slot,
+    message: slot > 0 ? `Đã đưa ${form.name} vào ô kỹ năng ${slot}!` : `Đã gỡ ${form.name} khỏi thanh phím tắt.`,
+  };
+}
+
 function breakdown(role) {
   const l = init(role);
   const up = rules.upgrade || {};
@@ -96,6 +146,9 @@ function breakdown(role) {
       const unlocked = star >= 0;
       const cur = unlocked ? statsForForm(kind, i, star) : { atk: 0, def: 0, hp: 0, crit: 0, dodge: 0, voCong: 0 };
       const next = unlocked && star < MAX_STAR ? statsForForm(kind, i, star + 1) : null;
+      const playableSkillId = PLAYABLE_SKILLS[kind][i];
+      const boundSlot = unlocked ? (role.known?.[playableSkillId]?.slot || 0) : 0;
+      const iconId = ITEM_ICONS[f.itemId] || 0;
       totals.atk += cur.atk;
       totals.def += cur.def;
       totals.hp += cur.hp;
@@ -106,8 +159,12 @@ function breakdown(role) {
         index: i,
         name: f.name,
         itemId: f.itemId,
+        iconUrl: iconId ? `/cdn/res/data/ico_jpg/icon_${iconId}.jpg` : '',
+        skillIconUrl: kind === 'long' ? '/cdn/res/data/ico_jpg/icon_5668.jpg' : '/cdn/res/data/ico_jpg/icon_3135.jpg',
         mon10: cfgKind.mon10[i],
         skillId: cfgKind.skills[i],
+        playableSkillId,
+        boundSlot,
         special: f.special || '',
         unlocked,
         star,
@@ -164,6 +221,7 @@ function setStar(role, kind, index, star) {
   const clamped = star < 0 ? -1 : Math.min(MAX_STAR, star);
   l.stars[kind][index] = clamped;
   l[kind] = l.stars[kind].some((s) => s >= 0);
+  syncKnownSkills(role);
   return l;
 }
 
@@ -189,8 +247,9 @@ function unlock(role, kind, index) {
   }
   l.stars[kind][index] = 0;
   l[kind] = true;
+  syncKnownSkills(role);
   const form = rules.kinds[kind].forms[index];
-  return { ok: true, message: `Kích hoạt thành công ${form.name} (0★)!` };
+  return { ok: true, message: `Kích hoạt thành công ${form.name} (0★)! Có thể đưa kỹ năng vào ô 1–9.` };
 }
 
 function upgrade(role, kind, index, { safe = false, random = Math.random } = {}) {
@@ -371,11 +430,17 @@ module.exports = function createLucLong({ send, save = () => {} }) {
     return true;
   }
   // Dormant for the mirror: only push if the role actually owns a dragon kind.
-  function login(ws) { if (owns(init(ws.role))) open(ws); }
+  function login(ws) {
+    const l = init(ws.role);
+    if (owns(l)) {
+      syncKnownSkills(ws.role);
+      open(ws);
+    }
+  }
 
   return {
     init, handle, login, state, cfg, open,
-    add, skillBonus, breakdown, unlock, upgrade, setStar, setAll, procCombat, statsForForm, checkCast,
+    add, skillBonus, breakdown, unlock, upgrade, setStar, setAll, procCombat, statsForForm, checkCast, bindSlot, syncKnownSkills,
     packets: { C_OPEN, S_STATE, S_CFG, sizes: { [C_OPEN]: 0 } },
   };
 };
@@ -390,5 +455,7 @@ module.exports.setAll = setAll;
 module.exports.procCombat = procCombat;
 module.exports.statsForForm = statsForForm;
 module.exports.checkCast = checkCast;
+module.exports.bindSlot = bindSlot;
+module.exports.syncKnownSkills = syncKnownSkills;
 module.exports.packets = { C_OPEN, S_STATE, S_CFG, sizes: { [C_OPEN]: 0 } };
 module.exports.rules = rules;

@@ -925,6 +925,234 @@
       },
       "basis": "client except stance10 inferred from typo; requires confirmation",
       "dependency": "Actual Dich Can Kinh training stance, not skill level"
+    },
+    {
+      "id": 59101,
+      "name": "Nhất Long Đạp Thiên",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59102,
+      "name": "Nhị Long Thiên Chân",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59103,
+      "name": "Tam Long Tất Đỉnh",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59104,
+      "name": "Tứ Long Thiên Trảo",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59105,
+      "name": "Ngũ Long Bối Thiên",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59106,
+      "name": "Lục Long Thời Thừa",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59201,
+      "name": "Kim Phong Điêu",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59202,
+      "name": "Mộc Phong Điêu",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59203,
+      "name": "Thủy Phong Điêu",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59204,
+      "name": "Hỏa Phong Điêu",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59205,
+      "name": "Thổ Phong Điêu",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
+    },
+    {
+      "id": 59206,
+      "name": "Phong Điêu Chí Tôn",
+      "mode": 1,
+      "effect": "guild_combo",
+      "parameters": {
+        "single_target_attack": true,
+        "unlocks_at_stances": [
+          6,
+          12,
+          18
+        ],
+        "append_skills": "only server-owned configured slots",
+        "allow_recursive_append": false,
+        "mp_cost": 0
+      },
+      "basis": "client",
+      "dependency": "Guild training and authoritative append slots; damage formula requires stance data"
     }
   ]
 }

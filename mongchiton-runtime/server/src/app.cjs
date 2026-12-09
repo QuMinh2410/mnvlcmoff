@@ -262,6 +262,11 @@ const server = http.createServer(async (req, res) => {
           if (resUp.ok) syncLive();
           return json({ ...resUp, breakdown: gameplay.lucLong.breakdown(role) });
         }
+        if (act === "bind") {
+          const resBind = gameplay.lucLong.bindSlot(role, String(b.kind || ""), Number(b.index), Number(b.slot));
+          if (resBind.ok) syncLive();
+          return json({ ...resBind, breakdown: gameplay.lucLong.breakdown(role) });
+        }
         if (act === "cast") {
           const resCast = gameplay.castLucLong(liveWs, String(b.kind || ""), Number(b.index));
           return json(resCast);
