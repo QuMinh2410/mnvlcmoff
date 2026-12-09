@@ -1,5 +1,5 @@
 {
-  "source": "LOCAL — Special high-tier equipment slots (12-19) separated from standard worn gear (1-11), granting massive skill-tier bonuses (S1406 + combat skill-stats.cjs).",
+  "source": "LOCAL — Special high-tier equipment slots (12-19) separated from standard worn gear (1-11), granting multi-million skill-tier bonuses (S1406 + combat skill-stats.cjs).",
   "specialSlots": [12, 13, 14, 15, 16, 17, 18, 19],
   "slotNames": {
     "12": "Phi phong",
@@ -11,36 +11,36 @@
     "18": "Thần kiếm (Hiên Viên)",
     "19": "Binh khí đặc biệt"
   },
-  "starBonusPerLevel": 5,
+  "starBonusPerLevel": 20000,
   "setBonuses": [
-    { "count": 3, "school": 50, "gangster": 50, "other": 30, "label": "Bộ 3 món Đặc Biệt" },
-    { "count": 5, "school": 120, "gangster": 120, "other": 80, "label": "Bộ 5 món Đặc Biệt" },
-    { "count": 7, "school": 250, "gangster": 250, "other": 180, "label": "Bộ 7 món Chí Tôn Đặc Biệt" }
+    { "count": 3, "school": 300000, "gangster": 300000, "other": 200000, "label": "Bộ 3 món Đặc Biệt" },
+    { "count": 5, "school": 800000, "gangster": 800000, "other": 600000, "label": "Bộ 5 món Đặc Biệt" },
+    { "count": 7, "school": 2000000, "gangster": 2000000, "other": 1500000, "label": "Bộ 7 món Chí Tôn Đặc Biệt" }
   ],
   "slotDefaults": {
-    "12": { "school": 25, "gangster": 25, "other": 20 },
-    "13": { "school": 35, "gangster": 25, "other": 25 },
-    "14": { "school": 60, "gangster": 60, "other": 50 },
-    "15": { "school": 30, "gangster": 45, "other": 45 },
-    "16": { "school": 30, "gangster": 45, "other": 45 },
-    "17": { "school": 140, "gangster": 100, "other": 80 },
-    "18": { "school": 100, "gangster": 100, "other": 80 },
-    "19": { "school": 70, "gangster": 70, "other": 50 }
+    "12": { "school": 100000, "gangster": 100000, "other": 80000 },
+    "13": { "school": 150000, "gangster": 120000, "other": 100000 },
+    "14": { "school": 250000, "gangster": 250000, "other": 200000 },
+    "15": { "school": 150000, "gangster": 180000, "other": 150000 },
+    "16": { "school": 150000, "gangster": 180000, "other": 150000 },
+    "17": { "school": 550000, "gangster": 450000, "other": 350000 },
+    "18": { "school": 450000, "gangster": 450000, "other": 350000 },
+    "19": { "school": 300000, "gangster": 300000, "other": 250000 }
   },
   "itemOverrides": {
-    "112999": { "school": 60, "gangster": 60, "other": 50 },
-    "113501": { "school": 50, "gangster": 40, "other": 35 },
-    "113999": { "school": 80, "gangster": 70, "other": 60 },
-    "119201": { "school": 60, "gangster": 60, "other": 50 },
-    "119401": { "school": 90, "gangster": 90, "other": 75 },
-    "119501": { "school": 120, "gangster": 120, "other": 100 },
-    "372236": { "school": 150, "gangster": 150, "other": 120 },
-    "114999": { "school": 180, "gangster": 180, "other": 150 },
-    "115101": { "school": 140, "gangster": 100, "other": 80 },
-    "116101": { "school": 100, "gangster": 100, "other": 80 },
-    "116201": { "school": 140, "gangster": 140, "other": 110 },
-    "116301": { "school": 180, "gangster": 180, "other": 150 },
-    "116401": { "school": 250, "gangster": 250, "other": 200 },
-    "114801": { "school": 120, "gangster": 120, "other": 90 }
+    "112999": { "school": 250000, "gangster": 250000, "other": 200000 },
+    "113501": { "school": 200000, "gangster": 180000, "other": 150000 },
+    "113999": { "school": 350000, "gangster": 300000, "other": 250000 },
+    "119201": { "school": 250000, "gangster": 250000, "other": 200000 },
+    "119401": { "school": 400000, "gangster": 400000, "other": 300000 },
+    "119501": { "school": 550000, "gangster": 550000, "other": 450000 },
+    "372236": { "school": 650000, "gangster": 650000, "other": 500000 },
+    "114999": { "school": 750000, "gangster": 750000, "other": 600000 },
+    "115101": { "school": 550000, "gangster": 450000, "other": 350000 },
+    "116101": { "school": 450000, "gangster": 450000, "other": 350000 },
+    "116201": { "school": 600000, "gangster": 600000, "other": 480000 },
+    "116301": { "school": 800000, "gangster": 800000, "other": 650000 },
+    "116401": { "school": 1000000, "gangster": 1000000, "other": 800000 },
+    "114801": { "school": 500000, "gangster": 500000, "other": 400000 }
   }
 }
