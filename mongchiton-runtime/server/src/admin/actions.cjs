@@ -80,6 +80,8 @@ const GEAR_SETS = [
   { key: 'prestige', name: 'Danh vọng (cấp 40)', pick: defs => bySlot(defs.filter(d => wearable(d) && d.limitGrade === 40)) },
   // Ngọc bội cưới: wedding.json's jades are the only definitions in slots 15 and 16.
   { key: 'jade', name: 'Ngọc bội phu thê', pick: defs => bySlot(defs.filter(d => d.kind === 2 && [15, 16].includes(d.position))) },
+  // Trang bị Cao Cấp Đặc Biệt (ô 12-19): Phi phong, Bảo phù, Thần khí, Đối/Tả Hữu bội, Bảo đao, Thần kiếm, Binh khí đặc biệt.
+  { key: 'special', name: 'Cao Cấp Đặc Biệt (Ô 12–19)', pick: defs => bySlot(defs.filter(d => d.kind === 2 && d.position >= 12 && d.position <= 19)) },
   { key: 'starter', name: 'Tân thủ (local)', pick: defs => bySlot(defs.filter(d => wearable(d) && /\(local\)$/.test(d.name))) },
 ];
 const gearSets = new Map(GEAR_SETS.map(s => [s.key, { ...s, rows: s.pick(itemDefinitions) }]));

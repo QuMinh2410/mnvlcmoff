@@ -122,8 +122,8 @@
 <script>
 'use strict';
 const KEY = 'vlcm-admin-token';
-// Worn positions 1–14 as named by the repository's own gear data; 21–24 from the client slot table.
-const SLOT_NAMES = { 1: 'Vũ khí', 2: 'Kỳ binh', 3: 'Áo', 4: 'Hộ thủ', 5: 'Đai lưng', 6: 'Giày', 7: 'Mũ', 8: 'Dây chuyền', 9: 'Nhẫn', 10: 'Vòng tay', 11: 'Ngọc bội', 12: 'Phi phong', 13: 'Bảo phù', 14: 'Thần khí', 21: 'Yên', 22: 'Dây cương', 23: 'Bàn đạp', 24: 'Móng sắt' };
+// Worn positions 1–11 (standard gear), 12–19 (special high-tier gear), 21–24 (mount gear).
+const SLOT_NAMES = { 1: 'Vũ khí', 2: 'Kỳ binh', 3: 'Áo', 4: 'Hộ thủ', 5: 'Đai lưng', 6: 'Giày', 7: 'Mũ', 8: 'Dây chuyền', 9: 'Nhẫn', 10: 'Vòng tay', 11: 'Ngọc bội', 12: 'Phi phong', 13: 'Bảo phù', 14: 'Thần khí', 15: 'Đối bội', 16: 'Tả/Hữu bội', 17: 'Bảo đao (Du Long)', 18: 'Thần kiếm (Hiên Viên)', 19: 'Binh khí đặc biệt', 21: 'Yên', 22: 'Dây cương', 23: 'Bàn đạp', 24: 'Móng sắt' };
 // The skill window's own tabs: 1 = phái, 2 = Giang Hồ, the rest grouped as "khác", 5 = phu thê.
 // Tab 9 is the Đan Điền book set: all eight are needLevel 65 and their desc opens with
 // "[Đan Điền cấp N có thể học thông qua mật tịch]".
@@ -135,6 +135,8 @@ const slotName = pos => SLOT_NAMES[pos] || (pos >= 21 ? `Ô thú ${pos}` : `Ô $
 const partyName = p => p ? `Phái ${p}` : 'Chung';
 const tabName = tab => TAB_NAMES[tab] || `Nhóm ${tab}`;
 const isCharGear = d => d.kind === 2 && d.position >= 1 && d.position < 21;
+const isNormalGear = d => d.kind === 2 && d.position >= 1 && d.position <= 11;
+const isSpecialGear = d => d.kind === 2 && d.position >= 12 && d.position <= 19;
 const isMountGear = d => d.kind === 2 && d.position >= 21 && d.position <= 31;
 
 let token = sessionStorage.getItem(KEY) || '';
@@ -361,11 +363,59 @@ function itemTable(rows, worn) {
         h('button', { type: 'button', class: 'danger', text: worn ? 'Xóa' : 'Xóa hết', onclick: () => act('item-remove', { slot: it.slot }, `Xóa ${it.count} × ${it.name}?`) })))))));
 }
 
+function specialGearCard(r) {
+  const sg = r.specialGear || { count: 0, items: [], setBonus: null, totals: { school: 0, gangster: 0, other: 0 } };
+  const slots = catalog.specialSlots || [12, 13, 14, 15, 16, 17, 18, 19];
+  const wornBySlot = new Map(r.worn.map(it => [it.slot, it]));
+  const specialBySlot = new Map((sg.items || []).map(it => [it.slot, it]));
+  const setTiers = (catalog.specialSetBonuses || []).map(t => `${t.count} món: +${t.school}`).join(' · ');
+  const summaryRow = h('div', { class: 'row', style: 'flex-wrap:wrap;gap:8px;margin-bottom:8px' },
+    h('span', { class: 'tag', text: `Đã đeo: ${sg.count} / ${slots.length} ô` }),
+    h('span', { class: 'tag', text: `Môn phái: +${fmt(sg.totals.school)} tầng` }),
+    h('span', { class: 'tag', text: `Giang hồ: +${fmt(sg.totals.gangster)} tầng` }),
+    h('span', { class: 'tag', text: `Võ công khác: +${fmt(sg.totals.other)} tầng` }),
+    sg.setBonus
+      ? h('span', { class: 'tag', style: 'border-color:var(--accent);color:var(--accent)', text: `Kích hoạt: ${sg.setBonus.label} (+${sg.setBonus.school} tầng)` })
+      : h('span', { class: 'muted', text: setTiers ? `Mốc cộng bộ: ${setTiers} tầng` : '' }));
+  const tbody = slots.map(slot => {
+    const worn = wornBySlot.get(slot);
+    const info = specialBySlot.get(slot);
+    const candidates = catalog.items.filter(d => d.kind === 2 && d.position === slot);
+    const sel = candidates.length
+      ? h('select', { style: 'max-width:210px' }, candidates.map(d => h('option', { value: String(d.id), text: `${d.name} (#${d.id})` })))
+      : null;
+    if (sel && worn) sel.value = String(worn.id);
+    const bonusText = info
+      ? `+${fmt(info.bonus.school)} phái / +${fmt(info.bonus.gangster)} GH / +${fmt(info.bonus.other)} khác`
+      : '—';
+    return h('tr', {},
+      h('td', { text: `${slot} · ${slotName(slot)}` }),
+      h('td', {}, worn ? [itemIcon(worn), itemName(worn)] : h('span', { class: 'muted', text: 'Chưa trang bị' })),
+      h('td', { class: 'num', text: info ? `★${info.stars}` : '—' }),
+      h('td', { class: info ? '' : 'muted', text: bonusText }),
+      h('td', { class: 'actions' },
+        sel,
+        sel ? h('button', { type: 'button', text: worn ? 'Đổi' : 'Đeo', onclick: () => act('item-add', { itemId: Number(sel.value), equip: true }) }) : null,
+        worn ? h('button', { type: 'button', class: 'danger', text: 'Xóa', onclick: () => act('item-remove', { slot: worn.slot }, `Xóa ${worn.name} khỏi ô ${slotName(slot)}?`) }) : null));
+  });
+  return h('div', { class: 'card' },
+    h('h2', { text: `Trang bị Cao Cấp Đặc Biệt (Ô 12–19) · ${sg.count} / ${slots.length}` }),
+    h('p', { class: 'muted', text: 'Tách riêng khỏi trang bị thường (Ô 1–11). Mỗi món trang bị đặc biệt cộng trực tiếp số tầng võ công cực cao theo loại, phẩm chất, số sao cường hóa (+5 tầng/sao) và kích hoạt cộng bộ khi đeo từ 3 / 5 / 7 món.' }),
+    summaryRow,
+    h('div', { class: 'tbl-wrap' }, h('table', {},
+      h('thead', {}, h('tr', {},
+        h('th', { text: 'Ô đặc biệt' }), h('th', { text: 'Trang bị đang đeo' }),
+        h('th', { class: 'num', text: 'Sao' }), h('th', { text: 'Cộng tầng võ công' }), h('th', { text: 'Thao tác' }))),
+      h('tbody', {}, tbody))));
+}
+
 function itemsTab(r) {
   const upgrade = new Set(catalog.upgradeItems);
   const FILTERS = [
     ['all', 'Tất cả', () => true],
-    ['gear', 'Trang bị nhân vật', isCharGear],
+    ['special', 'Trang bị cao cấp đặc biệt (Ô 12–19)', isSpecialGear],
+    ['normal', 'Trang bị thường (Ô 1–11)', isNormalGear],
+    ['gear', 'Toàn bộ trang bị nhân vật (Ô 1–19)', isCharGear],
     ['mount', 'Trang bị thú cưỡi', isMountGear],
     ['upgrade', 'Vật phẩm nâng cấp', d => upgrade.has(d.id)],
     ['other', 'Vật phẩm khác', d => d.kind !== 2],
@@ -398,16 +448,19 @@ function itemsTab(r) {
   add.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), count: Number(count.value) }));
   wear.addEventListener('click', () => act('item-add', { itemId: Number(pick.value), equip: true }));
   fill();
+  const normalWorn = r.worn.filter(it => it.slot < 12);
   return h('div', {},
     h('div', { class: 'card' }, h('h2', { text: 'Mặc nguyên bộ' }),
       h('p', { class: 'muted', text: 'Mỗi bộ lấy ra từ chính danh mục vật phẩm, một món cho mỗi ô, trùng ô thì chọn món mạnh hơn — nên trang bị mới thêm vào danh mục sẽ tự vào bộ của nó. Món đang mặc ở cùng ô chuyển vào túi, nên túi cần đủ ô trống.' }),
       h('div', { class: 'row' }, catalog.gearSets.map(s =>
         h('button', {
-          type: 'button', class: s.key === 'vip' ? 'primary' : '', disabled: !s.slots,
+          type: 'button', class: s.key === 'vip' || s.key === 'special' ? 'primary' : '', disabled: !s.slots,
           text: `${s.name} (${s.slots} ô)`, onclick: () => act('gear-set', { set: s.key }),
         }))),
       h('div', { class: 'row' },
         h('button', { type: 'button', class: 'danger', text: 'Cởi hết trang bị vào túi', disabled: !r.worn.length, onclick: () => act('gear-set', { clear: true }, `Cởi toàn bộ ${r.worn.length} trang bị của ${r.name} vào túi?`) }))),
+    specialGearCard(r),
+    h('div', { class: 'card' }, h('h2', { text: `Trang bị thường đang mặc · Ô 1–11 (${normalWorn.length})` }), itemTable(normalWorn, true)),
     h('div', { class: 'card' }, h('h2', { text: `Vật phẩm nâng cấp (${catalog.upgradeItems.length} loại)` }),
       h('p', { class: 'muted', text: 'Toàn bộ nguyên liệu mà server local thật sự tiêu hao khi nâng cấp: kinh mạch (Kinh Mạch Đồng Nhân, Long Châu, Chân Long, Bế Quan), thú cưỡi (Tư Chất Đơn, Luyện Cốt Đơn, Tiến Cấp Phù, Đá May Mắn, Kỹ Năng Đơn, Mộng Huyễn Đơn, Thông Linh Đơn…), bùa mở rương, Đá Mài, lệnh bài bang hội, Ấn Lăng Ba và thuốc hồi phục. Thêm vào túi rồi tự nâng cấp trong game.' }),
       h('div', { class: 'row' }, h('span', { text: 'Số lượng mỗi loại' }), packCount,
@@ -418,7 +471,6 @@ function itemsTab(r) {
       h('div', { class: 'row' }, h('span', { text: 'Số lượng' }), count, add, wear,
         h('span', { class: 'muted', text: '"Mặc ngay" thay trang bị đang mặc ở cùng vị trí; món cũ chuyển vào túi. Trang bị thú cưỡi gắn trực tiếp ở tab Thú cưỡi.' })),
       h('p', { class: 'muted', text: `Danh sách là toàn bộ ${catalog.items.length} vật phẩm server local có định nghĩa (vật phẩm local, toàn bộ Kỳ Trân Các gốc và vật phẩm thú cưỡi). Vật phẩm gốc nào chưa quan sát được thì server chưa có, nên không thể thêm.` })),
-    h('div', { class: 'card' }, h('h2', { text: `Đang mặc (${r.worn.length})` }), itemTable(r.worn, true)),
     h('div', { class: 'card' }, h('h2', { text: `Túi đồ (${r.bag.length} / ${r.pages * 30} ô)` }), itemTable(r.bag, false)));
 }
 

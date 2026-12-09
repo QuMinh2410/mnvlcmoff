@@ -21,6 +21,7 @@ function bonus(role, id) {
     add += lv[id] || 0;
   }
   if (role.meridian?.tier >= 1 && role.meridian?.hoThe) add += 3;
+  add += require('../gameplay/special-gear.cjs').skillBonus(role, id, tab);
   return add;
 }
 function level(role, id) {
