@@ -295,6 +295,47 @@ function buildMonTable(l) {
   return mon;
 }
 
+// Active skill metadata for each of the 6 Lục Long & 6 Kim Phụng Điêu forms.
+const ACTIVE_SKILLS = {
+  long: [
+    { cooldownMs: 4000, range: 10, maxTargets: 6, atkMult: 1.4, bonusPerVoCong: 15, vfxSkillId: 51011 },
+    { cooldownMs: 5000, range: 11, maxTargets: 8, atkMult: 1.6, bonusPerVoCong: 16, vfxSkillId: 51011 },
+    { cooldownMs: 6000, range: 12, maxTargets: 10, atkMult: 1.85, bonusPerVoCong: 18, vfxSkillId: 52001 },
+    { cooldownMs: 8000, range: 13, maxTargets: 12, atkMult: 2.1, bonusPerVoCong: 20, rootMs: 5000, vfxSkillId: 53010 },
+    { cooldownMs: 9000, range: 14, maxTargets: 14, atkMult: 2.5, bonusPerVoCong: 22, vfxSkillId: 52001 },
+    { cooldownMs: 12000, range: 16, maxTargets: 16, atkMult: 3.0, bonusPerVoCong: 25, toaHonMs: 5000, vfxSkillId: 52001 },
+  ],
+  dieu: [
+    { cooldownMs: 4000, range: 10, maxTargets: 6, atkMult: 1.45, bonusPerVoCong: 15, vfxSkillId: 51011 },
+    { cooldownMs: 5000, range: 11, maxTargets: 8, atkMult: 1.65, bonusPerVoCong: 16, vfxSkillId: 51011 },
+    { cooldownMs: 6000, range: 12, maxTargets: 10, atkMult: 1.9, bonusPerVoCong: 18, vfxSkillId: 52001 },
+    { cooldownMs: 8000, range: 13, maxTargets: 12, atkMult: 2.2, bonusPerVoCong: 20, vfxSkillId: 52001 },
+    { cooldownMs: 9000, range: 14, maxTargets: 14, atkMult: 2.6, bonusPerVoCong: 22, vfxSkillId: 52001 },
+    { cooldownMs: 12000, range: 16, maxTargets: 16, atkMult: 3.1, bonusPerVoCong: 25, healPct: 0.2, vfxSkillId: 52001 },
+  ],
+};
+
+function checkCast(role, kind, index, { now = Date.now } = {}) {
+  if (!KINDS.includes(kind)) return { ok: false, error: 'Loại kỹ năng không hợp lệ.' };
+  if (!Number.isInteger(index) || index < 0 || index > 5) return { ok: false, error: 'Ô kỹ năng không hợp lệ.' };
+  const l = init(role);
+  const star = l.stars[kind][index];
+  if (star < 0) return { ok: false, error: 'Chưa kích hoạt thức này để thi triển kỹ năng.' };
+  const cfg = ACTIVE_SKILLS[kind][index];
+  const form = rules.kinds[kind].forms[index];
+  const t = now();
+  role._lucLongSkillCd ||= {};
+  const cdKey = `${kind}:${index}`;
+  const readyAt = role._lucLongSkillCd[cdKey] || 0;
+  if (t < readyAt) {
+    const leftSec = Math.ceil((readyAt - t) / 1000);
+    return { ok: false, error: `${form.name} đang hồi chiêu (${leftSec}s).`, cooldownLeftMs: readyAt - t };
+  }
+  role._lucLongSkillCd[cdKey] = t + cfg.cooldownMs;
+  const st = statsForForm(kind, index, star);
+  return { ok: true, form, star, stats: st, cfg, cooldownMs: cfg.cooldownMs };
+}
+
 module.exports = function createLucLong({ send, save = () => {} }) {
   function state(ws) {
     const l = init(ws.role);
@@ -334,7 +375,7 @@ module.exports = function createLucLong({ send, save = () => {} }) {
 
   return {
     init, handle, login, state, cfg, open,
-    add, skillBonus, breakdown, unlock, upgrade, setStar, setAll, procCombat, statsForForm,
+    add, skillBonus, breakdown, unlock, upgrade, setStar, setAll, procCombat, statsForForm, checkCast,
     packets: { C_OPEN, S_STATE, S_CFG, sizes: { [C_OPEN]: 0 } },
   };
 };
@@ -348,5 +389,6 @@ module.exports.setStar = setStar;
 module.exports.setAll = setAll;
 module.exports.procCombat = procCombat;
 module.exports.statsForForm = statsForForm;
+module.exports.checkCast = checkCast;
 module.exports.packets = { C_OPEN, S_STATE, S_CFG, sizes: { [C_OPEN]: 0 } };
 module.exports.rules = rules;

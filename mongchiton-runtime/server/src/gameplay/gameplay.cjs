@@ -1242,6 +1242,51 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     achievements,
     questSpawns,
     worldBoss,
+    castLucLong(ws, kind, index) {
+      if (!ws || !ws.ready || !ws.role) return { ok: false, error: 'Nhân vật chưa vào bản đồ.' };
+      const r = ws.role;
+      if (currentHp(r) <= 0) return { ok: false, error: 'Nhân vật đã trọng thương, không thể thi triển.' };
+      const check = lucLong.checkCast(r, kind, index);
+      if (!check.ok) return check;
+      const { form, stats: st, cfg } = check;
+      const actors = dummies.get(where(ws));
+      const hits = [];
+      if (actors) {
+        for (const d of actors.values()) {
+          if (d.respawning || d.hp <= 0) continue;
+          const dist = Math.max(Math.abs(d.x - r.x), Math.abs(d.y - r.y));
+          if (dist <= cfg.range) hits.push({ d, dist });
+        }
+      }
+      hits.sort((a, b) => a.dist - b.dist);
+      const targets = hits.slice(0, cfg.maxTargets).map((x) => x.d);
+      const baseDmg = Math.min(2000000000, Math.floor(stats(r).atk * cfg.atkMult + st.voCong * cfg.bonusPerVoCong));
+      let totalDmg = 0;
+      let killCount = 0;
+      for (const d of targets) {
+        const dmg = Math.min(2000000000, combo.damage(ws, d, baseDmg));
+        monsterAI.engage(d, ws);
+        const removedHp = Math.min(d.hp, dmg);
+        d.hp = Math.max(0, d.hp - dmg);
+        totalDmg += removedHp;
+        if (removedHp > 0) worldBoss.recordDamage(d, r.id, r.name, removedHp, false);
+        if (cfg.rootMs && d.entity && d.hp > 0) effects.apply(d.entity, { id: 53010, until: Date.now() + cfg.rootMs, immob: true });
+        if (cfg.toaHonMs && d.entity && d.hp > 0) effects.apply(d.entity, { id: 52004, until: Date.now() + cfg.toaHonMs, noJump: true });
+        broadcast(d, 109, (w) => w.u32(r.id).u32(d.id).i32(d.hp).i32(dmg).u8(1).i32(cfg.vfxSkillId));
+        broadcast(d, 110, (w) => w.u32(d.id).i32(d.hp).i32(d.maxHp));
+        if (d.hp <= 0) { killCount++; killed(d, r.id); }
+      }
+      if (cfg.healPct && totalDmg > 0) {
+        const heal = Math.min(2000000000, Math.floor(totalDmg * cfg.healPct));
+        r.combat.hp = Math.min(stats(r).hp, currentHp(r) + heal);
+        self(ws);
+      }
+      const msg = targets.length
+        ? `Thi triển ${form.name}: đánh trúng ${targets.length} mục tiêu (tổng ${totalDmg.toLocaleString('vi-VN')} sát thương${killCount ? `, hạ ${killCount}` : ''})!`
+        : `Thi triển ${form.name} (chưa có mục tiêu trong phạm vi ${cfg.range} ô).`;
+      notice(ws, msg);
+      return { ok: true, message: msg, hits: targets.length, kills: killCount, totalDmg, cooldownMs: cfg.cooldownMs };
+    },
     killMonster: killed,
     engageMonster: (d, ws) => monsterAI.engage(d, ws),
     actorsInScene: (sceneId) => dummies.get(sceneId),
