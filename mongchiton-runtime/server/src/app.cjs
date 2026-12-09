@@ -159,6 +159,10 @@ const server = http.createServer(async (req, res) => {
       });
       return res.end(fs.readFileSync(registerPage));
     }
+    if (p === "/luclong-hud.js") {
+      res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-cache" });
+      return res.end(fs.readFileSync(path.join(__dirname, "../public/luclong-hud.js")));
+    }
     if (p.startsWith("/api/") || p.startsWith("/lapi/")) {
       let raw = "";
       for await (const c of req) {
@@ -229,6 +233,37 @@ const server = http.createServer(async (req, res) => {
           ws: "/ws",
           roles: db.roles.filter((r) => r.account === (a || "local")),
         });
+      if (p.startsWith("/api/luclong/")) {
+        const liveWs = [...clients].find((c) => c.ready && c.role && c.role.account === a);
+        const role = liveWs?.role || db.roles.find((r) => r.account === a);
+        if (!role) return json({ ok: false, error: "Chưa có nhân vật cho tài khoản này." }, 404);
+        gameplay.init(role);
+        const act = p.slice("/api/luclong/".length);
+        const syncLive = () => {
+          save();
+          if (liveWs) {
+            gameplay.sheet(liveWs);
+            gameplay.self(liveWs);
+            gameplay.state(liveWs);
+            gameplay.inventory.snapshot(liveWs);
+            gameplay.lucLong.open(liveWs);
+          }
+        };
+        if (act === "state") {
+          return json({ ok: true, roleName: role.name, breakdown: gameplay.lucLong.breakdown(role) });
+        }
+        if (act === "unlock") {
+          const resUnlock = gameplay.lucLong.unlock(role, String(b.kind || ""), Number(b.index));
+          if (resUnlock.ok) syncLive();
+          return json({ ...resUnlock, breakdown: gameplay.lucLong.breakdown(role) });
+        }
+        if (act === "upgrade") {
+          const resUp = gameplay.lucLong.upgrade(role, String(b.kind || ""), Number(b.index), { safe: b.safe === true });
+          if (resUp.ok) syncLive();
+          return json({ ...resUp, breakdown: gameplay.lucLong.breakdown(role) });
+        }
+        return json({ ok: false, error: "unknown luclong action" }, 404);
+      }
       return json({ ok: false, error: "unknown route" }, 404);
     }
     if (p.includes("/data/scene/")) {
@@ -293,6 +328,8 @@ const server = http.createServer(async (req, res) => {
         .replaceAll(REGISTER_LINK[0], REGISTER_LINK[1]);
       if (file.startsWith(CDN + path.sep))
         ({ text, etag } = clientPatches.apply(path.relative(CDN, file).split(path.sep).join("/"), text));
+      if (ext === ".html" && p.startsWith("/choi") && text.includes("</body>"))
+        text = text.replace("</body>", '<script src="/luclong-hud.js" defer></script></body>');
       data = Buffer.from(text);
     }
     // A patched file must never be served from a cache that holds the unpatched copy (or an older

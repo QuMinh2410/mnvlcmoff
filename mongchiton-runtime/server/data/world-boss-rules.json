@@ -21,7 +21,9 @@
       "items": [
         { "id": 9298, "count": 5 },
         { "id": 9105, "count": 20 },
-        { "id": 9104, "count": 5 }
+        { "id": 9104, "count": 5 },
+        { "id": 722444, "count": 20 },
+        { "id": 721637, "count": 10 }
       ]
     },
     "top2_3": {
@@ -30,7 +32,9 @@
       "zhenqi": 1200,
       "items": [
         { "id": 9298, "count": 3 },
-        { "id": 9105, "count": 12 }
+        { "id": 9105, "count": 12 },
+        { "id": 722444, "count": 10 },
+        { "id": 721637, "count": 5 }
       ]
     },
     "top4_10": {
@@ -39,7 +43,9 @@
       "zhenqi": 600,
       "items": [
         { "id": 9298, "count": 1 },
-        { "id": 9105, "count": 6 }
+        { "id": 9105, "count": 6 },
+        { "id": 722444, "count": 5 },
+        { "id": 721637, "count": 2 }
       ]
     },
     "participant": {
@@ -47,13 +53,16 @@
       "copper": 30000,
       "zhenqi": 300,
       "items": [
-        { "id": 9105, "count": 3 }
+        { "id": 9105, "count": 3 },
+        { "id": 722444, "count": 2 }
       ]
     },
     "lastHitBonus": {
       "copper": 100000,
       "items": [
-        { "id": 9298, "count": 2 }
+        { "id": 9298, "count": 2 },
+        { "id": 722444, "count": 10 },
+        { "id": 721637, "count": 5 }
       ]
     }
   }

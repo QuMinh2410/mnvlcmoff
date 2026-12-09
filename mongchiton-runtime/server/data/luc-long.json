@@ -1,18 +1,108 @@
 {
- "_about": "LOCAL rules for Lục Long (six-dragons) + Kim Phụng Điêu, newer build 29ee050459b0 module m-luc-long. Wire fully decoded (chunk-RNZ24AE2.js, C 3154, S 3155/3156; see resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-LUC-LONG.md). The per-kind slot skill/mon10 ids are captured from the client config; the dragon-god beast star-stat table (the S3156 `mon` map: attack/defence/crit/dodge/hp/voCong per star) and voCongMax are server-authoritative and NOT carried by the client, so they default empty here (dormant) and are marked LOCAL. The mirrored build 7c1bebf98598 has no Lục Long panel and never sends C 3154.",
- "kinds": {
-  "long": {
-   "label": "Lục Long",
-   "skills": [80003160, 80003161, 80003162, 80003163, 80003164, 80003165],
-   "mon10": [723417, 723428, 723439, 723450, 723461, 723472]
+  "_about": "LOCAL rules for Lục Long (six-dragons) + Kim Phụng Điêu, newer build 29ee050459b0 module m-luc-long. Wire fully decoded (chunk-RNZ24AE2.js, C 3154, S 3155/3156; see resolved-data/client-data-29ee050459b0/ported-modules.json and docs/PROTOCOL-LUC-LONG.md). Max-scale star-stat tables and upgrade rules are marked LOCAL.",
+  "maxStar": 10,
+  "upgrade": {
+    "stoneId": 722444,
+    "stoneName": "Long Thần Thạch",
+    "charmId": 721637,
+    "charmName": "Bùa Cường Hóa",
+    "unlockStones": 5,
+    "stonesPerStar": [1, 2, 3, 4, 5, 6, 8, 10, 12, 15],
+    "charmsPerStar": [1, 1, 2, 2, 3, 3, 4, 5, 6, 8],
+    "successRate": [95, 90, 85, 78, 70, 62, 54, 46, 38, 30]
   },
-  "dieu": {
-   "label": "Kim Phụng Điêu",
-   "skills": [80003174, 80003175, 80003176, 80003177, 80003178, 80003179],
-   "mon10": [723518, 723529, 723540, 723551, 723562, 723573]
-  }
- },
- "mon": [],
- "voCongMax": 0,
- "_monNote": "LOCAL: the dragon-god beast star-stat table is server-authoritative and empty by default. Each entry would be {monId,star,attack,defence,crit,dodge,hp,voCong}; left empty so the panel is dormant (nothing owned) and no balance is invented."
+  "starScale": [0.06, 0.10, 0.15, 0.22, 0.30, 0.40, 0.52, 0.66, 0.80, 0.92, 1.0],
+  "voCongScale": [0.05, 0.08, 0.12, 0.18, 0.25, 0.35, 0.48, 0.62, 0.78, 0.90, 1.0],
+  "kinds": {
+    "long": {
+      "label": "Lục Long",
+      "skills": [80003160, 80003161, 80003162, 80003163, 80003164, 80003165],
+      "mon10": [723417, 723428, 723439, 723450, 723461, 723472],
+      "forms": [
+        {
+          "index": 0,
+          "name": "Nhất Long Đạp Thiên",
+          "itemId": 723929,
+          "max": { "atk": 18888888, "def": 9888888, "hp": 48888888, "crit": 1888888, "dodge": 1888888, "voCong": 30 }
+        },
+        {
+          "index": 1,
+          "name": "Nhị Long Thiên Chân",
+          "itemId": 723940,
+          "max": { "atk": 28888888, "def": 16888888, "hp": 68888888, "crit": 2888888, "dodge": 2888888, "voCong": 45 }
+        },
+        {
+          "index": 2,
+          "name": "Tam Long Tất Đỉnh",
+          "itemId": 723951,
+          "max": { "atk": 38888888, "def": 24888888, "hp": 88888888, "crit": 3888888, "dodge": 3888888, "voCong": 60 }
+        },
+        {
+          "index": 3,
+          "name": "Tứ Long Thiên Trảo",
+          "itemId": 723962,
+          "special": "Đạt 10★: 20% xác suất khóa chân mục tiêu 5 giây (Thiên Trảo Định Thân)",
+          "max": { "atk": 56666666, "def": 36666666, "hp": 126666666, "crit": 5666666, "dodge": 5666666, "voCong": 90 }
+        },
+        {
+          "index": 4,
+          "name": "Ngũ Long Bối Thiên",
+          "itemId": 723973,
+          "max": { "atk": 88888888, "def": 58888888, "hp": 188888888, "crit": 8888888, "dodge": 8888888, "voCong": 130 }
+        },
+        {
+          "index": 5,
+          "name": "Lục Long Thời Thừa",
+          "itemId": 723984,
+          "special": "Đạt 10★: Kích hoạt Tỏa Hồn Quyết (+25% sát thương chuẩn & phá phòng/cấm nhảy 5 giây)",
+          "max": { "atk": 128888888, "def": 88888888, "hp": 288888888, "crit": 12888888, "dodge": 12888888, "voCong": 200 }
+        }
+      ]
+    },
+    "dieu": {
+      "label": "Kim Phụng Điêu",
+      "skills": [80003174, 80003175, 80003176, 80003177, 80003178, 80003179],
+      "mon10": [723518, 723529, 723540, 723551, 723562, 723573],
+      "forms": [
+        {
+          "index": 0,
+          "name": "Kim Phong Điêu",
+          "itemId": 724542,
+          "max": { "atk": 22000000, "def": 15000000, "hp": 55000000, "crit": 2500000, "dodge": 2500000, "voCong": 35 }
+        },
+        {
+          "index": 1,
+          "name": "Mộc Phong Điêu",
+          "itemId": 724553,
+          "max": { "atk": 32000000, "def": 22000000, "hp": 75000000, "crit": 3500000, "dodge": 3500000, "voCong": 50 }
+        },
+        {
+          "index": 2,
+          "name": "Thủy Phong Điêu",
+          "itemId": 724564,
+          "max": { "atk": 45000000, "def": 32000000, "hp": 105000000, "crit": 4500000, "dodge": 4500000, "voCong": 70 }
+        },
+        {
+          "index": 3,
+          "name": "Hỏa Phong Điêu",
+          "itemId": 724575,
+          "max": { "atk": 65000000, "def": 45000000, "hp": 145000000, "crit": 6500000, "dodge": 6500000, "voCong": 100 }
+        },
+        {
+          "index": 4,
+          "name": "Thổ Phong Điêu",
+          "itemId": 724586,
+          "max": { "atk": 95000000, "def": 68000000, "hp": 210000000, "crit": 9500000, "dodge": 9500000, "voCong": 140 }
+        },
+        {
+          "index": 5,
+          "name": "Phong Điêu Chí Tôn",
+          "itemId": 724597,
+          "special": "Đạt 10★: 20% xác suất kích hoạt Phụng Vũ Cửu Thiên hồi 10% sinh lực theo sát thương gây ra",
+          "max": { "atk": 150000000, "def": 100000000, "hp": 320000000, "crit": 15000000, "dodge": 15000000, "voCong": 220 }
+        }
+      ]
+    }
+  },
+  "voCongMax": 1170
 }
