@@ -111,33 +111,45 @@
       bodyEl));
 
   // Locate the Character Panel left sidebar (contains "Cơ bản" + "Mạch" / "Đan điền")
-  // and place a native-styled "Lục Long" tab button right below the last tab ("Đan điền").
+  // and place a native-styled "Lục Long" tab button right below "Đan điền".
+  function replaceLeafText(root, fromRegex, toText) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    let replaced = false;
+    while ((node = walker.nextNode())) {
+      if (fromRegex.test(node.nodeValue || '')) {
+        node.nodeValue = toText;
+        replaced = true;
+      }
+    }
+    if (!replaced) root.textContent = toText;
+  }
+
   function injectIntoCharPanel() {
-    const candidates = document.querySelectorAll('button, [role="tab"], div, li, span');
-    let anchor = null;
+    if (document.querySelector('[data-ll-tab="1"]')) return;
+    const all = document.querySelectorAll('button, [role="tab"], div, li, a');
     let sidebar = null;
-    for (const el of candidates) {
-      if (el.children.length > 1) continue;
-      const txt = (el.textContent || '').trim();
-      if (txt !== 'Đan điền' && txt !== 'Cảnh Giới' && txt !== 'Cơ bản') continue;
-      const parent = el.parentElement;
-      if (!parent || parent.children.length < 2) continue;
-      const siblingTexts = Array.from(parent.children).map((c) => (c.textContent || '').trim());
-      if (siblingTexts.includes('Cơ bản') && siblingTexts.includes('Mạch')) {
-        sidebar = parent;
-        anchor = Array.from(parent.children).find((c) => (c.textContent || '').trim() === 'Đan điền')
-          || parent.lastElementChild;
+    let anchor = null;
+    for (const el of all) {
+      if (el.id === 'll-modal' || el.closest('#ll-modal')) continue;
+      if (el.children.length < 2 || el.children.length > 12) continue;
+      const kids = Array.from(el.children);
+      const texts = kids.map((c) => (c.textContent || '').replace(/\s+/g, ' ').trim());
+      if (texts.includes('Cơ bản') && texts.includes('Mạch')) {
+        sidebar = el;
+        anchor = kids.find((c) => /đan điền/i.test((c.textContent || '').trim()))
+          || kids[kids.length - 1];
         break;
       }
     }
     if (!sidebar || !anchor) return;
     if (sidebar.querySelector('[data-ll-tab="1"]')) return;
 
-    const tabBtn = document.createElement(anchor.tagName.toLowerCase() === 'button' ? 'button' : anchor.tagName.toLowerCase());
-    if (tabBtn.tagName === 'BUTTON') tabBtn.type = 'button';
-    tabBtn.className = (anchor.className || '').replace(/\b(active|selected|is-active|on)\b/gi, '').trim();
+    const tabBtn = anchor.cloneNode(true);
+    tabBtn.className = (tabBtn.className || '').replace(/\b(active|selected|is-active|on)\b/gi, '').trim();
     tabBtn.setAttribute('data-ll-tab', '1');
-    tabBtn.textContent = 'Lục Long';
+    tabBtn.removeAttribute('id');
+    replaceLeafText(tabBtn, /đan điền|cảnh giới|chiến hồn|rèn luyện|mạch|cơ bản/i, 'Lục Long');
     tabBtn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -146,6 +158,13 @@
     if (anchor.nextSibling) sidebar.insertBefore(tabBtn, anchor.nextSibling);
     else sidebar.appendChild(tabBtn);
   }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+      e.preventDefault();
+      setOpen(!open);
+    }
+  });
 
   async function api(route, payload) {
     const token = findToken();

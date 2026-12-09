@@ -172,10 +172,17 @@ module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,
   if(id===306){notice(ws,'Không mở lệnh bỏ qua nhiệm vụ.');return true;}
   if(id===300){const npc=near(r,b.readInt32BE());if(!npc)return false;
    const rows=menu(ws,npc);
-   // Let the existing merchant handler keep its shop menu.
-   if(!rows.length&&['Thuốc','Tạp Hóa','Thợ Rèn','Gấm Vóc','Trang Sức','Luyện Ngựa','Thú Cưỡi'].includes(npc.nickname))return false;
+   const shopType=inventory?.merchantShopType?.(npc)||0;
+   // Let the existing merchant handler keep its shop menu when no quests are listed.
+   if(!rows.length&&shopType>0)return false;
    for(const [d] of rows)info(ws,d);
-   send(ws,320,w=>{w.i32(npc.id).i32(npc.icon||0).i32(0).u8(0).u8(rows.length);for(const [d,st] of rows)w.i32(d.id).u8(st);w.u8(0).u8(1).u8(0);});return true;
+   send(ws,320,w=>{
+    w.i32(npc.id).i32(npc.icon||0).i32(shopType);
+    if(shopType>0)w.u8(1).i32(1).str('Mua bán vật phẩm').u8(1);
+    else w.u8(0);
+    w.u8(rows.length);for(const [d,st] of rows)w.i32(d.id).u8(st);
+    w.u8(0).u8(1).u8(0);
+   });return true;
   }
   const npc=id===305?0:b.readInt32BE(),tid=b.readInt32BE(id===305?0:4),d=byId.get(tid);
   const act=({302:ACT.accept,303:ACT.talk,304:ACT.complete,305:ACT.abandon})[id];
@@ -195,14 +202,22 @@ module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,
   save();result(ws,act,tid,true,npc);sync(ws);return true;
  }
  // Progress from the rest of the game: kind 1 kills (gameplay.cjs passes the monster cfgId), and any
- // other kind a module reports. A kill also rolls the drops of kind-3 objectives that name it.
+ // other kind a module reports. A kill also rolls the drops of kind-3 objectives that name it,
+ // plus a scene-scoped fallback drop for publisher collect quests that omitted a drop table.
+ const SHOP_ONLY_QUEST_ITEMS=new Set([30301,20005,110101]);
  function event(ws,kind,id,scene,amount=1){
   const r=ws.role,s=init(r),touched=new Set();let bag=false;
   for(const [tid,t]of Object.entries(s.active)){
    const d=byId.get(Number(tid));if(!d)continue;
    d.objectives.forEach((v,i)=>{
     if(v.kind===kind&&v.id===id&&(!v.sceneId||v.sceneId===scene)&&t.counts[i]<v.need){t.counts[i]=Math.min(v.need,t.counts[i]+amount);touched.add(d);}
-    if(kind===1&&v.kind===3&&v.drop?.monsters?.includes(id)&&(!v.sceneId||v.sceneId===scene)&&held(r,v.id)<v.need&&random()<(v.drop.chance??1)&&inventory.grant(r,v.id,1)){bag=true;touched.add(d);}
+    if(kind===1&&v.kind===3&&held(r,v.id)<v.need){
+     const explicit=v.drop?.monsters?.includes(id)&&(!v.sceneId||v.sceneId===scene);
+     const fallback=!v.drop&&!SHOP_ONLY_QUEST_ITEMS.has(v.id)&&v.sceneId&&v.sceneId===scene;
+     if((explicit&&random()<(v.drop.chance??1))||(fallback&&random()<0.6)){
+      if(inventory.grant(r,v.id,1)){bag=true;touched.add(d);}
+     }
+    }
    });
   }
   if(bag)inventory.snapshot(ws);
