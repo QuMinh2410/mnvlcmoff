@@ -142,3 +142,23 @@ test('Lục Long + Kim Phụng Điêu max 10★ deliver max-scale stats, +1170 s
   assert.deepEqual(makeLucLong.add(role), [0, 0, 0, 0, 0, 0, 0]);
 });
 
+test('Lục Long active skills require unlocked form and enforce per-slot cooldown', () => {
+  const role = { id: 11, inventory: { pages: 1, slots: [] } };
+  const locked = makeLucLong.checkCast(role, 'long', 5, { now: () => 1000 });
+  assert.equal(locked.ok, false);
+
+  makeLucLong.setStar(role, 'long', 5, 10);
+  const first = makeLucLong.checkCast(role, 'long', 5, { now: () => 1000 });
+  assert.equal(first.ok, true);
+  assert.equal(first.form.name, 'Lục Long Thời Thừa');
+  assert.equal(first.cfg.toaHonMs, 5000);
+
+  const onCd = makeLucLong.checkCast(role, 'long', 5, { now: () => 5000 });
+  assert.equal(onCd.ok, false);
+  assert.ok(onCd.cooldownLeftMs > 0);
+
+  const ready = makeLucLong.checkCast(role, 'long', 5, { now: () => 20000 });
+  assert.equal(ready.ok, true);
+});
+
+

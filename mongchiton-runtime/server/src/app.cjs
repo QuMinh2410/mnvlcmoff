@@ -262,6 +262,10 @@ const server = http.createServer(async (req, res) => {
           if (resUp.ok) syncLive();
           return json({ ...resUp, breakdown: gameplay.lucLong.breakdown(role) });
         }
+        if (act === "cast") {
+          const resCast = gameplay.castLucLong(liveWs, String(b.kind || ""), Number(b.index));
+          return json(resCast);
+        }
         return json({ ok: false, error: "unknown luclong action" }, 404);
       }
       return json({ ok: false, error: "unknown route" }, 404);
