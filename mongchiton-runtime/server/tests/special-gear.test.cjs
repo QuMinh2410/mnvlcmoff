@@ -44,21 +44,21 @@ test('special-gear: grants extremely high per-item skill-tier bonuses, star scal
   assert.ok(bd.setBonus, '3 special pieces should activate 3-piece set bonus');
   assert.equal(bd.setBonus.count, 3);
 
-  // Expected school: (250+50) + (180+30) + 140 + 50 (3-piece set) = 700
-  assert.equal(bd.totals.school, 700);
-  // Expected gangster: (250+50) + (180+30) + 100 + 50 = 660
-  assert.equal(bd.totals.gangster, 660);
-  // Expected other: (200+50) + (150+30) + 80 + 30 (3-piece set) = 540
-  assert.equal(bd.totals.other, 540);
+  // Expected school: (1,000,000+200,000) + (750,000+120,000) + 550,000 + 300,000 (3-piece set) = 2,920,000
+  assert.equal(bd.totals.school, 2920000);
+  // Expected gangster: (1,000,000+200,000) + (750,000+120,000) + 450,000 + 300,000 = 2,820,000
+  assert.equal(bd.totals.gangster, 2820000);
+  // Expected other: (800,000+200,000) + (600,000+120,000) + 350,000 + 200,000 (3-piece set) = 2,270,000
+  assert.equal(bd.totals.other, 2270000);
   assert.equal(bd.setBonus.label, 'Bộ 3 món Đặc Biệt');
 
   // Verify integration with skill-stats.cjs
-  assert.ok(skillStats.bonus(role, 51011) >= 700, 'school skill bonus includes special gear total');
-  assert.ok(skillStats.bonus(role, 52001) >= 660, 'gangster skill bonus includes special gear total');
-  assert.ok(skillStats.level(role, 51011) >= 705, 'effective skill level = base 5 + >=700');
+  assert.ok(skillStats.bonus(role, 51011) >= 2920000, 'school skill bonus includes special gear total');
+  assert.ok(skillStats.bonus(role, 52001) >= 2820000, 'gangster skill bonus includes special gear total');
+  assert.ok(skillStats.level(role, 51011) >= 2920005, 'effective skill level = base 5 + >=2,920,000');
 });
 
-test('special-gear: 5-piece and 7-piece set bonuses scale up to +120 and +250', () => {
+test('special-gear: 5-piece and 7-piece set bonuses scale up to +800k and +2M', () => {
   const mk = (slots) => ({ inventory: { slots } });
   const five = specialGear.breakdown(mk([
     { slot: 12, id: 112999, count: 1 },
@@ -68,7 +68,7 @@ test('special-gear: 5-piece and 7-piece set bonuses scale up to +120 and +250', 
     { slot: 18, id: 116401, count: 1 },
   ]));
   assert.equal(five.setBonus?.count, 5);
-  assert.equal(five.setBonus?.school, 120);
+  assert.equal(five.setBonus?.school, 800000);
 
   const seven = specialGear.breakdown(mk([
     { slot: 12, id: 112999, count: 1 },
@@ -80,8 +80,8 @@ test('special-gear: 5-piece and 7-piece set bonuses scale up to +120 and +250', 
     { slot: 18, id: 116401, count: 1 },
   ]));
   assert.equal(seven.setBonus?.count, 7);
-  assert.equal(seven.setBonus?.school, 250);
-  assert.ok(seven.totals.school > 900, `7-piece special total (${seven.totals.school}) should be huge`);
+  assert.equal(seven.setBonus?.school, 2000000);
+  assert.ok(seven.totals.school > 5000000, `7-piece special total (${seven.totals.school}) should exceed 5M`);
 });
 
 test('admin: special gear set covers slots 12..19 and detail() exposes specialGear breakdown', () => {

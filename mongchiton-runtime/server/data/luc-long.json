@@ -23,39 +23,39 @@
           "index": 0,
           "name": "Nhất Long Đạp Thiên",
           "itemId": 723929,
-          "max": { "atk": 18888888, "def": 9888888, "hp": 48888888, "crit": 1888888, "dodge": 1888888, "voCong": 30 }
+          "max": { "atk": 18888888, "def": 9888888, "hp": 48888888, "crit": 1888888, "dodge": 1888888, "voCong": 150000 }
         },
         {
           "index": 1,
           "name": "Nhị Long Thiên Chân",
           "itemId": 723940,
-          "max": { "atk": 28888888, "def": 16888888, "hp": 68888888, "crit": 2888888, "dodge": 2888888, "voCong": 45 }
+          "max": { "atk": 28888888, "def": 16888888, "hp": 68888888, "crit": 2888888, "dodge": 2888888, "voCong": 250000 }
         },
         {
           "index": 2,
           "name": "Tam Long Tất Đỉnh",
           "itemId": 723951,
-          "max": { "atk": 38888888, "def": 24888888, "hp": 88888888, "crit": 3888888, "dodge": 3888888, "voCong": 60 }
+          "max": { "atk": 38888888, "def": 24888888, "hp": 88888888, "crit": 3888888, "dodge": 3888888, "voCong": 350000 }
         },
         {
           "index": 3,
           "name": "Tứ Long Thiên Trảo",
           "itemId": 723962,
           "special": "Đạt 10★: 20% xác suất khóa chân mục tiêu 5 giây (Thiên Trảo Định Thân)",
-          "max": { "atk": 56666666, "def": 36666666, "hp": 126666666, "crit": 5666666, "dodge": 5666666, "voCong": 90 }
+          "max": { "atk": 56666666, "def": 36666666, "hp": 126666666, "crit": 5666666, "dodge": 5666666, "voCong": 450000 }
         },
         {
           "index": 4,
           "name": "Ngũ Long Bối Thiên",
           "itemId": 723973,
-          "max": { "atk": 88888888, "def": 58888888, "hp": 188888888, "crit": 8888888, "dodge": 8888888, "voCong": 130 }
+          "max": { "atk": 88888888, "def": 58888888, "hp": 188888888, "crit": 8888888, "dodge": 8888888, "voCong": 500000 }
         },
         {
           "index": 5,
           "name": "Lục Long Thời Thừa",
           "itemId": 723984,
           "special": "Đạt 10★: Kích hoạt Tỏa Hồn Quyết (+25% sát thương chuẩn & phá phòng/cấm nhảy 5 giây)",
-          "max": { "atk": 128888888, "def": 88888888, "hp": 288888888, "crit": 12888888, "dodge": 12888888, "voCong": 200 }
+          "max": { "atk": 128888888, "def": 88888888, "hp": 288888888, "crit": 12888888, "dodge": 12888888, "voCong": 800000 }
         }
       ]
     },
@@ -68,41 +68,41 @@
           "index": 0,
           "name": "Kim Phong Điêu",
           "itemId": 724542,
-          "max": { "atk": 22000000, "def": 15000000, "hp": 55000000, "crit": 2500000, "dodge": 2500000, "voCong": 35 }
+          "max": { "atk": 22000000, "def": 15000000, "hp": 55000000, "crit": 2500000, "dodge": 2500000, "voCong": 200000 }
         },
         {
           "index": 1,
           "name": "Mộc Phong Điêu",
           "itemId": 724553,
-          "max": { "atk": 32000000, "def": 22000000, "hp": 75000000, "crit": 3500000, "dodge": 3500000, "voCong": 50 }
+          "max": { "atk": 32000000, "def": 22000000, "hp": 75000000, "crit": 3500000, "dodge": 3500000, "voCong": 300000 }
         },
         {
           "index": 2,
           "name": "Thủy Phong Điêu",
           "itemId": 724564,
-          "max": { "atk": 45000000, "def": 32000000, "hp": 105000000, "crit": 4500000, "dodge": 4500000, "voCong": 70 }
+          "max": { "atk": 45000000, "def": 32000000, "hp": 105000000, "crit": 4500000, "dodge": 4500000, "voCong": 400000 }
         },
         {
           "index": 3,
           "name": "Hỏa Phong Điêu",
           "itemId": 724575,
-          "max": { "atk": 65000000, "def": 45000000, "hp": 145000000, "crit": 6500000, "dodge": 6500000, "voCong": 100 }
+          "max": { "atk": 65000000, "def": 45000000, "hp": 145000000, "crit": 6500000, "dodge": 6500000, "voCong": 500000 }
         },
         {
           "index": 4,
           "name": "Thổ Phong Điêu",
           "itemId": 724586,
-          "max": { "atk": 95000000, "def": 68000000, "hp": 210000000, "crit": 9500000, "dodge": 9500000, "voCong": 140 }
+          "max": { "atk": 95000000, "def": 68000000, "hp": 210000000, "crit": 9500000, "dodge": 9500000, "voCong": 650000 }
         },
         {
           "index": 5,
           "name": "Phong Điêu Chí Tôn",
           "itemId": 724597,
           "special": "Đạt 10★: 20% xác suất kích hoạt Phụng Vũ Cửu Thiên hồi 10% sinh lực theo sát thương gây ra",
-          "max": { "atk": 150000000, "def": 100000000, "hp": 320000000, "crit": 15000000, "dodge": 15000000, "voCong": 220 }
+          "max": { "atk": 150000000, "def": 100000000, "hp": 320000000, "crit": 15000000, "dodge": 15000000, "voCong": 950000 }
         }
       ]
     }
   },
-  "voCongMax": 1170
+  "voCongMax": 5500000
 }

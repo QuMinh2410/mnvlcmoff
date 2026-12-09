@@ -123,10 +123,10 @@ test('Lục Long + Kim Phụng Điêu max 10★ deliver max-scale stats, +1170 s
 
   ACTIONS['luc-long'].run(role, { maxAll: true });
   const bd = makeLucLong.breakdown(role);
-  assert.equal(bd.totals.voCong, 1170);
+  assert.equal(bd.totals.voCong, 5500000);
   assert.ok(bd.totals.atk > 750_000_000, `expected >750M atk, got ${bd.totals.atk}`);
   assert.ok(bd.totals.hp > 1_700_000_000, `expected >1.7B hp, got ${bd.totals.hp}`);
-  assert.ok(skillStats.bonus(role, 51011) >= 1170, 'skill-stats.bonus includes +1170 Lục Long tiers');
+  assert.ok(skillStats.bonus(role, 51011) >= 5500000, 'skill-stats.bonus includes +5,500,000 Lục Long tiers');
 
   // Verify 10★ combat procs trigger (Tứ Long root 5s, Lục Long Tỏa Hồn +25%, Phong Điêu heal 10%)
   const proc = makeLucLong.procCombat(role, 1_000_000, { now: () => 100000, random: () => 0.01 });
