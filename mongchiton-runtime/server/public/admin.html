@@ -689,6 +689,50 @@ function extraTab(r) {
           h('div', { class: 'row' }, h('b', { text: 'Hộ Thân Phù' }), h('span', { text: `Cấp (0–${am.max})` }), amGrade,
             h('label', {}, amLegend, ' Truyền thuyết'), h('span', { text: 'Xá Lợi (0–5)' }), amRelics,
             h('button', { type: 'button', class: 'primary', text: 'Lưu', onclick: () => act('amulet', { grade: Number(amGrade.value), legend: amLegend.checked, relics: Number(amRelics.value) }) }))),
+        (() => {
+          const ll = r.lucLong || { totals: { atk: 0, def: 0, hp: 0, crit: 0, dodge: 0, voCong: 0 }, kinds: { long: { label: 'Lục Long', forms: [] }, dieu: { label: 'Kim Phụng Điêu', forms: [] } } };
+          const t = ll.totals;
+          const renderKind = (kindKey) => {
+            const ko = ll.kinds[kindKey];
+            return h('div', { style: 'margin-top:10px' },
+              h('div', { class: 'row' },
+                h('b', { text: ko.label }),
+                h('button', { type: 'button', class: 'primary', text: `Max 10★ ${ko.label}`, onclick: () => act('luc-long', { maxKind: kindKey }) })),
+              h('div', { class: 'tbl-wrap' }, h('table', {},
+                h('thead', {}, h('tr', {},
+                  h('th', { text: 'Thức' }), h('th', { class: 'num', text: 'Sao' }),
+                  h('th', { text: 'Chỉ số hiện tại' }), h('th', { text: 'Chỉnh sao' }))),
+                h('tbody', {}, (ko.forms || []).map(f => {
+                  const sel = h('select', {}, [
+                    h('option', { value: '-1', text: 'Khóa' }),
+                    ...Array.from({ length: 11 }, (_, i) => h('option', { value: String(i), text: `★${i}` })),
+                  ]);
+                  sel.value = String(f.star);
+                  const statTxt = f.unlocked
+                    ? `Công +${fmt(f.stats.atk)} · Thủ +${fmt(f.stats.def)} · SL +${fmt(f.stats.hp)} · Võ +${f.stats.voCong}`
+                    : 'Chưa kích hoạt';
+                  return h('tr', {},
+                    h('td', { text: `${f.index + 1}. ${f.name}` }),
+                    h('td', { class: 'num', text: f.unlocked ? `★${f.star}` : '—' }),
+                    h('td', { class: f.unlocked ? '' : 'muted', text: statTxt }),
+                    h('td', { class: 'actions' }, sel,
+                      h('button', { type: 'button', text: 'Lưu', onclick: () => act('luc-long', { kind: kindKey, index: f.index, star: Number(sel.value) }) })));
+                })))));
+          };
+          return h('div', { class: 'card' },
+            h('h2', { text: 'Lục Long & Kim Phụng Điêu (Max-Scale)' }),
+            h('div', { class: 'row', style: 'flex-wrap:wrap;gap:8px;margin-bottom:8px' },
+              h('span', { class: 'tag', text: `Công +${fmt(t.atk)}` }),
+              h('span', { class: 'tag', text: `Thủ +${fmt(t.def)}` }),
+              h('span', { class: 'tag', text: `SL +${fmt(t.hp)}` }),
+              h('span', { class: 'tag', text: `Bạo/Né +${fmt(t.crit)}` }),
+              h('span', { class: 'tag', text: `Võ Công +${fmt(t.voCong)} tầng` })),
+            h('div', { class: 'row' },
+              h('button', { type: 'button', class: 'primary', text: 'Max Full 10★ Cả Hai (12 thức)', onclick: () => act('luc-long', { maxAll: true }) }),
+              h('button', { type: 'button', class: 'danger', text: 'Đặt lại Lục Long', onclick: () => act('luc-long', { clear: true }, `Đặt lại toàn bộ Lục Long & Kim Phụng Điêu của ${r.name}?`) })),
+            renderKind('long'),
+            renderKind('dieu'));
+        })(),
       ];
     })(),
     h('div', { class: 'card' }, h('h2', { text: 'Gói VIP' }),

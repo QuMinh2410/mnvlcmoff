@@ -428,7 +428,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     // Công pháp (Dịch Cân Kinh, Độc Cô, Giáng Long), Đan Điền and Cảnh giới use the same
     // [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add; Binh khí reports the equipped bow/flute
     // lines in its own named shape.
-    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r), amulet.add(r)]
+    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r), amulet.add(r), lucLong.add(r)]
       .reduce((sum, add) => sum.map((v, i) => v + (add[i] || 0)), Array(7).fill(0));
     const bk = weapon.bonuses(r);
     gear.hp += bk.hp; gear.atk += bk.atk; gear.def += bk.def;
@@ -441,30 +441,34 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     const jjSp = r.jingjie?.weilie ? jingjie.special(r) : null;
     const tt = tuteng.bonuses(r);
     const adm = r.adminStats || {};
+    const CAP = 2000000000;
+    const clamp = (v, min = 0) => Math.min(CAP, Math.max(min, Math.floor(v)));
     return itemBuffRules.modify(r, {
-      hp: Math.max(1, Math.floor(
+      hp: clamp(
         (1000 + (r.level - 1) * 40 + gear.hp + r.points[3] * 8 + passive.hp + meridianAdd[4] + systems[4] + (adm.hp || 0)) *
           (active(58002) ? 1.25 : 1) *
           (jjSp?.hpPct ? 1 + jjSp.hpPct / 100 : 1),
-      )),
-      mp: Math.max(1, 500 + (r.level - 1) * 10 + r.points[3] * 4 + passive.mp + meridianAdd[5] + systems[5] + (adm.mp || 0)),
-      pp: Math.max(1, 100 + r.points[3] + passive.pp + meridianAdd[6] + systems[6] + (adm.pp || 0)),
-      atk: Math.max(1, Math.floor(
+        1,
+      ),
+      mp: clamp(500 + (r.level - 1) * 10 + r.points[3] * 4 + passive.mp + meridianAdd[5] + systems[5] + (adm.mp || 0), 1),
+      pp: clamp(100 + r.points[3] + passive.pp + meridianAdd[6] + systems[6] + (adm.pp || 0), 1),
+      atk: clamp(
         (50 + (r.level - 1) * 5 + gear.atk + r.points[0] * 2 + passive.atk + meridianAdd[0] + systems[0] + (adm.atk || 0)) *
           (1 + (bk.atkScale || 0) / 100) *
           (1 + (tt.attackPct || 0) / 100) *
           (active(52008) ? 1+Math.min(1,(r.known[52008]?.level||0)*.01) : 1) *
           (active(58001) ? 1.5 : 1) + (r.atkBonus || 0),
-      )),
-      def: Math.max(0, Math.floor(
+        1,
+      ),
+      def: clamp(
         (10 + (r.level - 1) * 2 + gear.def + r.points[1] * 2 + passive.def + meridianAdd[1] + systems[1] + (adm.def || 0)) *
           (1 + (bk.defScale || 0) / 100) *
           (jjSp?.defPct ? 1 + jjSp.defPct / 100 : 1) *
           (active(52009) ? 1+Math.min(1,(r.known[52009]?.level||0)*.01) : 1) *
           (active(58001) ? 0.75 : 1) + (r.defBonus || 0),
-      )),
-      crit: Math.max(0, Math.floor((r.points[2] + passive.crit + meridianAdd[2] + systems[2] + (adm.crit || 0))*(status(r,53025)?.8:1)) + (r.critBonus || 0)),
-      dodge: Math.max(0, Math.floor((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3] + (adm.dodge || 0))*(status(r,53023)?.8:1)*(active(58002)?.75:1)) + (r.dodgeBonus || 0)),
+      ),
+      crit: clamp((r.points[2] + passive.crit + meridianAdd[2] + systems[2] + (adm.crit || 0))*(status(r,53025)?.8:1) + (r.critBonus || 0)),
+      dodge: clamp((r.points[2] * 2 + passive.dodge + meridianAdd[3] + systems[3] + (adm.dodge || 0))*(status(r,53023)?.8:1)*(active(58002)?.75:1) + (r.dodgeBonus || 0)),
     });
   }
   // Lực chiến (combat power): a single rankable number from the same stats() the server computes,
@@ -976,7 +980,13 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       }
       const utility = runtime.direct(r,d.entity,skill);
       if(utility && ![53019,53021,53023,53025].includes(skill))continue;
-      let damage = Math.floor((stats(r).atk + skillLevel(r,skill) * 10)*runtime.beforeHit(r,d.entity,def)*runtime.mix(r,d.entity,mix));
+      let damage = Math.min(2000000000, Math.floor((stats(r).atk + skillLevel(r,skill) * 10)*runtime.beforeHit(r,d.entity,def)*runtime.mix(r,d.entity,mix)));
+      const llProc = lucLong.procCombat(r, damage);
+      if (llProc.extraDamage > 0) damage = Math.min(2000000000, damage + llProc.extraDamage);
+      if (llProc.heal > 0) { r.combat.hp = Math.min(stats(r).hp, currentHp(r) + llProc.heal); self(ws); }
+      if (llProc.rootMs > 0 && d.entity) effects.apply(d.entity, { id: 53010, until: Date.now() + llProc.rootMs, immob: true });
+      if (llProc.toaHonMs > 0 && d.entity) effects.apply(d.entity, { id: 52004, until: Date.now() + llProc.toaHonMs, noJump: true });
+      if (llProc.messages.length && !ws.isBot) for (const m of llProc.messages) notice(ws, m);
       if(d.player){
         if((d.player.role.combat?.guardInvulnUntil||0)>Date.now())continue;
         if(tryRedirect(d.player,r.id,damage))continue;
@@ -987,7 +997,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
           const proc=acupoint({caster:r,target:d.entity,skill:procDef,definitions:byId});
           if(proc&&currentHp(d.player.role)>0){effects.apply(d.entity,proc);broadcast(d,216,w=>w.u32(d.id).i32(53010));}}
         continue;}
-      damage = combo.damage(ws,d,damage);
+      damage = Math.min(2000000000, combo.damage(ws,d,damage));
       monsterAI.engage(d,ws);
       const removedHp = Math.min(d.hp, damage);
       d.hp = Math.max(0, d.hp - damage);

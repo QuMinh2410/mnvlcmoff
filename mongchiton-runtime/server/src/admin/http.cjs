@@ -124,6 +124,7 @@ module.exports = function createAdmin({
       jingjie: jingjieSummary(r),
       weapon: weaponSummary(r),
       specialGear: specialGear.breakdown(r),
+      lucLong: require('../gameplay/luc-long.cjs').breakdown(r),
       worn: inv.slots.filter(it => it.slot < 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       bag: inv.slots.filter(it => it.slot >= 100).sort((a, b) => a.slot - b.slot).map(itemRow),
       skills: Object.entries(r.known).map(([id, k]) => ({ id: Number(id), level: k.level, name: skillById.get(Number(id))?.name || `#${id}` })).sort((a, b) => a.id - b.id),

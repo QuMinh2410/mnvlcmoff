@@ -101,6 +101,8 @@ const upgradeItems = [...new Set([
   1209, 2031, 2032, 2033, 2034,
   // Ấn Lăng Ba (jump-appearance.cjs), thuốc hồi phục, buff và bảo rương.
   990403, 990404, 900001, 900002, 2014, 2015, 2016, 1101, 1102, 1103, 1216, 1217, 3001, 3002, 3100, 3200, 3300,
+  // Lục Long & Kim Phụng Điêu: Long Thần Thạch (722444), Bùa Cường Hóa (721637).
+  722444, 721637,
 ])].map(id => itemById.get(id)).filter(Boolean);
 
 class AdminError extends Error {}
@@ -822,9 +824,29 @@ function honHoan(r, b) {
   }
   return `Hồn Hoàn → cấp ${h.lv}.`;
 }
-// Lục Long (newer build m-luc-long): toggle ownership of each dragon kind.
+// Lục Long & Kim Phụng Điêu: toggle ownership, set individual form star (0-10 or -1 to lock), max a kind/all, or clear.
 function lucLong(r, b) {
+  if (b.clear === true) {
+    delete r.luclong;
+    lucLongState.init(r);
+    return 'Đã đặt lại toàn bộ Lục Long & Kim Phụng Điêu.';
+  }
   const l = lucLongState.init(r);
+  if (b.maxAll === true) {
+    lucLongState.setAll(r, 'all', 10);
+    return 'Đã nâng tối đa 10★ toàn bộ 6 thức Lục Long & 6 thức Kim Phụng Điêu!';
+  }
+  if (b.maxKind === 'long' || b.maxKind === 'dieu') {
+    lucLongState.setAll(r, b.maxKind, 10);
+    return `Đã nâng tối đa 10★ toàn bộ 6 thức ${b.maxKind === 'long' ? 'Lục Long' : 'Kim Phụng Điêu'}!`;
+  }
+  if (b.kind !== undefined && b.index !== undefined && b.star !== undefined) {
+    const idx = int(b.index, 0, 5, 'Thức');
+    const star = int(b.star, -1, 10, 'Cấp sao');
+    lucLongState.setStar(r, b.kind, idx, star);
+    const formName = lucLongState.rules.kinds[b.kind]?.forms?.[idx]?.name || `#${idx + 1}`;
+    return star < 0 ? `Đã khóa ${formName}.` : `${formName} → ${star}★.`;
+  }
   if (b.long !== undefined) l.long = b.long === true;
   if (b.dieu !== undefined) l.dieu = b.dieu === true;
   return `Lục Long: ${l.long ? 'có' : 'không'} Lục Long, ${l.dieu ? 'có' : 'không'} Kim Phụng Điêu.`;

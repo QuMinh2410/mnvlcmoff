@@ -80,3 +80,65 @@ test('handle leaves foreign packets alone', () => {
   const s = setup();
   assert.equal(s.ll.handle(s.ws, 0x6e, Buffer.alloc(0)), false);
 });
+
+test('Lục Long unlock & upgrade consume Long Thần Thạch / Bùa Cường Hóa and respect safe mode', () => {
+  const role = {
+    id: 9,
+    inventory: {
+      pages: 2,
+      slots: [
+        { slot: 100, id: 722444, count: 50 }, // Long Thần Thạch
+        { slot: 101, id: 721637, count: 20 }, // Bùa Cường Hóa
+      ],
+    },
+  };
+  const u = makeLucLong.unlock(role, 'long', 0);
+  assert.equal(u.ok, true);
+  assert.equal(role.luclong.stars.long[0], 0);
+  assert.equal(role.luclong.long, true);
+
+  // Guaranteed success (random=0)
+  const up1 = makeLucLong.upgrade(role, 'long', 0, { safe: false, random: () => 0 });
+  assert.equal(up1.ok, true);
+  assert.equal(up1.success, true);
+  assert.equal(role.luclong.stars.long[0], 1);
+
+  // Safe fail (random=0.99): stays at 1★
+  const failSafe = makeLucLong.upgrade(role, 'long', 0, { safe: true, random: () => 0.99 });
+  assert.equal(failSafe.ok, true);
+  assert.equal(failSafe.success, false);
+  assert.equal(role.luclong.stars.long[0], 1);
+
+  // Unsafe fail (random=0.99): drops to 0★
+  const failUnsafe = makeLucLong.upgrade(role, 'long', 0, { safe: false, random: () => 0.99 });
+  assert.equal(failUnsafe.ok, true);
+  assert.equal(failUnsafe.success, false);
+  assert.equal(role.luclong.stars.long[0], 0);
+});
+
+test('Lục Long + Kim Phụng Điêu max 10★ deliver max-scale stats, +1170 skill tiers, and 10★ combat procs', () => {
+  const skillStats = require('../src/combat/skill-stats.cjs');
+  const { ACTIONS } = require('../src/admin/actions.cjs');
+  const role = { id: 10, known: { 51011: { level: 5, slot: 1 } }, inventory: { pages: 1, slots: [] } };
+
+  ACTIONS['luc-long'].run(role, { maxAll: true });
+  const bd = makeLucLong.breakdown(role);
+  assert.equal(bd.totals.voCong, 1170);
+  assert.ok(bd.totals.atk > 750_000_000, `expected >750M atk, got ${bd.totals.atk}`);
+  assert.ok(bd.totals.hp > 1_700_000_000, `expected >1.7B hp, got ${bd.totals.hp}`);
+  assert.ok(skillStats.bonus(role, 51011) >= 1170, 'skill-stats.bonus includes +1170 Lục Long tiers');
+
+  // Verify 10★ combat procs trigger (Tứ Long root 5s, Lục Long Tỏa Hồn +25%, Phong Điêu heal 10%)
+  const proc = makeLucLong.procCombat(role, 1_000_000, { now: () => 100000, random: () => 0.01 });
+  assert.equal(proc.rootMs, 5000);
+  assert.equal(proc.toaHonMs, 5000);
+  assert.equal(proc.extraDamage, 250000);
+  assert.equal(proc.heal, 100000);
+  assert.equal(proc.messages.length, 3);
+
+  // Clear resets everything back to 0
+  ACTIONS['luc-long'].run(role, { clear: true });
+  assert.equal(makeLucLong.skillBonus(role), 0);
+  assert.deepEqual(makeLucLong.add(role), [0, 0, 0, 0, 0, 0, 0]);
+});
+

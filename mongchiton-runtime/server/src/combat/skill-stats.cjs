@@ -22,6 +22,7 @@ function bonus(role, id) {
   }
   if (role.meridian?.tier >= 1 && role.meridian?.hoThe) add += 3;
   add += require('../gameplay/special-gear.cjs').skillBonus(role, id, tab);
+  add += require('../gameplay/luc-long.cjs').skillBonus(role);
   return add;
 }
 function level(role, id) {
