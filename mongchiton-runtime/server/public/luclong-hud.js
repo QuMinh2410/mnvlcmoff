@@ -70,8 +70,8 @@
 
   const style = h('style', {
     text: `
-      #ll-btn{position:fixed;top:64px;right:12px;z-index:99990;background:linear-gradient(135deg,#8b4513,#d4a017);color:#fff8dc;border:1px solid #ffd700;border-radius:18px;padding:6px 14px;font:700 13px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.55)}
-      #ll-btn:hover{filter:brightness(1.12)}
+      [data-ll-tab="1"]{cursor:pointer}
+      [data-ll-tab="1"]:hover{filter:brightness(1.15)}
       #ll-modal{position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;font:13px/1.45 system-ui,sans-serif;color:#f3e8d2}
       #ll-modal.open{display:flex}
       #ll-box{width:min(820px,95vw);max-height:90vh;overflow:auto;background:#1a1410;border:1px solid #c89b3c;border-radius:10px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.8)}
@@ -110,12 +110,42 @@
       msgEl,
       bodyEl));
 
-  const btn = h('button', {
-    id: 'll-btn',
-    type: 'button',
-    text: 'Lục Long',
-    onclick: () => setOpen(!open),
-  });
+  // Locate the Character Panel left sidebar (contains "Cơ bản" + "Mạch" / "Đan điền")
+  // and place a native-styled "Lục Long" tab button right below the last tab ("Đan điền").
+  function injectIntoCharPanel() {
+    const candidates = document.querySelectorAll('button, [role="tab"], div, li, span');
+    let anchor = null;
+    let sidebar = null;
+    for (const el of candidates) {
+      if (el.children.length > 1) continue;
+      const txt = (el.textContent || '').trim();
+      if (txt !== 'Đan điền' && txt !== 'Cảnh Giới' && txt !== 'Cơ bản') continue;
+      const parent = el.parentElement;
+      if (!parent || parent.children.length < 2) continue;
+      const siblingTexts = Array.from(parent.children).map((c) => (c.textContent || '').trim());
+      if (siblingTexts.includes('Cơ bản') && siblingTexts.includes('Mạch')) {
+        sidebar = parent;
+        anchor = Array.from(parent.children).find((c) => (c.textContent || '').trim() === 'Đan điền')
+          || parent.lastElementChild;
+        break;
+      }
+    }
+    if (!sidebar || !anchor) return;
+    if (sidebar.querySelector('[data-ll-tab="1"]')) return;
+
+    const tabBtn = document.createElement(anchor.tagName.toLowerCase() === 'button' ? 'button' : anchor.tagName.toLowerCase());
+    if (tabBtn.tagName === 'BUTTON') tabBtn.type = 'button';
+    tabBtn.className = (anchor.className || '').replace(/\b(active|selected|is-active|on)\b/gi, '').trim();
+    tabBtn.setAttribute('data-ll-tab', '1');
+    tabBtn.textContent = 'Lục Long';
+    tabBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(true);
+    });
+    if (anchor.nextSibling) sidebar.insertBefore(tabBtn, anchor.nextSibling);
+    else sidebar.appendChild(tabBtn);
+  }
 
   async function api(route, payload) {
     const token = findToken();
@@ -234,7 +264,18 @@
   function mount() {
     if (!document.body) return;
     document.head.append(style);
-    document.body.append(btn, modal);
+    document.body.append(modal);
+    injectIntoCharPanel();
+    let scheduled = false;
+    const obs = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        injectIntoCharPanel();
+      });
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
