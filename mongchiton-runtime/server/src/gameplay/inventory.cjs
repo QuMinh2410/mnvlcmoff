@@ -335,6 +335,16 @@ module.exports = function inventory({ send, save, stats, mana, self, sheet, useB
     }
     if(id===266) {
       ws.itemShop={npcId:npc.id,scene:r.scene};
+      // The client's S246 ShopList handler (chunk-LTSCT4IL) does not trigger C1663 DefAsk for
+      // unknown item ids, and ShopPanel.buildList (chunk-ZA7VZY6M) skips every item missing from
+      // ItemStore.defs. Push S240 + S1442 for any shop goods outside loginDefs before S246 so
+      // publisher-only goods (e.g. 30301 Linh Lộ at Lưu Thủ Nghĩa 1030) always render.
+      const missing=goods.filter(d=>!taken.has(d.id));
+      for(let i=0;i<missing.length;i+=100){
+        const chunk=missing.slice(i,i+100);
+        definitions(ws,chunk);
+        qualities(ws,chunk);
+      }
       send(ws,246,w=>{w.i32(npc.id).u8(type).u16(goods.length);for(const d of goods)w.i32(d.id).i32(d.buyPrice);});
       return true;
     }
