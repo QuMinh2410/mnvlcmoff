@@ -30,11 +30,12 @@ function attackSpeed(r) {
 }
 function cooldown(r, def) {
   const d = skills.get(def.id);
-  if (config.overrides[def.id]) return config.overrides[def.id];
-  if (!d) return Math.max(1, def.cdOwn || 800);
+  const factor = 1 + attackSpeed(r) / 1000;
+  if (config.overrides[def.id]) return Math.max(40, Math.trunc(config.overrides[def.id] / factor));
+  if (!d) return Math.max(40, Math.trunc((def.cdOwn || 800) / factor));
   if (config.fixedTypes.includes(d.type) || config.fixedIds.includes(d.id))
-    return d.baseMs;
-  return Math.max(1, Math.trunc(d.baseMs / (1 + attackSpeed(r) / 1000) / 3));
+    return Math.max(40, Math.trunc(d.baseMs / factor));
+  return Math.max(40, Math.trunc(d.baseMs / factor / 3));
 }
 // Shared action pacing scales alongside the client cooldown formula.
 function actionDelay(r) {

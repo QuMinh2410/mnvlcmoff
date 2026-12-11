@@ -133,6 +133,40 @@ module.exports = function createDoiPhai({ send, save = () => {}, onChange = () =
     return false;
   }
 
+  function summary(r) {
+    const NAMES = { 1: 'Thiếu Lâm', 2: 'Đào Hoa', 3: 'Cổ Mộ', 4: 'Toàn Chân' };
+    return {
+      current: r.party | 0,
+      currentName: NAMES[r.party | 0] || `Phái ${r.party}`,
+      tokens: count(r, rules.token),
+      copper: r.copper || 0,
+      parties: rules.parties.filter((p) => p.open).map((p) => ({
+        party: p.party,
+        name: NAMES[p.party] || `Phái ${p.party}`,
+        open: !!p.open,
+      })),
+    };
+  }
+  function doChange(r, party) {
+    const rule = partyRule(party);
+    if (!rule || !rule.open) return { ok: false, error: 'Môn phái này chưa mở.' };
+    if ((r.party | 0) === party) return { ok: false, error: 'Không thể đổi sang cùng môn phái hiện tại.' };
+    if (count(r, rules.token) >= 1) {
+      for (const it of bag(r)) if (it.id === rules.token && it.count > 0) { it.count -= 1; break; }
+      if (r.inventory) r.inventory.slots = r.inventory.slots.filter((it) => it.count > 0);
+    } else {
+      const fee = 500000;
+      if ((r.copper || 0) < fee) return { ok: false, error: `Cần 1 Bùa Đổi Môn Phái hoặc ${fee.toLocaleString('vi-VN')} đồng.` };
+      r.copper -= fee;
+    }
+    const from = r.party | 0;
+    r.party = party;
+    convertSkills(r, from, party);
+    save();
+    const NAMES = { 1: 'Thiếu Lâm', 2: 'Đào Hoa', 3: 'Cổ Mộ', 4: 'Toàn Chân' };
+    return { ok: true, party, message: `Đã đổi môn phái sang ${NAMES[party] || 'Phái ' + party} & tự chuyển đổi kỹ năng phái!` };
+  }
+
   // Dormant for the mirror: the sect menu only appears on NPC interaction, so nothing is pushed here.
   function login() {}
 
@@ -140,6 +174,8 @@ module.exports = function createDoiPhai({ send, save = () => {}, onChange = () =
     handle,
     login,
     open,
+    summary,
+    doChange,
     packets: {
       C_CHANGE, C_EQUIP_INFO, C_EQUIP_CHANGE, S_OPEN, S_RESULT, S_EQUIP_INFO, S_EQUIP_RESULT,
       sizes: { [C_CHANGE]: 1, [C_EQUIP_INFO]: 7, [C_EQUIP_CHANGE]: 7 },

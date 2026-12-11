@@ -273,6 +273,56 @@ const server = http.createServer(async (req, res) => {
         }
         return json({ ok: false, error: "unknown luclong action" }, 404);
       }
+      if (p.startsWith("/api/extra/")) {
+        const liveWs = [...clients].find((c) => c.ready && c.role && c.role.account === a);
+        const role = liveWs?.role || db.roles.find((r) => r.account === a);
+        if (!role) return json({ ok: false, error: "Chưa có nhân vật cho tài khoản này." }, 404);
+        gameplay.init(role);
+        const [, , , sys, act] = p.split("/");
+        const syncLive = () => {
+          save();
+          if (liveWs) {
+            gameplay.sheet(liveWs);
+            gameplay.self(liveWs);
+            gameplay.state(liveWs);
+            gameplay.inventory.snapshot(liveWs);
+          }
+        };
+        if (sys === "thienphu") {
+          let out = { ok: true };
+          if (act === "refresh") out = gameplay.thienPhu.doRefresh(role);
+          else if (act === "guess") out = gameplay.thienPhu.doGuess(role);
+          else if (act === "claim") out = gameplay.thienPhu.doClaim(role);
+          else if (act !== "state") return json({ ok: false, error: "unknown thienphu action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.thienPhu.summary(role) });
+        }
+        if (sys === "honhoan") {
+          let out = { ok: true };
+          if (act === "up") out = gameplay.honHoan.doUp(role);
+          else if (act === "break") out = gameplay.honHoan.doBreak(role, b.guard === true);
+          else if (act === "pick") out = gameplay.honHoan.doPick(role, Number(b.skill || 0));
+          else if (act !== "state") return json({ ok: false, error: "unknown honhoan action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.honHoan.summary(role) });
+        }
+        if (sys === "yuanpan") {
+          let out = { ok: true };
+          if (act === "spin") out = gameplay.yuanpan.doSpin(role, Number(b.mode || 0));
+          else if (act === "claim") out = gameplay.yuanpan.doClaim(role);
+          else if (act !== "state") return json({ ok: false, error: "unknown yuanpan action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.yuanpan.summary(role) });
+        }
+        if (sys === "doiphai") {
+          let out = { ok: true };
+          if (act === "change") out = gameplay.doiPhai.doChange(role, Number(b.party || 0));
+          else if (act !== "state") return json({ ok: false, error: "unknown doiphai action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.doiPhai.summary(role) });
+        }
+        return json({ ok: false, error: "unknown extra system" }, 404);
+      }
       return json({ ok: false, error: "unknown route" }, 404);
     }
     if (p.includes("/data/scene/")) {
