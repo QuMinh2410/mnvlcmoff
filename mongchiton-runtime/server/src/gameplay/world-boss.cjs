@@ -51,6 +51,36 @@ module.exports = function createWorldBoss({
     return !!rowOf(d);
   }
 
+  function applyToughness(d) {
+    if (!isWorldBoss(d) || d._toughnessApplied) return false;
+    const t = rules.toughness || RULES.toughness || {};
+    const hpMult = Number(t.hpMult) > 0 ? Number(t.hpMult) : 1;
+    const minHp = Number(t.minHp) > 0 ? Number(t.minHp) : 0;
+    const maxHpCap = Number(t.maxHpCap) > 0 ? Number(t.maxHpCap) : 2000000000;
+    const scaled = Math.min(maxHpCap, Math.max(minHp, Math.floor((d.maxHp || 0) * hpMult)));
+    if (scaled > 0) {
+      d.maxHp = scaled;
+      d.hp = scaled;
+    }
+    d._toughnessApplied = true;
+    return true;
+  }
+
+  function mitigateDamage(d, rawDamage) {
+    if (!isWorldBoss(d) || rawDamage <= 0) return rawDamage;
+    const t = rules.toughness || RULES.toughness;
+    if (!t) return rawDamage;
+    const enraged = !!d.bossState?.enraged;
+    const dr = Math.min(0.95, Math.max(0, Number(enraged ? t.enrageDamageReduction : t.damageReduction) || 0));
+    let dmg = Math.max(1, Math.floor(rawDamage * (1 - dr)));
+    const capPct = Number(enraged ? t.enrageMaxHitPct : t.maxHitPct) || 0;
+    if (capPct > 0 && d.maxHp > 0) {
+      const cap = Math.max(1, Math.floor(d.maxHp * capPct));
+      if (dmg > cap) dmg = cap;
+    }
+    return dmg;
+  }
+
   function broadcastAll(text) {
     for (const peer of clients) {
       if (!peer.ready || peer.isBot) continue;
@@ -174,6 +204,7 @@ module.exports = function createWorldBoss({
     st.respawnAt = 0;
 
     if (d.entity) world.remove(d.entity);
+    applyToughness(d);
     d.hp = d.maxHp;
     d.respawning = false;
     d.ai = null;
@@ -215,7 +246,7 @@ module.exports = function createWorldBoss({
     if (!d.bossState.enraged && hpPct <= (rules.enrageHpPct ?? 30)) {
       d.bossState.enraged = true;
       for (const peer of world.observers(d.entity)) {
-        if (!peer.isBot) send(peer, 112, (w) => w.u8(1).str(`Boss [${row.name}] nổi giận cuồng nộ! Sức mạnh tăng mạnh!`));
+        if (!peer.isBot) send(peer, 112, (w) => w.u8(1).str(`Boss [${row.name}] nổi giận cuồng nộ! Sức mạnh và hộ giáp tăng mạnh!`));
       }
     }
 
@@ -301,6 +332,8 @@ module.exports = function createWorldBoss({
   return {
     rows,
     isWorldBoss,
+    applyToughness,
+    mitigateDamage,
     recordDamage,
     rankingOf,
     onKilled,
