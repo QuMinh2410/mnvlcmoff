@@ -96,22 +96,26 @@ function validate(defs){
 // server/data/tasks.json plus the optional volamcm layer (resolved-data/volamcm-licensed/tasks.json,
 // built by scripts/volamcm-import-tasks.cjs). The original catalog wins every id; a layer quest that
 // does not validate, repeats an id, or whose premise is missing is dropped, and so is its chain.
+const dailyGuildFile=path.join(__dirname,'../../data/daily-guild-tasks.json');
 function loadCatalog(layer=require('./volamcm-layer.cjs').read('tasks.json')){
  const base=fs.existsSync(catalogFile)?JSON.parse(fs.readFileSync(catalogFile)):[];
- if(!Array.isArray(layer))return base;
- const ids=new Set(base.map(d=>d.id));
+ const dailyGuild=fs.existsSync(dailyGuildFile)?JSON.parse(fs.readFileSync(dailyGuildFile)):[];
+ const merged=[...base];
+ const ids=new Set(merged.map(d=>d.id));
+ for(const d of dailyGuild)if(!ids.has(d.id)){merged.push(d);ids.add(d.id);}
+ if(!Array.isArray(layer))return merged;
  let extra=layer.filter(d=>{try{validate([{...d,premise:0}]);}catch{return false;}return !ids.has(d.id)&&(ids.add(d.id),true);});
- for(let n=-1;n!==extra.length;){n=extra.length;const have=new Set([...base,...extra].map(d=>d.id));extra=extra.filter(d=>!d.premise||have.has(d.premise));}
- return [...base,...extra];
+ for(let n=-1;n!==extra.length;){n=extra.length;const have=new Set([...merged,...extra].map(d=>d.id));extra=extra.filter(d=>!d.premise||have.has(d.premise));}
+ return [...merged,...extra];
 }
 function midnight(t){const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();}
-module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,now=Date.now,random=Math.random}){
+module.exports=function({send,save,scenes,reward,onChange,inventory,guild=null,definitions,now=Date.now,random=Math.random}){
  const defs=validate(definitions||loadCatalog());
  const byId=new Map(defs.map(d=>[d.id,d]));
  const notice=(ws,text)=>send(ws,112,w=>w.u8(1).str(text));
  function near(r,id){return scenes.get(r.scene)?.npcs?.find(n=>n.id===id&&Math.max(Math.abs(n.x-r.x),Math.abs(n.y-r.y))<=NEAR);}
  function done(s,d){const t=s.completed[d.id];return !!t&&!(d.repeat==='daily'&&t<midnight(now()));}
- function available(r,d){const s=init(r);return !s.active[d.id]&&!done(s,d)&&r.level>=(d.level||0)&&(!d.upLevel||r.level<=d.upLevel)&&(!d.premise||!!s.completed[d.premise]);}
+ function available(r,d){const s=init(r);if(d.guildOnly&&guild&&!guild.inGuild(r))return false;return !s.active[d.id]&&!done(s,d)&&r.level>=(d.level||0)&&(!d.upLevel||r.level<=d.upLevel)&&(!d.premise||!!s.completed[d.premise]);}
  const held=(r,id)=>(r.inventory?.slots||[]).filter(it=>it.id===id&&it.slot>=100).reduce((n,it)=>n+it.count,0);
  function at(r,p){return p&&r.scene===p.sceneId&&Math.max(Math.abs(r.x-p.x),Math.abs(r.y-p.y))<=(p.radius??1);}
  function counts(r,d){const s=init(r).active[d.id];return d.objectives.map((v,i)=>{
@@ -132,7 +136,7 @@ module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,
   const r=ws.role,s=init(r),shown=new Set();
   for(const d of defs)if(s.active[d.id]||available(r,d)){info(ws,d);update(ws,d,stateOf(r,d));shown.add(d.id);}
   for(const id of ws.taskShown||[])if(!shown.has(id)&&byId.has(id))update(ws,byId.get(id),s.completed[id]?3:4);
-  ws.taskShown=shown;ws.taskCounts={};marks(ws);
+  ws.taskShown=shown;ws.taskCounts={};ws.taskDay=midnight(now());marks(ws);
  }
  function result(ws,act,id,ok,npc){send(ws,324,w=>w.u8(act).i32(id).u8(ok?1:0).i32(npc||0));}
  function menu(ws,npc){
@@ -161,6 +165,9 @@ module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,
   if(!Number.isSafeInteger((r.copper||0)+(d.copper||0)))return 'Vượt giới hạn tiền đồng.';
   if(staged.inventory)r.inventory=staged.inventory;
   reward(r,d.exp||0,d.copper||0);s.completed[d.id]=now();delete s.active[d.id];
+  if((d.guildGong||d.guildCopper)&&guild?.awardQuest?.(ws,d.guildGong||0,d.guildCopper||0)){
+   notice(ws,`Thưởng Bang Hội: +${d.guildGong||0} Cống Hiến Bang, +${(d.guildCopper||0).toLocaleString('vi-VN')} Quỹ Bang!`);
+  }
   update(ws,d,3);if(d.rewards.length||d.objectives.some(v=>v.kind===3))inventory.snapshot(ws);onChange(ws);
   return null;
  }
@@ -189,6 +196,7 @@ module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,
   const fail=text=>{notice(ws,text);result(ws,act,tid,false,npc);return true;};
   if(!d)return fail('Không tìm thấy nhiệm vụ này.');
   if(id===302){
+   if(d.guildOnly&&guild&&!guild.inGuild(r))return fail('Bạn cần gia nhập Bang Hội để nhận nhiệm vụ này.');
    if(npc!==d.acceptNpc.id||!near(r,npc)||!available(r,d))return fail('Chưa đủ điều kiện nhận nhiệm vụ.');
    if(Object.keys(s.active).length>=MAX_ACTIVE)return fail(`Chỉ có thể nhận ${MAX_ACTIVE} nhiệm vụ cùng lúc.`);
    s.active[tid]={counts:d.objectives.map(()=>0)};ws.taskShown?.add(tid);update(ws,d,stateOf(r,d));
@@ -224,8 +232,13 @@ module.exports=function({send,save,scenes,reward,onChange,inventory,definitions,
   for(const d of touched)update(ws,d,stateOf(r,d));
   if(touched.size){save();marks(ws);}
  }
- // Per-tick: objectives counted from owned state (bag, stable, position) change without a packet.
- function refresh(ws){const s=init(ws.role);ws.taskCounts ||= {};let changed=false;for(const id of Object.keys(s.active)){const d=byId.get(Number(id));if(!d)continue;const signature=JSON.stringify([counts(ws.role,d),ready(ws.role,d)]);if(ws.taskCounts[id]!==signature){ws.taskCounts[id]=signature;update(ws,d,stateOf(ws.role,d));changed=true;}}if(changed){save();marks(ws);}}
+ // Per-tick: objectives counted from owned state (bag, stable, position) change without a packet,
+ // and daily/guild quests automatically reopen when local midnight passes while online.
+ function refresh(ws){
+  const today=midnight(now());
+  if(ws.taskDay&&ws.taskDay!==today){sync(ws);notice(ws,'Nhiệm vụ Hàng Ngày & Bang Hội đã được làm mới!');return;}
+  const s=init(ws.role);ws.taskCounts ||= {};let changed=false;for(const id of Object.keys(s.active)){const d=byId.get(Number(id));if(!d)continue;const signature=JSON.stringify([counts(ws.role,d),ready(ws.role,d)]);if(ws.taskCounts[id]!==signature){ws.taskCounts[id]=signature;update(ws,d,stateOf(ws.role,d));changed=true;}}if(changed){save();marks(ws);}
+ }
  return {init,handle,sync,event,refresh,login(ws){send(ws,325,w=>w.u8(ws.role.party||0));sync(ws);},definitions:defs};
 };
 module.exports.init=init;module.exports.writeInfo=writeInfo;module.exports.validate=validate;module.exports.KINDS=KINDS;module.exports.loadCatalog=loadCatalog;

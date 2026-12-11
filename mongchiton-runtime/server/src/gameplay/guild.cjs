@@ -36,5 +36,16 @@ module.exports=function({send,clients,roles,save,changed=()=>{}}){
  else if(id===1803){const name=q.str(),page=q.u16();q.end();const rows=roles().filter(a=>a.name.includes(name)).slice(Math.max(0,page-1)*20,page*20);send(ws,1822,w=>{w.str(name).u16(page).u8(rows.length);for(const a of rows)w.i32(a.id).str(a.name).u16(a.level).u8(a.party||0);});}
  return true;
  }
- return {handle,login:ws=>{self(ws);tags(ws);}};
+ return {
+  handle,
+  login:ws=>{self(ws);tags(ws);},
+  inGuild:r=>!!own(r),
+  awardQuest(ws,gong=0,copper=0){
+   const g=own(ws.role),m=member(g,ws.role.id);
+   if(!g||!m)return false;
+   if(gong>0){m.tokenGong=(m.tokenGong||0)+gong;m.gong=Math.floor((m.copper||0)/300000)+m.tokenGong;}
+   if(copper>0)g.copper=(g.copper||0)+copper;
+   save();sync(g);return true;
+  },
+ };
 };

@@ -1,0 +1,412 @@
+[
+  {
+    "id": 91001,
+    "type": 3,
+    "name": "[Hàng Ngày] Dẹp Loạn Đại Thắng Quan",
+    "level": 20,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "acceptNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "endNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "exp": 150000,
+    "copper": 100000,
+    "rewards": [
+      { "id": 722444, "count": 5, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 721637, "count": 2, "party": 0, "name": "Bùa Cường Hóa", "icon": 9640 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1060, "need": 20, "name": "Cường Đạo", "sceneId": 20003, "sceneName": "Đại Thắng Quan", "x": 66, "y": 71 }
+    ],
+    "publishDes": "Mỗi ngày tại Đại Thắng Quan đều có Cường Đạo quấy phá. Hãy đến tiêu diệt 20 Cường Đạo rồi quay về gặp Trưởng Lão nhận thưởng.",
+    "unEndDes": "Ngươi đã dẹp xong 20 Cường Đạo ở Đại Thắng Quan chưa?",
+    "endDes": "Làm tốt lắm! Đây là phần thưởng nhiệm vụ hàng ngày dành cho ngươi.",
+    "targetDes": "Đánh bại 20 Cường Đạo tại Đại Thắng Quan",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Cường Đạo ở Đại Thắng Quan lại kéo đến quấy nhiễu dân lành. Thiếu hiệp hãy đi tiễu trừ 20 tên!", "reply": "Vâng, ta đi ngay!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Cường Đạo đã bị đẩy lùi. Nhận lấy Long Thần Thạch và Bùa Cường Hóa, ngày mai hãy quay lại nhé!", "reply": "Đa tạ Trưởng Lão!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 91002,
+    "type": 3,
+    "name": "[Hàng Ngày] Thảo Phạt Ngưu Gia Thôn",
+    "level": 30,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "acceptNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "endNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "exp": 250000,
+    "copper": 150000,
+    "rewards": [
+      { "id": 722444, "count": 8, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 721637, "count": 3, "party": 0, "name": "Bùa Cường Hóa", "icon": 9640 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1120, "need": 25, "name": "Thổ Phỉ", "sceneId": 20004, "sceneName": "Ngưu Gia Thôn", "x": 22, "y": 106 }
+    ],
+    "publishDes": "Thổ Phỉ hoành hành quanh Ngưu Gia Thôn. Hãy tiêu diệt 25 Thổ Phỉ để bảo vệ thôn dân.",
+    "unEndDes": "Hãy mau đến Ngưu Gia Thôn tiêu diệt 25 Thổ Phỉ.",
+    "endDes": "Thôn dân Ngưu Gia Thôn rất cảm kích công lao của thiếu hiệp!",
+    "targetDes": "Đánh bại 25 Thổ Phỉ tại Ngưu Gia Thôn",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Lũ Thổ Phỉ lại tràn vào Ngưu Gia Thôn. Nhờ thiếu hiệp ra tay dẹp yên 25 tên!", "reply": "Ta nhận nhiệm vụ!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Quá xuất sắc! Nhận lấy phần thưởng hàng ngày của ngươi.", "reply": "Đa tạ!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 91003,
+    "type": 3,
+    "name": "[Hàng Ngày] Tuần Tra Tuyệt Tình Cốc",
+    "level": 40,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "acceptNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "endNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "exp": 350000,
+    "copper": 200000,
+    "rewards": [
+      { "id": 722444, "count": 10, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 721637, "count": 4, "party": 0, "name": "Bùa Cường Hóa", "icon": 9640 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1270, "need": 30, "name": "Dã Nhân", "sceneId": 20005, "sceneName": "Tuyệt Tình Cốc", "x": 68, "y": 111 }
+    ],
+    "publishDes": "Đám Dã Nhân trong Tuyệt Tình Cốc ngày càng hung hãn. Hãy đánh bại 30 Dã Nhân rồi về báo tin.",
+    "unEndDes": "Vẫn còn nhiều Dã Nhân ở Tuyệt Tình Cốc chưa bị dẹp.",
+    "endDes": "Tuyệt vời! Ngươi ngày càng tinh tiến võ nghệ.",
+    "targetDes": "Đánh bại 30 Dã Nhân tại Tuyệt Tình Cốc",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Hãy tới Tuyệt Tình Cốc tiễu trừ 30 Dã Nhân để rèn luyện thân thủ!", "reply": "Chuyện nhỏ!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Tốt lắm, đây là phần thưởng xứng đáng cho ngươi!", "reply": "Đa tạ Trưởng Lão!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 91004,
+    "type": 3,
+    "name": "[Hàng Ngày] Liên Trảm Cổ Mộ Mật Thất",
+    "level": 60,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "acceptNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "endNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "exp": 500000,
+    "copper": 300000,
+    "rewards": [
+      { "id": 722444, "count": 15, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 721637, "count": 5, "party": 0, "name": "Bùa Cường Hóa", "icon": 9640 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1400, "need": 50, "name": "Nhện Độc", "sceneId": 20217, "sceneName": "Cổ Mộ Mật Thất 1", "x": 18, "y": 6 }
+    ],
+    "publishDes": "Vào Cổ Mộ Mật Thất qua NPC Truyền Tống (Tương Dương 59, 67), tiêu diệt 50 Nhện Độc luyện liên trảm rồi về nhận thưởng lớn.",
+    "unEndDes": "Hãy vào Cổ Mộ Mật Thất tiêu diệt đủ 50 Nhện Độc.",
+    "endDes": "Kinh người! Liên trảm trong Cổ Mộ quả nhiên danh bất hư truyền!",
+    "targetDes": "Đánh bại 50 Nhện Độc tại Cổ Mộ Mật Thất",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Trong Cổ Mộ Mật Thất có vô số Nhện Độc sinh sôi rất nhanh. Hãy vào đó hạ 50 con để nhận nhiều Long Thần Thạch!", "reply": "Ta vào Mật Thất ngay!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Khí thế bức người! Nhận lấy 15 Long Thần Thạch và 5 Bùa Cường Hóa!", "reply": "Đa tạ!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 91005,
+    "type": 3,
+    "name": "[Hàng Ngày] Săn Boss Thi Vương Cổ Mộ",
+    "level": 80,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "acceptNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "endNpc": { "id": 1724, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 },
+    "exp": 1000000,
+    "copper": 500000,
+    "rewards": [
+      { "id": 722444, "count": 30, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 721637, "count": 10, "party": 0, "name": "Bùa Cường Hóa", "icon": 9640 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1783, "need": 1, "name": "Thi Vương", "sceneId": 20217, "sceneName": "Cổ Mộ Mật Thất 1", "x": 80, "y": 52 }
+    ],
+    "publishDes": "Boss Thế Giới Thi Vương ẩn náu giữa Cổ Mộ Mật Thất. Hãy tiêu diệt Thi Vương để nhận phần thưởng hàng ngày cực khủng!",
+    "unEndDes": "Thi Vương ở trung tâm Cổ Mộ Mật Thất vẫn chưa bị hạ gục.",
+    "endDes": "Thiên hạ đệ nhất cao thủ! Thi Vương đã khuất phục dưới tay ngươi!",
+    "targetDes": "Hạ gục Boss Thi Vương tại Cổ Mộ Mật Thất",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Thi Vương ở Cổ Mộ Mật Thất sức mạnh kinh thiên. Nếu ngươi đủ bản lĩnh hạ gục nó, phần thưởng sẽ cực kỳ hậu hĩnh!", "reply": "Ta sẽ chém đầu Thi Vương!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Quá đỉnh! 30 Long Thần Thạch và 10 Bùa Cường Hóa xin dâng tặng đại hiệp!", "reply": "Ha ha, đa tạ!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 92001,
+    "type": 3,
+    "name": "[Bang Hội] Điểm Danh Cống Hiến",
+    "level": 20,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "guildOnly": true,
+    "guildGong": 200,
+    "guildCopper": 50000,
+    "acceptNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "endNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "exp": 100000,
+    "copper": 80000,
+    "rewards": [
+      { "id": 722444, "count": 3, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 2031, "count": 2, "party": 0, "name": "Thanh Long Lệnh", "icon": 3890 }
+    ],
+    "objectives": [
+      { "kind": 2, "id": 1724, "need": 1, "name": "Trưởng Lão", "sceneId": 20002, "sceneName": "Tương Dương", "x": 92, "y": 68 }
+    ],
+    "publishDes": "Nhiệm vụ Bang Hội hàng ngày: thay mặt Bang Hội đến vấn an Trưởng Lão tại Tương Dương rồi quay về nhận Cống Hiến Bang & Quỹ Bang.",
+    "unEndDes": "Hãy đến gặp Trưởng Lão (Tương Dương 92, 68) để điểm danh Bang Hội.",
+    "endDes": "Bang Hội ghi nhận đóng góp hôm nay của ngươi (+200 Cống Hiến, +50.000 Quỹ Bang)!",
+    "targetDes": "Gặp Trưởng Lão điểm danh Bang Hội",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Mỗi ngày thành viên Bang Hội điểm danh sẽ mang về Cống Hiến Bang và Quỹ Bang. Hãy qua báo danh với Trưởng Lão nhé!", "reply": "Ta đi ngay!" }]
+      },
+      {
+        "type": 3,
+        "npcId": 1724,
+        "pages": [{ "speakerId": 1724, "speakerName": "Trưởng Lão", "speakerIcon": 2144, "text": "Ta đã ghi nhận điểm danh cho quý bang. Hãy quay về chỗ Sứ Giả Hoạt Động lĩnh thưởng!", "reply": "Đa tạ Trưởng Lão!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Đã cộng 200 Cống Hiến Bang và 50.000 Quỹ Bang cho bang của bạn!", "reply": "Tuyệt vời!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 92002,
+    "type": 3,
+    "name": "[Bang Hội] Hộ Thành Trừ Đạo",
+    "level": 30,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "guildOnly": true,
+    "guildGong": 400,
+    "guildCopper": 100000,
+    "acceptNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "endNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "exp": 200000,
+    "copper": 120000,
+    "rewards": [
+      { "id": 722444, "count": 6, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 2032, "count": 3, "party": 0, "name": "Bạch Hổ Lệnh", "icon": 3889 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1060, "need": 25, "name": "Cường Đạo", "sceneId": 20003, "sceneName": "Đại Thắng Quan", "x": 66, "y": 71 }
+    ],
+    "publishDes": "Nhiệm vụ Bang Hội hàng ngày: tiêu diệt 25 Cường Đạo tại Đại Thắng Quan để giữ yên bờ cõi cho Bang Hội.",
+    "unEndDes": "Cần hạ đủ 25 Cường Đạo ở Đại Thắng Quan.",
+    "endDes": "Quý bang danh tiếng lẫy lừng! Cộng +400 Cống Hiến Bang và +100.000 Quỹ Bang!",
+    "targetDes": "Đánh bại 25 Cường Đạo tại Đại Thắng Quan",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Cường Đạo ngoài Đại Thắng Quan đang dòm ngó thương đội của bang. Hãy tiêu diệt 25 tên!", "reply": "Để ta xử lý!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Quá uy phong! Phần thưởng Cống Hiến Bang và Bạch Hổ Lệnh đã được trao!", "reply": "Đa tạ!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 92003,
+    "type": 3,
+    "name": "[Bang Hội] Diệt Độc Cổ Mộ",
+    "level": 50,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "guildOnly": true,
+    "guildGong": 600,
+    "guildCopper": 200000,
+    "acceptNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "endNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "exp": 350000,
+    "copper": 200000,
+    "rewards": [
+      { "id": 722444, "count": 10, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 721637, "count": 4, "party": 0, "name": "Bùa Cường Hóa", "icon": 9640 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1410, "need": 40, "name": "Rết Độc", "sceneId": 20217, "sceneName": "Cổ Mộ Mật Thất 1", "x": 6, "y": 24 }
+    ],
+    "publishDes": "Nhiệm vụ Bang Hội hàng ngày: tiến vào Cổ Mộ Mật Thất dọn sạch 40 Rết Độc để mở đường cho huynh đệ trong bang.",
+    "unEndDes": "Hãy vào Cổ Mộ Mật Thất tiêu diệt đủ 40 Rết Độc.",
+    "endDes": "Huynh đệ trong bang đều nể phục! Cộng +600 Cống Hiến Bang & +200.000 Quỹ Bang!",
+    "targetDes": "Đánh bại 40 Rết Độc tại Cổ Mộ Mật Thất",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Rết Độc trong Cổ Mộ Mật Thất quá đông. Hãy giúp bang quét sạch 40 con!", "reply": "Rõ rồi!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Hoàn thành mỹ mãn! Cống Hiến Bang và vật phẩm Lục Long đã trao đủ!", "reply": "Đa tạ!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 92004,
+    "type": 3,
+    "name": "[Bang Hội] Chinh Phạt Mật Thất",
+    "level": 60,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "guildOnly": true,
+    "guildGong": 800,
+    "guildCopper": 250000,
+    "acceptNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "endNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "exp": 450000,
+    "copper": 250000,
+    "rewards": [
+      { "id": 722444, "count": 12, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 721637, "count": 5, "party": 0, "name": "Bùa Cường Hóa", "icon": 9640 }
+    ],
+    "objectives": [
+      { "kind": 1, "id": 1890, "need": 40, "name": "Đao Binh", "sceneId": 20217, "sceneName": "Cổ Mộ Mật Thất 1", "x": 134, "y": 21 }
+    ],
+    "publishDes": "Nhiệm vụ Bang Hội hàng ngày: tiêu diệt 40 Đao Binh trong Cổ Mộ Mật Thất để tích lũy điểm cống hiến lớn cho bang.",
+    "unEndDes": "Hãy vào Cổ Mộ Mật Thất hạ gục 40 Đao Binh.",
+    "endDes": "Quá mạnh mẽ! Bang Hội thưởng nóng +800 Cống Hiến & +250.000 Quỹ Bang!",
+    "targetDes": "Đánh bại 40 Đao Binh tại Cổ Mộ Mật Thất",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Đao Binh trong Cổ Mộ Mật Thất đang cản đường bang ta. Nhờ đại hiệp quét sạch 40 tên!", "reply": "Ta đi ngay!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Xuất sắc! Nhận lấy phần thưởng Bang Hội cao cấp hôm nay!", "reply": "Đa tạ!" }]
+      }
+    ],
+    "source": "daily-guild"
+  },
+  {
+    "id": 92005,
+    "type": 3,
+    "name": "[Bang Hội] Quyên Góp Quân Lương",
+    "level": 30,
+    "upLevel": 0,
+    "endLevel": 0,
+    "canAbandon": true,
+    "premise": 0,
+    "repeat": "daily",
+    "guildOnly": true,
+    "guildGong": 500,
+    "guildCopper": 300000,
+    "acceptNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "endNpc": { "id": 1727, "name": "Sứ Giả Hoạt Động", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 },
+    "exp": 250000,
+    "copper": 150000,
+    "rewards": [
+      { "id": 722444, "count": 8, "party": 0, "name": "Long Thần Thạch", "icon": 17167 },
+      { "id": 2033, "count": 3, "party": 0, "name": "Chu Tước Lệnh", "icon": 3887 }
+    ],
+    "objectives": [
+      { "kind": 3, "id": 30301, "need": 5, "name": "Linh Lộ", "sceneId": 20002, "sceneName": "Tương Dương", "x": 71, "y": 71 }
+    ],
+    "publishDes": "Nhiệm vụ Bang Hội hàng ngày: thu mua 5 bình Linh Lộ tại Tiệm Thuốc / Tạp Hóa về tiếp tế cho Bang Hội.",
+    "unEndDes": "Cần 5 bình Linh Lộ trong túi để nộp cho Sứ Giả Hoạt Động.",
+    "endDes": "Quân lương đầy đủ! Cộng +500 Cống Hiến Bang & +300.000 Quỹ Bang!",
+    "targetDes": "Nộp 5 Linh Lộ tiếp tế Bang Hội",
+    "dialogs": [
+      {
+        "type": 1,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Bang Hội đang cần 5 bình Linh Lộ (có bán ngay tại Tiệm Thuốc / Tạp Hóa Tương Dương). Mong huynh đài giúp đỡ!", "reply": "Để ta đi mua ngay!" }]
+      },
+      {
+        "type": 2,
+        "npcId": 1727,
+        "pages": [{ "speakerId": 1727, "speakerName": "Sứ Giả Hoạt Động", "speakerIcon": 3520, "text": "Đa tạ đã tiếp tế quân lương! Cống Hiến Bang và Chu Tước Lệnh đã trao đủ!", "reply": "Không có gì!" }]
+      }
+    ],
+    "source": "daily-guild"
+  }
+]
