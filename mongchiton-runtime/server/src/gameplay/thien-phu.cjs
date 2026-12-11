@@ -197,11 +197,78 @@ module.exports = function createThienPhu({ send, save = () => {} }) {
       default: return false;
     }
   }
+  function add(r) {
+    if (!r?.thienphu) return [0, 0, 0, 0, 0, 0, 0];
+    const s = stats(init(r));
+    // Scale talent bonuses meaningfully for combat while preserving wire display.
+    return [s.atk * 500, s.def * 500, s.crit * 250, s.dodge * 250, s.hp * 500, s.mp * 100, s.pp * 100];
+  }
+  function summary(r) {
+    const t = init(r);
+    const s = stats(t);
+    const combat = add(r);
+    return {
+      curHe: t.curHe,
+      curHeName: rules.attrNames?.[String(t.curHe)] || `Hệ ${t.curHe}`,
+      pending: t.pending || 0,
+      pendingInfo: t.pending ? talentInfo(t.pending) : null,
+      freeDoan: t.free.doan | 0,
+      freeMoi: t.free.moi | 0,
+      copper: r.copper || 0,
+      talents: t.talents.map((v) => {
+        const ti = talentInfo(v.id);
+        return {
+          id: v.id,
+          hot: !!v.hot,
+          he: ti?.he || 0,
+          heName: rules.attrNames?.[String(ti?.he)] || '?',
+          loai: ti?.loai || 0,
+          perm: !!ti?.perm,
+        };
+      }),
+      stats: { atk: combat[0], def: combat[1], crit: combat[2], dodge: combat[3], hp: combat[4], mp: combat[5], pp: combat[6] },
+      rawStats: s,
+    };
+  }
+  function doRefresh(r) {
+    const t = init(r);
+    const order = rules.heOrder, i = order.indexOf(t.curHe);
+    t.curHe = order[(i + 1) % order.length];
+    if (t.free.moi > 0) t.free.moi -= 1;
+    save();
+    return { ok: true, message: `Đã đổi hệ đoán sang ${rules.attrNames?.[String(t.curHe)] || t.curHe}!` };
+  }
+  function doGuess(r) {
+    const t = init(r);
+    if (t.free.doan > 0) {
+      t.free.doan -= 1;
+    } else {
+      const fee = 20000;
+      if ((r.copper || 0) < fee) return { ok: false, error: `Cần ${fee.toLocaleString('vi-VN')} đồng để đoán mệnh.` };
+      r.copper -= fee;
+    }
+    const result = Math.floor(Math.random() * rules.fortune.segments);
+    const perm = Math.random() * 10000 < rules.fortune.permChance;
+    t.pending = talentId(t.curHe, result + 1, perm);
+    save();
+    const heName = rules.attrNames?.[String(t.curHe)] || `Hệ ${t.curHe}`;
+    return { ok: true, message: `Đoán trúng Thiên Phú ${heName} bậc ${result + 1} (${perm ? 'Vĩnh viễn' : 'Tạm'})! Bấm Nhận để kích hoạt.` };
+  }
+  function doClaim(r) {
+    const t = init(r);
+    if (!t.pending) return { ok: false, error: 'Chưa có Thiên Phú nào chờ nhận.' };
+    const dup = t.talents.some((v) => v.id === t.pending);
+    if (!dup) t.talents.push({ id: t.pending, hot: false });
+    t.pending = 0;
+    save();
+    return { ok: true, message: dup ? 'Thiên Phú này đã sở hữu (bỏ qua trùng lặp).' : 'Đã nhận Thiên Phú & cộng thẳng vào thuộc tính chiến đấu!' };
+  }
+
   // Dormant for the mirror: only push if the role actually has talents.
   function login(ws) { if (owns(init(ws.role))) info(ws); }
 
   return {
-    init, handle, login, info, inlayState, talentId, talentInfo,
+    init, handle, login, info, inlayState, talentId, talentInfo, add, summary, doRefresh, doGuess, doClaim,
     packets: {
       C_VIEW, C_REFRESH, C_GUESS, C_CLAIM, C_INLAYVIEW, C_FORGET, C_WAKE, C_INLAY, C_FUSE,
       S_INFO, S_GUESS, S_INLAY, S_FUSE,

@@ -11,7 +11,11 @@ test("cooldowns match client Bt formula and fixed exceptions", () => {
   assert.equal(timing.cooldown({}, def(50000)), 393);
   assert.equal(
     timing.cooldown({ attackSpeedBonus: 2000 }, { id: 57002 }),
-    60000,
+    Math.trunc(60000 / (1 + 2100 / 1000)),
+  );
+  // Lục Long skills (59101..59206) also scale cooldown with attackSpeed
+  assert.ok(
+    timing.cooldown({ attackSpeedBonus: 10000 }, def(59101)) < timing.cooldown({}, def(59101)),
   );
   assert.equal(timing.actionDelay({ attackSpeedBonus: 2000 }), 283);
   assert.equal(timing.attackSpeed({ attackSpeedBonus: 2000 }), 2100);

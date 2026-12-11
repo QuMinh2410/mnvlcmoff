@@ -94,11 +94,62 @@ module.exports = function createYuanpan({ send, save = () => {}, grant = () => f
     if (id === C_OPEN2) { if (b.length !== 5) throw Error('yuanpan open2 length'); return true; }
     return false;
   }
+  function summary(r) {
+    const y = init(r);
+    const defs = require('./inventory.cjs').itemDefinitions;
+    const byId = new Map(defs.map((d) => [d.id, d]));
+    return {
+      waiting: y.waiting,
+      o: y.o,
+      tinhThach: count(r, rules.materials.tinhThach),
+      maThach: count(r, rules.materials.maThach),
+      copper: r.copper || 0,
+      wheel: WHEEL.map((slot, i) => ({
+        index: i,
+        itemId: slot.itemId,
+        name: byId.get(slot.itemId)?.name || `#${slot.itemId}`,
+        owned: !!y.owned[slot.itemId],
+      })),
+    };
+  }
+  function doSpin(r, mode) {
+    const y = init(r);
+    if (mode === 1) {
+      if (!y.waiting) return { ok: false, error: 'Chưa có lượt quay chờ nhận.' };
+      if (!spend(r, rules.materials.maThach, rules.respinCostMa)) {
+        const fee = 100000;
+        if ((r.copper || 0) < fee) return { ok: false, error: `Cần Ma Thạch hoặc ${fee.toLocaleString('vi-VN')} đồng.` };
+        r.copper -= fee;
+      }
+    } else {
+      if (!spend(r, rules.materials.tinhThach, rules.spinCostTinh)) {
+        const fee = 100000;
+        if ((r.copper || 0) < fee) return { ok: false, error: `Cần Tinh Thạch hoặc ${fee.toLocaleString('vi-VN')} đồng.` };
+        r.copper -= fee;
+      }
+    }
+    const o = rollSlot();
+    y.waiting = true; y.o = o;
+    save();
+    return { ok: true, o, message: `Quay trúng ô #${o + 1}! Bấm Nhận thưởng để lấy vào túi.` };
+  }
+  function doClaim(r) {
+    const y = init(r);
+    if (!y.waiting || y.o < 0 || y.o >= WHEEL.length) return { ok: false, error: 'Chưa có phần thưởng chờ nhận.' };
+    const prize = WHEEL[y.o];
+    const given = grant(r, prize.itemId, 1);
+    if (!given) return { ok: false, error: 'Túi đồ đã đầy, hãy dọn túi trước khi nhận.' };
+    y.owned[prize.itemId] = true;
+    y.waiting = false; y.o = -1;
+    save();
+    return { ok: true, itemId: prize.itemId, message: 'Đã nhận phần thưởng Bàn Quay vào túi đồ!' };
+  }
+
   // Dormant for the mirror: only push if a spin is pending or the role has claimed a prize before.
   function login(ws) { const y = init(ws.role); if (y.waiting || Object.keys(y.owned).length > 0) info(ws); }
 
   return {
-    init, handle, login, info,
+    init, handle, login, info, summary, doSpin, doClaim,
     packets: {
       C_OPEN, C_SPIN, C_CLAIM, C_OPEN2, S_INFO, S_SPIN, S_CLAIM,
       sizes: { [C_OPEN]: 4, [C_SPIN]: 1, [C_CLAIM]: 0, [C_OPEN2]: 5 },

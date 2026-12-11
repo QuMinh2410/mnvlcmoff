@@ -267,7 +267,124 @@
     pageEl.replaceChildren(banner, cols, detail);
   }
 
-  // Attach native "Lục Long" tab into .cp-char's .cp-menu and native .cp-page into .cp-body.
+  async function extraApi(sys, act, payload) {
+    const token = findToken();
+    const res = await origFetch(`/api/extra/${sys}/${act}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, ...(payload || {}) }),
+    });
+    return res.json();
+  }
+
+  function renderExtraPage(sys, page, state, msg, reload) {
+    if (!state) {
+      page.replaceChildren(h('div', { class: 'll-msg', text: msg || 'Đang tải…' }));
+      return;
+    }
+    const call = async (act, body) => {
+      const r = await extraApi(sys, act, body);
+      reload(r.data || state, r.message || r.error || '');
+    };
+
+    if (sys === 'thienphu') {
+      const s = state.stats || {};
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Thiên Phú · Hệ hiện tại: ${state.curHeName}` }),
+          h('span', { class: 'll-mats', text: `Miễn phí: ${state.freeDoan} · Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Công +${fmt(s.atk)}` }),
+          h('span', { text: `Thủ +${fmt(s.def)}` }),
+          h('span', { text: `SL +${fmt(s.hp)}` }),
+          h('span', { text: `Bạo/Né +${fmt(s.crit)}` })));
+      const controls = h('div', { class: 'll-row' },
+        h('button', { type: 'button', class: 'll-act', text: 'Đổi hệ đoán', onclick: () => call('refresh') }),
+        h('button', { type: 'button', class: 'll-act safe', text: state.freeDoan > 0 ? 'Đoán Mệnh (Miễn phí)' : 'Đoán Mệnh (20k đồng)', onclick: () => call('guess') }),
+        h('button', { type: 'button', class: 'll-act', disabled: !state.pending, text: 'Nhận Thiên Phú', onclick: () => call('claim') }));
+      const list = h('div', { class: 'll-detail', style: 'overflow:auto' },
+        h('div', { class: 'll-name', text: `Thiên Phú đã sở hữu (${(state.talents || []).length})` }),
+        h('div', { class: 'll-row' }, (state.talents || []).length
+          ? state.talents.map((t) => h('span', { class: 'll-bind on', text: `${t.heName} B${t.loai}${t.perm ? '★' : ''}` }))
+          : h('span', { class: 'll-stats', text: 'Chưa có Thiên Phú nào. Bấm Đoán Mệnh rồi Nhận để kích hoạt!' })),
+        h('div', { class: 'll-msg', text: msg || '' }));
+      page.replaceChildren(header, controls, list);
+      return;
+    }
+
+    if (sys === 'honhoan') {
+      const s = state.stats || {};
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Hồn Hoàn · Cấp ${state.lv} / ${state.maxLevel}` }),
+          h('span', { class: 'll-mats', text: `Hồn Đơn: ${state.materials.upgrade} · Đột Phá: ${state.materials.break} · Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Công +${fmt(s.atk)}` }),
+          h('span', { text: `Thủ +${fmt(s.def)}` }),
+          h('span', { text: `SL +${fmt(s.hp)}` }),
+          h('span', { text: `Bạo +${fmt(s.crit)}` }),
+          h('span', { text: `Né +${fmt(s.dodge)}` })));
+      const actions = h('div', { class: 'll-row' },
+        !state.atGate
+          ? h('button', { type: 'button', class: 'll-act', disabled: state.lv >= state.maxLevel, text: 'Nâng cấp Hồn Hoàn (+1)', onclick: () => call('up') })
+          : [
+              h('button', { type: 'button', class: 'll-act', text: `Đột Phá mốc ${state.lv} (60%)`, onclick: () => call('break', { guard: false }) }),
+              h('button', { type: 'button', class: 'll-act safe', text: 'Đột Phá An Toàn (Giữ cấp)', onclick: () => call('break', { guard: true }) }),
+            ]);
+      const skillsRow = h('div', { class: 'll-detail' },
+        h('div', { class: 'll-name', text: `Kỹ năng Hồn Vực (Đang chọn: ${state.pickedSkill || 'Chưa chọn'})` }),
+        h('div', { class: 'll-row' }, (state.skills || []).map((sk, idx) => h('button', {
+          type: 'button',
+          class: 'll-bind' + (state.pickedSkill === sk.id ? ' on' : ''),
+          disabled: !sk.unlocked,
+          text: `Hồn Vực ${idx + 1} (Cấp ${sk.milestone})`,
+          onclick: () => call('pick', { skill: sk.id }),
+        }))),
+        h('div', { class: 'll-stats', text: `Ô Hồn Cốt mở: ${(state.cells || []).filter((c) => c.open).length} / ${(state.cells || []).length}` }),
+        h('div', { class: 'll-msg', text: msg || '' }));
+      page.replaceChildren(header, actions, skillsRow);
+      return;
+    }
+
+    if (sys === 'yuanpan') {
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: 'Bàn Quay May Mắn' }),
+          h('span', { class: 'll-mats', text: `Tinh Thạch: ${state.tinhThach} · Ma Thạch: ${state.maThach} · Đồng: ${fmt(state.copper)}` })));
+      const controls = h('div', { class: 'll-row' },
+        h('button', { type: 'button', class: 'll-act safe', text: state.tinhThach > 0 ? 'Quay (1 Tinh Thạch)' : 'Quay (100k đồng)', onclick: () => call('spin', { mode: 0 }) }),
+        state.waiting ? h('button', { type: 'button', class: 'll-act', text: 'Quay lại', onclick: () => call('spin', { mode: 1 }) }) : null,
+        state.waiting ? h('button', { type: 'button', class: 'll-act safe', text: `Nhận thưởng ô #${state.o + 1}`, onclick: () => call('claim') }) : null);
+      const grid = h('div', { class: 'll-detail', style: 'overflow:auto' },
+        h('div', { class: 'll-row' }, (state.wheel || []).map((w) => h('span', {
+          class: 'll-bind' + (state.waiting && state.o === w.index ? ' on' : ''),
+          text: `#${w.index + 1} ${w.name}${w.owned ? ' ✓' : ''}`,
+        }))),
+        h('div', { class: 'll-msg', text: msg || '' }));
+      page.replaceChildren(header, controls, grid);
+      return;
+    }
+
+    if (sys === 'doiphai') {
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Đổi Môn Phái · Hiện tại: ${state.currentName}` }),
+          h('span', { class: 'll-mats', text: `Bùa Đổi Phái: ${state.tokens} · Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals', text: 'Tự động chuyển đổi toàn bộ kỹ năng môn phái, giữ nguyên cấp & ô phím tắt.' }));
+      const box = h('div', { class: 'll-detail' },
+        h('div', { class: 'll-row' }, (state.parties || []).map((pt) => h('button', {
+          type: 'button',
+          class: pt.party === state.current ? 'll-act safe' : 'll-act',
+          disabled: pt.party === state.current,
+          text: pt.party === state.current ? `${pt.name} (Đang theo)` : `Đổi sang ${pt.name}`,
+          onclick: () => call('change', { party: pt.party }),
+        }))),
+        h('div', { class: 'll-msg', text: msg || '' }));
+      page.replaceChildren(header, box);
+    }
+  }
+
+  // Attach native Group-1 tabs (Thiên phú, Hồn hoàn, Bàn Quay, Đổi phái, Lục Long) into .cp-char.
   function attachToCharPanel() {
     const win = document.querySelector('#ui .cp-char');
     if (!win) return;
@@ -276,50 +393,69 @@
     if (!menu || !body) return;
     if (menu.querySelector('.cp-menu-btn[data-key="luclong"]')) return;
 
-    const btn = h('button', {
-      type: 'button',
-      class: 'cp-menu-btn',
-      'data-key': 'luclong',
-      text: 'Lục Long',
-    });
-    const page = h('div', { class: 'cp-page ll-page hidden', 'data-ll-page': '1' });
-    pageEl = page;
+    const customTabs = [
+      { key: 'thienphu', label: 'Thiên phú' },
+      { key: 'honhoan', label: 'Hồn hoàn' },
+      { key: 'yuanpan', label: 'Bàn Quay' },
+      { key: 'doiphai', label: 'Đổi phái' },
+      { key: 'luclong', label: 'Lục Long' },
+    ];
+    const customPages = new Map();
+    const customBtns = new Map();
 
-    function showLucLong(show) {
-      if (show) {
-        for (const p of body.querySelectorAll(':scope > .cp-page, :scope > [class*="-page"]')) {
-          if (p !== page) p.classList.add('hidden');
-        }
-        for (const b of menu.querySelectorAll('.cp-menu-btn')) {
-          if (b !== btn) b.classList.remove('is-down');
-        }
-        page.classList.remove('hidden');
-        btn.classList.add('is-down');
+    function hideAllCustom() {
+      for (const p of customPages.values()) p.classList.add('hidden');
+      for (const b of customBtns.values()) b.classList.remove('is-down');
+    }
+
+    function openCustom(key) {
+      for (const p of body.querySelectorAll(':scope > .cp-page, :scope > [class*="-page"]')) {
+        p.classList.add('hidden');
+      }
+      for (const b of menu.querySelectorAll('.cp-menu-btn')) {
+        b.classList.remove('is-down');
+      }
+      const page = customPages.get(key);
+      const btn = customBtns.get(key);
+      if (!page || !btn) return;
+      page.classList.remove('hidden');
+      btn.classList.add('is-down');
+      if (key === 'luclong') {
+        pageEl = page;
         load();
       } else {
-        page.classList.add('hidden');
-        btn.classList.remove('is-down');
+        const reload = (st, msg) => renderExtraPage(key, page, st, msg, reload);
+        reload(null, 'Đang tải…');
+        extraApi(key, 'state').then((r) => reload(r.data, r.error || '')).catch(() => reload(null, 'Lỗi kết nối.'));
       }
     }
 
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      showLucLong(true);
-    });
+    for (const t of customTabs) {
+      const btn = h('button', { type: 'button', class: 'cp-menu-btn', 'data-key': t.key, text: t.label });
+      const page = h('div', { class: 'cp-page ll-page hidden', 'data-ll-page': t.key });
+      customBtns.set(t.key, btn);
+      customPages.set(t.key, page);
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCustom(t.key);
+      });
+      menu.appendChild(btn);
+      body.appendChild(page);
+    }
+    pageEl = customPages.get('luclong');
 
-    // Whenever any other sidebar button or top tab in .cp-char is clicked, hide our Lục Long page.
+    // Whenever any native sidebar button or top tab in .cp-char is clicked, hide our custom pages.
     win.addEventListener('click', (e) => {
       const target = e.target;
       if (!(target instanceof Element)) return;
-      if (target.closest('[data-key="luclong"]') || target.closest('[data-ll-page="1"]')) return;
-      if (target.closest('.cp-menu-btn') || target.closest('.cp-tab-btn') || target.closest('[data-tab]')) {
-        showLucLong(false);
+      if (target.closest('[data-ll-page]')) return;
+      const btn = target.closest('.cp-menu-btn');
+      if (btn && customBtns.has(btn.getAttribute('data-key'))) return;
+      if (btn || target.closest('.cp-tab-btn') || target.closest('[data-tab]')) {
+        hideAllCustom();
       }
     }, true);
-
-    menu.appendChild(btn);
-    body.appendChild(page);
   }
 
   function mount() {

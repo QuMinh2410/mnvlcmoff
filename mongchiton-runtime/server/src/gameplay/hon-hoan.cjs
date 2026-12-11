@@ -133,11 +133,98 @@ module.exports = function createHonHoan({ send, save = () => {}, onChange = () =
       default: return false;
     }
   }
+  function add(r) {
+    if (!r?.honhoan) return [0, 0, 0, 0, 0, 0, 0];
+    const h = init(r);
+    if (h.lv <= 0) return [0, 0, 0, 0, 0, 0, 0];
+    const atk = Math.floor(h.lv * rules.stat.wg * 2500);
+    const def = Math.floor(h.lv * rules.stat.wf * 15000);
+    const crit = Math.floor(h.lv * rules.stat.bao * 500);
+    const dodge = Math.floor(h.lv * rules.stat.ne * 500);
+    const hp = Math.floor(h.lv * 120000);
+    return [atk, def, crit, dodge, hp, 0, 0];
+  }
+  function summary(r) {
+    const h = init(r);
+    const s = add(r);
+    return {
+      lv: h.lv,
+      maxLevel: rules.maxLevel,
+      atGate: atGate(h),
+      skillLevel: skillLevel(h),
+      pickedSkill: h.skill | 0,
+      skills: rules.skills.map((id, i) => ({ id, milestone: rules.skillMilestones[i], unlocked: h.lv >= rules.skillMilestones[i] })),
+      cells: Array.from({ length: CELLS }, (_, i) => ({ pos: i + 1, open: cellOpen(h, i + 1), tier: cellTier(i + 1) })),
+      materials: {
+        upgrade: count(r, rules.materials.upgrade),
+        break: count(r, rules.materials.break),
+        guard: count(r, rules.materials.guard),
+      },
+      copper: r.copper || 0,
+      stats: { atk: s[0], def: s[1], crit: s[2], dodge: s[3], hp: s[4] },
+    };
+  }
+  function doUp(r) {
+    const h = init(r);
+    if (h.lv >= rules.maxLevel) return { ok: false, error: 'Hồn Hoàn đã đạt cấp tối đa.' };
+    if (atGate(h)) return { ok: false, error: 'Đang ở mốc 10 cấp, hãy Đột Phá trước khi nâng tiếp.' };
+    if (count(r, rules.materials.upgrade) >= rules.upgradeCost) {
+      spend(r, rules.materials.upgrade, rules.upgradeCost);
+    } else {
+      const fee = 50000;
+      if ((r.copper || 0) < fee) return { ok: false, error: `Cần Hồn Nguyên Đơn hoặc ${fee.toLocaleString('vi-VN')} đồng.` };
+      r.copper -= fee;
+    }
+    h.lv += 1;
+    save();
+    return { ok: true, message: `Nâng Hồn Hoàn lên cấp ${h.lv}!` };
+  }
+  function doBreak(r, guard) {
+    const h = init(r);
+    if (!atGate(h)) return { ok: false, error: 'Chưa tới mốc đột phá.' };
+    if (count(r, rules.materials.break) >= rules.breakCost) {
+      spend(r, rules.materials.break, rules.breakCost);
+    } else {
+      const fee = 150000;
+      if ((r.copper || 0) < fee) return { ok: false, error: `Cần Đột Phá Hồn Lực hoặc ${fee.toLocaleString('vi-VN')} đồng.` };
+      r.copper -= fee;
+    }
+    if (guard) {
+      if (count(r, rules.materials.guard) >= rules.guardCost) spend(r, rules.materials.guard, rules.guardCost);
+      else {
+        const gFee = 100000;
+        if ((r.copper || 0) < gFee) return { ok: false, error: `Cần Linh Phách Hộ Thể hoặc ${gFee.toLocaleString('vi-VN')} đồng.` };
+        r.copper -= gFee;
+      }
+    }
+    if (Math.random() * 10000 < rules.breakRate) {
+      h.broken.push(h.lv);
+      save();
+      return { ok: true, message: `Đột phá mốc ${h.lv} thành công! Có thể tiếp tục nâng cấp Hồn Hoàn.` };
+    }
+    if (!guard) {
+      const floor = Math.max(0, ...h.broken);
+      h.lv = Math.max(floor, h.lv - (1 + Math.floor(Math.random() * 4)));
+      save();
+      return { ok: true, message: `Đột phá thất bại, Hồn Hoàn giảm xuống cấp ${h.lv}.` };
+    }
+    save();
+    return { ok: true, message: `Đột phá thất bại nhưng đã được bảo vệ giữ nguyên cấp ${h.lv}.` };
+  }
+  function doPick(r, skill) {
+    const h = init(r);
+    const unlocked = rules.skills.filter((_, i) => h.lv >= rules.skillMilestones[i]);
+    if (skill !== 0 && !unlocked.includes(skill)) return { ok: false, error: 'Kỹ năng Hồn Vực này chưa mở khóa.' };
+    h.skill = skill;
+    save();
+    return { ok: true, message: skill ? `Đã chọn kỹ năng Hồn Vực #${skill}!` : 'Đã gỡ kỹ năng Hồn Vực.' };
+  }
+
   // Dormant for the mirror: only push if the role actually has Hồn Hoàn progress.
   function login(ws) { if (init(ws.role).lv > 0) state(ws); }
 
   return {
-    init, handle, login, state,
+    init, handle, login, state, add, summary, doUp, doBreak, doPick,
     packets: {
       C_OPEN, C_UP, C_BREAK, C_PICK, C_MOVE, C_UNLOCK, S_STATE,
       sizes: { [C_OPEN]: 0, [C_UP]: 0, [C_BREAK]: 1, [C_PICK]: 5, [C_MOVE]: 5, [C_UNLOCK]: 2 },
