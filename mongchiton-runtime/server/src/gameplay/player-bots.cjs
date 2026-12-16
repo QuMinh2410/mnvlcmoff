@@ -353,7 +353,8 @@ module.exports = function createPlayerBots({
       if (!peer.isBot) send(peer, 214, (w) => w.u32(r.id).i32(skillId).u8(1).u32(target.id).u16(200));
     }
 
-    const dealt = Math.min(target.hp, dmg);
+    const effDmg = worldBoss?.mitigateDamage ? worldBoss.mitigateDamage(target, dmg) : dmg;
+    const dealt = Math.min(target.hp, effDmg);
     target.hp = Math.max(0, target.hp - dealt);
     if (worldBoss) worldBoss.recordDamage(target, r.id, r.name, dealt, true);
 

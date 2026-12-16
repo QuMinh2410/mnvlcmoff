@@ -4,6 +4,15 @@
   "enrageHpPct": 30,
   "enrageDamageMult": 1.35,
   "enrageCooldownMult": 0.75,
+  "toughness": {
+    "hpMult": 5,
+    "minHp": 300000000,
+    "maxHpCap": 2000000000,
+    "damageReduction": 0.72,
+    "enrageDamageReduction": 0.84,
+    "maxHitPct": 0.025,
+    "enrageMaxHitPct": 0.015
+  },
   "aoeSkill": {
     "cooldownMs": 8000,
     "range": 5,

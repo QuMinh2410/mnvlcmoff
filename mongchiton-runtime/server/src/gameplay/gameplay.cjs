@@ -738,6 +738,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
         write: w => w.u32(d.id).u8(3).str(d.name).i32(d.cfgId || 0).i32(d.model || 143)
           .u8(0).u16(d.level ?? 1).i16(d.x).i16(d.y).u8(d.direction || 0)
           .i32(d.hp).i32(d.maxHp).u8(d.hp <= 0 ? 1 : 0).u8(0).u16(0) };
+      worldBoss?.applyToughness?.(d);
       actors.set(d.id, d); world.add(d.entity);
     }
     if (r.scene === 20001 && trainingDummy) spawn({ id: 500001, x: 91, y: 94, name: "Mộc Nhân Luyện Công", maxHp: DUMMY_MAX_HP });
@@ -997,7 +998,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
           const proc=acupoint({caster:r,target:d.entity,skill:procDef,definitions:byId});
           if(proc&&currentHp(d.player.role)>0){effects.apply(d.entity,proc);broadcast(d,216,w=>w.u32(d.id).i32(53010));}}
         continue;}
-      damage = Math.min(2000000000, combo.damage(ws,d,damage));
+      damage = worldBoss.mitigateDamage(d, Math.min(2000000000, combo.damage(ws,d,damage)));
       monsterAI.engage(d,ws);
       const removedHp = Math.min(d.hp, damage);
       d.hp = Math.max(0, d.hp - damage);
@@ -1042,7 +1043,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
               if (!v) continue;
               if (v.player) pvp.hit(ws, v.player, hProc.damage, hProc.level);
               else {
-                const dmg = Math.min(v.hp, hProc.damage);
+                const dmg = Math.min(v.hp, worldBoss.mitigateDamage(v, hProc.damage));
                 v.hp = Math.max(0, v.hp - dmg);
                 if (dmg > 0) worldBoss.recordDamage(v, r.id, r.name, dmg, !!ws.isBot);
                 broadcast(v, 109, w => w.u32(r.id).u32(v.id).i32(v.hp).i32(dmg).u8(0).i32(hProc.level));
@@ -1264,7 +1265,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       let totalDmg = 0;
       let killCount = 0;
       for (const d of targets) {
-        const dmg = Math.min(2000000000, combo.damage(ws, d, baseDmg));
+        const dmg = worldBoss.mitigateDamage(d, Math.min(2000000000, combo.damage(ws, d, baseDmg)));
         monsterAI.engage(d, ws);
         const removedHp = Math.min(d.hp, dmg);
         d.hp = Math.max(0, d.hp - dmg);

@@ -377,7 +377,7 @@ test('Cổ Mộ Mật Thất (20217) is entered via visible NPC 1656 Truyền T�
 
   assert.ok(boss, 'center World Boss spawned');
   assert.equal(boss.name, 'Thi Vương');
-  assert.equal(boss.maxHp, 500000000);
+  assert.equal(boss.maxHp, 2000000000);
   assert.equal(boss.x, 80);
   assert.equal(boss.y, 52);
   assert.equal(farmMobs.length, 120, '120 farming mobs spawned for continuous PVE combo');
@@ -399,3 +399,44 @@ test('Cổ Mộ Mật Thất (20217) is entered via visible NPC 1656 Truyền T�
   assert.equal(res.handled, true);
   assert.equal(res.respawnAt, clock + 28800 * 1000, 'respawns after exactly 8 hours');
 });
+
+test('World Boss toughness scales HP (min 300M, cap 2B), reduces damage (72%/84%), and caps per-hit damage (2.5%/1.5% MaxHP)', () => {
+  const act = {
+    rows: [
+      { id: 1842, name: 'Bạch Hổ', sceneId: 20162, map: 'Map A', x: 10, y: 10, times: [] },
+      { id: 1761, name: 'Lý Mạc Sầu', sceneId: 20161, map: 'Map B', x: 10, y: 10, times: [] },
+    ],
+  };
+  const wb = createWorldBoss({
+    send: () => {}, clients: new Set(), world: { add() {}, remove() {}, observers: () => [] },
+    activity: act, dummies: new Map(),
+  });
+
+  // Low-HP boss (5,000) gets raised to minHp floor (300,000,000)
+  const weakBoss = { cfgId: 1842, maxHp: 5000, hp: 5000, entity: { scene: 20162 } };
+  assert.equal(wb.applyToughness(weakBoss), true);
+  assert.equal(weakBoss.maxHp, 300000000);
+  assert.equal(weakBoss.hp, 300000000);
+
+  // High-HP boss (273,325,000 * 5 = 1,366,625,000) stays under 2B cap
+  const strongBoss = { cfgId: 1761, maxHp: 273325000, hp: 273325000, entity: { scene: 20161 } };
+  assert.equal(wb.applyToughness(strongBoss), true);
+  assert.equal(strongBoss.maxHp, 1366625000);
+
+  // Normal mitigation: 72% DR on moderate hit (1,000,000 -> 280,000)
+  assert.equal(wb.mitigateDamage(weakBoss, 1000000), 280000);
+
+  // Huge hit (500,000,000) is capped at 2.5% of Max HP (300M * 0.025 = 7,500,000)
+  assert.equal(wb.mitigateDamage(weakBoss, 500000000), 7500000);
+
+  // Enraged mitigation: 84% DR (1,000,000 -> 160,000) and 1.5% Max HP cap (4,500,000)
+  weakBoss.bossState = { enraged: true };
+  assert.equal(wb.mitigateDamage(weakBoss, 1000000), 160000);
+  assert.equal(wb.mitigateDamage(weakBoss, 500000000), 4500000);
+
+  // Ordinary monster is untouched
+  const normalMob = { cfgId: 1400, maxHp: 12000, hp: 12000, entity: { scene: 20217 } };
+  assert.equal(wb.applyToughness(normalMob), false);
+  assert.equal(wb.mitigateDamage(normalMob, 500000), 500000);
+});
+
