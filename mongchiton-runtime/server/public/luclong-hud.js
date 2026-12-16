@@ -468,10 +468,74 @@
           h('div', { class: 'll-msg', text: msg || '' }));
       }
       page.replaceChildren(header, subBar, bodyBox);
+      return;
+    }
+
+    if (sys === 'meiren') {
+      const tot = state.total || {};
+      const selId = Number(page.dataset.meirenId || state.active || (state.meirens?.[0]?.id || 1001));
+      const cur = (state.meirens || []).find((m) => m.id === selId) || (state.meirens || [])[0];
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Mỹ Nhân (${state.ownedCount}/${state.totalCount}) · Xuất chiến: ${state.activeName}` }),
+          h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Công +${fmt(tot.atk)}` }),
+          h('span', { text: `Thủ +${fmt(tot.def)}` }),
+          h('span', { text: `SL +${fmt(tot.hp)}` }),
+          h('span', { text: `Bạo +${fmt(tot.crit)}` }),
+          h('span', { text: `Né +${fmt(tot.dodge)}` })));
+      const detail = cur ? h('div', { class: 'll-detail' },
+        h('div', { class: 'll-detail-head' },
+          h('span', { class: 'll-name', text: `${cur.name} [${cur.colorLabel}] ${cur.star > 0 ? '★' + cur.star + '/' + state.maxStar : '(Chưa chiêu mộ)'}${cur.isActive ? ' · Đang xuất chiến' : ''}` }),
+          h('div', { class: 'll-row' },
+            cur.star === 0
+              ? h('button', { type: 'button', class: 'll-act safe', text: `Chiêu mộ (${fmt(cur.nextCost)} đồng)`, onclick: () => call('recruit', { id: cur.id }) })
+              : [
+                  h('button', { type: 'button', class: 'll-act', disabled: cur.star >= state.maxStar, text: cur.star >= state.maxStar ? 'Tối đa 10★' : `Thăng sao (${fmt(cur.nextCost)})`, onclick: () => call('star', { id: cur.id }) }),
+                  h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('deploy', { id: cur.id }) }),
+                ],
+            h('button', { type: 'button', class: 'll-act', text: 'Chiêu mộ nhanh', onclick: () => call('recruitAll') }))),
+        h('div', { class: 'll-stats', text: `Chỉ số: Công +${fmt(cur.stats.atk)} · Thủ +${fmt(cur.stats.def)} · SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }),
+        cur.desc ? h('div', { class: 'll-special', text: cur.desc }) : null,
+        h('div', { class: 'll-msg', text: msg || '' })) : null;
+      const list = h('div', { class: 'll-detail', style: 'overflow:auto;flex:1' },
+        h('div', { class: 'll-row' }, (state.meirens || []).map((m) => h('button', {
+          type: 'button',
+          class: 'll-bind' + (m.id === cur?.id ? ' on' : ''),
+          text: `${m.name}${m.star > 0 ? ' ★' + m.star : ''}${m.isActive ? '⚔' : ''}`,
+          onclick: () => { page.dataset.meirenId = String(m.id); renderExtraPage(sys, page, state, '', reload); },
+        }))));
+      page.replaceChildren(header, detail, list);
+      return;
+    }
+
+    if (sys === 'realdragon') {
+      const tot = state.total || {};
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Kinh Mạch Chân Long · ${state.openedTotal}/${state.totalNodes} huyệt (${state.completedMeridians}/${state.totalMeridians} mạch)` }),
+          h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Công +${fmt(tot.atk)}` }),
+          h('span', { text: `Thủ +${fmt(tot.def)}` }),
+          h('span', { text: `SL +${fmt(tot.hp)}` }),
+          h('span', { text: `Bạo +${fmt(tot.crit)}` }),
+          h('span', { text: `Võ Công +${fmt(tot.voCong)} tầng` })));
+      const controls = h('div', { class: 'll-row' },
+        h('button', { type: 'button', class: 'll-act safe', text: 'Thông nhanh cả 8 mạch Chân Long', onclick: () => call('openAll') }));
+      const list = h('div', { class: 'll-detail', style: 'overflow:auto;flex:1' },
+        (state.meridians || []).map((m) => h('div', { class: 'll-detail-head', style: 'margin-bottom:6px' },
+          h('span', { class: 'll-name', text: `${m.name}: ${m.opened}/${m.total} huyệt${m.completed ? ' ✓ (+500 tầng võ)' : (m.nextName ? ' · Kế: ' + m.nextName : '')}` }),
+          h('div', { class: 'll-row' },
+            h('button', { type: 'button', class: 'll-act', disabled: m.completed, text: m.completed ? 'Đã thông' : `Đả thông (${fmt(m.nextCost)})`, onclick: () => call('open', { id: m.id }) }),
+            !m.completed ? h('button', { type: 'button', class: 'll-act safe', text: 'Thông mạch', onclick: () => call('openMeridian', { id: m.id }) }) : null))),
+        h('div', { class: 'll-msg', text: msg || '' }));
+      page.replaceChildren(header, controls, list);
     }
   }
 
-  // Attach native Group-1 & Pack-A tabs into .cp-char.
+  // Attach native Group-1, Pack-A & Pack-B tabs into .cp-char.
   function attachToCharPanel() {
     const win = document.querySelector('#ui .cp-char');
     if (!win) return;
@@ -486,6 +550,8 @@
       { key: 'yuanpan', label: 'Bàn Quay' },
       { key: 'doiphai', label: 'Đổi phái' },
       { key: 'martial', label: 'Võ Học+' },
+      { key: 'meiren', label: 'Mỹ Nhân' },
+      { key: 'realdragon', label: 'Chân Long' },
       { key: 'luclong', label: 'Lục Long' },
     ];
     const customPages = new Map();
