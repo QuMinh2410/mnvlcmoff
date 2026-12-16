@@ -615,6 +615,47 @@
         ...(state.skills || []).map((sk) => h('div', { class: sk.unlocked ? 'll-special' : 'll-stats', text: `${sk.unlocked ? '★ ' : '🔒 '}${sk.name}: ${sk.desc}` })),
         h('div', { class: 'll-msg', text: msg || '' }));
       page.replaceChildren(header, branchRow, actions);
+      return;
+    }
+
+    if (sys === 'fabao') {
+      const tot = state.total || {};
+      const selId = Number(page.dataset.fabaoId || state.active || (state.items?.[0]?.id || 1));
+      const cur = (state.items || []).find((x) => x.id === selId) || (state.items || [])[0];
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Pháp Bảo (${state.ownedCount}/${state.totalCount}) · Xuất chiến: ${state.activeName}` }),
+          h('span', { class: 'll-mats', text: `Linh Lực: ${fmt(state.lingli)}/${fmt(state.maxLingli)} · Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Công +${fmt(tot.atk)}` }),
+          h('span', { text: `Thủ +${fmt(tot.def)}` }),
+          h('span', { text: `SL +${fmt(tot.hp)}` }),
+          h('span', { text: `Bạo +${fmt(tot.crit)}` }),
+          h('span', { text: `Né +${fmt(tot.dodge)}` })));
+      const lingliBar = h('div', { class: 'll-row' },
+        h('button', { type: 'button', class: 'll-act safe', text: 'Nạp +50.000 Linh Lực (100k đồng)', onclick: () => call('charge', { amount: 50000 }) }),
+        h('button', { type: 'button', class: 'll-act', text: 'Nạp +200.000 Linh Lực (400k đồng)', onclick: () => call('charge', { amount: 200000 }) }));
+      const listBar = h('div', { class: 'll-row' }, (state.items || []).map((it) => h('button', {
+        type: 'button',
+        class: 'll-bind' + (it.id === cur?.id ? ' on' : ''),
+        text: `${it.name}${it.level > 0 ? ' C' + it.level : ''}${it.isActive ? '⚔' : ''}`,
+        onclick: () => { page.dataset.fabaoId = String(it.id); renderExtraPage(sys, page, state, '', reload); },
+      })));
+      const detail = cur ? h('div', { class: 'll-detail' },
+        h('div', { class: 'll-detail-head' },
+          h('span', { class: 'll-name', text: `${cur.name} ${cur.level > 0 ? '(Cấp ' + cur.level + '/' + state.maxLevel + ')' : '(Chưa kích hoạt)'}${cur.isActive ? ' · Đang xuất chiến' : ''}` }),
+          h('div', { class: 'll-row' },
+            cur.level === 0
+              ? h('button', { type: 'button', class: 'll-act safe', text: `Kích hoạt (${fmt(cur.nextCopper)} đồng)`, onclick: () => call('unlock', { id: cur.id }) })
+              : [
+                  h('button', { type: 'button', class: 'll-act', disabled: cur.level >= state.maxLevel, text: cur.level >= state.maxLevel ? 'Tối đa Cấp 10' : `Tu luyện (${fmt(cur.nextLingli)} LL)`, onclick: () => call('up', { id: cur.id }) }),
+                  cur.level < state.maxLevel ? h('button', { type: 'button', class: 'll-act safe', text: 'Tu luyện nhanh', onclick: () => call('max', { id: cur.id }) }) : null,
+                  h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('equip', { id: cur.id }) }),
+                ])),
+        h('div', { class: 'll-stats', text: `Linh Lực Công +${fmt(cur.stats.atk)} · Canh Khí Thủ +${fmt(cur.stats.def)} · Nội Tức SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }),
+        h('div', { class: 'll-special', text: `★ ${cur.skillName}: ${cur.desc}` }),
+        h('div', { class: 'll-msg', text: msg || '' })) : null;
+      page.replaceChildren(header, lingliBar, listBar, detail);
     }
   }
 
@@ -637,6 +678,7 @@
       { key: 'realdragon', label: 'Chân Long' },
       { key: 'collection', label: 'Đồ Cổ & BXH' },
       { key: 'chibang', label: 'Vũ Dực' },
+      { key: 'fabao', label: 'Pháp Bảo' },
       { key: 'luclong', label: 'Lục Long' },
     ];
     const customPages = new Map();
