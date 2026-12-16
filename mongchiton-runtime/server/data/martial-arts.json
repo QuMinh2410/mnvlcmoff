@@ -1,0 +1,731 @@
+{
+  "source": "Converted from official VLCM program526 XML configs (jiuyangshengong.xml, baguazhang.xml, qihai.xml, lianti.xml, 4lingzhen.xml).",
+  "jiuyang": [
+    {
+      "id": 1,
+      "name": "Xích Viêm Tịch Dương",
+      "desc": "Xích Viêm Tịch Dương: Nhập môn Cửu Dương Thần Công, lĩnh ngộ tất cả 9 tầng vô cùng khó khăn.",
+      "icon": 60001,
+      "atk": 650,
+      "def": 650,
+      "hp": 155,
+      "costCopper": 50000
+    },
+    {
+      "id": 2,
+      "name": "Kim Viêm Linh Dương",
+      "desc": "Kim Viêm Linh Dương: Dùng sức mạnh thuần dương để mở linh thần, chân khí lưu chuyển",
+      "icon": 60002,
+      "atk": 1300,
+      "def": 1300,
+      "hp": 310,
+      "costCopper": 100000
+    },
+    {
+      "id": 3,
+      "name": "Điện Viêm Cực Dương",
+      "desc": "Điện Viêm Cực Dương: Dùng thế thanh diệm bảo vệ tâm mạch, cấm tà xâm nhập",
+      "icon": 60003,
+      "atk": 1950,
+      "def": 1950,
+      "hp": 620,
+      "costCopper": 150000
+    },
+    {
+      "id": 4,
+      "name": "Hắc Viêm Tuyệt Dương",
+      "desc": "Hắc Viêm Tuyệt Dương: Dùng hỗn độn chân khí để hộ thể",
+      "icon": 60004,
+      "atk": 2600,
+      "def": 2600,
+      "hp": 1250,
+      "costCopper": 200000
+    },
+    {
+      "id": 5,
+      "name": "Thanh Viêm Minh Dương",
+      "desc": "Thanh Viêm Minh Dương: Dùng Huyền Minh ý niệm tập trung tinh thần, không đề tâm ma quấy nhiễu",
+      "icon": 60005,
+      "atk": 3250,
+      "def": 3250,
+      "hp": 2500,
+      "costCopper": 250000
+    },
+    {
+      "id": 6,
+      "name": "Bạch Viêm Chân Dương",
+      "desc": "Bạch Viêm Chân Dương: Dùng hơi thở thuần khiết nín thở tĩnh khí, giải trừ tạp niệm",
+      "icon": 60006,
+      "atk": 3900,
+      "def": 3900,
+      "hp": 5000,
+      "costCopper": 300000
+    },
+    {
+      "id": 7,
+      "name": "Tử Viêm Thần Dương",
+      "desc": "Tử Viêm Thần Dương: Có hiệu quả cao trong phản đòn đối với ám khí.",
+      "icon": 60007,
+      "atk": 4550,
+      "def": 4550,
+      "hp": 10000,
+      "costCopper": 350000
+    },
+    {
+      "id": 8,
+      "name": "Thái Viêm Tiên Dương",
+      "desc": "Thái Viêm Tiên Dương: Có thể đảo ngược vòng xoay đối với cung tên.",
+      "icon": 60008,
+      "atk": 5200,
+      "def": 5200,
+      "hp": 20000,
+      "costCopper": 400000
+    },
+    {
+      "id": 9,
+      "name": "Thương Viêm Thánh Dương",
+      "desc": "Thương Viêm Thánh Dương: Dùng nội công để phản sát thương địch",
+      "icon": 60009,
+      "atk": 5850,
+      "def": 5850,
+      "hp": 40000,
+      "costCopper": 450000
+    }
+  ],
+  "bagua": [
+    {
+      "id": 1,
+      "name": "Đơn Hoán Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 1] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực",
+      "hp": 200,
+      "atk": 60,
+      "def": 30,
+      "mp": 15,
+      "sp": 10,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 40000
+    },
+    {
+      "id": 2,
+      "name": "Song Hoán Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 2] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực",
+      "hp": 500,
+      "atk": 180,
+      "def": 90,
+      "mp": 45,
+      "sp": 30,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 80000
+    },
+    {
+      "id": 3,
+      "name": "Thuận Thế Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 3] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực",
+      "hp": 1000,
+      "atk": 400,
+      "def": 200,
+      "mp": 100,
+      "sp": 60,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 120000
+    },
+    {
+      "id": 4,
+      "name": "Bối Thân Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 4] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực",
+      "hp": 2000,
+      "atk": 800,
+      "def": 400,
+      "mp": 200,
+      "sp": 100,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 160000
+    },
+    {
+      "id": 5,
+      "name": "Phiên Thân Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 5] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực,\n                Bạo Kích giúp tăng bạo kích",
+      "hp": 3500,
+      "atk": 1500,
+      "def": 750,
+      "mp": 375,
+      "sp": 150,
+      "crit": 500,
+      "dodge": 0,
+      "costCopper": 200000
+    },
+    {
+      "id": 6,
+      "name": "Ma Thân Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 6] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực, Bạo kích\n                Né tránh giúp tăng né tránh",
+      "hp": 6000,
+      "atk": 2600,
+      "def": 1300,
+      "mp": 650,
+      "sp": 210,
+      "crit": 1000,
+      "dodge": 1000,
+      "costCopper": 240000
+    },
+    {
+      "id": 7,
+      "name": "Tam Xuyên Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 7] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực, Bạo kích, Né tránh,\n                Kháng ám khí giúp chống lại tỷ lệ thi triển ám khí của đối thủ",
+      "hp": 10000,
+      "atk": 4200,
+      "def": 2100,
+      "mp": 1050,
+      "sp": 280,
+      "crit": 1500,
+      "dodge": 1500,
+      "costCopper": 280000
+    },
+    {
+      "id": 8,
+      "name": "Hồi Thân Chưởng",
+      "desc": "Ở chiêu thức này có thể học [Bí Kíp Bát Quái Chưởng 8] để tăng thuộc tính nhân vật\n          Gồm: Sinh lực, Tấn công, Phòng ngự, Nội lực, Thể lực, Bạo kích, Né tránh, kháng thi triển ám khí, kháng cung tiễn giúp chống lại tỷ lệ thi triển cung tiễn của đối",
+      "hp": 16000,
+      "atk": 6000,
+      "def": 3000,
+      "mp": 1500,
+      "sp": 360,
+      "crit": 2000,
+      "dodge": 2000,
+      "costCopper": 320000
+    }
+  ],
+  "qihai": [
+    {
+      "id": 1,
+      "name": "Dương Duy Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    },
+    {
+      "id": 2,
+      "name": "Âm Duy Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    },
+    {
+      "id": 3,
+      "name": "Dương Khiêu Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    },
+    {
+      "id": 4,
+      "name": "Âm Khiêu Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    },
+    {
+      "id": 5,
+      "name": "Đái Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    },
+    {
+      "id": 6,
+      "name": "Xung Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    },
+    {
+      "id": 7,
+      "name": "Nhâm Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    },
+    {
+      "id": 8,
+      "name": "Đốc Mạch Khí Hải",
+      "atk": 375,
+      "def": 188,
+      "hp": 1875,
+      "crit": 7,
+      "dodge": 19,
+      "maxBless": 500,
+      "costCopper": 30000
+    }
+  ],
+  "lianti": [
+    {
+      "id": 1,
+      "name": "Nhục Thể Phàm Thai",
+      "desc": "Dùng [Nhung Hươu] để tăng thuộc tính nhân vật",
+      "hp": 200,
+      "atk": 60,
+      "def": 30,
+      "mp": 15,
+      "sp": 10,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 35000
+    },
+    {
+      "id": 2,
+      "name": "Thân Khinh Thể Kiện",
+      "desc": "Dùng [Thịt Cáo Đỏ] để tăng thuộc tính nhân vật",
+      "hp": 500,
+      "atk": 180,
+      "def": 90,
+      "mp": 45,
+      "sp": 30,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 70000
+    },
+    {
+      "id": 3,
+      "name": "Hàn Thực Bất Xâm",
+      "desc": "Dùng [Xương Sói] để tăng thuộc tính nhân vật",
+      "hp": 1000,
+      "atk": 400,
+      "def": 200,
+      "mp": 100,
+      "sp": 60,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 105000
+    },
+    {
+      "id": 4,
+      "name": "Thoát Thai Hoán Cốt",
+      "desc": "Dùng [Mật Rắn] để tăng thuộc tính nhân vật",
+      "hp": 2000,
+      "atk": 800,
+      "def": 400,
+      "mp": 200,
+      "sp": 100,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 140000
+    },
+    {
+      "id": 5,
+      "name": "Dịch Cân Hoán Hình",
+      "desc": "Dùng [Mật Gấu] để tăng thuộc tính nhân vật",
+      "hp": 3500,
+      "atk": 1500,
+      "def": 750,
+      "mp": 375,
+      "sp": 150,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 175000
+    },
+    {
+      "id": 6,
+      "name": "Phạt Thể Tẩy Tủy",
+      "desc": "Dùng [Báo Đơn] để tăng thuộc tính nhân vật            Gồm: sinh lực, công kích, phòng thủ, nội lực, thể lực,                  Tốc độ tấn công: tốc độ di chuyển.                 Tỷ lệ phóng ám khí: tăng tần suất phóng ám khí.",
+      "hp": 6000,
+      "atk": 2600,
+      "def": 1300,
+      "mp": 650,
+      "sp": 210,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 210000
+    },
+    {
+      "id": 7,
+      "name": "Thần Lực Quán Thể",
+      "desc": "Dùng [Cao Hổ] để tăng thuộc tính nhân vật            Gồm: sinh lực, công kích, phòng thủ, nội lực, thể lực,                  Tốc độ đánh, tốc độ chạy, tỷ lệ phóng ám khí.                 Tỷ lệ phản đòn: tăng khả năng phản đòn.",
+      "hp": 10000,
+      "atk": 4200,
+      "def": 2100,
+      "mp": 1050,
+      "sp": 280,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 245000
+    },
+    {
+      "id": 8,
+      "name": "Bất Hoại Kim Thân",
+      "desc": "Dùng [Hạt Đơn] để tăng thuộc tính nhân vật            Gồm: sinh lực, công kích, phòng thủ, nội lực, thể lực,                  Tốc độ đánh, tốc độ chạy, tỷ lệ phóng ám khí, tỷ lệ phản đòn                 Giảm sát thương: giảm sát thương theo tỷ lệ nhất định.",
+      "hp": 16000,
+      "atk": 6000,
+      "def": 3000,
+      "mp": 1500,
+      "sp": 360,
+      "crit": 0,
+      "dodge": 0,
+      "costCopper": 280000
+    }
+  ],
+  "lingzhen": [
+    {
+      "type": 1,
+      "name": "Thanh Long",
+      "grades": [
+        {
+          "grade": 0,
+          "atk": 0,
+          "def": 0,
+          "hp": 0,
+          "costCopper": 0
+        },
+        {
+          "grade": 1,
+          "atk": 20,
+          "def": 10,
+          "hp": 60,
+          "costCopper": 45000
+        },
+        {
+          "grade": 2,
+          "atk": 40,
+          "def": 20,
+          "hp": 120,
+          "costCopper": 90000
+        },
+        {
+          "grade": 3,
+          "atk": 80,
+          "def": 40,
+          "hp": 240,
+          "costCopper": 135000
+        },
+        {
+          "grade": 4,
+          "atk": 150,
+          "def": 75,
+          "hp": 450,
+          "costCopper": 180000
+        },
+        {
+          "grade": 5,
+          "atk": 250,
+          "def": 125,
+          "hp": 750,
+          "costCopper": 225000
+        },
+        {
+          "grade": 6,
+          "atk": 370,
+          "def": 185,
+          "hp": 1110,
+          "costCopper": 270000
+        },
+        {
+          "grade": 7,
+          "atk": 510,
+          "def": 255,
+          "hp": 1530,
+          "costCopper": 315000
+        },
+        {
+          "grade": 8,
+          "atk": 700,
+          "def": 350,
+          "hp": 2100,
+          "costCopper": 360000
+        },
+        {
+          "grade": 9,
+          "atk": 1000,
+          "def": 500,
+          "hp": 3000,
+          "costCopper": 405000
+        },
+        {
+          "grade": 10,
+          "atk": 1500,
+          "def": 750,
+          "hp": 12500,
+          "costCopper": 450000
+        }
+      ]
+    },
+    {
+      "type": 2,
+      "name": "Bạch Hổ",
+      "grades": [
+        {
+          "grade": 0,
+          "atk": 0,
+          "def": 0,
+          "hp": 0,
+          "costCopper": 0
+        },
+        {
+          "grade": 1,
+          "atk": 20,
+          "def": 10,
+          "hp": 60,
+          "costCopper": 45000
+        },
+        {
+          "grade": 2,
+          "atk": 40,
+          "def": 20,
+          "hp": 120,
+          "costCopper": 90000
+        },
+        {
+          "grade": 3,
+          "atk": 80,
+          "def": 40,
+          "hp": 240,
+          "costCopper": 135000
+        },
+        {
+          "grade": 4,
+          "atk": 150,
+          "def": 75,
+          "hp": 450,
+          "costCopper": 180000
+        },
+        {
+          "grade": 5,
+          "atk": 250,
+          "def": 125,
+          "hp": 750,
+          "costCopper": 225000
+        },
+        {
+          "grade": 6,
+          "atk": 370,
+          "def": 185,
+          "hp": 1110,
+          "costCopper": 270000
+        },
+        {
+          "grade": 7,
+          "atk": 510,
+          "def": 255,
+          "hp": 1530,
+          "costCopper": 315000
+        },
+        {
+          "grade": 8,
+          "atk": 700,
+          "def": 350,
+          "hp": 2100,
+          "costCopper": 360000
+        },
+        {
+          "grade": 9,
+          "atk": 1000,
+          "def": 500,
+          "hp": 3000,
+          "costCopper": 405000
+        },
+        {
+          "grade": 10,
+          "atk": 1500,
+          "def": 750,
+          "hp": 12500,
+          "costCopper": 450000
+        }
+      ]
+    },
+    {
+      "type": 3,
+      "name": "Chu Tước",
+      "grades": [
+        {
+          "grade": 0,
+          "atk": 0,
+          "def": 0,
+          "hp": 0,
+          "costCopper": 0
+        },
+        {
+          "grade": 1,
+          "atk": 20,
+          "def": 10,
+          "hp": 60,
+          "costCopper": 45000
+        },
+        {
+          "grade": 2,
+          "atk": 40,
+          "def": 20,
+          "hp": 120,
+          "costCopper": 90000
+        },
+        {
+          "grade": 3,
+          "atk": 80,
+          "def": 40,
+          "hp": 240,
+          "costCopper": 135000
+        },
+        {
+          "grade": 4,
+          "atk": 150,
+          "def": 75,
+          "hp": 450,
+          "costCopper": 180000
+        },
+        {
+          "grade": 5,
+          "atk": 250,
+          "def": 125,
+          "hp": 750,
+          "costCopper": 225000
+        },
+        {
+          "grade": 6,
+          "atk": 370,
+          "def": 185,
+          "hp": 1110,
+          "costCopper": 270000
+        },
+        {
+          "grade": 7,
+          "atk": 510,
+          "def": 255,
+          "hp": 1530,
+          "costCopper": 315000
+        },
+        {
+          "grade": 8,
+          "atk": 700,
+          "def": 350,
+          "hp": 2100,
+          "costCopper": 360000
+        },
+        {
+          "grade": 9,
+          "atk": 1000,
+          "def": 500,
+          "hp": 3000,
+          "costCopper": 405000
+        },
+        {
+          "grade": 10,
+          "atk": 1500,
+          "def": 750,
+          "hp": 12500,
+          "costCopper": 450000
+        }
+      ]
+    },
+    {
+      "type": 4,
+      "name": "Huyền Vũ",
+      "grades": [
+        {
+          "grade": 0,
+          "atk": 0,
+          "def": 0,
+          "hp": 0,
+          "costCopper": 0
+        },
+        {
+          "grade": 1,
+          "atk": 20,
+          "def": 10,
+          "hp": 60,
+          "costCopper": 45000
+        },
+        {
+          "grade": 2,
+          "atk": 40,
+          "def": 20,
+          "hp": 120,
+          "costCopper": 90000
+        },
+        {
+          "grade": 3,
+          "atk": 80,
+          "def": 40,
+          "hp": 240,
+          "costCopper": 135000
+        },
+        {
+          "grade": 4,
+          "atk": 150,
+          "def": 75,
+          "hp": 450,
+          "costCopper": 180000
+        },
+        {
+          "grade": 5,
+          "atk": 250,
+          "def": 125,
+          "hp": 750,
+          "costCopper": 225000
+        },
+        {
+          "grade": 6,
+          "atk": 370,
+          "def": 185,
+          "hp": 1110,
+          "costCopper": 270000
+        },
+        {
+          "grade": 7,
+          "atk": 510,
+          "def": 255,
+          "hp": 1530,
+          "costCopper": 315000
+        },
+        {
+          "grade": 8,
+          "atk": 700,
+          "def": 350,
+          "hp": 2100,
+          "costCopper": 360000
+        },
+        {
+          "grade": 9,
+          "atk": 1000,
+          "def": 500,
+          "hp": 3000,
+          "costCopper": 405000
+        },
+        {
+          "grade": 10,
+          "atk": 1500,
+          "def": 750,
+          "hp": 12500,
+          "costCopper": 450000
+        }
+      ]
+    }
+  ]
+}

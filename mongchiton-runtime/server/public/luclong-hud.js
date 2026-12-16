@@ -381,10 +381,97 @@
         }))),
         h('div', { class: 'll-msg', text: msg || '' }));
       page.replaceChildren(header, box);
+      return;
+    }
+
+    if (sys === 'martial') {
+      const subs = [
+        { key: 'jiuyang', label: 'Cửu Dương' },
+        { key: 'bagua', label: 'Bát Quái' },
+        { key: 'qihai', label: 'Khí Hải' },
+        { key: 'lianti', label: 'Luyện Thể' },
+        { key: 'lingzhen', label: 'Tứ Linh Trận' },
+      ];
+      const activeSub = page.dataset.martialSub || 'jiuyang';
+      const setSub = (k) => { page.dataset.martialSub = k; renderExtraPage(sys, page, state, '', reload); };
+      const tot = state.total || {};
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: 'Võ Học & Nội Công Thượng Thừa' }),
+          h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Công +${fmt(tot.atk)}` }),
+          h('span', { text: `Thủ +${fmt(tot.def)}` }),
+          h('span', { text: `SL +${fmt(tot.hp)}` }),
+          h('span', { text: `Bạo +${fmt(tot.crit)}` }),
+          h('span', { text: `Né +${fmt(tot.dodge)}` })));
+      const subBar = h('div', { class: 'll-row' }, subs.map((sb) => h('button', {
+        type: 'button',
+        class: 'll-bind' + (activeSub === sb.key ? ' on' : ''),
+        text: sb.label,
+        onclick: () => setSub(sb.key),
+      })));
+
+      const bodyBox = h('div', { class: 'll-detail', style: 'overflow:auto' });
+      if (activeSub === 'jiuyang' || activeSub === 'bagua' || activeSub === 'lianti') {
+        const info = state[activeSub];
+        const titleMap = { jiuyang: 'Cửu Dương Thần Công', bagua: 'Bát Quái Chưởng', lianti: 'Luyện Thể' };
+        const ps = (state.per && state.per[activeSub]) || {};
+        bodyBox.append(
+          h('div', { class: 'll-detail-head' },
+            h('span', { class: 'll-name', text: `${titleMap[activeSub]} · Tầng ${info.level}/${info.max}${info.current ? ' — ' + info.current.name : ''}` }),
+            h('div', { class: 'll-row' },
+              h('button', {
+                type: 'button', class: 'll-act', disabled: !info.next,
+                text: info.next ? `Nâng tầng (${fmt(info.next.costCopper)} đồng)` : 'Đã đạt tối đa',
+                onclick: () => call('up', { sub: activeSub }),
+              }),
+              info.next ? h('button', {
+                type: 'button', class: 'll-act safe',
+                text: 'Nâng nhanh',
+                onclick: () => call('max', { sub: activeSub }),
+              }) : null)),
+          h('div', { class: 'll-stats', text: `Cộng hiện tại: Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)} · NL +${fmt(ps.mp)} · Bạo +${fmt(ps.crit)} · Né +${fmt(ps.dodge)}` }),
+          info.next ? h('div', { class: 'll-special', text: `Tầng kế (${info.next.name}): ${info.next.desc || ''}` }) : null,
+          h('div', { class: 'll-row' }, (info.tiers || []).map((t) => h('span', {
+            class: 'll-bind' + (info.level >= t.id ? ' on' : ''),
+            text: `${t.id}. ${t.name}`,
+          }))),
+          h('div', { class: 'll-msg', text: msg || '' }));
+      } else if (activeSub === 'qihai') {
+        const ps = (state.per && state.per.qihai) || {};
+        bodyBox.append(
+          h('div', { class: 'll-detail-head' },
+            h('span', { class: 'll-name', text: `Khí Hải (8 Huyệt · Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)})` }),
+            h('button', { type: 'button', class: 'll-act safe', text: 'Nâng nhanh tất cả', onclick: () => call('max', { sub: 'qihai' }) })),
+          h('div', { class: 'll-row' }, (state.qihai || []).map((q) => h('button', {
+            type: 'button',
+            class: 'll-bind' + (q.level >= q.max ? ' on' : ''),
+            disabled: q.level >= q.max,
+            text: `${q.name} (${q.level}/${q.max})${q.nextCost ? ' · ' + fmt(q.nextCost) : ' ✓'}`,
+            onclick: () => call('up', { sub: 'qihai', id: q.id }),
+          }))),
+          h('div', { class: 'll-msg', text: msg || '' }));
+      } else if (activeSub === 'lingzhen') {
+        const ps = (state.per && state.per.lingzhen) || {};
+        bodyBox.append(
+          h('div', { class: 'll-detail-head' },
+            h('span', { class: 'll-name', text: `Tứ Linh Trận (Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)})` }),
+            h('button', { type: 'button', class: 'll-act safe', text: 'Nâng nhanh 4 Linh Thú', onclick: () => call('max', { sub: 'lingzhen' }) })),
+          h('div', { class: 'll-row' }, (state.lingzhen || []).map((b) => h('button', {
+            type: 'button',
+            class: 'll-bind' + (b.grade >= b.max ? ' on' : ''),
+            disabled: b.grade >= b.max,
+            text: `${b.name} Bậc ${b.grade}/${b.max} (+${fmt(b.atk)} Công)${b.nextCost ? ' · ' + fmt(b.nextCost) : ' ✓'}`,
+            onclick: () => call('up', { sub: 'lingzhen', id: b.type }),
+          }))),
+          h('div', { class: 'll-msg', text: msg || '' }));
+      }
+      page.replaceChildren(header, subBar, bodyBox);
     }
   }
 
-  // Attach native Group-1 tabs (Thiên phú, Hồn hoàn, Bàn Quay, Đổi phái, Lục Long) into .cp-char.
+  // Attach native Group-1 & Pack-A tabs into .cp-char.
   function attachToCharPanel() {
     const win = document.querySelector('#ui .cp-char');
     if (!win) return;
@@ -398,6 +485,7 @@
       { key: 'honhoan', label: 'Hồn hoàn' },
       { key: 'yuanpan', label: 'Bàn Quay' },
       { key: 'doiphai', label: 'Đổi phái' },
+      { key: 'martial', label: 'Võ Học+' },
       { key: 'luclong', label: 'Lục Long' },
     ];
     const customPages = new Map();
