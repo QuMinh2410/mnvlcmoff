@@ -1,0 +1,54 @@
+{
+  "source": "Implemented from decompiled tgame/moudels/chiBang (ChiBang_MsgReceivedProxy.as, ChiBang_MainMediator.as) & lan_text.xml.",
+  "maxTier": 8,
+  "branches": {
+    "angel": {
+      "id": "angel",
+      "name": "Thiên Sứ Vũ",
+      "desc": "Thiên về Sinh Lực, Phòng Ngự và Né Tránh (+20% SL/Thủ/Né).",
+      "atkMult": 0.95,
+      "defMult": 1.2,
+      "hpMult": 1.2,
+      "critMult": 0.95,
+      "dodgeMult": 1.2
+    },
+    "demon": {
+      "id": "demon",
+      "name": "Ác Ma Vũ",
+      "desc": "Thiên về Công Kích và Bạo Kích (+20% Công/Bạo).",
+      "atkMult": 1.2,
+      "defMult": 0.95,
+      "hpMult": 0.95,
+      "critMult": 1.2,
+      "dodgeMult": 0.95
+    }
+  },
+  "skills": [
+    {
+      "id": 1,
+      "unlockTier": 3,
+      "name": "Vũ Dực Linh Hóa",
+      "procChance": 0.08,
+      "extraDamagePct": 0.35,
+      "healPct": 0.08,
+      "desc": "Mở ở Bậc 3: Khi tấn công có tỷ lệ kích hoạt Vũ Linh Hóa, gây thêm +35% sát thương và hồi 8% sát thương thành Sinh Lực."
+    },
+    {
+      "id": 2,
+      "unlockTier": 6,
+      "name": "Vũ Dực Tâm Hồn",
+      "extraDamagePct": 0.2,
+      "desc": "Mở ở Bậc 6: Nội tại Vũ Dực Tâm Hồn tăng thêm +20% sát thương chiến đấu và +15% tốc độ di chuyển khi bật Phi Hành."
+    }
+  ],
+  "tiers": [
+    { "tier": 1, "angelName": "Thiên Sứ Chi Dực", "demonName": "Ác Ma Chi Dực", "atk": 2500, "def": 1800, "hp": 25000, "sp": 200, "crit": 150, "dodge": 150, "needBless": 100, "costCopper": 50000 },
+    { "tier": 2, "angelName": "Thanh Phong Chi Dực", "demonName": "Hắc Ám Chi Dực", "atk": 6000, "def": 4200, "hp": 60000, "sp": 400, "crit": 350, "dodge": 350, "needBless": 200, "costCopper": 100000 },
+    { "tier": 3, "angelName": "Băng Tuyết Chi Dực", "demonName": "Huyết Sát Chi Dực", "atk": 14000, "def": 9500, "hp": 140000, "sp": 700, "crit": 700, "dodge": 700, "needBless": 350, "costCopper": 200000 },
+    { "tier": 4, "angelName": "Thánh Quang Chi Dực", "demonName": "U Minh Chi Dực", "atk": 30000, "def": 20000, "hp": 300000, "sp": 1100, "crit": 1200, "dodge": 1200, "needBless": 500, "costCopper": 350000 },
+    { "tier": 5, "angelName": "Kim Phụng Chi Dực", "demonName": "Hỏa Diễm Chi Dực", "atk": 65000, "def": 42000, "hp": 650000, "sp": 1600, "crit": 2000, "dodge": 2000, "needBless": 700, "costCopper": 500000 },
+    { "tier": 6, "angelName": "Lôi Đình Chi Dực", "demonName": "Ma Long Chi Dực", "atk": 130000, "def": 85000, "hp": 1300000, "sp": 2200, "crit": 3200, "dodge": 3200, "needBless": 900, "costCopper": 800000 },
+    { "tier": 7, "angelName": "Hỗn Độn Chi Dực", "demonName": "Tu La Chi Dực", "atk": 250000, "def": 160000, "hp": 2500000, "sp": 3000, "crit": 5000, "dodge": 5000, "needBless": 1200, "costCopper": 1200000 },
+    { "tier": 8, "angelName": "Chí Tôn Thần Dực", "demonName": "Diệt Thế Ma Dực", "atk": 500000, "def": 320000, "hp": 5000000, "sp": 4000, "crit": 8000, "dodge": 8000, "needBless": 1500, "costCopper": 2000000 }
+  ]
+}

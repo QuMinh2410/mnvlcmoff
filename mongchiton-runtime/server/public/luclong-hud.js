@@ -581,10 +581,44 @@
           h('div', { class: 'll-msg', text: msg || '' }));
       }
       page.replaceChildren(header, subBar, bodyBox);
+      return;
+    }
+
+    if (sys === 'chibang') {
+      const s = state.stats || {};
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Vũ Dực · Bậc ${state.tier}/${state.maxTier}: ${state.name} (${state.branchName})` }),
+          h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Công +${fmt(s.atk)}` }),
+          h('span', { text: `Thủ +${fmt(s.def)}` }),
+          h('span', { text: `SL +${fmt(s.hp)}` }),
+          h('span', { text: `Bạo +${fmt(s.crit)}` }),
+          h('span', { text: `Né +${fmt(s.dodge)}` })));
+      const branchRow = h('div', { class: 'll-row' },
+        h('button', { type: 'button', class: 'll-bind' + (state.branch === 'angel' ? ' on' : ''), text: 'Thiên Sứ Vũ (+20% SL/Thủ/Né)', onclick: () => call('branch', { branch: 'angel' }) }),
+        h('button', { type: 'button', class: 'll-bind' + (state.branch === 'demon' ? ' on' : ''), text: 'Ác Ma Vũ (+20% Công/Bạo)', onclick: () => call('branch', { branch: 'demon' }) }),
+        h('button', { type: 'button', class: state.flying ? 'll-act safe' : 'll-act', disabled: state.tier <= 0, text: state.flying ? 'Phi Hành: BẬT' : 'Bật Phi Hành', onclick: () => call('fly') }));
+      const actions = h('div', { class: 'll-detail' },
+        h('div', { class: 'll-detail-head' },
+          h('span', { class: 'll-name', text: state.nextName ? `Kế tiếp: ${state.nextName} · Chúc phúc ${state.bless}/${state.needBless}` : 'Vũ Dực đã đạt cảnh giới tối thượng (Bậc 8/8)!' }),
+          h('div', { class: 'll-row' },
+            state.nextName ? [
+              h('button', { type: 'button', class: 'll-act', text: `Nâng Cánh (${fmt(state.nextCost)} đồng)`, onclick: () => call('up') }),
+              h('button', { type: 'button', class: 'll-act safe', text: 'Nâng nhanh', onclick: () => call('max') }),
+            ] : null)),
+        h('div', { class: 'll-row' }, (state.tiers || []).map((t) => h('span', {
+          class: 'll-bind' + (t.unlocked ? ' on' : ''),
+          text: `B${t.tier}. ${t.name}`,
+        }))),
+        ...(state.skills || []).map((sk) => h('div', { class: sk.unlocked ? 'll-special' : 'll-stats', text: `${sk.unlocked ? '★ ' : '🔒 '}${sk.name}: ${sk.desc}` })),
+        h('div', { class: 'll-msg', text: msg || '' }));
+      page.replaceChildren(header, branchRow, actions);
     }
   }
 
-  // Attach native Group-1, Pack-A, Pack-B & Pack-C tabs into .cp-char.
+  // Attach native custom tabs into .cp-char.
   function attachToCharPanel() {
     const win = document.querySelector('#ui .cp-char');
     if (!win) return;
@@ -602,6 +636,7 @@
       { key: 'meiren', label: 'Mỹ Nhân' },
       { key: 'realdragon', label: 'Chân Long' },
       { key: 'collection', label: 'Đồ Cổ & BXH' },
+      { key: 'chibang', label: 'Vũ Dực' },
       { key: 'luclong', label: 'Lục Long' },
     ];
     const customPages = new Map();
