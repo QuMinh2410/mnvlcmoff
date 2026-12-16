@@ -5,6 +5,8 @@
     "angel": {
       "id": "angel",
       "name": "Thiên Sứ Vũ",
+      "icon": 14091,
+      "iconBig": 14066,
       "desc": "Thiên về Sinh Lực, Phòng Ngự và Né Tránh (+20% SL/Thủ/Né).",
       "atkMult": 0.95,
       "defMult": 1.2,
@@ -15,6 +17,8 @@
     "demon": {
       "id": "demon",
       "name": "Ác Ma Vũ",
+      "icon": 14089,
+      "iconBig": 14064,
       "desc": "Thiên về Công Kích và Bạo Kích (+20% Công/Bạo).",
       "atkMult": 1.2,
       "defMult": 0.95,
