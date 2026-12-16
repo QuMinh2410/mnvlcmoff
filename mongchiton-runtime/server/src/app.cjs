@@ -334,9 +334,13 @@ const server = http.createServer(async (req, res) => {
           if (act === "recruit") out = gameplay.meiren.doRecruit(role, Number(b.id || 0));
           else if (act === "star") out = gameplay.meiren.doStarUp(role, Number(b.id || 0));
           else if (act === "deploy") out = gameplay.meiren.doDeploy(role, Number(b.id || 0));
+          else if (act === "recall") out = gameplay.meiren.doRecall(role);
           else if (act === "recruitAll") out = gameplay.meiren.doRecruitAll(role);
           else if (act !== "state") return json({ ok: false, error: "unknown meiren action" }, 404);
-          if (act !== "state" && out.ok) syncLive();
+          if (act !== "state" && out.ok) {
+            syncLive();
+            if (liveWs) syncMeirenEntity(liveWs);
+          }
           return json({ ...out, data: gameplay.meiren.summary(role) });
         }
         if (sys === "realdragon") {
@@ -517,11 +521,54 @@ function landingPoint(sceneId) {
   }
   return null;
 }
+function removeMeirenEntity(ws) {
+  if (ws?.meirenEntity) {
+    world.remove(ws.meirenEntity);
+    ws.meirenEntity = null;
+  }
+}
+function syncMeirenEntity(ws) {
+  if (!ws || !ws.ready || !ws.role || !ws.entity) return;
+  removeMeirenEntity(ws);
+  const comp = gameplay.meiren.activeCompanion(ws.role);
+  if (!comp) return;
+  const r = ws.role;
+  const scene = scenes.get(r.scene);
+  const mx = Math.min((scene?.w || 200) - 2, Math.max(1, (r.x || 10) + 1));
+  const my = r.y || 10;
+  const entId = 95000000 + (r.id % 1000000);
+  const ent = {
+    id: entId,
+    scene: r.scene,
+    place: ws.entity.place,
+    x: mx,
+    y: my,
+    write: (w) =>
+      w.u32(entId).u8(3).str(comp.name).i32(comp.id).i32(comp.model)
+        .u8(0).u16(r.level || 1).i16(ent.x).i16(ent.y).u8(0)
+        .i32(100).i32(100).u8(0).u8(0).u16(0),
+  };
+  ws.meirenEntity = ent;
+  world.add(ent);
+}
+function moveMeirenEntity(ws, px, py) {
+  if (!ws?.meirenEntity || !ws.role) return;
+  const ent = ws.meirenEntity;
+  const scene = scenes.get(ws.role.scene);
+  const nx = Math.min((scene?.w || 200) - 2, Math.max(1, px + 1));
+  const ny = py;
+  if (ent.x === nx && ent.y === ny) return;
+  world.move(ent, nx, ny);
+  for (const peer of world.observers(ent)) {
+    if (!peer.isBot) send(peer, 106, (w) => w.u32(ent.id).i16(nx).i16(ny).u8(0));
+  }
+}
 function transferScene(ws,sceneId) {
   if(gameplay.effects.blocked(ws.entity)||gameplay.jump.flying(ws))return false;
   const point=landingPoint(sceneId);
   if(!point)return false;
   gameplay.meditation.stop(ws);gameplay.auto.stop(ws);gameplay.jump.stop(ws);
+  removeMeirenEntity(ws);
   world.remove(ws.entity);ws.entity=null;ws.itemShop=null;
   Object.assign(ws.role,{scene:sceneId,...point});enter(ws);return true;
 }
@@ -631,6 +678,7 @@ wss.on("connection", (ws) => {
     gameplay.death.stop(ws);
     if (ws.role && owners.get(ws.role.id) === ws) {
       owners.delete(ws.role.id);
+      removeMeirenEntity(ws);
       if (ws.entity) world.remove(ws.entity);
     }
     if (ws.role) { save(); checkpoint.flush().catch(error => console.error("logout save", error.code || "failed")); }
@@ -746,6 +794,7 @@ wss.on("connection", (ws) => {
           gameplay.dummy(ws);
           ws.entity = { id: r.id, scene: r.scene, x: r.x, y: r.y, peer: ws, write: w => writeEntity(w,r) };
           world.add(ws.entity);
+          syncMeirenEntity(ws);
           gameplay.effects.restore(ws.entity);
           gameplay.effects.snapshot(ws, ws.entity);
           gameplay.combo.reset(ws,true);
@@ -793,6 +842,7 @@ wss.on("connection", (ws) => {
           if (!walkGuard.stop(ws, x, y)) continue;
           r.x = x; r.y = y;
           world.move(ws.entity, x, y);
+          moveMeirenEntity(ws, x, y);
           for (const peer of world.observers(ws.entity))
             if (peer !== ws)
               send(peer, 106, (w) =>
@@ -825,6 +875,7 @@ wss.on("connection", (ws) => {
             r.x = x;
             r.y = y;
             world.move(ws.entity, x, y);
+            moveMeirenEntity(ws, x, y);
             for (const peer of world.observers(ws.entity))
               if (peer !== ws)
                 send(peer, 105, (w) => {
@@ -844,6 +895,7 @@ wss.on("connection", (ws) => {
           if (ws.ready && t && Math.max(Math.abs(r.x - t.x), Math.abs(r.y - t.y)) <= 1 && scenes.has(t.target)) {
             let dest = scenes.get(t.target),
               back = dest.trans?.find((t) => t.target === r.scene);
+            removeMeirenEntity(ws);
             world.remove(ws.entity);
             ws.entity = null;
             r.scene = t.target;

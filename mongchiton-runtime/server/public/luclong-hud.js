@@ -113,9 +113,9 @@
   function iconImg(bigId, smallId, cls = 'll-ico-big', fallbackBig = 6140) {
     const img = h('img', { class: cls, alt: '' });
     const urls = [];
-    if (bigId) urls.push(`/cdn/h5/res/data/ico_big/ico${bigId}.png`);
-    if (smallId) urls.push(`/cdn/h5/res/data/ico_jpg/icon_${smallId}.jpg`);
-    if (fallbackBig) urls.push(`/cdn/h5/res/data/ico_big/ico${fallbackBig}.png`);
+    if (bigId) urls.push(`/cdn/res/data/ico_big/ico${bigId}.png`);
+    if (smallId) urls.push(`/cdn/res/data/ico_jpg/icon_${smallId}.jpg`);
+    if (fallbackBig) urls.push(`/cdn/res/data/ico_big/ico${fallbackBig}.png`);
     let idx = 0;
     const next = () => {
       if (idx < urls.length) img.src = urls[idx++];
@@ -527,7 +527,9 @@
                   ? h('button', { type: 'button', class: 'll-act safe', text: `Chiêu mộ (${fmt(cur.nextCost)} đồng)`, onclick: () => call('recruit', { id: cur.id }) })
                   : [
                       h('button', { type: 'button', class: 'll-act', disabled: cur.star >= state.maxStar, text: cur.star >= state.maxStar ? 'Tối đa 10★' : `Thăng sao (${fmt(cur.nextCost)})`, onclick: () => call('star', { id: cur.id }) }),
-                      h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('deploy', { id: cur.id }) }),
+                      cur.isActive
+                        ? h('button', { type: 'button', class: 'll-act', text: 'Thu hồi', onclick: () => call('recall') })
+                        : h('button', { type: 'button', class: 'll-act safe', text: 'Xuất chiến (+50%)', onclick: () => call('deploy', { id: cur.id }) }),
                     ],
                 h('button', { type: 'button', class: 'll-act', text: 'Chiêu mộ nhanh', onclick: () => call('recruitAll') }))),
             h('div', { class: 'll-stats', text: `Chỉ số: Công +${fmt(cur.stats.atk)} · Thủ +${fmt(cur.stats.def)} · SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }))),
