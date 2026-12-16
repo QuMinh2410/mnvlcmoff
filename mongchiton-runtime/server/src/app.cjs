@@ -329,6 +329,25 @@ const server = http.createServer(async (req, res) => {
           if (act !== "state" && out.ok) syncLive();
           return json({ ...out, data: gameplay.martialArts.summary(role) });
         }
+        if (sys === "meiren") {
+          let out = { ok: true };
+          if (act === "recruit") out = gameplay.meiren.doRecruit(role, Number(b.id || 0));
+          else if (act === "star") out = gameplay.meiren.doStarUp(role, Number(b.id || 0));
+          else if (act === "deploy") out = gameplay.meiren.doDeploy(role, Number(b.id || 0));
+          else if (act === "recruitAll") out = gameplay.meiren.doRecruitAll(role);
+          else if (act !== "state") return json({ ok: false, error: "unknown meiren action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.meiren.summary(role) });
+        }
+        if (sys === "realdragon") {
+          let out = { ok: true };
+          if (act === "open") out = gameplay.realDragon.doOpen(role, Number(b.id || 0));
+          else if (act === "openMeridian") out = gameplay.realDragon.doOpenMeridian(role, Number(b.id || 0));
+          else if (act === "openAll") out = gameplay.realDragon.doOpenAll(role);
+          else if (act !== "state") return json({ ok: false, error: "unknown realdragon action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.realDragon.summary(role) });
+        }
         return json({ ok: false, error: "unknown extra system" }, 404);
       }
       return json({ ok: false, error: "unknown route" }, 404);
