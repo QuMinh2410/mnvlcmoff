@@ -348,6 +348,26 @@ const server = http.createServer(async (req, res) => {
           if (act !== "state" && out.ok) syncLive();
           return json({ ...out, data: gameplay.realDragon.summary(role) });
         }
+        if (sys === "collection") {
+          let out = { ok: true };
+          if (act === "complete") out = gameplay.shouji.doComplete(role, Number(b.id || 0), b.quick === true);
+          else if (act === "completeAll") out = gameplay.shouji.doCompleteAll(role);
+          else if (act === "claimRank") {
+            out = gameplay.rankAwards.doClaim(role, db.roles, String(b.board || ""), {
+              powerFn: (x) => gameplay.power(x),
+              reward: (x, exp, copper) => require("./gameplay/progression.cjs").reward(x, exp, copper),
+              grant: (x, id, n) => gameplay.inventory.grant(x, id, n),
+            });
+          } else if (act !== "state") return json({ ok: false, error: "unknown collection action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({
+            ...out,
+            data: {
+              shouji: gameplay.shouji.summary(role),
+              rankAwards: gameplay.rankAwards.summary(role, db.roles, (x) => gameplay.power(x)),
+            },
+          });
+        }
         return json({ ok: false, error: "unknown extra system" }, 404);
       }
       return json({ ok: false, error: "unknown route" }, 404);

@@ -1,0 +1,1725 @@
+{
+  "source": "Converted from official program526 shouji.xml (40 Antique Collection sets).",
+  "sets": [
+    {
+      "id": 1,
+      "name": "Bộ Đường Tam",
+      "grade": 40,
+      "points": 10,
+      "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1000,
+      "def": 600,
+      "hp": 10000,
+      "quickCopper": 200000,
+      "items": [
+        {
+          "id": 20041,
+          "need": 20,
+          "name": "Sĩ Nữ Dũng",
+          "mob": "Lãng Nhân"
+        },
+        {
+          "id": 20042,
+          "need": 15,
+          "name": "Kỵ Binh Dũng",
+          "mob": "Thanh Xà"
+        },
+        {
+          "id": 20043,
+          "need": 10,
+          "name": "Tẩu Thú Dũng",
+          "mob": "Thích Khách Bịt Mặt"
+        },
+        {
+          "id": 20044,
+          "need": 5,
+          "name": "Phi Điểu Dũng",
+          "mob": "Lãng Nhân"
+        },
+        {
+          "id": 20045,
+          "need": 2,
+          "name": "Quan Âm Dũng",
+          "mob": "Dơi"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Bộ Tượng Phật",
+      "grade": 40,
+      "points": 10,
+      "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1000,
+      "def": 600,
+      "hp": 10000,
+      "quickCopper": 200000,
+      "items": [
+        {
+          "id": 20046,
+          "need": 20,
+          "name": "Tượng Phổ Hiền",
+          "mob": "Thích Khách Bịt Mặt"
+        },
+        {
+          "id": 20047,
+          "need": 15,
+          "name": "Tượng Kim Cang",
+          "mob": "Lãng Nhân"
+        },
+        {
+          "id": 20048,
+          "need": 10,
+          "name": "Tượng Văn Thù",
+          "mob": "Lãng Nhân"
+        },
+        {
+          "id": 20049,
+          "need": 5,
+          "name": "Tượng Như Lai",
+          "mob": "Dơi"
+        },
+        {
+          "id": 20050,
+          "need": 2,
+          "name": "Tượng Quan Âm",
+          "mob": "Dơi"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Bộ Thanh Từ",
+      "grade": 40,
+      "points": 10,
+      "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1000,
+      "def": 600,
+      "hp": 10000,
+      "quickCopper": 200000,
+      "items": [
+        {
+          "id": 20051,
+          "need": 20,
+          "name": "Bình Liên Hoa",
+          "mob": "Vượn Trắng"
+        },
+        {
+          "id": 20052,
+          "need": 15,
+          "name": "Nghiên Lục Túc",
+          "mob": "Thợ Săn"
+        },
+        {
+          "id": 20053,
+          "need": 10,
+          "name": "Bình Kê Thủ",
+          "mob": "Thợ Săn"
+        },
+        {
+          "id": 20054,
+          "need": 5,
+          "name": "Bát Văn Thác",
+          "mob": "Phi Tặc"
+        },
+        {
+          "id": 20055,
+          "need": 2,
+          "name": "Chậu Hoa Văn",
+          "mob": "Phi Tặc"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Bộ Thanh Hoa",
+      "grade": 40,
+      "points": 10,
+      "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1000,
+      "def": 600,
+      "hp": 10000,
+      "quickCopper": 200000,
+      "items": [
+        {
+          "id": 20056,
+          "need": 20,
+          "name": "Bình Hồi Văn",
+          "mob": "Nhện Độc"
+        },
+        {
+          "id": 20057,
+          "need": 15,
+          "name": "Bình Long Phụng",
+          "mob": "Rết Độc"
+        },
+        {
+          "id": 20058,
+          "need": 10,
+          "name": "Chậu Quỳ Khẩu",
+          "mob": "Rắn Độc"
+        },
+        {
+          "id": 20059,
+          "need": 5,
+          "name": "Bình Hoa Mai",
+          "mob": "Báo"
+        },
+        {
+          "id": 20060,
+          "need": 2,
+          "name": "Bình Thanh Nhân",
+          "mob": "Cóc Độc"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Bộ Thanh Đồng",
+      "grade": 40,
+      "points": 10,
+      "rewardDesc": "Nhận được 10 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1000,
+      "def": 600,
+      "hp": 10000,
+      "quickCopper": 200000,
+      "items": [
+        {
+          "id": 20061,
+          "need": 20,
+          "name": "Tẩu Thú Bôi",
+          "mob": "Rắn Độc"
+        },
+        {
+          "id": 20062,
+          "need": 15,
+          "name": "Ngư Văn Bôi",
+          "mob": "Báo"
+        },
+        {
+          "id": 20063,
+          "need": 10,
+          "name": "Hoa Điểu Bôi",
+          "mob": "Báo"
+        },
+        {
+          "id": 20064,
+          "need": 5,
+          "name": "Phi Long Bôi",
+          "mob": "Cóc Độc"
+        },
+        {
+          "id": 20065,
+          "need": 2,
+          "name": "Phụng Văn Bôi",
+          "mob": "Cóc Độc"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Bộ Quan Từ",
+      "grade": 50,
+      "points": 20,
+      "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1250,
+      "def": 750,
+      "hp": 12500,
+      "quickCopper": 250000,
+      "items": [
+        {
+          "id": 20066,
+          "need": 20,
+          "name": "Bát Định Dao",
+          "mob": "Đao Binh"
+        },
+        {
+          "id": 20067,
+          "need": 15,
+          "name": "Bình Ca Dao",
+          "mob": "Đao Binh"
+        },
+        {
+          "id": 20068,
+          "need": 10,
+          "name": "Bình Nhữ Dao",
+          "mob": "Đao Binh"
+        },
+        {
+          "id": 20069,
+          "need": 5,
+          "name": "Bát Quân Dao",
+          "mob": "Kỵ Binh"
+        },
+        {
+          "id": 20070,
+          "need": 2,
+          "name": "Bình Quan Dao",
+          "mob": "Kỵ Binh"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Bộ Hoa Văn",
+      "grade": 50,
+      "points": 20,
+      "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1250,
+      "def": 750,
+      "hp": 12500,
+      "quickCopper": 250000,
+      "items": [
+        {
+          "id": 20071,
+          "need": 20,
+          "name": "Bình Song Nhĩ",
+          "mob": "Kỵ Binh"
+        },
+        {
+          "id": 20072,
+          "need": 15,
+          "name": "Cao Túc Bôi",
+          "mob": "Kỵ Binh"
+        },
+        {
+          "id": 20073,
+          "need": 10,
+          "name": "Bát Đoàn Hoa",
+          "mob": "Kỵ Binh"
+        },
+        {
+          "id": 20074,
+          "need": 5,
+          "name": "Bình Phụng Thủ",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20075,
+          "need": 2,
+          "name": "Bình Đao Nhân",
+          "mob": "Loạn Quân"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Bộ Ấm Trà",
+      "grade": 50,
+      "points": 20,
+      "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1250,
+      "def": 750,
+      "hp": 12500,
+      "quickCopper": 250000,
+      "items": [
+        {
+          "id": 20076,
+          "need": 20,
+          "name": "Ấm Ngũ Trúc",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20077,
+          "need": 15,
+          "name": "Ấm Hợp Đào",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20078,
+          "need": 10,
+          "name": "Ấm Trúc Đoạn",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20079,
+          "need": 5,
+          "name": "Ấm Tử Sa",
+          "mob": "Thân Binh"
+        },
+        {
+          "id": 20080,
+          "need": 2,
+          "name": "Ấm Đề Lương",
+          "mob": "Thân Binh"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Bộ Lư Đồng",
+      "grade": 50,
+      "points": 20,
+      "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1250,
+      "def": 750,
+      "hp": 12500,
+      "quickCopper": 250000,
+      "items": [
+        {
+          "id": 20081,
+          "need": 20,
+          "name": "Lư Song Nhĩ",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20082,
+          "need": 15,
+          "name": "Lư Phụng Nhãn",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20083,
+          "need": 10,
+          "name": "Lư Tam Túc",
+          "mob": "Thân Binh"
+        },
+        {
+          "id": 20084,
+          "need": 5,
+          "name": "Lư Đồng Thủ",
+          "mob": "Thân Binh"
+        },
+        {
+          "id": 20085,
+          "need": 2,
+          "name": "Lư Thú Diện",
+          "mob": "Thân Binh"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Bộ Ngà Voi",
+      "grade": 50,
+      "points": 20,
+      "rewardDesc": "Nhận được 20 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1250,
+      "def": 750,
+      "hp": 12500,
+      "quickCopper": 250000,
+      "items": [
+        {
+          "id": 20086,
+          "need": 20,
+          "name": "Tháp Ngà Voi",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20087,
+          "need": 15,
+          "name": "Quạt Ngà Voi",
+          "mob": "Thân Binh"
+        },
+        {
+          "id": 20088,
+          "need": 10,
+          "name": "Hộp Ngà Voi",
+          "mob": "Thân Binh"
+        },
+        {
+          "id": 20089,
+          "need": 5,
+          "name": "Tượng Ngà Voi",
+          "mob": "Mãnh Hổ"
+        },
+        {
+          "id": 20090,
+          "need": 2,
+          "name": "Ống Ngà Voi",
+          "mob": "Mãnh Hổ"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Bộ Cổ Mặc",
+      "grade": 60,
+      "points": 30,
+      "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1500,
+      "def": 900,
+      "hp": 15000,
+      "quickCopper": 300000,
+      "items": [
+        {
+          "id": 20091,
+          "need": 20,
+          "name": "Kim Thái Mặc",
+          "mob": "Loạn Quân"
+        },
+        {
+          "id": 20092,
+          "need": 15,
+          "name": "Vân Văn Mặc",
+          "mob": "Thân Binh"
+        },
+        {
+          "id": 20093,
+          "need": 10,
+          "name": "Long Văn Mặc",
+          "mob": "Thân Binh"
+        },
+        {
+          "id": 20094,
+          "need": 5,
+          "name": "Bàn Vân Mặc",
+          "mob": "Mãnh Hổ"
+        },
+        {
+          "id": 20095,
+          "need": 2,
+          "name": "Chu Sa Mặc",
+          "mob": "Mãnh Hổ"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Bộ Ngọc Bội",
+      "grade": 60,
+      "points": 30,
+      "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1500,
+      "def": 900,
+      "hp": 15000,
+      "quickCopper": 300000,
+      "items": [
+        {
+          "id": 20096,
+          "need": 20,
+          "name": "Phi Thiên Bội",
+          "mob": "Mãnh Hổ"
+        },
+        {
+          "id": 20097,
+          "need": 15,
+          "name": "Tiên Nữ Bội",
+          "mob": "Mãnh Hổ"
+        },
+        {
+          "id": 20098,
+          "need": 10,
+          "name": "Vũ Nhân Bội",
+          "mob": "Thương Binh Phản Bội"
+        },
+        {
+          "id": 20099,
+          "need": 5,
+          "name": "Song Phụng Bội",
+          "mob": "Thương Binh Phản Bội"
+        },
+        {
+          "id": 20100,
+          "need": 2,
+          "name": "Quan Âm Bội",
+          "mob": "Thương Binh Phản Bội"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Bộ Ngọc Thạch",
+      "grade": 60,
+      "points": 30,
+      "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1500,
+      "def": 900,
+      "hp": 15000,
+      "quickCopper": 300000,
+      "items": [
+        {
+          "id": 20101,
+          "need": 20,
+          "name": "Bình Long Văn",
+          "mob": "Thương Binh Phản Bội"
+        },
+        {
+          "id": 20102,
+          "need": 15,
+          "name": "Li Long Bội",
+          "mob": "Đao Binh Phản Bội"
+        },
+        {
+          "id": 20103,
+          "need": 10,
+          "name": "Ngọc Long Phiến",
+          "mob": "Đao Binh Phản Bội"
+        },
+        {
+          "id": 20104,
+          "need": 5,
+          "name": "Văn Ngọc Bản",
+          "mob": "Kỵ Binh Phản Bội"
+        },
+        {
+          "id": 20105,
+          "need": 2,
+          "name": "Chậu Văn Long",
+          "mob": "Kỵ Binh Phản Bội"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Danh Họa",
+      "grade": 60,
+      "points": 30,
+      "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1500,
+      "def": 900,
+      "hp": 15000,
+      "quickCopper": 300000,
+      "items": [
+        {
+          "id": 20106,
+          "need": 20,
+          "name": "Xuân Sơn Đồ",
+          "mob": "Thương Binh Phản Bội"
+        },
+        {
+          "id": 20107,
+          "need": 15,
+          "name": "Tường Long Đồ",
+          "mob": "Thương Binh Phản Bội"
+        },
+        {
+          "id": 20108,
+          "need": 10,
+          "name": "Không Động Đồ",
+          "mob": "Kỵ Binh Phản Bội"
+        },
+        {
+          "id": 20109,
+          "need": 5,
+          "name": "Tam Cao Đồ",
+          "mob": "Kỵ Binh Phản Bội"
+        },
+        {
+          "id": 20110,
+          "need": 2,
+          "name": "Mặc Lam Đồ",
+          "mob": "Đao Binh Phản Bội"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Danh Thiếp",
+      "grade": 60,
+      "points": 30,
+      "rewardDesc": "Nhận được 30 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1500,
+      "def": 900,
+      "hp": 15000,
+      "quickCopper": 300000,
+      "items": [
+        {
+          "id": 20111,
+          "need": 20,
+          "name": "Lan Đình Thiếp",
+          "mob": "Thương Binh Phản Bội"
+        },
+        {
+          "id": 20112,
+          "need": 15,
+          "name": "Tang Loạn Thiếp",
+          "mob": "Kỵ Binh Phản Bội"
+        },
+        {
+          "id": 20113,
+          "need": 10,
+          "name": "Nhị Tạ Thiếp",
+          "mob": "Kỵ Binh Phản Bội"
+        },
+        {
+          "id": 20114,
+          "need": 5,
+          "name": "Khổng Thị Thiếp",
+          "mob": "Đao Binh Phản Bội"
+        },
+        {
+          "id": 20115,
+          "need": 2,
+          "name": "Hàn Thiết Thiếp",
+          "mob": "Đao Binh Phản Bội"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Bộ Chén Sứ",
+      "grade": 70,
+      "points": 40,
+      "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1750,
+      "def": 1050,
+      "hp": 17500,
+      "quickCopper": 350000,
+      "items": [
+        {
+          "id": 20116,
+          "need": 20,
+          "name": "Bát Thủy Dụ",
+          "mob": "Bò Cạp"
+        },
+        {
+          "id": 20117,
+          "need": 15,
+          "name": "Bát Mẫu Đơn",
+          "mob": "Bò Cạp"
+        },
+        {
+          "id": 20118,
+          "need": 10,
+          "name": "Bát Liên Văn",
+          "mob": "Ong"
+        },
+        {
+          "id": 20119,
+          "need": 5,
+          "name": "Bát Điệp Văn",
+          "mob": "Ong"
+        },
+        {
+          "id": 20120,
+          "need": 2,
+          "name": "Bát Hoa Văn",
+          "mob": "Hào Khách"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Bộ Cổ Đồng",
+      "grade": 70,
+      "points": 40,
+      "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1750,
+      "def": 1050,
+      "hp": 17500,
+      "quickCopper": 350000,
+      "items": [
+        {
+          "id": 20121,
+          "need": 20,
+          "name": "Đồng Xa Mã",
+          "mob": "Bò Cạp"
+        },
+        {
+          "id": 20122,
+          "need": 15,
+          "name": "Nhạn Túc Đăng",
+          "mob": "Ong"
+        },
+        {
+          "id": 20123,
+          "need": 10,
+          "name": "Tiểu Khắc Đỉnh",
+          "mob": "Ong"
+        },
+        {
+          "id": 20124,
+          "need": 5,
+          "name": "Điểu Hình Đào",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20125,
+          "need": 2,
+          "name": "Bình Thú Diện",
+          "mob": "Hào Khách"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Bộ Kim Phật",
+      "grade": 70,
+      "points": 40,
+      "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1750,
+      "def": 1050,
+      "hp": 17500,
+      "quickCopper": 350000,
+      "items": [
+        {
+          "id": 20126,
+          "need": 20,
+          "name": "Tượng Quang Minh",
+          "mob": "Ong"
+        },
+        {
+          "id": 20127,
+          "need": 15,
+          "name": "Tượng Vàng Di Lặc",
+          "mob": "Ong"
+        },
+        {
+          "id": 20128,
+          "need": 10,
+          "name": "Tượng Vàng Quan Âm",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20129,
+          "need": 5,
+          "name": "Tượng Vàng Địa Tạng",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20130,
+          "need": 2,
+          "name": "Tượng Vàng Như Lai",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Bộ Hoàng Gia",
+      "grade": 70,
+      "points": 40,
+      "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1750,
+      "def": 1050,
+      "hp": 17500,
+      "quickCopper": 350000,
+      "items": [
+        {
+          "id": 20131,
+          "need": 20,
+          "name": "Bát Thái Dụ",
+          "mob": "Ong"
+        },
+        {
+          "id": 20132,
+          "need": 15,
+          "name": "Bình Phụng Văn",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20133,
+          "need": 10,
+          "name": "Nghiên Điêu Long",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20134,
+          "need": 5,
+          "name": "Lư Đồng Hương",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20135,
+          "need": 2,
+          "name": "Thiên Tử Ấn",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Bộ Chiến Quốc",
+      "grade": 70,
+      "points": 40,
+      "rewardDesc": "Nhận được 40 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1750,
+      "def": 1050,
+      "hp": 17500,
+      "quickCopper": 350000,
+      "items": [
+        {
+          "id": 20136,
+          "need": 20,
+          "name": "Tư Mẫu Đỉnh",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20137,
+          "need": 15,
+          "name": "Mã Đạp Phi Yến",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20138,
+          "need": 10,
+          "name": "Hổ Lăng Phù",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20139,
+          "need": 5,
+          "name": "Thố Kim Chung",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20140,
+          "need": 2,
+          "name": "Bình Tứ Dương",
+          "mob": "Kiếm Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Bộ Cổ Cầm",
+      "grade": 72,
+      "points": 45,
+      "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1800,
+      "def": 1080,
+      "hp": 18000,
+      "quickCopper": 360000,
+      "items": [
+        {
+          "id": 20141,
+          "need": 20,
+          "name": "Nhiễu Lương Cầm",
+          "mob": "Bò Cạp"
+        },
+        {
+          "id": 20142,
+          "need": 15,
+          "name": "Lục Khởi Cầm",
+          "mob": "Bò Cạp"
+        },
+        {
+          "id": 20143,
+          "need": 10,
+          "name": "Hiệu Chung Cầm",
+          "mob": "Ong"
+        },
+        {
+          "id": 20144,
+          "need": 5,
+          "name": "Tiêu Vĩ Cầm",
+          "mob": "Ong"
+        },
+        {
+          "id": 20145,
+          "need": 2,
+          "name": "Thanh Giác Cầm",
+          "mob": "Hào Khách"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Bộ Sách Nhạc",
+      "grade": 72,
+      "points": 45,
+      "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1800,
+      "def": 1080,
+      "hp": 18000,
+      "quickCopper": 360000,
+      "items": [
+        {
+          "id": 20146,
+          "need": 20,
+          "name": "Dương Xuân Phổ",
+          "mob": "Bò Cạp"
+        },
+        {
+          "id": 20147,
+          "need": 15,
+          "name": "Cao Sơn Phổ",
+          "mob": "Ong"
+        },
+        {
+          "id": 20148,
+          "need": 10,
+          "name": "Mai Phục Phổ",
+          "mob": "Ong"
+        },
+        {
+          "id": 20149,
+          "need": 5,
+          "name": "Hán Cung Phổ",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20150,
+          "need": 2,
+          "name": "Quảng Lăng Tán",
+          "mob": "Hào Khách"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Bộ Sách Cờ",
+      "grade": 72,
+      "points": 45,
+      "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1800,
+      "def": 1080,
+      "hp": 18000,
+      "quickCopper": 360000,
+      "items": [
+        {
+          "id": 20151,
+          "need": 20,
+          "name": "Kim Cốc Phổ",
+          "mob": "Ong"
+        },
+        {
+          "id": 20152,
+          "need": 15,
+          "name": "Tam Tử Phổ",
+          "mob": "Ong"
+        },
+        {
+          "id": 20153,
+          "need": 10,
+          "name": "Tứ Tử Phổ",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20154,
+          "need": 5,
+          "name": "Đào Hoa Phổ",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20155,
+          "need": 2,
+          "name": "Vọng Ưu Tập",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Bộ Kinh Phật",
+      "grade": 72,
+      "points": 45,
+      "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1800,
+      "def": 1080,
+      "hp": 18000,
+      "quickCopper": 360000,
+      "items": [
+        {
+          "id": 20156,
+          "need": 20,
+          "name": "Kim Cang Kinh",
+          "mob": "Ong"
+        },
+        {
+          "id": 20157,
+          "need": 15,
+          "name": "Quan Âm Kinh",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20158,
+          "need": 10,
+          "name": "Pháp Hoa Kinh",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20159,
+          "need": 5,
+          "name": "Quang Minh Kinh",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20160,
+          "need": 2,
+          "name": "Đại Tàng Kinh",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Bộ Dạ Minh",
+      "grade": 72,
+      "points": 45,
+      "rewardDesc": "Nhận được 45 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1800,
+      "def": 1080,
+      "hp": 18000,
+      "quickCopper": 360000,
+      "items": [
+        {
+          "id": 20161,
+          "need": 20,
+          "name": "Dạ Khoáng",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20162,
+          "need": 15,
+          "name": "Tùy Châu",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20163,
+          "need": 10,
+          "name": "Huyền Lê",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20164,
+          "need": 5,
+          "name": "Thủy Châu",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20165,
+          "need": 2,
+          "name": "Tường Gai",
+          "mob": "Kiếm Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Bộ Thích Tú",
+      "grade": 74,
+      "points": 50,
+      "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1850,
+      "def": 1110,
+      "hp": 18500,
+      "quickCopper": 370000,
+      "items": [
+        {
+          "id": 20166,
+          "need": 20,
+          "name": "Ví Thêu",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20167,
+          "need": 15,
+          "name": "Quạt Thêu",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20168,
+          "need": 10,
+          "name": "Tranh Thêu",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20169,
+          "need": 5,
+          "name": "Khăn Thêu",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20170,
+          "need": 2,
+          "name": "Tranh Mẫu Đơn",
+          "mob": "Kiếm Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Bộ Hương Liệu",
+      "grade": 74,
+      "points": 50,
+      "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1850,
+      "def": 1110,
+      "hp": 18500,
+      "quickCopper": 370000,
+      "items": [
+        {
+          "id": 20171,
+          "need": 20,
+          "name": "Trầm Hương",
+          "mob": "Hào Khách"
+        },
+        {
+          "id": 20172,
+          "need": 15,
+          "name": "Tô Hợp Hương",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20173,
+          "need": 10,
+          "name": "Đàn Hương",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20174,
+          "need": 5,
+          "name": "Xạ Hương",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20175,
+          "need": 2,
+          "name": "Long Đản Hương",
+          "mob": "Kiếm Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Bộ Tơ Tằm",
+      "grade": 74,
+      "points": 50,
+      "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1850,
+      "def": 1110,
+      "hp": 18500,
+      "quickCopper": 370000,
+      "items": [
+        {
+          "id": 20176,
+          "need": 20,
+          "name": "Vũ Nhân Cẩm",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20177,
+          "need": 15,
+          "name": "Đối Dương Cẩm",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20178,
+          "need": 10,
+          "name": "Thái Liên Cẩm",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20179,
+          "need": 5,
+          "name": "Song Phượng Cẩm",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20180,
+          "need": 2,
+          "name": "Long Phượng Cẩm",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Bộ Đá Quý",
+      "grade": 74,
+      "points": 50,
+      "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1850,
+      "def": 1110,
+      "hp": 18500,
+      "quickCopper": 370000,
+      "items": [
+        {
+          "id": 20181,
+          "need": 20,
+          "name": "Lục Tùng Thạch",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20182,
+          "need": 15,
+          "name": "Đá Mắt Mèo",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20183,
+          "need": 10,
+          "name": "Hổ Phách",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20184,
+          "need": 5,
+          "name": "Ngọc Bích",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20185,
+          "need": 2,
+          "name": "Kim Cương Tím",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Bộ Quạt Xếp",
+      "grade": 74,
+      "points": 50,
+      "rewardDesc": "Nhận được 50 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1850,
+      "def": 1110,
+      "hp": 18500,
+      "quickCopper": 370000,
+      "items": [
+        {
+          "id": 20186,
+          "need": 20,
+          "name": "Quạt Trầm Hương",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20187,
+          "need": 15,
+          "name": "Quạt Đồi Mồi",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20188,
+          "need": 10,
+          "name": "Quạt Đàn Hương",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20189,
+          "need": 5,
+          "name": "Quạt Xếp Ngà Voi",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20190,
+          "need": 2,
+          "name": "Quạt Huyền Ngọc",
+          "mob": "Thích Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Bộ Tê Giác",
+      "grade": 76,
+      "points": 55,
+      "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1900,
+      "def": 1140,
+      "hp": 19000,
+      "quickCopper": 380000,
+      "items": [
+        {
+          "id": 20191,
+          "need": 20,
+          "name": "Điêu Văn Bôi",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20192,
+          "need": 15,
+          "name": "Lan Hoa Bôi",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20193,
+          "need": 10,
+          "name": "Song Ly Bôi",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20194,
+          "need": 5,
+          "name": "Điêu Thiền",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20195,
+          "need": 2,
+          "name": "Văn Long",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Bộ Văn Phòng",
+      "grade": 76,
+      "points": 55,
+      "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1900,
+      "def": 1140,
+      "hp": 19000,
+      "quickCopper": 380000,
+      "items": [
+        {
+          "id": 20196,
+          "need": 20,
+          "name": "Giấy Tuyên Châu",
+          "mob": "Đao Khách Giang Hồ"
+        },
+        {
+          "id": 20197,
+          "need": 15,
+          "name": "Mực Huy Châu",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20198,
+          "need": 10,
+          "name": "Bút Hồ Châu",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20199,
+          "need": 5,
+          "name": "Nghiên Đoan Châu",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20200,
+          "need": 2,
+          "name": "Giấy Ngọc Sư",
+          "mob": "Thích Khách"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Bộ Kính Đồng",
+      "grade": 76,
+      "points": 55,
+      "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1900,
+      "def": 1140,
+      "hp": 19000,
+      "quickCopper": 380000,
+      "items": [
+        {
+          "id": 20201,
+          "need": 20,
+          "name": "Kính Tương Hoa",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20202,
+          "need": 15,
+          "name": "Kính Hướng Dương",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20203,
+          "need": 10,
+          "name": "Kính Thôn Vân",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20204,
+          "need": 5,
+          "name": "Kính Bát Sĩ",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20205,
+          "need": 2,
+          "name": "Kính Thanh Đồng",
+          "mob": "Thích Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Bộ Gia Dụng",
+      "grade": 76,
+      "points": 55,
+      "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1900,
+      "def": 1140,
+      "hp": 19000,
+      "quickCopper": 380000,
+      "items": [
+        {
+          "id": 20206,
+          "need": 20,
+          "name": "Hộp Gỗ Táo",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20207,
+          "need": 15,
+          "name": "Ghế Gỗ Sồi",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20208,
+          "need": 10,
+          "name": "Bình Phong Gỗ",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20209,
+          "need": 5,
+          "name": "Tủ Tô Cẩm",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20210,
+          "need": 2,
+          "name": "Bàn Thờ Vàng",
+          "mob": "Thích Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Bộ Pháp Lang",
+      "grade": 76,
+      "points": 55,
+      "rewardDesc": "Nhận được 55 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1900,
+      "def": 1140,
+      "hp": 19000,
+      "quickCopper": 380000,
+      "items": [
+        {
+          "id": 20211,
+          "need": 20,
+          "name": "Bình Ti Tôn",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20212,
+          "need": 15,
+          "name": "Chậu Đồng Lang",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20213,
+          "need": 10,
+          "name": "Bảo Lam Quán",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20214,
+          "need": 5,
+          "name": "Bình Miêu Hoa",
+          "mob": "Sát Thủ"
+        },
+        {
+          "id": 20215,
+          "need": 2,
+          "name": "Tượng Dát Vàng",
+          "mob": "Sát Thủ"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Bộ Đại Mạo",
+      "grade": 78,
+      "points": 60,
+      "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1950,
+      "def": 1170,
+      "hp": 19500,
+      "quickCopper": 390000,
+      "items": [
+        {
+          "id": 20216,
+          "need": 20,
+          "name": "Nam Dương Trạc",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20217,
+          "need": 15,
+          "name": "Thất Thái Liên",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20218,
+          "need": 10,
+          "name": "Huyền Sắc Châu",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20219,
+          "need": 5,
+          "name": "Kim Tất Phiến",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20220,
+          "need": 2,
+          "name": "Tràng Hạt Xanh",
+          "mob": "Thích Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Bộ Như Ý",
+      "grade": 78,
+      "points": 60,
+      "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1950,
+      "def": 1170,
+      "hp": 19500,
+      "quickCopper": 390000,
+      "items": [
+        {
+          "id": 20221,
+          "need": 20,
+          "name": "Như Ý Trân Châu",
+          "mob": "Thích Khách"
+        },
+        {
+          "id": 20222,
+          "need": 15,
+          "name": "Như Ý Lưu Ly",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20223,
+          "need": 10,
+          "name": "Như Ý Phỉ Thúy",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20224,
+          "need": 5,
+          "name": "Như Ý Tường Vân",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20225,
+          "need": 2,
+          "name": "Như Ý Vô Hạ",
+          "mob": "Thích Khách Giang Hồ"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Bộ Trân Châu",
+      "grade": 78,
+      "points": 60,
+      "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1950,
+      "def": 1170,
+      "hp": 19500,
+      "quickCopper": 390000,
+      "items": [
+        {
+          "id": 20226,
+          "need": 20,
+          "name": "Tinh Châu Liên",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20227,
+          "need": 15,
+          "name": "Nguyệt Châu Liên",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20228,
+          "need": 10,
+          "name": "Phượng Châu Thoa",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20229,
+          "need": 5,
+          "name": "Viên Châu Liêm",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20230,
+          "need": 2,
+          "name": "Long Nhãn Châu",
+          "mob": "Sát Thủ"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Bộ Nhạc Cụ",
+      "grade": 78,
+      "points": 60,
+      "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1950,
+      "def": 1170,
+      "hp": 19500,
+      "quickCopper": 390000,
+      "items": [
+        {
+          "id": 20231,
+          "need": 20,
+          "name": "Kim Ti Cầm",
+          "mob": "Kiếm Khách Giang Hồ"
+        },
+        {
+          "id": 20232,
+          "need": 15,
+          "name": "Ngọc Tì Bà",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20233,
+          "need": 10,
+          "name": "Bạch Ngọc Tiêu",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20234,
+          "need": 5,
+          "name": "Sáo Miêu Kim",
+          "mob": "Sát Thủ"
+        },
+        {
+          "id": 20235,
+          "need": 2,
+          "name": "Đàn Hương Tranh",
+          "mob": "Sát Thủ"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Bộ Chuông Cổ",
+      "grade": 78,
+      "points": 60,
+      "rewardDesc": "Nhận được 60 điểm tiềm năng (hệ thống tự phân phối)",
+      "atk": 1950,
+      "def": 1170,
+      "hp": 19500,
+      "quickCopper": 390000,
+      "items": [
+        {
+          "id": 20236,
+          "need": 20,
+          "name": "Song Xà Chung",
+          "mob": "Thích Khách Giang Hồ"
+        },
+        {
+          "id": 20237,
+          "need": 15,
+          "name": "Vô Mai Chung",
+          "mob": "Sát Thủ"
+        },
+        {
+          "id": 20238,
+          "need": 10,
+          "name": "Liên Hoa Chung",
+          "mob": "Sát Thủ"
+        },
+        {
+          "id": 20239,
+          "need": 5,
+          "name": "Phù Điêu Chung",
+          "mob": "Cơ Quan Nhân"
+        },
+        {
+          "id": 20240,
+          "need": 2,
+          "name": "Long Văn Chung",
+          "mob": "Cơ Quan Nhân"
+        }
+      ]
+    }
+  ]
+}

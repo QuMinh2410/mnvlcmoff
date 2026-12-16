@@ -374,6 +374,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const martialArts = require("./martial-arts.cjs")();
   const meiren = require("./meiren.cjs")();
   const realDragon = require("./real-dragon.cjs")();
+  const shouji = require("./shouji.cjs")();
+  const rankAwards = require("./rank-awards.cjs")();
   // Bế Quan (biguan): passive seclusion cultivation (mirrored build). Shares packet 740 (system 4)
   // with the Mạch family; claimed for exp (progression.reward) + chân khí (r.zhenqi). docs/PROTOCOL-BE-QUAN.md.
   const biguan = require("./biguan.cjs")({send,save,reward,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
@@ -409,6 +411,8 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     martialArts.init(r);
     meiren.init(r);
     realDragon.init(r);
+    shouji.init(r);
+    rankAwards.init(r);
     r.points ||= [0, 0, 0, 0];
     r.free ??= 10;
     r.copper ??= 10000;
@@ -434,7 +438,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     // Công pháp (Dịch Cân Kinh, Độc Cô, Giáng Long), Đan Điền and Cảnh giới use the same
     // [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add; Binh khí reports the equipped bow/flute
     // lines in its own named shape.
-    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r), amulet.add(r), lucLong.add(r), thienPhu.add(r), honHoan.add(r), martialArts.add(r), meiren.add(r), realDragon.add(r)]
+    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r), amulet.add(r), lucLong.add(r), thienPhu.add(r), honHoan.add(r), martialArts.add(r), meiren.add(r), realDragon.add(r), shouji.add(r)]
       .reduce((sum, add) => sum.map((v, i) => v + (add[i] || 0)), Array(7).fill(0));
     const bk = weapon.bonuses(r);
     gear.hp += bk.hp; gear.atk += bk.atk; gear.def += bk.def;
@@ -1236,7 +1240,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     amulet, feast, luckycard,
     economy,
     instances, activity, flying,
-    doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao, martialArts, meiren, realDragon,
+    doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao, martialArts, meiren, realDragon, shouji, rankAwards,
     resources,
     stats,
     power,

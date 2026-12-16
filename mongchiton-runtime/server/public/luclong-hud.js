@@ -532,10 +532,59 @@
             !m.completed ? h('button', { type: 'button', class: 'll-act safe', text: 'Thông mạch', onclick: () => call('openMeridian', { id: m.id }) }) : null))),
         h('div', { class: 'll-msg', text: msg || '' }));
       page.replaceChildren(header, controls, list);
+      return;
+    }
+
+    if (sys === 'collection') {
+      const sj = state.shouji || {};
+      const ra = state.rankAwards || {};
+      const activeSub = page.dataset.colSub || 'shouji';
+      const setSub = (k) => { page.dataset.colSub = k; renderExtraPage(sys, page, state, '', reload); };
+      const tot = sj.total || {};
+      const header = h('div', { class: 'll-banner' },
+        h('div', { class: 'll-top' },
+          h('span', { class: 'll-name', text: `Sưu Tầm Đồ Cổ (${sj.completedCount || 0}/${sj.totalCount || 40} bộ) & Thưởng BXH (${ra.day || ''})` }),
+          h('span', { class: 'll-mats', text: `Đồng: ${fmt(sj.copper)}` })),
+        h('div', { class: 'll-totals' },
+          h('span', { text: `Tiềm Năng +${fmt(tot.points)}` }),
+          h('span', { text: `Công +${fmt(tot.atk)}` }),
+          h('span', { text: `Thủ +${fmt(tot.def)}` }),
+          h('span', { text: `SL +${fmt(tot.hp)}` })));
+      const subBar = h('div', { class: 'll-row' },
+        h('button', { type: 'button', class: 'll-bind' + (activeSub === 'shouji' ? ' on' : ''), text: 'Sưu Tầm 40 Bộ', onclick: () => setSub('shouji') }),
+        h('button', { type: 'button', class: 'll-bind' + (activeSub === 'rank' ? ' on' : ''), text: 'Thưởng BXH Hàng Ngày', onclick: () => setSub('rank') }),
+        activeSub === 'shouji' ? h('button', { type: 'button', class: 'll-act safe', text: 'Sưu tầm nhanh tất cả', onclick: () => call('completeAll') }) : null);
+      const bodyBox = h('div', { class: 'll-detail', style: 'overflow:auto;flex:1' });
+      if (activeSub === 'shouji') {
+        bodyBox.append(
+          ...(sj.sets || []).map((s) => h('div', { class: 'll-detail-head', style: 'margin-bottom:5px' },
+            h('span', { class: 'll-name', text: `#${s.id} ${s.name} (Cấp ${s.grade}) · +${s.points} Tiềm Năng, +${fmt(s.atk)} Công${s.completed ? ' ✓' : ''}` }),
+            h('div', { class: 'll-row' },
+              !s.completed ? h('button', {
+                type: 'button',
+                class: s.readyByBag ? 'll-act safe' : 'll-act',
+                text: s.readyByBag ? 'Nộp đồ cổ' : `Hoàn thành nhanh (${fmt(s.quickCopper)})`,
+                onclick: () => call('complete', { id: s.id, quick: !s.readyByBag }),
+              }) : h('span', { class: 'll-bind on', text: 'Đã xong' })))),
+          h('div', { class: 'll-msg', text: msg || '' }));
+      } else {
+        bodyBox.append(
+          ...(ra.boards || []).map((b) => h('div', { class: 'll-detail-head', style: 'margin-bottom:8px' },
+            h('span', { class: 'll-name', text: `${b.label} · Hạng #${b.rank} (${b.tierLabel}) — +${fmt(b.copper)} đồng, +${fmt(b.exp)} EXP` }),
+            h('button', {
+              type: 'button',
+              class: b.claimed ? 'll-bind on' : 'll-act safe',
+              disabled: b.claimed,
+              text: b.claimed ? 'Đã nhận hôm nay ✓' : 'Nhận thưởng',
+              onclick: () => call('claimRank', { board: b.key }),
+            }))),
+          h('div', { class: 'll-msg', text: msg || '' }));
+      }
+      page.replaceChildren(header, subBar, bodyBox);
     }
   }
 
-  // Attach native Group-1, Pack-A & Pack-B tabs into .cp-char.
+  // Attach native Group-1, Pack-A, Pack-B & Pack-C tabs into .cp-char.
   function attachToCharPanel() {
     const win = document.querySelector('#ui .cp-char');
     if (!win) return;
@@ -552,6 +601,7 @@
       { key: 'martial', label: 'Võ Học+' },
       { key: 'meiren', label: 'Mỹ Nhân' },
       { key: 'realdragon', label: 'Chân Long' },
+      { key: 'collection', label: 'Đồ Cổ & BXH' },
       { key: 'luclong', label: 'Lục Long' },
     ];
     const customPages = new Map();

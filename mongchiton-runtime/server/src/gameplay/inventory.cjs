@@ -69,6 +69,9 @@ const defs=(()=>{
     }else{const a=itemAssets.asset(id);if(a){if(out.quality==null&&a.quality!=null)out.quality=a.quality;if(out.look==null&&a.look)out.look=a.look;if(out.ground==null&&a.ground)out.ground=a.ground;}}
     byId.set(id,out);
   }
+  for (const extra of require('../../data/extra-items.json').items) {
+    if (!byId.has(extra.id)) byId.set(extra.id, extra);
+  }
   return [...byId.values()];
 })();
 const defById=new Map(defs.map(d=>[d.id,d]));

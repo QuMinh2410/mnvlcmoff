@@ -1,0 +1,257 @@
+{
+  "source": "Converted & structured from official program526 rankaward.xml (26 raw rows).",
+  "rawRows": [
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 1,
+      "itemId": 3300,
+      "count": 2
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 1,
+      "itemId": 9180,
+      "count": 2
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 2,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 2,
+      "itemId": 9180,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 3,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 3,
+      "itemId": 9180,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 4,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 5,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 6,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 7,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 8,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 9,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 27,
+      "tier": 10,
+      "itemId": 3300,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 1,
+      "itemId": 3200,
+      "count": 2
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 1,
+      "itemId": 9181,
+      "count": 2
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 2,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 2,
+      "itemId": 9181,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 3,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 3,
+      "itemId": 9181,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 4,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 5,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 6,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 7,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 8,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 9,
+      "itemId": 3200,
+      "count": 1
+    },
+    {
+      "sourceId": 1003,
+      "rankType": 28,
+      "tier": 10,
+      "itemId": 3200,
+      "count": 1
+    }
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "label": "Hạng 1 (Quán Quân)",
+      "maxRank": 1,
+      "copper": 500000,
+      "exp": 200000,
+      "zhenqi": 5000,
+      "items": [
+        {
+          "id": 722444,
+          "count": 20
+        },
+        {
+          "id": 721637,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "label": "Hạng 2 – 3 (Á Quân)",
+      "maxRank": 3,
+      "copper": 300000,
+      "exp": 120000,
+      "zhenqi": 3000,
+      "items": [
+        {
+          "id": 722444,
+          "count": 12
+        },
+        {
+          "id": 721637,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "label": "Hạng 4 – 10 (Top 10)",
+      "maxRank": 10,
+      "copper": 150000,
+      "exp": 60000,
+      "zhenqi": 1500,
+      "items": [
+        {
+          "id": 722444,
+          "count": 6
+        },
+        {
+          "id": 721637,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "tier": 4,
+      "label": "Toàn Server (Khuyến Khích)",
+      "maxRank": 999999,
+      "copper": 50000,
+      "exp": 25000,
+      "zhenqi": 500,
+      "items": [
+        {
+          "id": 722444,
+          "count": 3
+        }
+      ]
+    }
+  ]
+}
