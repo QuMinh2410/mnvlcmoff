@@ -137,6 +137,8 @@ function summary(r) {
     branch: c.branch,
     branchName: DATA.branches[c.branch].name,
     branchDesc: DATA.branches[c.branch].desc,
+    icon: DATA.branches[c.branch].icon || 14091,
+    iconBig: DATA.branches[c.branch].iconBig || 14066,
     name: wingName(c.tier, c.branch),
     bless: c.bless,
     needBless: next ? next.needBless : 0,

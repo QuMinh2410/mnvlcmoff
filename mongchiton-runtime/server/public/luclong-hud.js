@@ -103,8 +103,28 @@
       .ll-bind.on{background:#8b5a14;color:#fff;border-color:#ffd76a}
       .ll-bind:disabled{opacity:.35;cursor:not-allowed}
       .ll-msg{font-size:10px;color:#ffd76a;min-height:13px;font-weight:600}
+      .ll-hero{display:flex;align-items:center;gap:8px}
+      .ll-ico-big{width:54px;height:54px;flex:0 0 54px;border:2px solid #c89b3c;border-radius:6px;background:radial-gradient(circle,#2b2012,#0d1214);object-fit:contain;box-shadow:0 0 10px rgba(255,200,80,.35)}
+      .ll-ico-sm{width:18px;height:18px;border-radius:3px;border:1px solid #6b542c;vertical-align:middle;margin-right:4px;object-fit:cover}
+      .ll-hero-body{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
     `,
   });
+
+  function iconImg(bigId, smallId, cls = 'll-ico-big', fallbackBig = 6140) {
+    const img = h('img', { class: cls, alt: '' });
+    const urls = [];
+    if (bigId) urls.push(`/cdn/h5/res/data/ico_big/ico${bigId}.png`);
+    if (smallId) urls.push(`/cdn/h5/res/data/ico_jpg/icon_${smallId}.jpg`);
+    if (fallbackBig) urls.push(`/cdn/h5/res/data/ico_big/ico${fallbackBig}.png`);
+    let idx = 0;
+    const next = () => {
+      if (idx < urls.length) img.src = urls[idx++];
+      else img.style.display = 'none';
+    };
+    img.addEventListener('error', next);
+    next();
+    return img;
+  }
 
   async function api(route, payload) {
     const token = findToken();
@@ -413,25 +433,31 @@
       })));
 
       const bodyBox = h('div', { class: 'll-detail', style: 'overflow:auto' });
+      const martialIcons = { jiuyang: [6140, 6147], bagua: [5616, 5620], qihai: [3951, 3929], lianti: [4409, 4399], lingzhen: [13679, 13706] };
+      const beastIcons = { 1: [13679, 13706], 2: [13688, 13715], 3: [17223, 17265], 4: [17216, 17258] };
       if (activeSub === 'jiuyang' || activeSub === 'bagua' || activeSub === 'lianti') {
         const info = state[activeSub];
         const titleMap = { jiuyang: 'Cửu Dương Thần Công', bagua: 'Bát Quái Chưởng', lianti: 'Luyện Thể' };
         const ps = (state.per && state.per[activeSub]) || {};
+        const [bigI, smI] = martialIcons[activeSub];
         bodyBox.append(
-          h('div', { class: 'll-detail-head' },
-            h('span', { class: 'll-name', text: `${titleMap[activeSub]} · Tầng ${info.level}/${info.max}${info.current ? ' — ' + info.current.name : ''}` }),
-            h('div', { class: 'll-row' },
-              h('button', {
-                type: 'button', class: 'll-act', disabled: !info.next,
-                text: info.next ? `Nâng tầng (${fmt(info.next.costCopper)} đồng)` : 'Đã đạt tối đa',
-                onclick: () => call('up', { sub: activeSub }),
-              }),
-              info.next ? h('button', {
-                type: 'button', class: 'll-act safe',
-                text: 'Nâng nhanh',
-                onclick: () => call('max', { sub: activeSub }),
-              }) : null)),
-          h('div', { class: 'll-stats', text: `Cộng hiện tại: Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)} · NL +${fmt(ps.mp)} · Bạo +${fmt(ps.crit)} · Né +${fmt(ps.dodge)}` }),
+          h('div', { class: 'll-hero' },
+            iconImg(bigI, smI, 'll-ico-big', bigI),
+            h('div', { class: 'll-hero-body' },
+              h('div', { class: 'll-detail-head' },
+                h('span', { class: 'll-name', text: `${titleMap[activeSub]} · Tầng ${info.level}/${info.max}${info.current ? ' — ' + info.current.name : ''}` }),
+                h('div', { class: 'll-row' },
+                  h('button', {
+                    type: 'button', class: 'll-act', disabled: !info.next,
+                    text: info.next ? `Nâng tầng (${fmt(info.next.costCopper)} đồng)` : 'Đã đạt tối đa',
+                    onclick: () => call('up', { sub: activeSub }),
+                  }),
+                  info.next ? h('button', {
+                    type: 'button', class: 'll-act safe',
+                    text: 'Nâng nhanh',
+                    onclick: () => call('max', { sub: activeSub }),
+                  }) : null)),
+              h('div', { class: 'll-stats', text: `Cộng hiện tại: Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)} · NL +${fmt(ps.mp)} · Bạo +${fmt(ps.crit)} · Né +${fmt(ps.dodge)}` }))),
           info.next ? h('div', { class: 'll-special', text: `Tầng kế (${info.next.name}): ${info.next.desc || ''}` }) : null,
           h('div', { class: 'll-row' }, (info.tiers || []).map((t) => h('span', {
             class: 'll-bind' + (info.level >= t.id ? ' on' : ''),
@@ -441,9 +467,12 @@
       } else if (activeSub === 'qihai') {
         const ps = (state.per && state.per.qihai) || {};
         bodyBox.append(
-          h('div', { class: 'll-detail-head' },
-            h('span', { class: 'll-name', text: `Khí Hải (8 Huyệt · Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)})` }),
-            h('button', { type: 'button', class: 'll-act safe', text: 'Nâng nhanh tất cả', onclick: () => call('max', { sub: 'qihai' }) })),
+          h('div', { class: 'll-hero' },
+            iconImg(3951, 3929, 'll-ico-big', 3951),
+            h('div', { class: 'll-hero-body' },
+              h('div', { class: 'll-detail-head' },
+                h('span', { class: 'll-name', text: `Khí Hải (8 Huyệt · Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)})` }),
+                h('button', { type: 'button', class: 'll-act safe', text: 'Nâng nhanh tất cả', onclick: () => call('max', { sub: 'qihai' }) })))),
           h('div', { class: 'll-row' }, (state.qihai || []).map((q) => h('button', {
             type: 'button',
             class: 'll-bind' + (q.level >= q.max ? ' on' : ''),
@@ -458,13 +487,15 @@
           h('div', { class: 'll-detail-head' },
             h('span', { class: 'll-name', text: `Tứ Linh Trận (Công +${fmt(ps.atk)} · Thủ +${fmt(ps.def)} · SL +${fmt(ps.hp)})` }),
             h('button', { type: 'button', class: 'll-act safe', text: 'Nâng nhanh 4 Linh Thú', onclick: () => call('max', { sub: 'lingzhen' }) })),
-          h('div', { class: 'll-row' }, (state.lingzhen || []).map((b) => h('button', {
-            type: 'button',
-            class: 'll-bind' + (b.grade >= b.max ? ' on' : ''),
-            disabled: b.grade >= b.max,
-            text: `${b.name} Bậc ${b.grade}/${b.max} (+${fmt(b.atk)} Công)${b.nextCost ? ' · ' + fmt(b.nextCost) : ' ✓'}`,
-            onclick: () => call('up', { sub: 'lingzhen', id: b.type }),
-          }))),
+          h('div', { class: 'll-row' }, (state.lingzhen || []).map((b) => {
+            const [bigI, smI] = beastIcons[b.type] || [13679, 13706];
+            return h('button', {
+              type: 'button',
+              class: 'll-bind' + (b.grade >= b.max ? ' on' : ''),
+              disabled: b.grade >= b.max,
+              onclick: () => call('up', { sub: 'lingzhen', id: b.type }),
+            }, iconImg(bigI, smI, 'll-ico-sm', bigI), `${b.name} Bậc ${b.grade}/${b.max} (+${fmt(b.atk)} Công)${b.nextCost ? ' · ' + fmt(b.nextCost) : ' ✓'}`);
+          })),
           h('div', { class: 'll-msg', text: msg || '' }));
       }
       page.replaceChildren(header, subBar, bodyBox);
@@ -486,17 +517,20 @@
           h('span', { text: `Bạo +${fmt(tot.crit)}` }),
           h('span', { text: `Né +${fmt(tot.dodge)}` })));
       const detail = cur ? h('div', { class: 'll-detail' },
-        h('div', { class: 'll-detail-head' },
-          h('span', { class: 'll-name', text: `${cur.name} [${cur.colorLabel}] ${cur.star > 0 ? '★' + cur.star + '/' + state.maxStar : '(Chưa chiêu mộ)'}${cur.isActive ? ' · Đang xuất chiến' : ''}` }),
-          h('div', { class: 'll-row' },
-            cur.star === 0
-              ? h('button', { type: 'button', class: 'll-act safe', text: `Chiêu mộ (${fmt(cur.nextCost)} đồng)`, onclick: () => call('recruit', { id: cur.id }) })
-              : [
-                  h('button', { type: 'button', class: 'll-act', disabled: cur.star >= state.maxStar, text: cur.star >= state.maxStar ? 'Tối đa 10★' : `Thăng sao (${fmt(cur.nextCost)})`, onclick: () => call('star', { id: cur.id }) }),
-                  h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('deploy', { id: cur.id }) }),
-                ],
-            h('button', { type: 'button', class: 'll-act', text: 'Chiêu mộ nhanh', onclick: () => call('recruitAll') }))),
-        h('div', { class: 'll-stats', text: `Chỉ số: Công +${fmt(cur.stats.atk)} · Thủ +${fmt(cur.stats.def)} · SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }),
+        h('div', { class: 'll-hero' },
+          iconImg(cur.iconBig, cur.icon, 'll-ico-big', 20261),
+          h('div', { class: 'll-hero-body' },
+            h('div', { class: 'll-detail-head' },
+              h('span', { class: 'll-name', text: `${cur.name} [${cur.colorLabel}] ${cur.star > 0 ? '★' + cur.star + '/' + state.maxStar : '(Chưa chiêu mộ)'}${cur.isActive ? ' · Đang xuất chiến' : ''}` }),
+              h('div', { class: 'll-row' },
+                cur.star === 0
+                  ? h('button', { type: 'button', class: 'll-act safe', text: `Chiêu mộ (${fmt(cur.nextCost)} đồng)`, onclick: () => call('recruit', { id: cur.id }) })
+                  : [
+                      h('button', { type: 'button', class: 'll-act', disabled: cur.star >= state.maxStar, text: cur.star >= state.maxStar ? 'Tối đa 10★' : `Thăng sao (${fmt(cur.nextCost)})`, onclick: () => call('star', { id: cur.id }) }),
+                      h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('deploy', { id: cur.id }) }),
+                    ],
+                h('button', { type: 'button', class: 'll-act', text: 'Chiêu mộ nhanh', onclick: () => call('recruitAll') }))),
+            h('div', { class: 'll-stats', text: `Chỉ số: Công +${fmt(cur.stats.atk)} · Thủ +${fmt(cur.stats.def)} · SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }))),
         cur.desc ? h('div', { class: 'll-special', text: cur.desc }) : null,
         h('div', { class: 'll-msg', text: msg || '' })) : null;
       const list = h('div', { class: 'll-detail', style: 'overflow:auto;flex:1' },
@@ -513,15 +547,18 @@
     if (sys === 'realdragon') {
       const tot = state.total || {};
       const header = h('div', { class: 'll-banner' },
-        h('div', { class: 'll-top' },
-          h('span', { class: 'll-name', text: `Kinh Mạch Chân Long · ${state.openedTotal}/${state.totalNodes} huyệt (${state.completedMeridians}/${state.totalMeridians} mạch)` }),
-          h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
-        h('div', { class: 'll-totals' },
-          h('span', { text: `Công +${fmt(tot.atk)}` }),
-          h('span', { text: `Thủ +${fmt(tot.def)}` }),
-          h('span', { text: `SL +${fmt(tot.hp)}` }),
-          h('span', { text: `Bạo +${fmt(tot.crit)}` }),
-          h('span', { text: `Võ Công +${fmt(tot.voCong)} tầng` })));
+        h('div', { class: 'll-hero' },
+          iconImg(5026, 5030, 'll-ico-big', 5026),
+          h('div', { class: 'll-hero-body' },
+            h('div', { class: 'll-top' },
+              h('span', { class: 'll-name', text: `Kinh Mạch Chân Long · ${state.openedTotal}/${state.totalNodes} huyệt (${state.completedMeridians}/${state.totalMeridians} mạch)` }),
+              h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
+            h('div', { class: 'll-totals' },
+              h('span', { text: `Công +${fmt(tot.atk)}` }),
+              h('span', { text: `Thủ +${fmt(tot.def)}` }),
+              h('span', { text: `SL +${fmt(tot.hp)}` }),
+              h('span', { text: `Bạo +${fmt(tot.crit)}` }),
+              h('span', { text: `Võ Công +${fmt(tot.voCong)} tầng` })))));
       const controls = h('div', { class: 'll-row' },
         h('button', { type: 'button', class: 'll-act safe', text: 'Thông nhanh cả 8 mạch Chân Long', onclick: () => call('openAll') }));
       const list = h('div', { class: 'll-detail', style: 'overflow:auto;flex:1' },
@@ -587,18 +624,21 @@
     if (sys === 'chibang') {
       const s = state.stats || {};
       const header = h('div', { class: 'll-banner' },
-        h('div', { class: 'll-top' },
-          h('span', { class: 'll-name', text: `Vũ Dực · Bậc ${state.tier}/${state.maxTier}: ${state.name} (${state.branchName})` }),
-          h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
-        h('div', { class: 'll-totals' },
-          h('span', { text: `Công +${fmt(s.atk)}` }),
-          h('span', { text: `Thủ +${fmt(s.def)}` }),
-          h('span', { text: `SL +${fmt(s.hp)}` }),
-          h('span', { text: `Bạo +${fmt(s.crit)}` }),
-          h('span', { text: `Né +${fmt(s.dodge)}` })));
+        h('div', { class: 'll-hero' },
+          iconImg(state.iconBig, state.icon, 'll-ico-big', 14066),
+          h('div', { class: 'll-hero-body' },
+            h('div', { class: 'll-top' },
+              h('span', { class: 'll-name', text: `Vũ Dực · Bậc ${state.tier}/${state.maxTier}: ${state.name} (${state.branchName})` }),
+              h('span', { class: 'll-mats', text: `Đồng: ${fmt(state.copper)}` })),
+            h('div', { class: 'll-totals' },
+              h('span', { text: `Công +${fmt(s.atk)}` }),
+              h('span', { text: `Thủ +${fmt(s.def)}` }),
+              h('span', { text: `SL +${fmt(s.hp)}` }),
+              h('span', { text: `Bạo +${fmt(s.crit)}` }),
+              h('span', { text: `Né +${fmt(s.dodge)}` })))));
       const branchRow = h('div', { class: 'll-row' },
-        h('button', { type: 'button', class: 'll-bind' + (state.branch === 'angel' ? ' on' : ''), text: 'Thiên Sứ Vũ (+20% SL/Thủ/Né)', onclick: () => call('branch', { branch: 'angel' }) }),
-        h('button', { type: 'button', class: 'll-bind' + (state.branch === 'demon' ? ' on' : ''), text: 'Ác Ma Vũ (+20% Công/Bạo)', onclick: () => call('branch', { branch: 'demon' }) }),
+        h('button', { type: 'button', class: 'll-bind' + (state.branch === 'angel' ? ' on' : ''), onclick: () => call('branch', { branch: 'angel' }) }, iconImg(14066, 14091, 'll-ico-sm', 14066), 'Thiên Sứ Vũ (+20% SL/Thủ/Né)'),
+        h('button', { type: 'button', class: 'll-bind' + (state.branch === 'demon' ? ' on' : ''), onclick: () => call('branch', { branch: 'demon' }) }, iconImg(14064, 14089, 'll-ico-sm', 14064), 'Ác Ma Vũ (+20% Công/Bạo)'),
         h('button', { type: 'button', class: state.flying ? 'll-act safe' : 'll-act', disabled: state.tier <= 0, text: state.flying ? 'Phi Hành: BẬT' : 'Bật Phi Hành', onclick: () => call('fly') }));
       const actions = h('div', { class: 'll-detail' },
         h('div', { class: 'll-detail-head' },
@@ -638,21 +678,23 @@
       const listBar = h('div', { class: 'll-row' }, (state.items || []).map((it) => h('button', {
         type: 'button',
         class: 'll-bind' + (it.id === cur?.id ? ' on' : ''),
-        text: `${it.name}${it.level > 0 ? ' C' + it.level : ''}${it.isActive ? '⚔' : ''}`,
         onclick: () => { page.dataset.fabaoId = String(it.id); renderExtraPage(sys, page, state, '', reload); },
-      })));
+      }, iconImg(it.iconBig, it.icon, 'll-ico-sm', 18779), `${it.name}${it.level > 0 ? ' C' + it.level : ''}${it.isActive ? '⚔' : ''}`)));
       const detail = cur ? h('div', { class: 'll-detail' },
-        h('div', { class: 'll-detail-head' },
-          h('span', { class: 'll-name', text: `${cur.name} ${cur.level > 0 ? '(Cấp ' + cur.level + '/' + state.maxLevel + ')' : '(Chưa kích hoạt)'}${cur.isActive ? ' · Đang xuất chiến' : ''}` }),
-          h('div', { class: 'll-row' },
-            cur.level === 0
-              ? h('button', { type: 'button', class: 'll-act safe', text: `Kích hoạt (${fmt(cur.nextCopper)} đồng)`, onclick: () => call('unlock', { id: cur.id }) })
-              : [
-                  h('button', { type: 'button', class: 'll-act', disabled: cur.level >= state.maxLevel, text: cur.level >= state.maxLevel ? 'Tối đa Cấp 10' : `Tu luyện (${fmt(cur.nextLingli)} LL)`, onclick: () => call('up', { id: cur.id }) }),
-                  cur.level < state.maxLevel ? h('button', { type: 'button', class: 'll-act safe', text: 'Tu luyện nhanh', onclick: () => call('max', { id: cur.id }) }) : null,
-                  h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('equip', { id: cur.id }) }),
-                ])),
-        h('div', { class: 'll-stats', text: `Linh Lực Công +${fmt(cur.stats.atk)} · Canh Khí Thủ +${fmt(cur.stats.def)} · Nội Tức SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }),
+        h('div', { class: 'll-hero' },
+          iconImg(cur.iconBig, cur.icon, 'll-ico-big', 18779),
+          h('div', { class: 'll-hero-body' },
+            h('div', { class: 'll-detail-head' },
+              h('span', { class: 'll-name', text: `${cur.name} ${cur.level > 0 ? '(Cấp ' + cur.level + '/' + state.maxLevel + ')' : '(Chưa kích hoạt)'}${cur.isActive ? ' · Đang xuất chiến' : ''}` }),
+              h('div', { class: 'll-row' },
+                cur.level === 0
+                  ? h('button', { type: 'button', class: 'll-act safe', text: `Kích hoạt (${fmt(cur.nextCopper)} đồng)`, onclick: () => call('unlock', { id: cur.id }) })
+                  : [
+                      h('button', { type: 'button', class: 'll-act', disabled: cur.level >= state.maxLevel, text: cur.level >= state.maxLevel ? 'Tối đa Cấp 10' : `Tu luyện (${fmt(cur.nextLingli)} LL)`, onclick: () => call('up', { id: cur.id }) }),
+                      cur.level < state.maxLevel ? h('button', { type: 'button', class: 'll-act safe', text: 'Tu luyện nhanh', onclick: () => call('max', { id: cur.id }) }) : null,
+                      h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('equip', { id: cur.id }) }),
+                    ])),
+            h('div', { class: 'll-stats', text: `Linh Lực Công +${fmt(cur.stats.atk)} · Canh Khí Thủ +${fmt(cur.stats.def)} · Nội Tức SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }))),
         h('div', { class: 'll-special', text: `★ ${cur.skillName}: ${cur.desc}` }),
         h('div', { class: 'll-msg', text: msg || '' })) : null;
       page.replaceChildren(header, lingliBar, listBar, detail);

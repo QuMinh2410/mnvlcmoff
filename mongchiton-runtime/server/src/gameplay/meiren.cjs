@@ -126,6 +126,7 @@ function summary(r) {
         color: def.color,
         colorLabel: COLOR_LABEL[def.color] || 'Lục',
         icon: def.icon,
+        iconBig: def.iconBig || def.icon,
         needLevel: def.needLevel,
         star,
         isActive,
