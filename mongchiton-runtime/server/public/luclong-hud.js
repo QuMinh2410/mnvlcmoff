@@ -72,7 +72,8 @@
 
   const style = h('style', {
     text: `
-      .ll-page{box-sizing:border-box;padding:8px 10px;background:linear-gradient(180deg,#1b2829 0%,#121a1b 100%);color:#e8dfc8;font:11px/1.35 system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+      .cp-char .cp-body{position:relative!important}
+      .ll-page{position:absolute!important;inset:0!important;z-index:25!important;width:100%!important;height:100%!important;box-sizing:border-box;padding:8px 10px;background:linear-gradient(180deg,#1b2829 0%,#121a1b 100%)!important;color:#e8dfc8;font:11px/1.35 system-ui,sans-serif;display:flex;flex-direction:column;gap:6px;overflow:hidden}
       .ll-page.hidden{display:none!important}
       .ll-banner{position:relative;border:1px solid #5c4928;border-radius:5px;padding:6px 8px;background:radial-gradient(circle at 50% 35%,rgba(196,86,18,.48),rgba(24,14,8,.92));display:flex;flex-direction:column;gap:4px}
       .ll-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -113,9 +114,9 @@
   function iconImg(bigId, smallId, cls = 'll-ico-big', fallbackBig = 6140) {
     const img = h('img', { class: cls, alt: '' });
     const urls = [];
-    if (bigId) urls.push(`/cdn/h5/res/data/ico_big/ico${bigId}.png`);
-    if (smallId) urls.push(`/cdn/h5/res/data/ico_jpg/icon_${smallId}.jpg`);
-    if (fallbackBig) urls.push(`/cdn/h5/res/data/ico_big/ico${fallbackBig}.png`);
+    if (bigId) urls.push(`/cdn/res/data/ico_big/ico${bigId}.png`);
+    if (smallId) urls.push(`/cdn/res/data/ico_jpg/icon_${smallId}.jpg`);
+    if (fallbackBig) urls.push(`/cdn/res/data/ico_big/ico${fallbackBig}.png`);
     let idx = 0;
     const next = () => {
       if (idx < urls.length) img.src = urls[idx++];
@@ -527,7 +528,9 @@
                   ? h('button', { type: 'button', class: 'll-act safe', text: `Chiêu mộ (${fmt(cur.nextCost)} đồng)`, onclick: () => call('recruit', { id: cur.id }) })
                   : [
                       h('button', { type: 'button', class: 'll-act', disabled: cur.star >= state.maxStar, text: cur.star >= state.maxStar ? 'Tối đa 10★' : `Thăng sao (${fmt(cur.nextCost)})`, onclick: () => call('star', { id: cur.id }) }),
-                      h('button', { type: 'button', class: 'll-act safe', disabled: cur.isActive, text: cur.isActive ? 'Đang xuất chiến' : 'Xuất chiến (+50%)', onclick: () => call('deploy', { id: cur.id }) }),
+                      cur.isActive
+                        ? h('button', { type: 'button', class: 'll-act', text: 'Thu hồi', onclick: () => call('recall') })
+                        : h('button', { type: 'button', class: 'll-act safe', text: 'Xuất chiến (+50%)', onclick: () => call('deploy', { id: cur.id }) }),
                     ],
                 h('button', { type: 'button', class: 'll-act', text: 'Chiêu mộ nhanh', onclick: () => call('recruitAll') }))),
             h('div', { class: 'll-stats', text: `Chỉ số: Công +${fmt(cur.stats.atk)} · Thủ +${fmt(cur.stats.def)} · SL +${fmt(cur.stats.hp)} · Bạo +${fmt(cur.stats.crit)} · Né +${fmt(cur.stats.dodge)}` }))),

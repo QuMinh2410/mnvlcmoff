@@ -117,42 +117,39 @@ def collect_ids():
 
 
 def main():
+    from concurrent.futures import ThreadPoolExecutor
+
     small_ids, big_ids = collect_ids()
+    # 60001..60009 là ID nội bộ trong SWF Cửu Dương, không nằm trong ico_jpg/ico_big
+    small_ids = [i for i in small_ids if not (60001 <= i <= 60009)]
+    big_ids = [i for i in big_ids if not (60001 <= i <= 60009)]
     missing_small = [i for i in small_ids if not os.path.exists(os.path.join(SMALL_DIR, f"icon_{i}.jpg"))]
     missing_big = [i for i in big_ids if not os.path.exists(os.path.join(BIG_DIR, f"ico{i}.png"))]
 
     print(f"Tổng ID cần kiểm tra: {len(small_ids)} icon nhỏ, {len(big_ids)} icon lớn.")
-    print(f"Còn thiếu trong repo: {len(missing_small)} icon nhỏ, {len(missing_big)} icon lớn.\n")
+    print(f"Còn thiếu trong repo: {len(missing_small)} icon nhỏ, {len(missing_big)} icon lớn (chạy 12 luồng)...\n")
 
-    ok_s = 0
-    for i in missing_small:
-        data = None
-        for ext in ("jpg", "tse", "png"):
-            data = fetch(f"{BASE_CDN}res/data/ico_jpg/icon_{i}.{ext}")
-            if data:
-                break
+    def dl_small(i):
+        data = fetch(f"{BASE_CDN}res/data/ico_jpg/icon_{i}.jpg") or fetch(f"{BASE_CDN}res/data/ico_jpg/icon_{i}.tse")
         if data:
             with open(os.path.join(SMALL_DIR, f"icon_{i}.jpg"), "wb") as f:
                 f.write(data)
-            ok_s += 1
             print(f"  [Small OK] icon_{i}.jpg")
-        else:
-            print(f"  [Small --] icon_{i} (không có trên CDN)")
+            return 1
+        return 0
 
-    ok_b = 0
-    for i in missing_big:
-        data = None
-        for ext in ("png", "tse", "jpg"):
-            data = fetch(f"{BASE_CDN}res/data/ico_big/ico{i}.{ext}")
-            if data:
-                break
+    def dl_big(i):
+        data = fetch(f"{BASE_CDN}res/data/ico_big/ico{i}.png") or fetch(f"{BASE_CDN}res/data/ico_big/ico{i}.tse")
         if data:
             with open(os.path.join(BIG_DIR, f"ico{i}.png"), "wb") as f:
                 f.write(data)
-            ok_b += 1
             print(f"  [Big   OK] ico{i}.png")
-        else:
-            print(f"  [Big   --] ico{i} (không có trên CDN)")
+            return 1
+        return 0
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        ok_s = sum(pool.map(dl_small, missing_small))
+        ok_b = sum(pool.map(dl_big, missing_big))
 
     print(f"\nHoàn tất! Đã bổ sung {ok_s}/{len(missing_small)} icon nhỏ và {ok_b}/{len(missing_big)} icon lớn vào repo.")
     print("Chỉ cần F5 lại trình duyệt là toàn bộ hình ảnh mới tự hiện ngay!")

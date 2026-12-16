@@ -41,12 +41,20 @@ test('Meiren recruit, star-up, and active deploy (+50%) feed real stats into gam
   assert.equal(mr.doRecruit(role, 1002).ok, true);
   assert.equal(mr.doDeploy(role, 1002).ok, true);
   assert.equal(role.meiren.active, 1002);
+  const comp = mr.activeCompanion(role);
+  assert.ok(comp && comp.name.includes('Song Nhi') && comp.model > 0, 'activeCompanion returns visible map companion info');
 
   const boosted = gp.stats(role);
   const [atkAdd, defAdd, , , hpAdd] = mr.add(role);
   assert.equal(boosted.atk - base.atk, atkAdd);
   assert.equal(boosted.def - base.def, defAdd);
   assert.equal(boosted.hp - base.hp, hpAdd);
+
+  // Recall active Beauty
+  assert.equal(mr.doRecall(role).ok, true);
+  assert.equal(role.meiren.active, 0);
+  assert.equal(mr.activeCompanion(role), null);
+  assert.equal(mr.doRecall(role).ok, false, 'recalling when none active returns error');
 });
 
 test('Real Dragon Meridian opens acupoints, completes meridians, and grants both combat stats and +500 skill tiers per meridian', () => {

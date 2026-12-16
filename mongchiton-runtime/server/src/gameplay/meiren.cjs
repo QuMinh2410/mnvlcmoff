@@ -104,6 +104,31 @@ function doRecruitAll(r) {
   return { ok: true, message: `Đã chiêu mộ nhanh +${count} Mỹ Nhân!` };
 }
 
+const FEMALE_MODELS = [135, 145, 138, 140];
+
+function doRecall(r) {
+  const st = init(r);
+  if (!st.active) return { ok: false, error: 'Hiện không có Mỹ Nhân nào đang xuất chiến.' };
+  const prev = BY_ID.get(st.active);
+  st.active = 0;
+  return { ok: true, message: `Đã thu hồi Mỹ Nhân${prev ? ' [' + prev.name + ']' : ''}!` };
+}
+
+function activeCompanion(r) {
+  const st = init(r);
+  if (!st.active) return null;
+  const def = BY_ID.get(st.active);
+  const star = st.owned[String(st.active)] || 0;
+  if (!def || star <= 0) return null;
+  const model = FEMALE_MODELS[(def.id || 0) % FEMALE_MODELS.length];
+  return {
+    id: def.id,
+    name: `[Mỹ Nhân] ${def.name} ★${star}`,
+    star,
+    model,
+  };
+}
+
 function summary(r) {
   const st = init(r);
   const ownedCount = Object.values(st.owned).filter((v) => v > 0).length;
@@ -138,7 +163,7 @@ function summary(r) {
 }
 
 module.exports = function createMeiren() {
-  return { init, add, summary, doRecruit, doStarUp, doDeploy, doRecruitAll, data: DATA };
+  return { init, add, summary, doRecruit, doStarUp, doDeploy, doRecall, doRecruitAll, activeCompanion, data: DATA };
 };
 module.exports.init = init;
 module.exports.add = add;
@@ -146,5 +171,7 @@ module.exports.summary = summary;
 module.exports.doRecruit = doRecruit;
 module.exports.doStarUp = doStarUp;
 module.exports.doDeploy = doDeploy;
+module.exports.doRecall = doRecall;
 module.exports.doRecruitAll = doRecruitAll;
+module.exports.activeCompanion = activeCompanion;
 module.exports.data = DATA;
