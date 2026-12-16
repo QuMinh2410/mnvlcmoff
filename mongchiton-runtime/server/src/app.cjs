@@ -378,6 +378,17 @@ const server = http.createServer(async (req, res) => {
           if (act !== "state" && out.ok) syncLive();
           return json({ ...out, data: gameplay.chibang.summary(role) });
         }
+        if (sys === "fabao") {
+          let out = { ok: true };
+          if (act === "unlock") out = gameplay.fabao.doUnlock(role, Number(b.id || 0));
+          else if (act === "up") out = gameplay.fabao.doCultivate(role, Number(b.id || 0));
+          else if (act === "max") out = gameplay.fabao.doCultivateMax(role, Number(b.id || 0));
+          else if (act === "equip") out = gameplay.fabao.doEquip(role, Number(b.id || 0));
+          else if (act === "charge") out = gameplay.fabao.doChargeLingli(role, Number(b.amount || 50000));
+          else if (act !== "state") return json({ ok: false, error: "unknown fabao action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.fabao.summary(role) });
+        }
         return json({ ok: false, error: "unknown extra system" }, 404);
       }
       return json({ ok: false, error: "unknown route" }, 404);

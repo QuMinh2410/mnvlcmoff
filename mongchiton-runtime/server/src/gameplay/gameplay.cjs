@@ -377,6 +377,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
   const shouji = require("./shouji.cjs")();
   const rankAwards = require("./rank-awards.cjs")();
   const chibang = require("./chibang.cjs")();
+  const fabao = require("./fabao.cjs")();
   // Bế Quan (biguan): passive seclusion cultivation (mirrored build). Shares packet 740 (system 4)
   // with the Mạch family; claimed for exp (progression.reward) + chân khí (r.zhenqi). docs/PROTOCOL-BE-QUAN.md.
   const biguan = require("./biguan.cjs")({send,save,reward,onChange:refreshAll,onZhenqi:ws=>meridian.qi(ws)});
@@ -415,6 +416,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     shouji.init(r);
     rankAwards.init(r);
     chibang.init(r);
+    fabao.init(r);
     r.points ||= [0, 0, 0, 0];
     r.free ??= 10;
     r.copper ??= 10000;
@@ -440,7 +442,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     // Công pháp (Dịch Cân Kinh, Độc Cô, Giáng Long), Đan Điền and Cảnh giới use the same
     // [atk,def,crit,dodge,hp,mp,pp] shape as meridian.add; Binh khí reports the equipped bow/flute
     // lines in its own named shape.
-    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r), amulet.add(r), lucLong.add(r), thienPhu.add(r), honHoan.add(r), martialArts.add(r), meiren.add(r), realDragon.add(r), shouji.add(r), chibang.add(r)]
+    const systems = [dck.add(r), dugu.add(r), gl18.add(r), dantian.add(r), jingjie.add(r), amulet.add(r), lucLong.add(r), thienPhu.add(r), honHoan.add(r), martialArts.add(r), meiren.add(r), realDragon.add(r), shouji.add(r), chibang.add(r), fabao.add(r)]
       .reduce((sum, add) => sum.map((v, i) => v + (add[i] || 0)), Array(7).fill(0));
     const bk = weapon.bonuses(r);
     gear.hp += bk.hp; gear.atk += bk.atk; gear.def += bk.def;
@@ -1004,6 +1006,11 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
       if (cbProc.extraDamage > 0) damage = Math.min(2000000000, damage + cbProc.extraDamage);
       if (cbProc.heal > 0) { r.combat.hp = Math.min(stats(r).hp, currentHp(r) + cbProc.heal); self(ws); }
       if (cbProc.message && !ws.isBot) notice(ws, cbProc.message);
+      const fbProc = fabao.procCombat(r, damage);
+      if (fbProc.extraDamage > 0) damage = Math.min(2000000000, damage + fbProc.extraDamage);
+      if (fbProc.heal > 0) { r.combat.hp = Math.min(stats(r).hp, currentHp(r) + fbProc.heal); self(ws); }
+      if (fbProc.rootMs > 0 && d.entity) effects.apply(d.entity, { id: 53010, until: Date.now() + fbProc.rootMs, immob: true });
+      if (fbProc.message && !ws.isBot) notice(ws, fbProc.message);
       if(d.player){
         if((d.player.role.combat?.guardInvulnUntil||0)>Date.now())continue;
         if(tryRedirect(d.player,r.id,damage))continue;
@@ -1246,7 +1253,7 @@ module.exports = function gameplay({ send, clients, save, world, collision, role
     amulet, feast, luckycard,
     economy,
     instances, activity, flying,
-    doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao, martialArts, meiren, realDragon, shouji, rankAwards, chibang,
+    doiPhai, honHoan, lucLong, thienPhu, yuanpan, vanBao, martialArts, meiren, realDragon, shouji, rankAwards, chibang, fabao,
     resources,
     stats,
     power,
