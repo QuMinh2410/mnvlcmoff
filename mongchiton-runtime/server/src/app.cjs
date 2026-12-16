@@ -368,6 +368,16 @@ const server = http.createServer(async (req, res) => {
             },
           });
         }
+        if (sys === "chibang") {
+          let out = { ok: true };
+          if (act === "up") out = gameplay.chibang.doUpgrade(role);
+          else if (act === "max") out = gameplay.chibang.doUpgradeMax(role);
+          else if (act === "branch") out = gameplay.chibang.doSwitchBranch(role, String(b.branch || ""));
+          else if (act === "fly") out = gameplay.chibang.doToggleFly(role);
+          else if (act !== "state") return json({ ok: false, error: "unknown chibang action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.chibang.summary(role) });
+        }
         return json({ ok: false, error: "unknown extra system" }, 404);
       }
       return json({ ok: false, error: "unknown route" }, 404);
