@@ -321,6 +321,14 @@ const server = http.createServer(async (req, res) => {
           if (act !== "state" && out.ok) syncLive();
           return json({ ...out, data: gameplay.doiPhai.summary(role) });
         }
+        if (sys === "martial") {
+          let out = { ok: true };
+          if (act === "up") out = gameplay.martialArts.doUpgrade(role, String(b.sub || ""), Number(b.id || 0));
+          else if (act === "max") out = gameplay.martialArts.doUpgradeMax(role, String(b.sub || ""), Number(b.id || 0));
+          else if (act !== "state") return json({ ok: false, error: "unknown martial action" }, 404);
+          if (act !== "state" && out.ok) syncLive();
+          return json({ ...out, data: gameplay.martialArts.summary(role) });
+        }
         return json({ ok: false, error: "unknown extra system" }, 404);
       }
       return json({ ok: false, error: "unknown route" }, 404);
